@@ -137,7 +137,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const al = (m.observationAliases && typeof m.observationAliases === 'object') ? m.observationAliases : null;
     const hide = Array.isArray(m.hideObservationFields) ? new Set(m.hideObservationFields.map(String)) : null;
     const unused = m.hideUnusedObservationFields === true;
-    if (!obs || typeof obs !== 'object' || (!(al && Object.keys(al).length) && !(hide && hide.size) && !unused)) return obs;
+    if (!obs || typeof obs !== 'object' || (!(al && Object.keys(al).length) && !(hide && hide.size) && !unused && !(m.observationClock && m.observationClock.start))) return obs;
     const isEmpty = v => v == null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
     const isUnused = (path, v) => (path === 'exits' || path === 'agents' || path === 'known_rooms' || path === 'you.holding') ? isEmpty(v)
       : (path === 'room.lit' ? v === true : false);
@@ -155,7 +155,24 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       }
       return out;
     };
-    return walk(obs, '');
+    const view = walk(obs, '');
+    // meta.observationClock (opt-in): wall-clock field after the step counter.
+    // { start: 'YYYY-MM-DDTHH:MM' (local), tz: '-03:00', field: 'time', stepMinutes: 1, var: 'clock_min' }
+    const ck = m.observationClock;
+    if (ck && typeof ck === 'object' && ck.start && Object.prototype.hasOwnProperty.call(obs, 'tick')) {
+      const base = Date.parse(String(ck.start).slice(0, 16) + ':00Z');
+      const extra = ck.var ? Number((this.w.vars || {})[ck.var]) || 0 : 0;
+      const mins = Number(obs.tick || 0) * (ck.stepMinutes == null ? 1 : Number(ck.stepMinutes)) + extra;
+      if (!isNaN(base)) {
+        const d = new Date(base + mins * 60000), p2 = n => String(n).padStart(2, '0');
+        const ts = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + (ck.tz ? ' ' + ck.tz : '');
+        const out = {}, after = Object.prototype.hasOwnProperty.call(view, al && al.tick ? al.tick : 'tick') ? (al && al.tick ? al.tick : 'tick') : null;
+        if (!after) out[ck.field || 'time'] = ts;
+        for (const k of Object.keys(view)) { out[k] = view[k]; if (k === after) out[ck.field || 'time'] = ts; }
+        return out;
+      }
+    }
+    return view;
   },
   findThing(agent, ref, opts = {},
 ) {

@@ -65,6 +65,12 @@ export const VERBS = {
     },
     run(a, act, c) {
       const t = c.scope.target; const k = this.kindOf(t);
+      // Opt-in (default off): realistic metadata instead of the engine's description/props listing.
+      // props._inspectTemplate on an entity, meta.messages.inspectSession (no target) and inspectSelf ({expr} templates).
+      const IM = (this.w.meta && this.w.meta.messages) || {};
+      if (!t && typeof IM.inspectSession === 'string' && IM.inspectSession) return { status: 'ok', text: Expr.tpl(IM.inspectSession, c) };
+      if (t && t === a && typeof IM.inspectSelf === 'string' && IM.inspectSelf) return { status: 'ok', text: Expr.tpl(IM.inspectSelf, c) };
+      if (t && t.props && typeof t.props._inspectTemplate === 'string') { this.mind(a.id).inspected[t.id] = this.w.meta.tick; return { status: 'ok', text: Expr.tpl(t.props._inspectTemplate, c) }; }
       if (!t) return { status: 'ok', text: this.describe(a) };
       if (k === 'door') { const o = this.w.rooms[this.other(t, a.room)]; return { status: 'ok', text: `${t.name || 'Door'} to ${this.knowsRoom(a.id, o.id) ? o.name : 'an unknown room (' + o.id + ')'}: ${stateName(t.state)}.${t.desc ? ' ' + t.desc : ''}${t.key && t.state === 'locked' ? ' It seems to need a key.' : ''}` }; }
       if (k === 'agent') {
@@ -163,7 +169,15 @@ export const VERBS = {
     run(a, act, c) {
       const t = c.scope.target;
       if (t.props.locked) return { status: 'fail', text: `${t.name} is sealed.` };
-      if (t.text && String(t.text).trim()) return { status: 'ok', text: `${t.name} reads: "${this.lim('readChars', t.text)}"` };
+      // Opt-in (default off): props._readTemplate renders the text from the live state ({expr} like rule msgs),
+      // meta.messages.readFormat / noText reformat the output. Stock entities and protocols are unchanged.
+      const MM = (this.w.meta && this.w.meta.messages) || {};
+      const body = (t.props && typeof t.props._readTemplate === 'string') ? Expr.tpl(t.props._readTemplate, c) : t.text;
+      if (body && String(body).trim()) {
+        if (typeof MM.readFormat === 'string' && MM.readFormat) return { status: 'ok', text: MM.readFormat.split('{name}').join(t.name).split('{text}').join(this.lim('readChars', String(body))) };
+        return { status: 'ok', text: `${t.name} reads: "${this.lim('readChars', body)}"` };
+      }
+      if (typeof MM.noText === 'string' && MM.noText) return { status: 'none', soft: true, text: MM.noText.split('{name}').join(t.name) };
       return { status: 'none', soft: true, text: `Nothing is written on ${t.name}.` };
     }
   },

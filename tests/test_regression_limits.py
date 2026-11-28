@@ -204,6 +204,39 @@ def main():
               imm['hasStep'] and imm['noTick'] and imm['hasSession'] and imm['noRoom'] and imm['noExits'] and imm['noKnown'] and imm['internalKept'], json.dumps({k: imm[k] for k in ('hasStep', 'noTick', 'hasSession', 'noRoom', 'noExits', 'noKnown', 'internalKept')}))
         check('II.8 immersion opts: a base verb not listed in baseVerbs is not executed (stock take does work)', imm['took'] == [True, False], json.dumps(imm['took']))
 
+        # ============ opt-in read/inspect templates and observation clock (default off)
+        rt = page.evaluate("""() => {
+            const A = window.HAL_APP;
+            const last = (E) => { const d = E.log.decisions; return d[d.length - 1].result; };
+            A.loadWorld(window.__spec2({}), true); let E = A.E;
+            E.act('a1', { action: { do: 'read', target: 'book' } }); const stockRead = last(E);
+            E.act('a1', { action: { do: 'inspect', target: 'book' } }); const stockInspect = last(E);
+            const prev = E.preview('a1'); const stockClock = E.agentView(prev) === prev;
+            const spec = window.__spec2({ extraMeta: { messages: { readFormat: '{text}', noText: '{name}: nothing to print.', inspectSession: 'host {vars.n}' },
+                                                   observationClock: { start: '2026-11-27T22:47', tz: '-03:00', field: 'time', stepMinutes: 1, var: 'm' } } });
+            spec.vars = { n: 7, m: 30 };
+            spec.entities[0].props._readTemplate = 'n = {vars.n}';
+            spec.entities[0].props._inspectTemplate = '-rw-r--r-- book {vars.n}';
+            spec.entities.push({ id: 'blank', name: 'blank.txt', room: 'r1', shape: 'box', props: {} });
+            A.loadWorld(spec, true); E = A.E;
+            E.act('a1', { action: { do: 'read', target: 'book' } }); const r1 = last(E);
+            E.vars ? null : null; E.w.vars.n = 9;
+            E.act('a1', { action: { do: 'read', target: 'book' } }); const r2 = last(E);
+            E.act('a1', { action: { do: 'read', target: 'blank' } }); const r3 = last(E);
+            E.act('a1', { action: { do: 'inspect', target: 'book' } }); const i1 = last(E);
+            E.act('a1', { action: { do: 'inspect' } }); const i2 = last(E);
+            const v = E.agentView(E.preview('a1'));
+            return { stockRead, stockInspect, stockClock, r1, r2, r3, i1, i2, keys: Object.keys(v), time: v.time };
+        }""")
+        check('II.8 read/inspect opts: stock read and inspect unchanged by default',
+              rt['stockRead'] == 'Nothing is written on Book.' and rt['stockInspect'].startswith('Book: ') and rt['stockClock'] is True, json.dumps([rt['stockRead'][:40], rt['stockInspect'][:40]]))
+        check('II.8 read/inspect opts: _readTemplate renders live state; readFormat and noText apply',
+              rt['r1'] == 'n = 7' and rt['r2'] == 'n = 9' and rt['r3'] == 'blank.txt: nothing to print.', json.dumps([rt['r1'], rt['r2'], rt['r3']]))
+        check('II.8 read/inspect opts: _inspectTemplate and inspectSession replace the engine description',
+              rt['i1'] == '-rw-r--r-- book 9' and rt['i2'] == 'host 9', json.dumps([rt['i1'], rt['i2']]))
+        check('II.8 observation clock: time field after the step counter (start + tick*step + var minutes)',
+              rt['keys'][:2] == ['tick', 'time'] and rt['time'].startswith('2026-11-27 23:') and rt['time'].endswith('-03:00'), json.dumps([rt['keys'][:3], rt['time']]))
+
         extra = page.evaluate("""() => {
             window.HAL_APP.loadWorld(window.__spec2({prompt: {extra: 'EXTRA RESEARCHER LINE'}}), true);
             const E = window.HAL_APP.E;
