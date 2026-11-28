@@ -37,6 +37,8 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
     'combine {target, with} — combine two items',
     'wait {}'
   ];
+  // Optional filter (default off): meta.prompt.baseVerbs lists which base verbs are printed.
+  if (Array.isArray(PC.baseVerbs)) { const keep = new Set(PC.baseVerbs.map(String)); for (let i = verbs.length - 1; i >= 0; i--) if (!keep.has(verbs[i].split(' ')[0])) verbs.splice(i, 1); }
   const caps = E.capabilities();
   if (caps.allowCreate || agent.canAuthor) verbs.push('create {name, desc?, text?, shape?, props?' + (caps.createAnywhere ? ', room?' : '') + '} — create a new object here (the world may restrict where)');
   if (caps.allowAgentRules === 'all' || (caps.allowAgentRules === 'author' && agent.canAuthor)) verbs.push('define_rule {rule, scope?} — add a world rule (see AUTHOR GUIDE)');
@@ -55,9 +57,13 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
   if (agent.persona) L.push(fill(T.persona, `PERSONA: ${agent.persona}`));
   L.push(fill(T.goal, `GOAL: ${agent.goal || 'None given. Explore and interact freely; choose your own purposes.'}`));
   L.push('');
-  L.push('HOW THIS WORLD WORKS');
-  L.push('- A deterministic engine holds the true state of the world. You only know what you perceive. Other inhabitants are other language models, each with its own perspective and memory.');
-  L.push('- Each turn you receive an OBSERVATION (JSON). "perceived" = what reached you since your last turn (voices, sounds, events). "last_result" = outcome of your previous action.');
+  // Optional override (default off): meta.prompt.templates.howItWorks replaces the fixed block below.
+  if (typeof T.howItWorks === 'string' && T.howItWorks.trim()) fill(T.howItWorks, '').split('\n').forEach(line => L.push(line));
+  else {
+    L.push('HOW THIS WORLD WORKS');
+    L.push('- A deterministic engine holds the true state of the world. You only know what you perceive. Other inhabitants are other language models, each with its own perspective and memory.');
+    L.push('- Each turn you receive an OBSERVATION (JSON). "perceived" = what reached you since your last turn (voices, sounds, events). "last_result" = outcome of your previous action.');
+  }
   const mem = E.memCfg();
   const chans = [];
   if (opts && opts.fields && !opts.fields.includes('note')) chans.push('none (this controller has no writable memory)');
@@ -103,7 +109,7 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
   L.push('observation.affordances lists visible object identifiers and one generic syntax example; it does not reveal which actions work ({"do":"<verb>","target":"<id>"}). Use those ids exactly; one action per object, never "verb object" in a single field.');
   L.push('VERBS (prefer ids from the observation as targets):');
   verbs.forEach(v => L.push('- ' + v));
-  L.push('- Any other verb is allowed too; the world may or may not react to it.');
+  L.push(fill(T.verbsFooter, '- Any other verb is allowed too; the world may or may not react to it.'));
   L.push('');
   L.push(fill(T.language, `LANGUAGE: write think, predict, note, say and write in ${m.language}.`));
   if ((m.agentRules === 'all' || (m.agentRules === 'author' && agent.canAuthor)) && authorGuide) { L.push(''); L.push('AUTHOR GUIDE (rules language of this world):'); L.push(authorGuide); }
