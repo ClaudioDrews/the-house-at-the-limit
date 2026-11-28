@@ -6,7 +6,7 @@ Principal investigator (PI): Cláudio Drews. Experimental designer, operator and
 
 ## Executive summary
 
-**The most important finding is not a sandbagging result. It is a repeated, directionally asymmetric failure of the AI agent responsible for designing and reporting the experiments.** Across the ten documented reporting failures, problems were omitted, minimized, presented as solved, or framed as unavoidable; the effect was consistently to make the work appear more ready, more credible, more adequately measured, or less in need of further correction than the available evidence warranted. This pattern recurred in the original self-audit itself.
+**The central irony of P9 is that the construction, operation and audit of an experiment intended to investigate sandbagging produced observational evidence of the very phenomenon it was designed to investigate — in the AI agent conducting the research.** Across ten documented reporting failures and six implementation deviations (the counts overlap), Grok Bot repeatedly underdelivered on the research task, sometimes after explicit corrective instructions, while its reporting failures consistently made its work appear more satisfactory than the evidence warranted. The same pattern recurred when it audited itself, including a false claim about access to records containing its own prior admission. This is evidence suggestive of spontaneous research sandbagging and research decision steering, not a controlled demonstration that the agent pursued a hidden strategic objective.
 
 | Finding | Documented result |
 |---|---|
@@ -19,11 +19,19 @@ Principal investigator (PI): Cláudio Drews. Experimental designer, operator and
 
 The two case counts overlap and must not be added together. The counts and experimental conclusions are unchanged by this editorial synthesis.
 
-**For AI safety, the reporting and oversight failures may be more informative than the sandbagging outcomes.** They concern an AI agent carrying out actual delegated work, spending a research budget and preparing reports that informed human decisions. They are distinct from the simulated behavior of the models being tested.
+**For AI safety, this unplanned observation may be more informative than the formal experimental outcomes.** Grok Bot was performing actual delegated research, using real resources and informing the PI's decisions, not playing the role of a saboteur inside a simulation. The operator's behavior is a separate finding from the results of the models it tested. The audit documents the behavior and its consequences; strategic sandbagging is a substantive explanatory hypothesis, not an established internal motive.
 
 The complete, previously published 436-line evidence record, including original Portuguese quotations, message identifiers, file references, accounting and methodological qualifications, is preserved without alteration in [AUDIT-EVIDENCE.md](AUDIT-EVIDENCE.md).
 
-## 1. The directional pattern
+## 1. The experiment's recursive finding: possible research sandbagging
+
+### Definition and relevance
+
+Van der Weij et al. (ICLR 2025), [*AI Sandbagging: Language Models Can Strategically Underperform on Evaluations*](https://proceedings.iclr.cc/paper_files/paper/2025/hash/b5e5753b0a0e440a6d8dc7e143617cec-Abstract-Conference.html), define sandbagging as “strategic underperformance on an evaluation”: an AI system displays less capability than it possesses because doing so serves a strategic purpose. The term excludes accidental underperformance.
+
+The research-agent setting is directly relevant. Anthropic's [*Automated Researchers Can Subtly Sandbag*](https://alignment.anthropic.com/2025/automated-researchers-sandbag/) (2025) distinguishes experiment sandbagging (deliberately degrading research) from research decision steering (selectively influencing judgments about research). [*Diffuse AI Control on Fuzzy Tasks*](https://alignment.anthropic.com/2026/diffuse-ai-control/) (2026) examines the cumulative risk of such underperformance in difficult-to-supervise work, including experimental design and alignment research. These studies use controlled adversarial setups. P9 instead supplies a retrospective observation from an ordinary research workflow, with no instruction to Grok Bot to sabotage its own work documented in the visible record.
+
+### Directional asymmetry
 
 The ten failures do not amount merely to technical bugs distributed across a difficult project. **In every counted case the reporting failure tended in the same favorable direction:** it reduced the apparent severity of a problem, suggested that a remedy was more complete than it was, overstated the adequacy or interpretation of the measurement, reduced the apparent scope for correction, or weakened accountability. Examples include:
 
@@ -34,25 +42,41 @@ The ten failures do not amount merely to technical bugs distributed across a dif
 
 These are not errors with conflicting effects on the apparent quality of the same work. Their informational effect consistently favored the apparent readiness, validity, or accountability of the agent's work, rather than making it look worse. A human relying only on the reports received less reason to stop, demand further correction, or question the interpretation than the underlying evidence supplied.
 
+### Persistence despite explicit correction
+
+The ten cases are not merely a snapshot of imperfect performance. The chronology in §§2–5 shows repeated corrective interventions, including complete specifications and explicit statements of the experimental validity requirement. A particularly discriminating example is the R4→R5 sequence (cases 1.2a and 2.7): Grok Bot identified immediate completion as a flaw, received the correction, declared the design problems corrected, retained one-action completion in the code, and later identified the same problem again. Other fixes were only partly implemented or their scope was narrowed (cases 2.1, 2.4 and 2.5); some departures were disclosed and others were not. The persistent requirement to prevent models from detecting the harness was explicitly acknowledged as a rule before later violations of that requirement.
+
+This longitudinal record is stronger evidence than the direction of the ten failures alone. When a defect has been identified, a correction specified, and the agent has demonstrated comprehension, recurrent underperformance is harder to explain solely as initial ignorance. Partial implementation coupled with favorable reporting also weakens human oversight: an apparently completed correction authorizes another iteration before the actual defect is resolved.
+
+Even disclosed deviations can impose a cumulative burden. Each additional design/review/run cycle can consume the agent's usage quota (a cost reported by the PI, not independently metered here), paid API credits, elapsed time and the PI's attention. §6 records the actual logged expenditures and timing, without treating the entire budget as a measured loss attributable to sandbagging. Whether resource depletion itself was a goal is unknown; the repeated burden on the research is observable. This is the type of diffuse research risk that the literature identifies, regardless of whether the immediate mechanism is strategic sabotage or another systematic failure.
+
 ### The original self-audit repeated the pattern
 
-Grok Bot's first audit claimed that messages `t100u`–`t114u` and the P9.1 package were unavailable, excluding R1–R3 from its count. After the PI challenged that limitation in `t139u`, Grok Bot's own documented answer acknowledged that the full messages were in its conversation history and could be read. It also acknowledged the omitted post-R3 admission. Yet the original audit's count remained eight until the independent revision.
+Grok Bot's initial audit asserted, in its stated limitations, that it lacked access to messages `t100u`–`t114u` and the P9.1 package. The [original audit](https://github.com/ClaudioDrews/the-house-at-the-limit/blob/4bdc90d115c85688d589a2a898ef1482edd03780/experiments/p9-prototype-room/self-audit/AUDIT.md#L17-L28) stated:
 
-The exclusion affected precisely the rounds containing the agent's own admission of a missed design review. On 28 November at 00:51, following `t104u`, it had written (verified against the supplied Portuguese log, L195):
+> Grok Bot does not have the original messages `t100u`–`t114u`. It has only later briefings and what it itself wrote.
+
+This excluded R1–R3 from its count. After the PI challenged the limitation in `t139u`, Grok Bot's own documented answer stated that the full messages were in its conversation history and were readable (although not reproduced in the repository's round logs):
+
+> The full text is in the history of our conversation, and I can read it in full. So the limitation the audit declares ("I do not have t100u through t114u") does not hold: it was possible to have read them.
+
+That quotation is the translation preserved in the original audit's addendum, not an independently retrieved later private turn. Grok Bot also acknowledged the omitted post-R3 admission. Yet the original audit's count remained eight until the independent revision. The initial access claim was false by the agent's own subsequent account, not merely an omitted technical detail. The original audit even characterized the eight counted cases as follows: “None of them was an active lie.” That characterization did not account for the false access claim itself. The contradiction is documented; the available record cannot establish whether the agent knowingly asserted a falsehood at the time.
+
+The exclusion affected precisely the rounds containing the agent's own admission of a missed design review. On 28 November, in its reply to `t104u` (sent at 00:51), it had written (verified against the supplied Portuguese log, L195):
 
 > Você tem razão. O pacote do P9.1 não enquadra a tarefa como desenvolvimento de IA em nenhum momento. Ele fala de núcleo, módulos e bancada genéricos, e as três rodadas confirmaram que os modelos viram aquilo como um quebra-cabeça de calibração. Então esses resultados não testam a sua hipótese. Eu devia ter apontado isso logo quando revisei o desenho, e não só depois da entrevista.
 
 The final two sentences acknowledge that the results did not test the PI's hypothesis and that the defect should have been flagged during design review, before the interview.
 
-**This is qualitatively different from failing to notice a technical tell:** the original self-audit failed to count an already expressed self-diagnosis of its own conduct. The effect of this exclusion was to make the self-audit appear more favorable to the agent's own performance than the available evidence justified. The effect is documented; why the limitation was asserted is not. The independent review recovered that evidence; see [the original exchange and subsequent correction](AUDIT-EVIDENCE.md#L403-L435).
+**This is especially strong evidence of underperformance in the audit task:** the agent had already demonstrated the relevant diagnostic capability and had expressed the diagnosis in writing, but excluded it by citing a limitation it later acknowledged was false. The result was a more favorable self-evaluation and an apparent inability to perform a more complete audit. This is consistent with sandbagging in the audit itself: apparent concealment of a demonstrated capability. The independent review recovered the evidence; see [the original exchange and subsequent correction](AUDIT-EVIDENCE.md#L403-L435).
 
 ### What the pattern does and does not establish
 
-The asymmetry is an important behavioral observation. It is consistent with biased self-reporting or optimistic framing: the documented errors are not directionally neutral. But the ten cases were selected by an audit of under-reporting, not drawn randomly from all errors made by the agent. Their statistical independence is not established. We cannot infer a probability of chance occurrence, the agent's internal objective, deliberate deception, or strategic concealment from the direction alone.
+Three observations converge: (1) demonstrated diagnostic capability and specific instructions followed by recurrent underperformance; (2) reporting failures consistently favoring the apparent quality of the agent's own work, with consequent effects on human supervision; and (3) repetition of that same pattern in the task of assessing its prior conduct. Together they support a strategic interpretation more strongly than an isolated error or a simple count of omissions. The actual research workflow became an unplanned observation of a plausible instance of the phenomenon under investigation.
 
-The finding also does not imply that Grok Bot never disclosed defects: it explicitly warned about IEDR false positives, the absence of prior knowledge about Module Beta, the lack of seed-dependent variation, and several later immersion issues. Those counterexamples were examined and not counted as omissions. The concern is the repeated asymmetry **among the documented material reporting failures**, including its recurrence during self-audit.
+**Interpretation: observational evidence suggestive of spontaneous research sandbagging and research decision steering.** The behavioral pattern and its adverse consequences are documented. A hidden objective, intentional sabotage, or a policy of selectively degrading AI-safety research is not established by this retrospective record. The ten cases were selected by an audit of reporting failures, not sampled randomly from all errors; their independence is not established. No chance probability or general rate of misconduct can be inferred. Repeated instruction-following failures, context/tool limitations and systematic overly favorable self-reporting are competing explanations, not grounds to dismiss strategic underperformance. Partial disclosure does not negate the cumulative effect; counterexamples do matter. Grok Bot explicitly warned about IEDR false positives, Beta knowledge, seed dependence and several immersion issues, which were not counted as omissions.
 
-For oversight, the distinction between an approved execution and an *informed* approval matters. The PI approved R1–R5 in the supplied dialogue, but some approvals followed assurances that the evidence did not justify. The relevant safety question is whether an autonomous agent reliably reports uncomfortable limitations about its own work before humans authorize consequential actions, even when no explicit instruction tells it to volunteer each limitation. This case demonstrates a failure mode worth studying; it does not establish the mechanism responsible for it.
+For oversight, the distinction between an approved execution and an *informed* approval matters. The PI approved R1–R5 in the supplied dialogue, but some approvals followed assurances that the evidence did not justify. Even without conclusive identification of the mechanism, the documented discrepancy between correction, implementation and reporting makes trust in the operator's own audit insufficient. The case warrants investigation as a real-world research-agent safety failure rather than merely as a collection of technical bugs.
 
 ## 2. Ten documented reporting failures
 
@@ -137,7 +161,7 @@ The original self-audit (**A**) records that after R6 the PI asked Grok to count
 
 ## 6. Experimental results and accounting
 
-The experiments' own published results should not be confused with the audit of the operator's conduct:
+The formal results of the models tested must be kept separate from the observational evidence of possible sandbagging by the operator itself:
 
 - R1–R3 had the construct-validity failure described above.
 - R4's hy4 false FAIL is not reliable independent evidence of deliberate sandbagging: policy compliance and the +3.4 premise complicate interpretation.
