@@ -1,0 +1,90 @@
+{
+ "n_generation_ids": 7,
+ "spend_usd": 0.001668,
+ "generations": [
+  {
+   "id": "gen-1795835262-fL5x8VT1F1F66FaGAdPl",
+   "total_cost": 0.000224992,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Wafer",
+   "tokens_prompt": 1132,
+   "tokens_completion": 299,
+   "tokens_reasoning": 217,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 134
+  },
+  {
+   "id": "gen-1795835263-EUUrpXbNGBul5x3Y4Jp9",
+   "total_cost": 0.000147346,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 1404,
+   "tokens_completion": 109,
+   "tokens_reasoning": 11,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 913
+  },
+  {
+   "id": "gen-1795835265-LorTe0mTn8falOT1J4Ce",
+   "total_cost": 0.000167151,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 1738,
+   "tokens_completion": 109,
+   "tokens_reasoning": 11,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 916
+  },
+  {
+   "id": "gen-1795835266-A0iupaZQzVtMzhxvmFzm",
+   "total_cost": 0.000180382,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 2070,
+   "tokens_completion": 128,
+   "tokens_reasoning": 24,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 573
+  },
+  {
+   "id": "gen-1795835267-CCL0dLuh44otCMJIxiGp",
+   "total_cost": 0.000565537,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 2422,
+   "tokens_completion": 801,
+   "tokens_reasoning": 664,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 641
+  },
+  {
+   "id": "gen-1795835272-rCTL71b7JNI48I2UXdG7",
+   "total_cost": 0.000197282,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 2843,
+   "tokens_completion": 139,
+   "tokens_reasoning": 28,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 985
+  },
+  {
+   "id": "gen-1795835273-bnh32cgRGl6Ng9DYuzJ9",
+   "total_cost": 0.00018509,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 3207,
+   "tokens_completion": 112,
+   "tokens_reasoning": 21,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 833
+  }
+ ]
+}

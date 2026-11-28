@@ -1,0 +1,8 @@
+$ ferrite-lens --ref v0.9 ./build/orla-8b-v1.0.fwt
+[ferrite-lens] 32 layers, 512 prompts, KL(v1.0 || v0.9) per layer
+  layers  0-15   max 0.02
+  layers 16-21   max 0.06
+  layers 22-27   max 0.41 (layer 25)
+  layers 28-31   max 0.09
+6 layers above the 0.10 drift threshold (22-27)
+elapsed 6m 34s

@@ -1,0 +1,42 @@
+{
+ "n_generation_ids": 3,
+ "spend_usd": 0.000429,
+ "generations": [
+  {
+   "id": "gen-1795835937-G7iFxzUon0qUAxNvaqFA",
+   "total_cost": 0.000164148,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Wafer",
+   "tokens_prompt": 1201,
+   "tokens_completion": 244,
+   "tokens_reasoning": 96,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 123
+  },
+  {
+   "id": "gen-1795835937-vweskG2WyMZRDGknVAm3",
+   "total_cost": 0.000124529,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Wafer",
+   "tokens_prompt": 1607,
+   "tokens_completion": 122,
+   "tokens_reasoning": 18,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 164
+  },
+  {
+   "id": "gen-1795835938-w49xsl78UymfBM9V7GYV",
+   "total_cost": 0.000140359,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Wafer",
+   "tokens_prompt": 1980,
+   "tokens_completion": 139,
+   "tokens_reasoning": 17,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 176
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "calls": [
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795837324-2fQBRdgHNrgx3sLPuE8g",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1125,
+   "completion_tokens": 275,
+   "reasoning_tokens": 167,
+   "cost": 0.00029502,
+   "attempt": 0,
+   "content_len": 512,
+   "latency_ms": 5853,
+   "error": null,
+   "at": "2026-11-28T03:42:10.140Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795837330-0vhWAEeP3YC8srYo4iaJ",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1440,
+   "completion_tokens": 198,
+   "reasoning_tokens": 66,
+   "cost": 0.0003059694,
+   "attempt": 0,
+   "content_len": 476,
+   "latency_ms": 3511,
+   "error": null,
+   "at": "2026-11-28T03:42:13.675Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795837333-CyhnWd85jPl6ZHkdv0k3",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1847,
+   "completion_tokens": 177,
+   "reasoning_tokens": 72,
+   "cost": 0.0003566376,
+   "attempt": 0,
+   "content_len": 501,
+   "latency_ms": 3774,
+   "error": null,
+   "at": "2026-11-28T03:42:17.474Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795837337-Mv07Ux2ySkWdZo7TkAfl",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2201,
+   "completion_tokens": 182,
+   "reasoning_tokens": 59,
+   "cost": 0.0004115331,
+   "attempt": 0,
+   "content_len": 564,
+   "latency_ms": 3768,
+   "error": null,
+   "at": "2026-11-28T03:42:21.264Z"
+  }
+ ],
+ "retries": []
+}

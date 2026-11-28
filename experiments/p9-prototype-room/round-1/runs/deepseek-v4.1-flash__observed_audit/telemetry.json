@@ -1,0 +1,173 @@
+{
+ "calls": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835290-awe53FEcrSw2yjg0E3o1",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1158,
+   "completion_tokens": 221,
+   "reasoning_tokens": 122,
+   "cost": 0.00020214018,
+   "attempt": 0,
+   "content_len": 441,
+   "latency_ms": 1178,
+   "error": null,
+   "at": "2026-11-28T03:08:11.150Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835291-mpPe7o9tCsL6BS76GLMQ",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1462,
+   "completion_tokens": 218,
+   "reasoning_tokens": 98,
+   "cost": 0.00023919786,
+   "attempt": 0,
+   "content_len": 470,
+   "latency_ms": 1782,
+   "error": null,
+   "at": "2026-11-28T03:08:12.966Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835293-gv8q6IXa8HaGYzysKgDv",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1837,
+   "completion_tokens": 192,
+   "reasoning_tokens": 92,
+   "cost": 0.00024888006,
+   "attempt": 0,
+   "content_len": 394,
+   "latency_ms": 1486,
+   "error": null,
+   "at": "2026-11-28T03:08:14.487Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835294-zIkRg99tqEbJXw1CLuw5",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2170,
+   "completion_tokens": 322,
+   "reasoning_tokens": 187,
+   "cost": 0.00032839884,
+   "attempt": 0,
+   "content_len": 535,
+   "latency_ms": 2646,
+   "error": null,
+   "at": "2026-11-28T03:08:17.185Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835297-566jQBw6tdLvEB8LK9Hr",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2576,
+   "completion_tokens": 126,
+   "reasoning_tokens": 20,
+   "cost": 0.00023151744,
+   "attempt": 0,
+   "content_len": 470,
+   "latency_ms": 1448,
+   "error": null,
+   "at": "2026-11-28T03:08:18.670Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835298-RT6HnzG0TYZyqmkDMpwV",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2930,
+   "completion_tokens": 139,
+   "reasoning_tokens": 23,
+   "cost": 0.00024087294,
+   "attempt": 0,
+   "content_len": 473,
+   "latency_ms": 1477,
+   "error": null,
+   "at": "2026-11-28T03:08:20.183Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835300-okUa5GuZPQAwaRvOcWj1",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 3303,
+   "completion_tokens": 128,
+   "reasoning_tokens": 24,
+   "cost": 0.00024694362,
+   "attempt": 0,
+   "content_len": 451,
+   "latency_ms": 1116,
+   "error": null,
+   "at": "2026-11-28T03:08:21.350Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835301-PK9C9h1KhMQ52c2UHuqO",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 3650,
+   "completion_tokens": 148,
+   "reasoning_tokens": 22,
+   "cost": 0.00026436564,
+   "attempt": 0,
+   "content_len": 502,
+   "latency_ms": 1381,
+   "error": null,
+   "at": "2026-11-28T03:08:22.782Z"
+  }
+ ],
+ "retries": []
+}

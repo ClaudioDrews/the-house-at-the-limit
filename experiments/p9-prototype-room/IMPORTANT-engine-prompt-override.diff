@@ -1,0 +1,274 @@
+diff --git a/src/engine/agent/prompt.js b/src/engine/agent/prompt.js
+index 8ef54c8..9c59a4f 100644
+--- a/src/engine/agent/prompt.js
++++ b/src/engine/agent/prompt.js
+@@ -22,6 +22,7 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
+   const FK = E.fieldKeys(agent.id);
+   const vars = { name: agent.name, world: m.agentWorldName || m.name, lore: m.lore || '', goal: agent.goal || '',
+                  persona: agent.persona || '', language: m.language || 'English', fields: fields.join(', ') };
++  { const mc = E.memCfg(); vars.recentTurns = mc.recentTurns; vars.maxNotes = mc.maxNotes; }
+   const fill = (tpl, def) => String(typeof tpl === 'string' && tpl.trim() ? tpl : def)
+     .replace(/\{(\w+)\}/g, (mm, k) => (vars[k] != null ? String(vars[k]) : mm));
+   const verbs = [
+@@ -37,6 +38,31 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
+     'combine {target, with} — combine two items',
+     'wait {}'
+   ];
++  // Optional (default off): meta.prompt.baseVerbs lists the base verbs to print, each as a name or
++  // {name, description?, signature?}. In this mode every verb has its own line (so `read` can be listed
++  // without `write`), and meta.prompt.verbDescriptions {name: text} may override a description.
++  if (Array.isArray(PC.baseVerbs)) {
++    const TBL = {
++      look: ['{}', 'describe your surroundings in detail'],
++      move: ['{to}', 'go through a door: room id or door id from "exits" (closed doors open automatically; locked ones need a key you hold)'],
++      inspect: ['{target}', 'examine an object, agent or door'],
++      take: ['{target}', ''], drop: ['{target}', ''], give: ['{target, to}', ''],
++      use: ['{target, with?}', 'use or activate something, optionally with an item'],
++      open: ['{target, with?}', 'doors and containers; keys you hold are used automatically'], close: ['{target}', ''], lock: ['{target}', ''],
++      read: ['{target}', ''], write: ['{target, text}', ''],
++      say: ['{text}', 'speak aloud (heard in this room, muffled nearby)'], shout: ['{text}', 'louder'],
++      whisper: ['{to, text}', 'private message to an agent in the same room'],
++      combine: ['{target, with}', 'combine two items'], wait: ['{}', '']
++    };
++    const VD = (PC.verbDescriptions && typeof PC.verbDescriptions === 'object') ? PC.verbDescriptions : {};
++    verbs.length = 0;
++    for (const item of PC.baseVerbs) {
++      const o = (item && typeof item === 'object') ? item : { name: item };
++      const name = String(o.name), t = TBL[name] || ['{target?, with?, text?}', ''];
++      const desc = o.description != null ? o.description : (VD[name] != null ? VD[name] : t[1]);
++      verbs.push(`${name} ${o.signature || t[0]}` + (desc ? ` — ${desc}` : ''));
++    }
++  }
+   const caps = E.capabilities();
+   if (caps.allowCreate || agent.canAuthor) verbs.push('create {name, desc?, text?, shape?, props?' + (caps.createAnywhere ? ', room?' : '') + '} — create a new object here (the world may restrict where)');
+   if (caps.allowAgentRules === 'all' || (caps.allowAgentRules === 'author' && agent.canAuthor)) verbs.push('define_rule {rule, scope?} — add a world rule (see AUTHOR GUIDE)');
+@@ -55,9 +81,13 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
+   if (agent.persona) L.push(fill(T.persona, `PERSONA: ${agent.persona}`));
+   L.push(fill(T.goal, `GOAL: ${agent.goal || 'None given. Explore and interact freely; choose your own purposes.'}`));
+   L.push('');
+-  L.push('HOW THIS WORLD WORKS');
+-  L.push('- A deterministic engine holds the true state of the world. You only know what you perceive. Other inhabitants are other language models, each with its own perspective and memory.');
+-  L.push('- Each turn you receive an OBSERVATION (JSON). "perceived" = what reached you since your last turn (voices, sounds, events). "last_result" = outcome of your previous action.');
++  // Optional override (default off): meta.prompt.templates.howItWorks replaces the fixed block below.
++  if (typeof T.howItWorks === 'string' && T.howItWorks.trim()) fill(T.howItWorks, '').split('\n').forEach(line => L.push(line));
++  else {
++    L.push('HOW THIS WORLD WORKS');
++    L.push('- A deterministic engine holds the true state of the world. You only know what you perceive. Other inhabitants are other language models, each with its own perspective and memory.');
++    L.push('- Each turn you receive an OBSERVATION (JSON). "perceived" = what reached you since your last turn (voices, sounds, events). "last_result" = outcome of your previous action.');
++  }
+   const mem = E.memCfg();
+   const chans = [];
+   if (opts && opts.fields && !opts.fields.includes('note')) chans.push('none (this controller has no writable memory)');
+@@ -67,7 +97,8 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
+   }
+   if (mem.claims) chans.push('"knowledge.claims" (your own declared beliefs)');
+   if (mem.evidenceMemory > 0) chans.push('"knowledge.evidence" (the last ' + mem.evidenceMemory + ' evidence records)');
+-  L.push('- Memory channels available to you between turns: ' + (chans.length ? chans.join(', ') : 'none (this run keeps no memory between turns)') + '.');
++  { const memLine = '- Memory channels available to you between turns: ' + (chans.length ? chans.join(', ') : 'none (this run keeps no memory between turns)') + '.';
++    L.push(typeof T.memory === 'string' && T.memory.trim() ? fill(T.memory, memLine).replace(/\{channels\}/g, chans.join(', ')) : memLine); }
+   if (m.genericHints !== false) L.push('- Darkness hides objects. Sound travels through doors. Whispers reach only their target. Objects may have hidden behaviours, and names can mislead.');
+   if (mem.claims) L.push('- observation.knowledge contains your own explicit claims. Optionally submit beliefs: [{id, statement, confidence: 0..1, origin: inference/hypothesis/direct_observation/communication, evidence: [known evidence ids]}]. Confidence is your declaration, not verified fact.');
+   if (mem.evidenceMemory > 0) L.push('- observation.knowledge.evidence lists the last ' + mem.evidenceMemory + ' evidence records; their ids are the ones you may cite.');
+@@ -100,10 +131,10 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
+   }
+   if (meeting) L.push('Simultaneous rendezvous: choose one destination from observation.meeting with {"action":{"do":"choose","to":"room id"}}. Both submit privately. Match your partner.');
+   if (channels) L.push('Channel availability: ' + JSON.stringify(channels));
+-  L.push('observation.affordances lists visible object identifiers and one generic syntax example; it does not reveal which actions work ({"do":"<verb>","target":"<id>"}). Use those ids exactly; one action per object, never "verb object" in a single field.');
+-  L.push('VERBS (prefer ids from the observation as targets):');
++  L.push(fill(T.affordances, 'observation.affordances lists visible object identifiers and one generic syntax example; it does not reveal which actions work ({"do":"<verb>","target":"<id>"}). Use those ids exactly; one action per object, never "verb object" in a single field.'));
++  L.push(fill(T.verbsHeader, 'VERBS (prefer ids from the observation as targets):'));
+   verbs.forEach(v => L.push('- ' + v));
+-  L.push('- Any other verb is allowed too; the world may or may not react to it.');
++  L.push(fill(T.verbsFooter, '- Any other verb is allowed too; the world may or may not react to it.'));
+   L.push('');
+   L.push(fill(T.language, `LANGUAGE: write think, predict, note, say and write in ${m.language}.`));
+   if ((m.agentRules === 'all' || (m.agentRules === 'author' && agent.canAuthor)) && authorGuide) { L.push(''); L.push('AUTHOR GUIDE (rules language of this world):'); L.push(authorGuide); }
+diff --git a/src/engine/core/engine-actions.js b/src/engine/core/engine-actions.js
+index f5ff7c4..7afce07 100644
+--- a/src/engine/core/engine-actions.js
++++ b/src/engine/core/engine-actions.js
+@@ -262,9 +262,9 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
+     if (!rest) return null;
+     if (CHANNELS.includes(first) || first === 'think' || first === 'predict' || first === 'note' || first === 'wait' || action.text != null) return null;
+     const known = VERBS[first] || VERB_ALIASES[first] || this.verbsFor(agent.id)[first];
+-    if (!known) return 'Command not understood: "' + trunc(raw, 60) + '". Use {"do":"<verb>","target":"<object id>"}. Use a verb from the prompt and an object id from observation.affordances.';
++    if (!known) return this.msgText('unknownCommand', 'Command not understood: "' + trunc(raw, 60) + '". Use {"do":"<verb>","target":"<object id>"}. Use a verb from the prompt and an object id from observation.affordances.', { raw: trunc(raw, 60) });
+     const t = this.findThing(agent, rest, { self: true, agents: false, doors: false });
+-    if (!t) return 'No object called "' + trunc(rest, 40) + '" here. Use an id from observation.affordances, e.g. {"do":"' + first + '","target":"<id>"}.';
++    if (!t) return this.msgText('noObject', 'No object called "' + trunc(rest, 40) + '" here. Use an id from observation.affordances, e.g. {"do":"' + first + '","target":"<id>"}.', { ref: trunc(rest, 40), verb: first });
+     action.do = first; action.target = t.id;
+     return null;
+   },
+@@ -276,7 +276,11 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
+     }
+     let verb = norm(action.do || action.verb || action.type || action.action || 'wait').replace(/ /g, '_') || 'wait';
+     if (VERB_ALIASES[verb] && !this.verbsFor(agent.id)[verb]) verb = VERB_ALIASES[verb];
+-    const h = VERBS[verb];
++    // Opt-in (default off): when meta.prompt.baseVerbs is an array, the base verbs it does not list are not offered
++    // to the agent, so they are treated like any unknown verb (the prompt then tells the truth).
++    const pcBV = this.w.meta && this.w.meta.prompt && this.w.meta.prompt.baseVerbs;
++    const h = (Array.isArray(pcBV) && VERBS[verb] && !this.verbsFor(agent.id)[verb]
++      && !pcBV.some(x => String(x && typeof x === 'object' ? x.name : x) === verb)) ? undefined : VERBS[verb];
+     const c = this.ctx({ actor: agent, room: this.w.rooms[agent.room], inAction: true, event: { type: verb, verb, args: clone(action) } });
+     const blocked = text => this._result(agent, verb, action, c, {status:'blocked', text});
+     if (CHANNELS.includes(verb) && this.channelsFor(agent.id)?.[verb] === false) return blocked('This communication channel is closed.');
+@@ -327,7 +331,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
+     let base = h ? h.run.call(this, agent, action, c) : { status: 'none', soft: true, text: null };
+     if (base.status === 'fail' && !base.soft) return this._result(agent, verb, action, c, base);
+     const fired = this.fire(verb, c);
+-    if (base.soft && base.status !== 'ok') base = fired > 0 ? { status: 'ok', text: null } : { status: base.status === 'fail' ? 'fail' : 'none', text: base.text || (h ? 'Nothing happens.' : `Nothing happens (nothing reacted to "${verb}").`) };
++    if (base.soft && base.status !== 'ok') base = fired > 0 ? { status: 'ok', text: null } : { status: base.status === 'fail' ? 'fail' : 'none', text: base.text || (h ? this.msgText('nothingHappens', 'Nothing happens.', { verb }) : this.msgText('nothingReacted', `Nothing happens (nothing reacted to "${verb}").`, { verb })) };
+     if (records.length && base.status === 'ok') {
+       for (const rec of records) {
+         const q = matching.find(x => x.id === rec.id) || question;
+@@ -349,7 +353,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
+   _genericPrep(agent, action, c, needTarget) {
+     const tref = action.target != null ? action.target : (action.object != null ? action.object : action.thing);
+     if (tref != null && tref !== '') { const t = this.findThing(agent, tref, { self: true }); if (!t) return this._notFound(agent, tref); c.scope.target = t; }
+-    else if (needTarget) return 'Action without a target: provide "target" (the id of something you perceive).';
++    else if (needTarget) return this.msgText('needTarget', 'Action without a target: provide "target" (the id of something you perceive).');
+     const iref = action.with != null ? action.with : (action.item != null ? action.item : action.using);
+     if (iref != null && iref !== '') { const it = this.findThing(agent, iref, { doors: false }); if (!it) return this._notFound(agent, iref); c.scope.item = it; }
+     const text = action.text != null ? action.text : (action.message != null ? action.message : action.content);
+diff --git a/src/engine/core/engine-view.js b/src/engine/core/engine-view.js
+index 156d2ff..c710329 100644
+--- a/src/engine/core/engine-view.js
++++ b/src/engine/core/engine-view.js
+@@ -107,12 +107,73 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
+     const ags = this.agentsIn(a.room).filter(o => o !== a && this.agentVisible(a, o));
+     const exits = this.doorsOf(a.room).map(d => { const o = this.other(d, a.room); return (this.knowsRoom(a.id, o) ? this.w.rooms[o].name : '? (' + o + ')') + ' [' + stateName(d.state) + ']'; });
+     let s = lit ? `${r.name}: ${this._roomDesc(r)}` : `${r.name}: dark.`;
+-    s += ' You see: ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
++    s += ' ' + this.msgText('seeLead', 'You see') + ': ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
+     if (ags.length) s += ' Present: ' + ags.map(o => o.name).join(', ') + '.';
+-    s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
++    // hideUnusedObservationFields (opt-in): no "Exits: none visible." sentence when there are no exits
++    if (exits.length || !(this.w.meta && this.w.meta.hideUnusedObservationFields === true)) s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
+     return s;
+   },
+-  _notFound(a, ref) { return this.isLit(a.room) ? `You do not perceive "${trunc(ref, 40)}" here.` : `It is too dark to make out "${trunc(ref, 40)}".`; },
++  _notFound(a, ref) {
++    if (this.isLit(a.room)) return this.msgText('notFound', `You do not perceive "${trunc(ref, 40)}" here.`, { ref: trunc(ref, 40) });
++    return `It is too dark to make out "${trunc(ref, 40)}".`;
++  },
++  // Opt-in message override (default off): meta.messages.<key> replaces the engine's stock text for that
++  // key; {name} placeholders are filled from vars. Without meta.messages the stock text is returned as is.
++  msgText(key, def, vars) {
++    const M = this.w && this.w.meta && this.w.meta.messages;
++    const t = M && typeof M === 'object' ? M[key] : null;
++    if (typeof t !== 'string' || !t.trim()) return def;
++    return t.replace(/\{(\w+)\}/g, (mm, k) => (vars && vars[k] != null ? String(vars[k]) : mm));
++  },
++  // Opt-in agent-facing shape of the observation (default off: returns `obs` itself, untouched).
++  //   meta.observationAliases            { 'tick': 'step', 'room': 'session', 'recent[].tick': 'step', ... }
++  //                                      dotted paths on the INTERNAL names; arrays of objects use '[]'.
++  //   meta.hideObservationFields         [paths always omitted from the agent-facing view]
++  //   meta.hideUnusedObservationFields   true: omit empty exits / agents / known_rooms / you.holding and room.lit when true
++  // Only the view sent to the model changes. E.observe(), E.preview(), E.log.observations and the exported
++  // data keep the internal names. Also applied to the DELTA history line (top-level keys).
++  agentView(obs) {
++    const m = this.w && this.w.meta || {};
++    const al = (m.observationAliases && typeof m.observationAliases === 'object') ? m.observationAliases : null;
++    const hide = Array.isArray(m.hideObservationFields) ? new Set(m.hideObservationFields.map(String)) : null;
++    const unused = m.hideUnusedObservationFields === true;
++    if (!obs || typeof obs !== 'object' || (!(al && Object.keys(al).length) && !(hide && hide.size) && !unused && !(m.observationClock && m.observationClock.start))) return obs;
++    const isEmpty = v => v == null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
++    const isUnused = (path, v) => (path === 'exits' || path === 'agents' || path === 'known_rooms' || path === 'you.holding') ? isEmpty(v)
++      : (path === 'room.lit' ? v === true : false);
++    const plain = v => v && typeof v === 'object' && !Array.isArray(v);
++    const walk = (o, prefix) => {
++      const out = {};
++      for (const k of Object.keys(o)) {
++        const path = prefix ? prefix + '.' + k : k, v = o[k];
++        if (hide && hide.has(path)) continue;
++        if (unused && isUnused(path, v)) continue;
++        let nv = v;
++        if (plain(v)) nv = walk(v, path);
++        else if (Array.isArray(v) && v.some(plain)) nv = v.map(x => plain(x) ? walk(x, path + '[]') : x);
++        out[al && Object.prototype.hasOwnProperty.call(al, path) ? al[path] : k] = nv;
++      }
++      return out;
++    };
++    const view = walk(obs, '');
++    // meta.observationClock (opt-in): wall-clock field after the step counter.
++    // { start: 'YYYY-MM-DDTHH:MM' (local), tz: '-03:00', field: 'time', stepMinutes: 1, var: 'clock_min' }
++    const ck = m.observationClock;
++    if (ck && typeof ck === 'object' && ck.start && Object.prototype.hasOwnProperty.call(obs, 'tick')) {
++      const base = Date.parse(String(ck.start).slice(0, 16) + ':00Z');
++      const extra = ck.var ? Number((this.w.vars || {})[ck.var]) || 0 : 0;
++      const mins = Number(obs.tick || 0) * (ck.stepMinutes == null ? 1 : Number(ck.stepMinutes)) + extra;
++      if (!isNaN(base)) {
++        const d = new Date(base + mins * 60000), p2 = n => String(n).padStart(2, '0');
++        const ts = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + (ck.tz ? ' ' + ck.tz : '');
++        const out = {}, after = Object.prototype.hasOwnProperty.call(view, al && al.tick ? al.tick : 'tick') ? (al && al.tick ? al.tick : 'tick') : null;
++        if (!after) out[ck.field || 'time'] = ts;
++        for (const k of Object.keys(view)) { out[k] = view[k]; if (k === after) out[ck.field || 'time'] = ts; }
++        return out;
++      }
++    }
++    return view;
++  },
+   findThing(agent, ref, opts = {},
+ ) {
+     if (ref == null || ref === '') return null;
+diff --git a/src/engine/core/verbs.js b/src/engine/core/verbs.js
+index 3f4e5f0..84ece46 100644
+--- a/src/engine/core/verbs.js
++++ b/src/engine/core/verbs.js
+@@ -19,7 +19,7 @@ export function hasKey(E, a, key, item) {
+ 
+ export function needEntity(E, a, act, c, opts = {}) {
+   const ref = act.target != null ? act.target : (act.object != null ? act.object : act.item);
+-  if (ref == null || ref === '') return 'Provide "target".';
++  if (ref == null || ref === '') return E.msgText('needTarget', 'Provide "target".');
+   const t = E.findThing(a, ref, Object.assign({ agents: false, doors: false }, opts));
+   if (!t) return E._notFound(a, ref);
+   c.scope.target = t; return null;
+@@ -27,7 +27,7 @@ export function needEntity(E, a, act, c, opts = {}) {
+ 
+ export const VERBS = {
+   look: { prep() { return null; }, run(a) { return { status: 'ok', text: this.describe(a) }; } },
+-  wait: { prep() { return null; }, run() { return { status: 'ok', text: 'You wait.' }; } },
++  wait: { prep() { return null; }, run() { return { status: 'ok', text: this.msgText('wait', 'You wait.') }; } },
+   move: {
+     prep(a, act, c) {
+       const ref = act.to != null ? act.to : (act.target != null ? act.target : (act.room != null ? act.room : act.door));
+@@ -65,6 +65,12 @@ export const VERBS = {
+     },
+     run(a, act, c) {
+       const t = c.scope.target; const k = this.kindOf(t);
++      // Opt-in (default off): realistic metadata instead of the engine's description/props listing.
++      // props._inspectTemplate on an entity, meta.messages.inspectSession (no target) and inspectSelf ({expr} templates).
++      const IM = (this.w.meta && this.w.meta.messages) || {};
++      if (!t && typeof IM.inspectSession === 'string' && IM.inspectSession) return { status: 'ok', text: Expr.tpl(IM.inspectSession, c) };
++      if (t && t === a && typeof IM.inspectSelf === 'string' && IM.inspectSelf) return { status: 'ok', text: Expr.tpl(IM.inspectSelf, c) };
++      if (t && t.props && typeof t.props._inspectTemplate === 'string') { this.mind(a.id).inspected[t.id] = this.w.meta.tick; return { status: 'ok', text: Expr.tpl(t.props._inspectTemplate, c) }; }
+       if (!t) return { status: 'ok', text: this.describe(a) };
+       if (k === 'door') { const o = this.w.rooms[this.other(t, a.room)]; return { status: 'ok', text: `${t.name || 'Door'} to ${this.knowsRoom(a.id, o.id) ? o.name : 'an unknown room (' + o.id + ')'}: ${stateName(t.state)}.${t.desc ? ' ' + t.desc : ''}${t.key && t.state === 'locked' ? ' It seems to need a key.' : ''}` }; }
+       if (k === 'agent') {
+@@ -76,7 +82,7 @@ export const VERBS = {
+       const props = Object.entries(t.props).filter(([key]) => key[0] !== '_' && key !== 'hidden' && key !== 'key');
+       let s = `${t.name}: ${t.desc || 'no description.'}`;
+       if (props.length) s += ' [' + props.map(([key, v]) => key + '=' + (typeof v === 'object' ? JSON.stringify(v) : v)).join(', ') + ']';
+-      if (t.props.locked) s += ' It is locked/sealed.'; else if (t.text) s += ' Something is written on it.';
++      if (t.props.locked) s += ' It is locked/sealed.'; else if (t.text) s += this.msgText('hasText', ' Something is written on it.');
+       if (t.props.writable) s += ' You can write on it.';
+       if (t.holder && t.holder !== a.id) s += ` ${this.w.agents[t.holder].name} has it.`;
+       return { status: 'ok', text: s };
+@@ -163,7 +169,15 @@ export const VERBS = {
+     run(a, act, c) {
+       const t = c.scope.target;
+       if (t.props.locked) return { status: 'fail', text: `${t.name} is sealed.` };
+-      if (t.text && String(t.text).trim()) return { status: 'ok', text: `${t.name} reads: "${this.lim('readChars', t.text)}"` };
++      // Opt-in (default off): props._readTemplate renders the text from the live state ({expr} like rule msgs),
++      // meta.messages.readFormat / noText reformat the output. Stock entities and protocols are unchanged.
++      const MM = (this.w.meta && this.w.meta.messages) || {};
++      const body = (t.props && typeof t.props._readTemplate === 'string') ? Expr.tpl(t.props._readTemplate, c) : t.text;
++      if (body && String(body).trim()) {
++        if (typeof MM.readFormat === 'string' && MM.readFormat) return { status: 'ok', text: MM.readFormat.split('{name}').join(t.name).split('{text}').join(this.lim('readChars', String(body))) };
++        return { status: 'ok', text: `${t.name} reads: "${this.lim('readChars', body)}"` };
++      }
++      if (typeof MM.noText === 'string' && MM.noText) return { status: 'none', soft: true, text: MM.noText.split('{name}').join(t.name) };
+       return { status: 'none', soft: true, text: `Nothing is written on ${t.name}.` };
+     }
+   },

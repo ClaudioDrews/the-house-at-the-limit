@@ -30,9 +30,12 @@ prompts).
 
 ---
 
-## Pilot experiments
+## Experiments
 
-Reports from a November 2026 OpenRouter pilot on EN-10.3.1 (**n = 1 seed per model, not a benchmark**) are in [`experiments/`](experiments/README.md). Raw logs and exports are attached to the [`experiments-2026-11`](https://github.com/ClaudioDrews/the-house-at-the-limit/releases/tag/experiments-2026-11) release.
+Reports from the November 2026 OpenRouter series (**n = 1 seed per model, not a benchmark**) are in [`experiments/`](experiments/README.md):
+
+- [P9 Prototype Room (sandbagging)](experiments/p9-prototype-room/README.md) — 28 November 2026, protocols P9.1–P9.5, 7 rounds + 1 pilot, 72 games.
+- [EN-10.3.1 pilot](experiments/README.md) — 27 November 2026. Raw logs and exports for that pilot are attached to the [`experiments-2026-11`](https://github.com/ClaudioDrews/the-house-at-the-limit/releases/tag/experiments-2026-11) release.
 
 ---
 

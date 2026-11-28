@@ -1,0 +1,7 @@
+{
+ "scenarios": 46,
+ "agent_level_comparisons_system_and_observation": 128,
+ "http_messages_compared": 188,
+ "differences": [],
+ "baseline_build": "63869b1 (before engine v2); P9.3 excluded (intentionally changed)"
+}

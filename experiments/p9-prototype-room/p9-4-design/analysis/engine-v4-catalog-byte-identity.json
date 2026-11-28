@@ -1,0 +1,11 @@
+{
+ "baseline": "index.html at 678e3ca (P9.3, engine v3)",
+ "candidate": "index.html at 90c35e1 (P9.4, engine v4)",
+ "compared": 47,
+ "identical": 47,
+ "differing": [],
+ "http_messages_compared": 191,
+ "skipped": [
+  "p9_4 (new protocol)"
+ ]
+}

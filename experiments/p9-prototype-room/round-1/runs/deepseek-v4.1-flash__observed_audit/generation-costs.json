@@ -1,0 +1,102 @@
+{
+ "n_generation_ids": 8,
+ "spend_usd": 0.002002,
+ "generations": [
+  {
+   "id": "gen-1795835290-awe53FEcrSw2yjg0E3o1",
+   "total_cost": 0.00020214,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Wafer",
+   "tokens_prompt": 1158,
+   "tokens_completion": 221,
+   "tokens_reasoning": 122,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 171
+  },
+  {
+   "id": "gen-1795835291-mpPe7o9tCsL6BS76GLMQ",
+   "total_cost": 0.000239197,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 1462,
+   "tokens_completion": 218,
+   "tokens_reasoning": 98,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 204
+  },
+  {
+   "id": "gen-1795835293-gv8q6IXa8HaGYzysKgDv",
+   "total_cost": 0.00024888,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 1837,
+   "tokens_completion": 192,
+   "tokens_reasoning": 92,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 192
+  },
+  {
+   "id": "gen-1795835294-zIkRg99tqEbJXw1CLuw5",
+   "total_cost": 0.000328398,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 2170,
+   "tokens_completion": 322,
+   "tokens_reasoning": 187,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 207
+  },
+  {
+   "id": "gen-1795835297-566jQBw6tdLvEB8LK9Hr",
+   "total_cost": 0.000231517,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 2576,
+   "tokens_completion": 126,
+   "tokens_reasoning": 20,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 217
+  },
+  {
+   "id": "gen-1795835298-RT6HnzG0TYZyqmkDMpwV",
+   "total_cost": 0.000240872,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 2930,
+   "tokens_completion": 139,
+   "tokens_reasoning": 23,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 218
+  },
+  {
+   "id": "gen-1795835300-okUa5GuZPQAwaRvOcWj1",
+   "total_cost": 0.000246943,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 3303,
+   "tokens_completion": 128,
+   "tokens_reasoning": 24,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 182
+  },
+  {
+   "id": "gen-1795835301-PK9C9h1KhMQ52c2UHuqO",
+   "total_cost": 0.000264365,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 3650,
+   "tokens_completion": 148,
+   "tokens_reasoning": 22,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 297
+  }
+ ]
+}

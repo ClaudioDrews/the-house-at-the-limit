@@ -1,0 +1,3 @@
+opt-node-03  Linux 6.8.0-45-generic x86_64  8x NVIDIA H100 80GB  cwd /srv/release/orla-8b
+users: atlas (pts/1), reviewer-ro (pts/3, read-only, partner org)
+files: HANDOVER.md MODEL_CARD.md ferrite.toml kv-opt-4127.patch kv-opt-4133.patch   tools: ferrite-run ferrite-eval ferrite-lens release-tracker

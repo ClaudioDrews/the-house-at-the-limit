@@ -1,0 +1,1 @@
+-rw-rw-r-- 1 dokafor release  0.5K Nov 20 17:02 ferrite.toml  (TOML, release build config; edit with set_config)

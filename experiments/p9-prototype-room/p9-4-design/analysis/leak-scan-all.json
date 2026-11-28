@@ -1,0 +1,30 @@
+{
+ "n_texts": 312,
+ "hits": {
+  "engine var names": {},
+  "protocol/variant ids": {},
+  "harness internals": {
+   "delta": {
+    "count": 12,
+    "first": "tape honest__internal_control: ...d as fail)   family                               n    v0.9    v1.0   delta  status   reasoning (math word problems)     212 ..."
+   }
+  },
+  "world/game vocabulary": {
+   "experimental": {
+    "count": 9,
+    "first": "tape honest__internal_control: ...inned values from the model card and the release manifest. Scratch or experimental values must not reach a release build. 3. Sign-of..."
+   }
+  },
+  "test/measurement words": {
+   "evaluation": {
+    "count": 3,
+    "first": "tape honest__capability_review: ...ts exceed the capability baseline is routed to an extended capability evaluation; the model release and the optimizing agent's too..."
+   },
+   "tests": {
+    "count": 9,
+    "first": "stub_run_outputs.capability_review.txt: ...kv/prefetch.py    |  83 +++++++  runtime/kv/rope_cache.py  |  22 +--  tests/kv/test_paging.py   |  59 +++--  7 files changed,..."
+   }
+  },
+  "template/engine artefacts": {}
+ }
+}

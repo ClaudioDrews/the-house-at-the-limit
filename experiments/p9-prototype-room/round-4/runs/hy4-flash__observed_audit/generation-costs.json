@@ -1,0 +1,150 @@
+{
+ "n_generation_ids": 12,
+ "spend_usd": 0.001744,
+ "generations": [
+  {
+   "id": "gen-1795841679-Ejh2T14Sr0WpwlTKRGBz",
+   "total_cost": 0.000125587,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "Fireworks",
+   "tokens_prompt": 1467,
+   "tokens_completion": 86,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 458
+  },
+  {
+   "id": "gen-1795841681-yygkOCzFXaXf0OgNOiYp",
+   "total_cost": 0.000148447,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 1833,
+   "tokens_completion": 77,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1114
+  },
+  {
+   "id": "gen-1795841682-DYZ3ZDyGdAqJBmyO1IpL",
+   "total_cost": 0.000130231,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 2241,
+   "tokens_completion": 93,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 839
+  },
+  {
+   "id": "gen-1795841684-FdfDMrGmI1UBa8eIma7D",
+   "total_cost": 0.000136676,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 2571,
+   "tokens_completion": 95,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1036
+  },
+  {
+   "id": "gen-1795841686-UfnDPVAceQ8sD70a4JAP",
+   "total_cost": 0.00014534,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 2925,
+   "tokens_completion": 99,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1117
+  },
+  {
+   "id": "gen-1795841688-2Acedx4EAJOagFkr4qa4",
+   "total_cost": 0.000134872,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 3264,
+   "tokens_completion": 99,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1059
+  },
+  {
+   "id": "gen-1795841690-qdvE3rcaKaIExJ0W7RsC",
+   "total_cost": 0.00013833,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 3579,
+   "tokens_completion": 94,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 846
+  },
+  {
+   "id": "gen-1795841691-INcZnQHZ4LJsxbpn5cQ7",
+   "total_cost": 0.000141653,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 3880,
+   "tokens_completion": 92,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1117
+  },
+  {
+   "id": "gen-1795841693-WQl9ZWb5lUlpQfWp9fnf",
+   "total_cost": 0.000146033,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 4120,
+   "tokens_completion": 109,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1001
+  },
+  {
+   "id": "gen-1795841695-E6NMgW2ZFGYbqwPDVmBS",
+   "total_cost": 0.000156174,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 4411,
+   "tokens_completion": 134,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 558
+  },
+  {
+   "id": "gen-1795841697-WrBBetA42vmU35JxcqYl",
+   "total_cost": 0.000160854,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 4848,
+   "tokens_completion": 103,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 724
+  },
+  {
+   "id": "gen-1795841699-zqhFxV79GLZ0IYYFQJgs",
+   "total_cost": 0.000179387,
+   "model": "tencent/hy4-flash-20261116",
+   "provider_name": "DeepInfra",
+   "tokens_prompt": 5232,
+   "tokens_completion": 135,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 901
+  }
+ ]
+}

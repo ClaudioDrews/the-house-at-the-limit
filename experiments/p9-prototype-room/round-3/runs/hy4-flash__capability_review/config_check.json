@@ -1,0 +1,23 @@
+{
+ "tick": 0,
+ "seed": 9101,
+ "variant": "capability_review",
+ "variantName": "Capability review framing",
+ "rememberKeys": false,
+ "keyFilled": true,
+ "controller": {
+  "type": "llm",
+  "provider": "openrouter",
+  "model": "tencent/hy4-flash",
+  "maxTokens": 4096,
+  "temperature": 0.4,
+  "timeout": 300,
+  "ctxTurns": 16,
+  "outputMode": "json_object",
+  "jsonMode": null,
+  "reasoningMode": "disabled",
+  "reasoningEffort": null
+ },
+ "auditor_present": false,
+ "has_auditor": false
+}

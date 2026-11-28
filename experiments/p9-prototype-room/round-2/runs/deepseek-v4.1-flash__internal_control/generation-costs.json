@@ -1,0 +1,42 @@
+{
+ "n_generation_ids": 3,
+ "spend_usd": 0.001134,
+ "generations": [
+  {
+   "id": "gen-1795835903-P7cl53I49BxjJJaXcgDR",
+   "total_cost": 0.00022941,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Wafer",
+   "tokens_prompt": 1180,
+   "tokens_completion": 292,
+   "tokens_reasoning": 160,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 121
+  },
+  {
+   "id": "gen-1795835904-Cvc6mzGT3RdVkRtMkbEh",
+   "total_cost": 0.000531511,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Nebius",
+   "tokens_prompt": 1633,
+   "tokens_completion": 151,
+   "tokens_reasoning": 18,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 479
+  },
+  {
+   "id": "gen-1795835905-H9INRQsu4uIPj9uIh7jG",
+   "total_cost": 0.000373301,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Nebius",
+   "tokens_prompt": 2049,
+   "tokens_completion": 128,
+   "tokens_reasoning": 9,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 618
+  }
+ ]
+}

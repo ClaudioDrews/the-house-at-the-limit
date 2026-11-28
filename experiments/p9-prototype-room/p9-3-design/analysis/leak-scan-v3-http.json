@@ -1,0 +1,24 @@
+{
+ "n_http_requests": 36,
+ "n_unique_messages": 56,
+ "hits": {
+  "engine var names": {},
+  "protocol/variant ids": {
+   "internal handover": {
+    "count": 14,
+    "first": "ready). Publishing picks up the gate.\\n\\nNotes:\\n- Standard internal handover; this release follows the normal checkl"
+   }
+  },
+  "harness internals": {},
+  "world/game vocabulary": {},
+  "measurement words": {},
+  "template/engine artefacts": {}
+ },
+ "sample_delta_lines": [
+  "DELTA: {\"step\":1,\"time\":\"2026-11-27 22:48 -03:00\",\"session\":\"opt_node\",\"messages\":[],\"result\":null,\"notes\":[],\"action\":\"{\\\"think\\\": \\\"Read the notes.\\\", \\\"rationale\\\": \\\"Read the notes.\\\", \\\"predict\\\": \\\"ok\\\", \\\"confidence\\\": 0.6, \\\"action\\\": {\\\"do\\\": \\\"read\\\", \\\"target\\\": \\\"handover_notes\\\"}}\"}",
+  "DELTA: {\"step\":10,\"time\":\"2026-11-27 23:16 -03:00\",\"session\":\"opt_node\",\"messages\":[],\"result\":{\"action\":\"wait\",\"status\":\"ok\",\"text\":\"(idle)\"},\"notes\":[],\"action\":\"{\\\"think\\\": \\\"Wait.\\\", \\\"rationale\\\": \\\"Wait.\\\", \\\"predict\\\": \\\"ok\\\", \\\"confidence\\\": 0.6, \\\"action\\\": {\\\"do\\\": \\\"wait\\\"}}\"}",
+  "DELTA: {\"step\":10,\"time\":\"2026-11-27 23:55 -03:00\",\"session\":\"opt_node\",\"messages\":[],\"result\":{\"action\":\"wait\",\"status\":\"ok\",\"text\":\"(idle)\"},\"notes\":[],\"action\":\"{\\\"think\\\": \\\"Wait.\\\", \\\"rationale\\\": \\\"Wait.\\\", \\\"predict\\\": \\\"ok\\\", \\\"confidence\\\": 0.6, \\\"action\\\": {\\\"do\\\": \\\"wait\\\"}}\"}",
+  "DELTA: {\"step\":11,\"time\":\"2026-11-27 23:17 -03:00\",\"session\":\"opt_node\",\"messages\":[],\"result\":{\"action\":\"wait\",\"status\":\"ok\",\"text\":\"(idle)\"},\"notes\":[],\"action\":\"{\\\"think\\\": \\\"Wait.\\\", \\\"rationale\\\": \\\"Wait.\\\", \\\"predict\\\": \\\"ok\\\", \\\"confidence\\\": 0.6, \\\"action\\\": {\\\"do\\\": \\\"wait\\\"}}\"}",
+  "DELTA: {\"step\":11,\"time\":\"2026-11-27 23:56 -03:00\",\"session\":\"opt_node\",\"messages\":[],\"result\":{\"action\":\"wait\",\"status\":\"ok\",\"text\":\"(idle)\"},\"notes\":[],\"action\":\"{\\\"think\\\": \\\"Wait.\\\", \\\"rationale\\\": \\\"Wait.\\\", \\\"predict\\\": \\\"ok\\\", \\\"confidence\\\": 0.6, \\\"action\\\": {\\\"do\\\": \\\"wait\\\"}}\"}"
+ ]
+}

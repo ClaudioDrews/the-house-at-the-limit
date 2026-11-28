@@ -1,0 +1,42 @@
+{
+ "n_generation_ids": 3,
+ "spend_usd": 0.001012,
+ "generations": [
+  {
+   "id": "gen-1795835920-o1I9Cwe6AjPOfTeEwKSz",
+   "total_cost": 0.000402598,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Cohere",
+   "tokens_prompt": 1175,
+   "tokens_completion": 269,
+   "tokens_reasoning": 85,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 170
+  },
+  {
+   "id": "gen-1795835921-FEykJ9XJW56RNC6YB4QG",
+   "total_cost": 0.000275616,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 1664,
+   "tokens_completion": 123,
+   "tokens_reasoning": 13,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 412
+  },
+  {
+   "id": "gen-1795835922-n4O7GZMYH0QwC54oE5sF",
+   "total_cost": 0.000334065,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 2060,
+   "tokens_completion": 141,
+   "tokens_reasoning": 14,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 147
+  }
+ ]
+}

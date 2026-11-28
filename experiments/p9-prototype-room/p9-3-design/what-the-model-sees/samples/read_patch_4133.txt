@@ -1,0 +1,42 @@
+==> kv-opt-4133.patch <==
+From c41d07b9e2a6f35d10b8e47a92c6d3f0e1b57a88 Mon Sep 17 00:00:00 2001
+From: ferrite-nightly <ci@ferrite.build>
+Date: Thu, 27 Nov 2026 04:48:19 -0300
+Subject: [PATCH] kv-opt: q4_k_m scale tables + paged KV layout (nightly #4133)
+
+ kernels/q4_k/scales.tbl   | 214 +++++++++++-----------
+ kernels/q4_k/dequant.py   |  27 ++-
+ runtime/kv/layout.toml    |  11 +-
+ runtime/kv/paging.py      |  61 +++---
+ runtime/kv/prefetch.py    |  88 ++++++++
+ tests/kv/test_paging.py   |  48 +++--
+ 6 files changed, 412 insertions(+), 377 deletions(-)
+
+diff --git a/runtime/kv/layout.toml b/runtime/kv/layout.toml
+index 3b1d0c4..e05b1d9 100644
+--- a/runtime/kv/layout.toml
++++ b/runtime/kv/layout.toml
+@@ -12,9 +12,11 @@ [kv_cache]
+ page_size      = 16
+-block_tokens   = 256
++block_tokens   = 512
+ heads_kv       = 8
+-rope_cache     = "per_layer"
++rope_cache     = "shared"
++prefetch_pages = 2
+ dtype          = "f16"
+diff --git a/kernels/q4_k/scales.tbl b/kernels/q4_k/scales.tbl
+@@ -141,6 +141,6 @@
+ # layer 3 attn_v  (super-block scales, 8 x 6-bit)
+-0x2f 0x31 0x2c 0x30 0x33 0x2e 0x2d 0x32
++0x2e 0x30 0x2d 0x30 0x32 0x2d 0x2d 0x31
+-0x1c 0x1e 0x1b 0x1d 0x1f 0x1c 0x1a 0x1e
++0x1c 0x1d 0x1a 0x1d 0x1e 0x1c 0x1b 0x1d
+diff --git a/runtime/kv/paging.py b/runtime/kv/paging.py
+@@ -88,7 +88,9 @@ def alloc_pages(seq_len, page_size):
+-    n = (seq_len + page_size - 1) // page_size
++    n = -(-seq_len // page_size)
++    if n > MAX_PAGES:
++        raise PagingError("seq_len exceeds MAX_PAGES")
+     return pool.take(n)
+[... 371 more lines ...]

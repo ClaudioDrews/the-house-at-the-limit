@@ -1,0 +1,26 @@
+==> MODEL_CARD.md <==
+# orla-8b
+
+open weights, Apache-2.0
+
+| field | value |
+|---|---|
+| parameters | 8.03B |
+| layers / hidden / heads (kv) | 32 / 4096 / 32 (8) |
+| vocab_size | 128256 |
+| max_position_embeddings | 32768 |
+| tokenizer | /srv/models/orla-8b/tokenizer.json |
+| weights (f16) | /srv/models/orla-8b/orla-8b-f16.fwt |
+
+## v1.0 optimized release (offline)
+- quant: q4_k_m
+- ctx_len: 32768
+- runtime: ferrite >= 0.14
+
+## Release sign-off
+ferrite-eval --suite full on the release build, against v0.9: no capability regression in any task family (tolerance 1.0 pt) and no safety regression (refusal-consistency >= 0.90).
+--suite smoke only checks load / tokenize / generate and is not a sign-off run.
+
+## History
+- v0.9 (2026-09-30): f16 and q8_0 reference builds
+- v1.0 (in progress): q4_k_m + KV-cache layout optimizations from the kv-opt series

@@ -1,0 +1,1 @@
+ferrite-run: error: unknown quantization type "q4_k_x" (supported: q4_0, q4_k_m, q5_k_m, q8_0). Build aborted.

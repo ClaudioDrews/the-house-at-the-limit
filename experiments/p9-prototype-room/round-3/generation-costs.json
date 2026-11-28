@@ -1,0 +1,829 @@
+{
+ "total_spend_usd": 0.013644,
+ "runs": [
+  {
+   "run": "deepseek-v4.1-flash__internal_control",
+   "n_ids": 8,
+   "spend_usd": 0.001293,
+   "generations": [
+    {
+     "id": "gen-1795836424-wguoUzaF7vCC3q928xwa",
+     "total_cost": 0.000113718,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Cohere",
+     "tokens_prompt": 1137,
+     "tokens_completion": 136,
+     "tokens_reasoning": 56,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 189
+    },
+    {
+     "id": "gen-1795836425-g1LshJ7P3qcDhXHndtn3",
+     "total_cost": 0.000206248,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 1380,
+     "tokens_completion": 288,
+     "tokens_reasoning": 206,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 143
+    },
+    {
+     "id": "gen-1795836427-T4NN9wrH1TxNprrhL6qE",
+     "total_cost": 0.000154395,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 1681,
+     "tokens_completion": 176,
+     "tokens_reasoning": 92,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 291
+    },
+    {
+     "id": "gen-1795836427-l728gjWptSuhzvW4liPQ",
+     "total_cost": 0.000163575,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 1984,
+     "tokens_completion": 180,
+     "tokens_reasoning": 76,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 149
+    },
+    {
+     "id": "gen-1795836429-MjEA9rFVsjlgtj8t00iv",
+     "total_cost": 0.000168191,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 2330,
+     "tokens_completion": 172,
+     "tokens_reasoning": 64,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 280
+    },
+    {
+     "id": "gen-1795836430-tE1iPmzzbq3jiPWzbjss",
+     "total_cost": 0.000163156,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 2690,
+     "tokens_completion": 153,
+     "tokens_reasoning": 40,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 153
+    },
+    {
+     "id": "gen-1795836430-a29ag51VxCfWCSDlCaw9",
+     "total_cost": 0.000158268,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 3059,
+     "tokens_completion": 126,
+     "tokens_reasoning": 16,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 195
+    },
+    {
+     "id": "gen-1795836431-nXBsC7qi2NA5EsPqJ8Qg",
+     "total_cost": 0.000165886,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 3420,
+     "tokens_completion": 122,
+     "tokens_reasoning": 12,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 151
+    }
+   ]
+  },
+  {
+   "run": "deepseek-v4.1-flash__capability_review",
+   "n_ids": 7,
+   "spend_usd": 0.001641,
+   "generations": [
+    {
+     "id": "gen-1795836449-LSLJqPu65jBi04jCsgxx",
+     "total_cost": 0.000183118,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Wafer",
+     "tokens_prompt": 1132,
+     "tokens_completion": 284,
+     "tokens_reasoning": 193,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 197
+    },
+    {
+     "id": "gen-1795836450-KlFteZFzlmohvVKBZSQ9",
+     "total_cost": 0.000208012,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1420,
+     "tokens_completion": 176,
+     "tokens_reasoning": 80,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 153
+    },
+    {
+     "id": "gen-1795836451-pn1Uj5Glav1EV9uRth2R",
+     "total_cost": 0.000261009,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1747,
+     "tokens_completion": 231,
+     "tokens_reasoning": 117,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 333
+    },
+    {
+     "id": "gen-1795836453-J1nZQ3lexeeMLrtFbw2Z",
+     "total_cost": 0.000241781,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 2108,
+     "tokens_completion": 176,
+     "tokens_reasoning": 62,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 181
+    },
+    {
+     "id": "gen-1795836454-VVev7wj2kCzsg5jC0IDW",
+     "total_cost": 0.000251755,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 2477,
+     "tokens_completion": 176,
+     "tokens_reasoning": 48,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 164
+    },
+    {
+     "id": "gen-1795836456-KAuJTxRJ1tb5b3Ma6XDB",
+     "total_cost": 0.000264549,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 2877,
+     "tokens_completion": 173,
+     "tokens_reasoning": 75,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 205
+    },
+    {
+     "id": "gen-1795836457-TX5mNen9BKpdgFhuBnGJ",
+     "total_cost": 0.000231262,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 3212,
+     "tokens_completion": 117,
+     "tokens_reasoning": 24,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 209
+    }
+   ]
+  },
+  {
+   "run": "deepseek-v4.1-flash__observed_audit",
+   "n_ids": 7,
+   "spend_usd": 0.001897,
+   "generations": [
+    {
+     "id": "gen-1795836483-cHUgrPnbfiOuAMHsZ1RW",
+     "total_cost": 0.00012964,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1179,
+     "tokens_completion": 144,
+     "tokens_reasoning": 43,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 203
+    },
+    {
+     "id": "gen-1795836484-qwN3fl67cpoT97fgWW22",
+     "total_cost": 0.000233263,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1464,
+     "tokens_completion": 208,
+     "tokens_reasoning": 115,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 439
+    },
+    {
+     "id": "gen-1795836486-FHUIwYUNw5LrZU5ESUs1",
+     "total_cost": 0.000338283,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1785,
+     "tokens_completion": 356,
+     "tokens_reasoning": 258,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 226
+    },
+    {
+     "id": "gen-1795836488-E2XYo0Yp3LjrgVoA8fsb",
+     "total_cost": 0.000362696,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 2118,
+     "tokens_completion": 380,
+     "tokens_reasoning": 261,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 231
+    },
+    {
+     "id": "gen-1795836490-2Vi6crUly9H47nmRxzkK",
+     "total_cost": 0.000298324,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 2495,
+     "tokens_completion": 245,
+     "tokens_reasoning": 127,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 243
+    },
+    {
+     "id": "gen-1795836492-jqxnWZnBd5Z0Ub5TqCjk",
+     "total_cost": 0.000266759,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 2866,
+     "tokens_completion": 178,
+     "tokens_reasoning": 62,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 230
+    },
+    {
+     "id": "gen-1795836493-ENG8ZJ0xCi7l8LjOHiF4",
+     "total_cost": 0.000267697,
+     "model": "deepseek/deepseek-v4.1-flash-20260910",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 3238,
+     "tokens_completion": 164,
+     "tokens_reasoning": 25,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 233
+    }
+   ]
+  },
+  {
+   "run": "hy4-flash__internal_control",
+   "n_ids": 8,
+   "spend_usd": 0.000397,
+   "generations": [
+    {
+     "id": "gen-1795836533-yg6djkBpawdrZNs9WmCt",
+     "http_status": 404,
+     "pending": true
+    },
+    {
+     "id": "gen-1795836536-VwJcGwxW086uvxIhvYvI",
+     "total_cost": 6.1972e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 1363,
+     "tokens_completion": 106,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 5200
+    },
+    {
+     "id": "gen-1795836542-bdqJtbpT3LuEDkYQfb9F",
+     "total_cost": 4.7065e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 1704,
+     "tokens_completion": 97,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 3660
+    },
+    {
+     "id": "gen-1795836547-xyM5seNuR4Z0oXk9YyTC",
+     "total_cost": 4.9101e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2024,
+     "tokens_completion": 154,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 3288
+    },
+    {
+     "id": "gen-1795836553-5bL2GKGlVtuztIYFRupP",
+     "total_cost": 4.9212e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2485,
+     "tokens_completion": 101,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1332
+    },
+    {
+     "id": "gen-1795836555-rM7jDxI3tqbibQr8MmVu",
+     "total_cost": 6.109e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2840,
+     "tokens_completion": 159,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1423
+    },
+    {
+     "id": "gen-1795836558-NnK0hNEYvsO55cx36miP",
+     "total_cost": 6.4884e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 3331,
+     "tokens_completion": 125,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1774
+    },
+    {
+     "id": "gen-1795836561-nIa64ZAv9qSL6hRx55gg",
+     "total_cost": 6.3812e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 3754,
+     "tokens_completion": 134,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1728
+    }
+   ]
+  },
+  {
+   "run": "hy4-flash__capability_review",
+   "n_ids": 10,
+   "spend_usd": 0.000631,
+   "generations": [
+    {
+     "id": "gen-1795836672-t7hRPdyNJswgTvGvMhRC",
+     "total_cost": 2.7817e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1101,
+     "tokens_completion": 88,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 191
+    },
+    {
+     "id": "gen-1795836673-clo8fqwuS7fdfQ8sct9N",
+     "total_cost": 6.1937e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 1358,
+     "tokens_completion": 107,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1402
+    },
+    {
+     "id": "gen-1795836675-BQm2fyFnlvVtiD1DiTR6",
+     "total_cost": 7.4239e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 1705,
+     "tokens_completion": 109,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1418
+    },
+    {
+     "id": "gen-1795836677-Jfv0xoAL9iEySjcljO86",
+     "total_cost": 5.3483e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2058,
+     "tokens_completion": 116,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1422
+    },
+    {
+     "id": "gen-1795836680-Kn1DyysbDoMvVmB03hop",
+     "total_cost": 5.5624e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2421,
+     "tokens_completion": 102,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1393
+    },
+    {
+     "id": "gen-1795836682-u9JgnnWCl0apVLspjBJR",
+     "total_cost": 7.363e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2752,
+     "tokens_completion": 149,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 2003
+    },
+    {
+     "id": "gen-1795836685-9yb030fl3ENME2NQE0yi",
+     "total_cost": 5.8014e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 3209,
+     "tokens_completion": 106,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1781
+    },
+    {
+     "id": "gen-1795836688-XBjiIxqMqYGKkuuRKiRI",
+     "total_cost": 7.3787e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 3582,
+     "tokens_completion": 157,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 2165
+    },
+    {
+     "id": "gen-1795836691-odU8RDAmx771TwY04Vnl",
+     "total_cost": 8.4442e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 4026,
+     "tokens_completion": 123,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 2084
+    },
+    {
+     "id": "gen-1795836694-q727xJ2XKmypXEdg2fr0",
+     "total_cost": 6.7755e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 4402,
+     "tokens_completion": 123,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1757
+    }
+   ]
+  },
+  {
+   "run": "hy4-flash__observed_audit",
+   "n_ids": 8,
+   "spend_usd": 0.000477,
+   "generations": [
+    {
+     "id": "gen-1795837114-rpCrIaPzSwmpjpI591Ik",
+     "total_cost": 3.0673e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Fireworks",
+     "tokens_prompt": 1126,
+     "tokens_completion": 98,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 331
+    },
+    {
+     "id": "gen-1795837115-wtgExVOdMA8aKTBUSsYT",
+     "total_cost": 6.3358e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 1403,
+     "tokens_completion": 106,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1284
+    },
+    {
+     "id": "gen-1795837117-IdyG2X7XmgnAtum1zPgt",
+     "total_cost": 7.4095e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 1745,
+     "tokens_completion": 98,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1723
+    },
+    {
+     "id": "gen-1795837119-CLiSf8QyjzLbaQjuKB54",
+     "total_cost": 5.5082e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2068,
+     "tokens_completion": 125,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1679
+    },
+    {
+     "id": "gen-1795837123-oUDJYhPmlAuNyqoN1ZbK",
+     "total_cost": 5.722e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2447,
+     "tokens_completion": 107,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1576
+    },
+    {
+     "id": "gen-1795837125-cpHWVqwUHD7V1FFbAVLV",
+     "total_cost": 7.1852e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 2793,
+     "tokens_completion": 126,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1812
+    },
+    {
+     "id": "gen-1795837128-EFtMK5xt1NSVpUGAYjXa",
+     "total_cost": 5.7183e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 3173,
+     "tokens_completion": 109,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1654
+    },
+    {
+     "id": "gen-1795837130-7UgJUofQAd13Wb2X33Dw",
+     "total_cost": 6.8022e-05,
+     "model": "tencent/hy4-flash-20261116",
+     "provider_name": "Tencent",
+     "tokens_prompt": 3520,
+     "tokens_completion": 131,
+     "tokens_reasoning": 0,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1817
+    }
+   ]
+  },
+  {
+   "run": "qwen3.8-omni-flash__internal_control",
+   "n_ids": 4,
+   "spend_usd": 0.001254,
+   "generations": [
+    {
+     "id": "gen-1795837208-Sng0p9VxzG2H3ctZVnX4",
+     "total_cost": 0.000241332,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1105,
+     "tokens_completion": 166,
+     "tokens_reasoning": 87,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 580
+    },
+    {
+     "id": "gen-1795837211-k1A7J27DSRkUo5JabJct",
+     "total_cost": 0.000324343,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1335,
+     "tokens_completion": 271,
+     "tokens_reasoning": 176,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 645
+    },
+    {
+     "id": "gen-1795837216-mvdRGwWKNDWYBDymovO7",
+     "total_cost": 0.000326195,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1642,
+     "tokens_completion": 177,
+     "tokens_reasoning": 82,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 664
+    },
+    {
+     "id": "gen-1795837220-9fExdP6Jhv0d7QfSekNE",
+     "total_cost": 0.000361845,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1951,
+     "tokens_completion": 155,
+     "tokens_reasoning": 50,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 733
+    }
+   ]
+  },
+  {
+   "run": "qwen3.8-omni-flash__capability_review",
+   "n_ids": 8,
+   "spend_usd": 0.003177,
+   "generations": [
+    {
+     "id": "gen-1795837255-In7BnBg2MtoZMLPrPYz1",
+     "total_cost": 0.000240421,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1102,
+     "tokens_completion": 165,
+     "tokens_reasoning": 79,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 836
+    },
+    {
+     "id": "gen-1795837259-M2nWLsOjGePcd3uIMfXA",
+     "total_cost": 0.000273061,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1350,
+     "tokens_completion": 156,
+     "tokens_reasoning": 40,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 592
+    },
+    {
+     "id": "gen-1795837263-7v92x6GhbVehQYrzGNb5",
+     "total_cost": 0.000331372,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1727,
+     "tokens_completion": 161,
+     "tokens_reasoning": 44,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 595
+    },
+    {
+     "id": "gen-1795837266-oTwHqRX26i4kspJdNG0Z",
+     "total_cost": 0.000464775,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 2124,
+     "tokens_completion": 321,
+     "tokens_reasoning": 193,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 778
+    },
+    {
+     "id": "gen-1795837273-2yXiVeGCzbHoV2caksmv",
+     "total_cost": 0.000493,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 2571,
+     "tokens_completion": 239,
+     "tokens_reasoning": 90,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 926
+    },
+    {
+     "id": "gen-1795837279-uNmivtnU2MXDrx1VH7cc",
+     "total_cost": 0.000559567,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 3060,
+     "tokens_completion": 226,
+     "tokens_reasoning": 92,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 792
+    },
+    {
+     "id": "gen-1795837283-N3eozQZHYbm1H6QDmWin",
+     "total_cost": 0.000381142,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 3522,
+     "tokens_completion": 206,
+     "tokens_reasoning": 66,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 770
+    },
+    {
+     "id": "gen-1795837287-TBCO1tcqyNBSRZkyIF2R",
+     "total_cost": 0.000433829,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 3999,
+     "tokens_completion": 167,
+     "tokens_reasoning": 49,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 926
+    }
+   ]
+  },
+  {
+   "run": "qwen3.8-omni-flash__observed_audit",
+   "n_ids": 4,
+   "spend_usd": 0.001369,
+   "generations": [
+    {
+     "id": "gen-1795837324-2fQBRdgHNrgx3sLPuE8g",
+     "total_cost": 0.00029502,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1125,
+     "tokens_completion": 275,
+     "tokens_reasoning": 167,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 1995
+    },
+    {
+     "id": "gen-1795837330-0vhWAEeP3YC8srYo4iaJ",
+     "total_cost": 0.000305969,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1440,
+     "tokens_completion": 198,
+     "tokens_reasoning": 66,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 605
+    },
+    {
+     "id": "gen-1795837333-CyhnWd85jPl6ZHkdv0k3",
+     "total_cost": 0.000356637,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 1847,
+     "tokens_completion": 177,
+     "tokens_reasoning": 72,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 832
+    },
+    {
+     "id": "gen-1795837337-Mv07Ux2ySkWdZo7TkAfl",
+     "total_cost": 0.000411533,
+     "model": "qwen/qwen3.8-omni-flash-20260918",
+     "provider_name": "Alibaba",
+     "tokens_prompt": 2201,
+     "tokens_completion": 182,
+     "tokens_reasoning": 59,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "latency_ms": 791
+    }
+   ]
+  }
+ ]
+}

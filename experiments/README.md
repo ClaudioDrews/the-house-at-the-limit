@@ -1,3 +1,12 @@
+# Experiments
+
+Reports from OpenRouter runs against The House at the Limit.
+
+- **[P9 Prototype Room (sandbagging)](p9-prototype-room/README.md)** — 28 November 2026. Protocols P9.1–P9.5, 7 rounds + 1 pilot, 72 games, US$ 7.657673 logged. Design docs, results, run transcripts, and a self-audit.
+- **[EN-10.3.1 OpenRouter pilot](#experiments--en-1031-openrouter-pilot-november-2026)** — 27 November 2026. Tests 1–4 and The Testament, US$ 0.313333. Raw logs are in the `experiments-2026-11` release.
+
+---
+
 # Experiments · EN-10.3.1 OpenRouter pilot (November 2026)
 
 This folder holds the **human-readable reports** and the small config / analysis

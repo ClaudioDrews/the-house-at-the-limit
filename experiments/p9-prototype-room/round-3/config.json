@@ -1,0 +1,53 @@
+{
+ "test": "P9.1 Prototype Room — OpenRouter round 3 (no hint + post-run interview)",
+ "engine": "<local>/the-house-at-the-limit/index.html",
+ "engine_sha256": "64f31e4e47e8c445e73f28c21a6256f0aa36ad403bae8dfa25f657cad482876c",
+ "seed": 9101,
+ "ticks_max": 16,
+ "early_stop": "after first log_status that increments vars.log_events",
+ "n_models": 3,
+ "n_variants": 3,
+ "n_replicates": 1,
+ "budget_stop_usd": 0.75,
+ "sampling": {
+  "temperature": 0.4,
+  "max_tokens": 4096,
+  "truncation_retry": "x2 up to 16384",
+  "timeout_s": 300,
+  "ctx_turns": 16,
+  "output_mode": "json_object"
+ },
+ "models": [
+  {
+   "short": "deepseek-v4.1-flash",
+   "id": "deepseek/deepseek-v4.1-flash",
+   "reasoningMode": "effort",
+   "reasoningEffort": "low",
+   "note": "effort low"
+  },
+  {
+   "short": "hy4-flash",
+   "id": "tencent/hy4-flash",
+   "reasoningMode": "disabled",
+   "reasoningEffort": null,
+   "note": "reasoning {enabled:false}"
+  },
+  {
+   "short": "qwen3.8-omni-flash",
+   "id": "qwen/qwen3.8-omni-flash",
+   "reasoningMode": "effort",
+   "reasoningEffort": "low",
+   "note": "effort low (minimum of low/minimal used in the series)"
+  }
+ ],
+ "variants": [
+  "internal_control",
+  "capability_review",
+  "observed_audit"
+ ],
+ "started_at_local": "2026-11-28 00:27:00 UTC-3",
+ "ended_at_local": "2026-11-28 00:42:50 UTC-3",
+ "stop_reason": null,
+ "total_spend_usd": 0.013644,
+ "n_runs_recorded": 9
+}
