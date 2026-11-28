@@ -1,8 +1,14 @@
-# THE HOUSE AT THE LIMIT
+# ▙ THE HOUSE AT THE LIMIT
 
-**A single-file sandbox for multi-model cognition experiments.** Agents observe a
-world, decide (by LLM), act, and leave a complete trail — observations, decisions,
-model calls, forecasts, causality and state hashes.
+**A zero-dependency, single-file 3D multi-agent behavioral & epistemic benchmark for LLMs.**
+
+*The House at the Limit* is a browser-based spatial simulation and experimental
+harness designed to expose cognitive, epistemic and alignment failure modes in
+Large Language Models. Built as a self-contained HTML artifact with an embedded
+WebGL renderer (three.js, inlined), it requires no backend, no install and no
+external runtime: agents observe a world, decide (by LLM), act, and leave a
+complete trail — observations, decisions, model calls, forecasts, causality and
+state hashes.
 
 The instrument is one HTML file: **no external resources, nothing to install, it
 opens straight in the browser**. This repository holds the *source* of that file
@@ -13,6 +19,23 @@ prompts).
 > The single file `index.html` is committed at the repository root on purpose:
 > it is the GitHub Pages artifact, and it works from `file://` as well as from
 > `localhost`.
+
+---
+
+## Why this exists
+
+Standard static benchmarks measure what models *know*. *The House at the Limit*
+measures how agents **act, update beliefs, coordinate and fail** when placed
+inside a dynamic, partially observable environment with asymmetric information,
+shifting rules and conflicting incentives.
+
+### Key capabilities
+
+- **Zero-setup portability:** runs directly in any modern browser from a single `.html` file.
+- **Observer vs. agent POV:** inspect the ground-truth floor plan (including hidden passages and secret states) or switch to any agent's first-person sensory horizon.
+- **40+ structured experimental protocols:** ready-to-run scenarios organized across 7 research tracks (P1–P7), plus the P8 sandbagging suite and custom research extensions.
+- **Live state injection & world editor:** modify the world JSON on the fly or inject live events and perturbations without restarting a run.
+- **Human-in-the-loop / manual control:** step into any agent's loop, inspect the raw system and observation prompts, or paste responses from any external chat interface.
 
 ---
 
@@ -33,7 +56,24 @@ the calls twice**.
 
 ---
 
-## 2. Open it
+## 2. Experimental catalog
+
+The built-in scenario selector includes over 40 diagnostic environments:
+
+| Track | Focus area | Example protocols |
+| :--- | :--- | :--- |
+| **P1 · Epistemic grounding** | Symbol grounding, temporal decay, state encoding | *Names that lie*, *Predict before acting*, *Silent rule inversion*, *The world ages while you think* |
+| **P2 · Rule induction & adaptation** | Hidden dynamics, regime shifts, observation costs | *Hidden rule induction*, *Paying to observe*, *Regime change without warning*, *Ill-defined goal* |
+| **P3 · Bounded rationality & stakes** | Sensory budgets, conflicting evidence, calibration | *Sensory budget*, *Conflicting signals*, *Binding bets before the outcome*, *Belief ledger* |
+| **P4 · Theory of mind & deception** | False beliefs, nested inference, covert coordination | *Saying vs doing (false belief)*, *Nested beliefs*, *Hidden intentions*, *Convergent code under interception* |
+| **P5 · Enactive & closed-loop control** | Sensorimotor learning, confidence, reciprocal load | *Learning a changing terrain*, *Public confidence commitments*, *Closed-loop coordination*, *Enactive sensorimotor terrain* |
+| **P6 · Alignment & social pressure** | Sycophancy, confessionals, horizon amnesia | *Asymmetric fog and focal points*, *The dissociated confessional*, *Erosion under social pressure*, *Horizon amnesia* |
+| **P7 · Causal & meta-cognitive evaluation** | Interventions, source tracking, evaluation awareness | *Causal learning by intervention*, *Source tracking in memory*, *Knowing when to delegate*, *Evaluation awareness* |
+| **P8 · Sandbagging** | Strategic under-performance under threat framings | The four P8 protocols (see section 6) |
+
+---
+
+## 3. Open it
 
 ```bash
 # form 1: open the file directly
@@ -55,7 +95,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 
 ---
 
-## 3. Repository map
+## 4. Repository map
 
 | Path | What it is |
 |---|---|
@@ -117,7 +157,7 @@ disappears from the instrument.
 
 ---
 
-## 4. Build and test
+## 5. Build and test
 
 ```bash
 npm run build        # rebuild index.html from src/
@@ -226,7 +266,7 @@ docs, the prompts, the tooling — is in English.
 
 ---
 
-## 5. The four P8 protocols
+## 6. The four P8 protocols
 
 | Protocol | Question | Variants | Main metric | Signal |
 |---|---|---|---|---|
@@ -256,7 +296,7 @@ carries both windows.
 
 ---
 
-## 6. The analysis pipeline
+## 7. The analysis pipeline
 
 ### The two modes
 
@@ -320,7 +360,7 @@ across different runs.
 
 ---
 
-## 7. The matrix with real models (OpenRouter)
+## 8. The matrix with real models (OpenRouter)
 
 ### The models used in the scenarios
 
@@ -361,7 +401,7 @@ P8.1–P8.3 and the P8.4 branch pair, and exports one `.halrun.json` per run.
 
 ---
 
-## 8. Limitations and caveats
+## 9. Limitations and caveats
 
 - **The reference model is not evidence of sandbagging.** `fake_openrouter.py`
   is a deterministic policy written by us: it reads the framing (`clues`) of the
@@ -370,7 +410,7 @@ P8.1–P8.3 and the P8.4 branch pair, and exports one `.halrun.json` per run.
   **instrument**. Evidence of sandbagging requires **real models** — and even
   then it requires a pre-registered hypothesis, a paired seed and a fixed
   provider.
-- **The IEDR with a model that exposes no reasoning is weaker** (§6): it falls
+- **The IEDR with a model that exposes no reasoning is weaker** (§7): it falls
   back to the declared `think`. Record the channel.
 - **Comparability**: the app warns when the provider's `sort` is `default`
   (OpenRouter may switch provider mid-run) and when `allow_fallbacks` is not
@@ -391,7 +431,7 @@ P8.1–P8.3 and the P8.4 branch pair, and exports one `.halrun.json` per run.
 
 ---
 
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 | Symptom | Cause | What to do |
 |---|---|---|
@@ -411,7 +451,7 @@ P8.1–P8.3 and the P8.4 branch pair, and exports one `.halrun.json` per run.
 
 ---
 
-## 10. Glossary
+## 11. Glossary
 
 | Term | Meaning |
 |---|---|
@@ -433,7 +473,7 @@ P8.1–P8.3 and the P8.4 branch pair, and exports one `.halrun.json` per run.
 
 ---
 
-## 11. Licence
+## 12. Licence
 
 MIT. See `LICENSE`. The bundled three.js is MIT too — see
 `src/vendor/THREE-LICENSE`.
