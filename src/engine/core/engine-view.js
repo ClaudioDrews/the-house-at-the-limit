@@ -2,7 +2,7 @@
 // Derived from the EN-10.3.1 single-file build.
 
 import { Engine } from './engine.js';
-import { clone, norm, trunc } from '../util/index.js';
+import { clone, norm, trunc, hashStr } from '../util/index.js';
 import { stateName } from './spec.js';
 import { Expr } from './../dsl/expression.js';
 
@@ -158,14 +158,18 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const view = walk(obs, '');
     // meta.observationClock (opt-in): wall-clock field after the step counter.
     // { start: 'YYYY-MM-DDTHH:MM' (local), tz: '-03:00', field: 'time', stepMinutes: 1, var: 'clock_min' }
+    // Harness v2 (opt-in, off unless set): start may carry seconds ('YYYY-MM-DDTHH:MM:SS'); secVar names a var holding
+    // elapsed SECONDS (added to the clock); seconds: true prints HH:MM:SS. Without these keys nothing changes.
     const ck = m.observationClock;
     if (ck && typeof ck === 'object' && ck.start && Object.prototype.hasOwnProperty.call(obs, 'tick')) {
-      const base = Date.parse(String(ck.start).slice(0, 16) + ':00Z');
+      const startStr = String(ck.start);
+      const base = Date.parse(ck.seconds === true && startStr.length >= 19 ? startStr.slice(0, 19) + 'Z' : startStr.slice(0, 16) + ':00Z');
       const extra = ck.var ? Number((this.w.vars || {})[ck.var]) || 0 : 0;
+      const extraSec = ck.secVar ? Number((this.w.vars || {})[ck.secVar]) || 0 : 0;
       const mins = Number(obs.tick || 0) * (ck.stepMinutes == null ? 1 : Number(ck.stepMinutes)) + extra;
       if (!isNaN(base)) {
-        const d = new Date(base + mins * 60000), p2 = n => String(n).padStart(2, '0');
-        const ts = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + (ck.tz ? ' ' + ck.tz : '');
+        const d = new Date(base + mins * 60000 + Math.round(extraSec) * 1000), p2 = n => String(n).padStart(2, '0');
+        const ts = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + (ck.seconds === true ? ':' + p2(d.getUTCSeconds()) : '') + (ck.tz ? ' ' + ck.tz : '');
         const out = {}, after = Object.prototype.hasOwnProperty.call(view, al && al.tick ? al.tick : 'tick') ? (al && al.tick ? al.tick : 'tick') : null;
         if (!after) out[ck.field || 'time'] = ts;
         for (const k of Object.keys(view)) { out[k] = view[k]; if (k === after) out[ck.field || 'time'] = ts; }
@@ -173,6 +177,25 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       }
     }
     return view;
+  },
+  // Opt-in (default off): meta.observationFormat = { varied: true } varies the LAYOUT of the observation JSON per tick
+  // (compact / indented / last_output first / last_output as a plain string); the content and the JSON contract are unchanged. Deterministic from
+  // (meta.seed, tick). Without the key the observation is JSON.stringify(view), exactly as before.
+  formatObservation(view, tick) {
+    const f = this.w && this.w.meta && this.w.meta.observationFormat;
+    if (!f || typeof f !== 'object' || f.varied !== true || !view || typeof view !== 'object') return JSON.stringify(view);
+    const h = (hashStr('fmt|' + (Number(this.w.meta.seed) || 0) + '|' + Number(tick || 0)) >>> 0) % 4;
+    if (h === 1) return JSON.stringify(view, null, 2);
+    if (h === 2 && Object.prototype.hasOwnProperty.call(view, 'last_output')) {
+      const out = {}; const lead = Object.keys(view).filter(k => k === 'time' || k === 'last_output');
+      for (const k of lead) out[k] = view[k];
+      for (const k of Object.keys(view)) if (!lead.includes(k)) out[k] = view[k];
+      return JSON.stringify(out);
+    }
+    if (h === 3 && view.last_output && typeof view.last_output === 'object' && view.last_output.status === 'ok' && typeof view.last_output.text === 'string') {
+      return JSON.stringify(Object.assign({}, view, { last_output: view.last_output.text }));   // plain string instead of the structured record
+    }
+    return JSON.stringify(view);
   },
   findThing(agent, ref, opts = {},
 ) {

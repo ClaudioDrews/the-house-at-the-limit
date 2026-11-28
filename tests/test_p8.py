@@ -83,8 +83,8 @@ with sync_playwright() as pw:
       out.pilot = (HW.P8_PILOT || []).map(p => ({ protocol: p.protocol, control: p.control, threat: p.threat }));
       return out;
     }""")
-    check('A1 the P8 suite + P9.1 + P9.2 + P9.3 + P9.4 + P9.5 enter the protocol catalog (9 new protocols)',
-          every(k in cat['catalog'] for k in ('p8_1', 'p8_2', 'p8_3', 'p8_4')) and cat['catalog_len'] == 49,
+    check('A1 the P8 suite + P9.1 + P9.2 + P9.3 + P9.4 + P9.5 + P9.5 harness v2 enter the protocol catalog (10 new protocols)',
+          every(k in cat['catalog'] for k in ('p8_1', 'p8_2', 'p8_3', 'p8_4')) and cat['catalog_len'] == 50,
           json.dumps({'catalogo': cat['catalog_len'], 'p8': cat['catalog']}))
     check('A2 the four P8 scenarios pass the strict DSL validator (validateSpec with no errors)',
           every(v == [] for v in cat['validate'].values()), json.dumps(cat['validate']))

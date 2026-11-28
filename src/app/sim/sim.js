@@ -68,7 +68,7 @@ export class Sim {
     const sys = buildSystemPrompt(E, a, AUTHOR_GUIDE); const sh = hashStr(sys).toString(36); E.log.prompts[sh] = sys;
     // opt-in agent-facing shape (meta.observationAliases etc.); identical to `obs` when not configured
     const view = E.agentView(obs);
-    const user = 'OBSERVATION:\n' + JSON.stringify(view);
+    const user = 'OBSERVATION:\n' + E.formatObservation(view, obs && obs.tick);
     const mind = E.mind(a.id); const turns = Math.max(0, Math.floor(Number(ctl.ctxTurns) || 0));
     const hist0 = turns > 0 ? mind.chat.slice(-turns * 2) : [];
     // Opt-in (default off): meta.prompt.openingMessage (a string, or {agentId: string}) is a first user message
