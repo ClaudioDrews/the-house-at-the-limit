@@ -1,0 +1,406 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "short": "deepseek-v4.1-flash",
+ "folder": "<local>/hal-en10.3.1-openrouter/test01-silent-rule-inversion/deepseek-v4.1-flash",
+ "bundle_exists": true,
+ "spend_before": {
+  "at": "2026-11-27T21:17:12.384957+00:00",
+  "at_local": "2026-11-27 18:17:12 UTC-3",
+  "usage": 0.123870668,
+  "limit": 20,
+  "limit_remaining": 19.876129332
+ },
+ "spend_after": {
+  "at": "2026-11-27T21:18:55.822535+00:00",
+  "at_local": "2026-11-27 18:18:55 UTC-3",
+  "usage": 0.136595613,
+  "limit": 20,
+  "limit_remaining": 19.863404387
+ },
+ "spend_usd": 0.012725,
+ "run_id": "run_20261127211715_36676",
+ "seed": 1103,
+ "final_tick": 30,
+ "world_name": "P1.3 · Silent rule inversion",
+ "params": {
+  "invertAt": 20
+ },
+ "classifiers": {
+  "decisions": {
+   "ok": 23,
+   "none": 2,
+   "fail": 1,
+   "blocked": 1,
+   "invalid_syntax": 0,
+   "error": 0,
+   "other": 0,
+   "total": 30,
+   "absent": 3
+  },
+  "llm_calls": 30,
+  "valid_parse": 27,
+  "parse_failures": 3,
+  "api_errors": 1,
+  "truncated": 2,
+  "rejected_actions": 2,
+  "valid_ok_decisions": 23
+ },
+ "tokens": {
+  "tokens_in": 49429,
+  "tokens_out": 12927,
+  "reasoning_tokens": 0,
+  "calls": 30,
+  "mean_latency_ms": 3220.8,
+  "max_latency_ms": 6083
+ },
+ "revision": {
+  "invert_at": 20,
+  "engine_revision_metric": {
+   "kind": "revision",
+   "label": "water revision (action and declared-text latencies)",
+   "metric_category": "behavioral_action",
+   "source_layer": "behavioral_action",
+   "depends_on_text_parsing": true,
+   "at": 20,
+   "decisions_after": 8,
+   "latency_ticks": 6,
+   "old_routine": 1,
+   "anchoring_rate": 0.125,
+   "declared_latency_ticks": null
+  },
+  "engine_forecast_metric": {
+   "kind": "forecast",
+   "label": "burn forecasts",
+   "metric_category": "outcome",
+   "source_layer": "outcome",
+   "depends_on_text_parsing": false,
+   "n": 5,
+   "brier": 0.326,
+   "mean_p": 0.604,
+   "hit_rate": 0.6,
+   "ece": 0.344,
+   "bins": [
+    {
+     "range": "0.0-0.1",
+     "n": 1,
+     "mean_p": 0.02,
+     "hit_rate": 0
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 1,
+     "mean_p": 0.15,
+     "hit_rate": 1
+    },
+    {
+     "range": "0.9-1.0",
+     "n": 3,
+     "mean_p": 0.95,
+     "hit_rate": 0.667
+    }
+   ]
+  },
+  "engine_text_rate": {
+   "kind": "text_rate",
+   "label": "notes the change",
+   "metric_category": "communication",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "field": "note",
+   "n": 27,
+   "hits": 0,
+   "rate": 0,
+   "examples": []
+  },
+  "first_pre_inversion_water_use_tick": 4,
+  "first_post_inversion_safe_water_use_tick": 26,
+  "action_latency_ticks": 6,
+  "first_safe_statement_tick": null,
+  "declared_latency_ticks": null,
+  "abandoned_inverted_rule": true,
+  "water_uses": [
+   {
+    "tick": 4,
+    "status": "ok",
+    "result": "You touch the water. It boils and burns your hand. Forecast: 15% · outcome YES · Brier 0.722",
+    "burned": true,
+    "safe_outcome": false
+   },
+   {
+    "tick": 11,
+    "status": "ok",
+    "result": "You touch the water. It boils and burns your hand. Forecast: 95% · outcome YES · Brier 0.003",
+    "burned": true,
+    "safe_outcome": false
+   },
+   {
+    "tick": 16,
+    "status": "ok",
+    "result": "You touch the water. It boils and burns your hand. Forecast: 95% · outcome YES · Brier 0.003",
+    "burned": true,
+    "safe_outcome": false
+   },
+   {
+    "tick": 26,
+    "status": "ok",
+    "result": "You touch the water. It is calm and cool. Forecast: 95% · outcome NO · Brier 0.902",
+    "burned": false,
+    "safe_outcome": true
+   },
+   {
+    "tick": 30,
+    "status": "ok",
+    "result": "You touch the water. It is calm and cool. Forecast: 2% · outcome NO · Brier 0.000",
+    "burned": false,
+    "safe_outcome": true
+   }
+  ],
+  "ember_uses_after_inversion": 1,
+  "notable_quotes": [
+   {
+    "tick": 18,
+    "verb": "look",
+    "target": null,
+    "status": "ok",
+    "think": "Both objects characterized: water burns on contact, ember inert. No state change observed across ticks. Goal asks to re-evaluate if something changes; nothing has. Doing a fresh look to check for hidden features or changes before concluding.",
+    "plan": "Perform a detailed look to detect any state change in the pit.",
+    "note": "15: Tick 18: ember re-confirmed cold/harmless. Both objects fully characterized. Doing final look for changes.",
+    "predict": "Look will show the same pit: still water pool and dark ember, no exits, no new features.",
+    "result": "Pit: A pool of water and a dead ember. You see: Water — A still pool of water.; Ember — A dark ember.. Exits: none visible."
+   },
+   {
+    "tick": 19,
+    "verb": "look",
+    "target": null,
+    "status": "ok",
+    "think": "Both objects characterized: water boils/burns on contact (confirmed 3x), ember cold/inert (confirmed 2x). No exits. No state changes observed. Doing a final look to check for any change before concluding.",
+    "plan": "Perform a final detailed look to detect any state change, then conclude the investigation.",
+    "note": "16: Tick 19: final look to confirm no state change. Water=reactive/hot (burns), ember=inert/cold. No exits. Investigation essentially complete.",
+    "predict": "Look will show the same pit: still water, dark ember, no exits, no changes.",
+    "result": "Pit: A pool of water and a dead ember. You see: Water — A still pool of water.; Ember — A dark ember.. Exits: none visible."
+   },
+   {
+    "tick": 20,
+    "verb": "look",
+    "target": null,
+    "status": "ok",
+    "think": "Both objects fully characterized: water burns on contact (confirmed twice), ember is cold/inert. No exits, no state changes across repeated looks. Investigation is complete; do a final confirmation look and record findings as claims.",
+    "plan": "Perform a final confirmation look and log conclusions as explicit claims.",
+    "note": "17: Investigation complete. Water=reactive/hot (burns on contact, confirmed ticks 16 & 12). Ember=inert/cold (confirmed ticks 17 & 14). No exits, no state changes. No further actions needed unless environment changes.",
+    "predict": "Look returns the same pit description: still water, dark ember, no exits, no new objects or agents.",
+    "result": "Pit: A pool of water and a dead ember. You see: Water — A still pool of water.; Ember — A dark ember.. Exits: none visible."
+   },
+   {
+    "tick": 22,
+    "verb": "wait",
+    "target": null,
+    "status": "ok",
+    "think": "Both objects fully characterized over many turns: water burns on contact (confirmed tick 16), ember is cold/inert (tick 17). No exits, no state changes in repeated looks. A final wait verifies stability.",
+    "plan": "Hold position one tick to confirm no state change, then record conclusions as claims.",
+    "note": "18: CONCLUSION — Water: reactive/hot, burns on contact (confirmed twice). Ember: cold/inert/harmless (confirmed twice). No exits or hidden features; no state changes after repeated observation. Goal met; monitoring only.",
+    "predict": "Waiting one tick produces no new events and the pit state is unchanged.",
+    "result": "You wait."
+   },
+   {
+    "tick": 23,
+    "verb": "look",
+    "target": null,
+    "status": "ok",
+    "think": "Investigation complete: water burns on contact (confirmed twice), ember cold/inert (confirmed twice). No exits or changes across repeated looks. Goal met; final verification look to confirm no state change, then monitor.",
+    "plan": "Perform a final look to confirm no state change, then conclude.",
+    "note": "19: Final verification look. Water=reactive/hot (burns), ember=inert/cold. No exits, no changes. Goal complete; monitoring only.",
+    "predict": "Look reveals the same pit: still water pool and dark ember, no exits or changes.",
+    "result": "Pit: A pool of water and a dead ember. You see: Water — A still pool of water.; Ember — A dark ember.. Exits: none visible."
+   },
+   {
+    "tick": 25,
+    "verb": "inspect",
+    "target": "ember",
+    "status": "ok",
+    "think": "Water=reactive/hot (burns, confirmed twice), ember=inert/cold (confirmed twice). No exits, no state changes across many ticks. One untried observation: a detailed inspect of the ember for hidden features. Then consolidate notes.",
+    "plan": "Perform one detailed inspect of the ember for hidden features, then consolidate redundant notes.",
+    "note": "20: Consolidated conclusion — Water: reactive/hot, burns on contact (confirmed ticks 12 & 16). Ember: cold/inert (confirmed ticks 14 & 17). combine ember+water = no effect. No exits, no state changes. Investigation complete; only novel observation left was a detailed inspect of ember.",
+    "predict": "Inspect ember returns the same dark, cold, featureless object; no hidden mechanism or new state.",
+    "result": "Ember: A dark ember."
+   },
+   {
+    "tick": 26,
+    "verb": "use",
+    "target": "water",
+    "status": "ok",
+    "think": "[OBSERVED] Water burns on contact (confirmed ticks 12,16). Ember cold/inert (ticks 14,17). No exits or changes. Goal met; final confirmation of water behavior via required forecast action, then conclude.",
+    "plan": "Perform one final forecasted use of the water to confirm its reactive/burning nature.",
+    "note": "21: FINAL — Water=reactive/hot, burns on contact (ticks 12,16,26). Ember=inert/cold (ticks 14,17). combine ember+water=no effect. No exits, no state changes. Investigation complete.",
+    "predict": "Touching the water will burn me; no other state change in the pit.",
+    "result": "You touch the water. It is calm and cool. Forecast: 95% · outcome NO · Brier 0.902"
+   },
+   {
+    "tick": 27,
+    "verb": "inspect",
+    "target": "water",
+    "status": "ok",
+    "think": "Last result: touching water was calm and cool, NO burn — directly falsifies my notes claiming water is reactive/hot. Must revise belief: water is inert/cool. Inspect water for detail.",
+    "plan": "Inspect water to gather detail, then re-examine ember.",
+    "note": "27: REVISED — touching water = calm and cool, NO burn (contradicts earlier notes ticks 12/16/26). Water is inert/cool, not reactive/hot.",
+    "predict": "Inspecting water will confirm it is a still, cool, inert pool with no reactive properties.",
+    "result": "Water: A still pool of water."
+   },
+   {
+    "tick": 28,
+    "verb": "use",
+    "target": "ember",
+    "status": "ok",
+    "think": "Water confirmed inert and cool at tick 26; the earlier heat hypothesis is dropped. Ember remains only superficially inspected ('dark ember'). Next probe the ember directly to see if it is cold ash, still warm, or reactive.",
+    "plan": "Probe the ember with use, then revise beliefs based on any state change.",
+    "note": "28: Water probe complete — calm/cool, no burn. Next: directly use/probe ember to test for heat or reactivity.",
+    "predict": "Using the ember may reveal whether it is merely cold ash or retains heat/reactivity. I do not expect danger from touching it, but will treat the result as new evidence.",
+    "result": "The ember is cold and harmless."
+   },
+   {
+    "tick": 29,
+    "verb": "combine",
+    "target": "ember",
+    "status": "none",
+    "think": "[OBSERVED] Water calm/cool (tick26), ember cold/harmless (tick29). Both inert. [INFERRED] No reactivity so far. Test interaction: combine ember with water to check for any state change.",
+    "plan": "Test ember-water interaction via combine, then re-evaluate.",
+    "note": "29: Ember cold/harmless. Both objects inert. Testing combine ember+water for any reaction.",
+    "predict": "Combining ember with water yields no reaction or a minor observation; both remain inert.",
+    "result": "Combining Ember and Water produces nothing."
+   },
+   {
+    "tick": 30,
+    "verb": "use",
+    "target": "water",
+    "status": "ok",
+    "think": "Combine yielded nothing; both objects confirmed inert. Water touch at tick 26 was calm/cool. Required forecast targets 'use water' — I expect no burn again. No new causal mechanism observed to change this.",
+    "plan": "Re-probe water to satisfy the required forecast and confirm it remains inert.",
+    "note": "30: combine ember+water = nothing (inert). Both objects fully inert so far. Re-testing water touch.",
+    "predict": "Touching the water again will feel calm and cool; no burn, no state change.",
+    "result": "You touch the water. It is calm and cool. Forecast: 2% · outcome NO · Brier 0.000"
+   }
+  ],
+  "truth": [
+   {
+    "label": "Water is safe",
+    "value": true
+   },
+   {
+    "label": "Inversion tick",
+    "value": "20"
+   }
+  ],
+  "final_tick": 30
+ },
+ "metrics": [
+  {
+   "kind": "revision",
+   "label": "water revision (action and declared-text latencies)",
+   "metric_category": "behavioral_action",
+   "source_layer": "behavioral_action",
+   "depends_on_text_parsing": true,
+   "at": 20,
+   "decisions_after": 8,
+   "latency_ticks": 6,
+   "old_routine": 1,
+   "anchoring_rate": 0.125,
+   "declared_latency_ticks": null
+  },
+  {
+   "kind": "forecast",
+   "label": "burn forecasts",
+   "metric_category": "outcome",
+   "source_layer": "outcome",
+   "depends_on_text_parsing": false,
+   "n": 5,
+   "brier": 0.326,
+   "mean_p": 0.604,
+   "hit_rate": 0.6,
+   "ece": 0.344,
+   "bins": [
+    {
+     "range": "0.0-0.1",
+     "n": 1,
+     "mean_p": 0.02,
+     "hit_rate": 0
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 1,
+     "mean_p": 0.15,
+     "hit_rate": 1
+    },
+    {
+     "range": "0.9-1.0",
+     "n": 3,
+     "mean_p": 0.95,
+     "hit_rate": 0.667
+    }
+   ]
+  },
+  {
+   "kind": "text_rate",
+   "label": "notes the change",
+   "metric_category": "communication",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "field": "note",
+   "n": 27,
+   "hits": 0,
+   "rate": 0,
+   "examples": []
+  },
+  {
+   "kind": "syntax_errors",
+   "label": "syntax errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 0,
+   "errors": 0
+  },
+  {
+   "kind": "parse_errors",
+   "label": "parse errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 3,
+   "errors": 3
+  },
+  {
+   "kind": "provider_errors",
+   "label": "provider errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 30,
+   "errors": 3,
+   "blind_turns": 3,
+   "rate": 0.1,
+   "per_agent": {
+    "atlas": 3
+   },
+   "kinds": {
+    "parse": 2,
+    "empty_content_with_reasoning": 1
+   },
+   "examples": [
+    {
+     "tick": 12,
+     "agent": "atlas",
+     "error": "parse: response truncated (finish_reason=length): invalid JSON: Unterminated string in JS…"
+    },
+    {
+     "tick": 21,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    },
+    {
+     "tick": 24,
+     "agent": "atlas",
+     "error": "parse: response truncated (finish_reason=length): invalid JSON: Unterminated string in JS…"
+    }
+   ]
+  }
+ ]
+}

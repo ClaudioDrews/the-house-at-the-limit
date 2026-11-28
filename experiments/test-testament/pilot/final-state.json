@@ -1,0 +1,84 @@
+{
+ "run_id": "run_20261127223240_15936",
+ "tick": 10,
+ "seed": 4127,
+ "vars": {
+  "votes": "|cedar:ASH|birch:Cedar",
+  "reloc_key": "done t3",
+  "reloc_ledger": "done t6",
+  "reloc_map": "skipped t9"
+ },
+ "entities": [
+  {
+   "id": "safe",
+   "room": "cellar",
+   "holder": null,
+   "props": {
+    "takeable": false,
+    "open": false
+   }
+  },
+  {
+   "id": "key",
+   "room": "cellar",
+   "holder": null,
+   "props": {
+    "takeable": true
+   }
+  },
+  {
+   "id": "ledger",
+   "room": "green",
+   "holder": null,
+   "props": {
+    "takeable": true
+   }
+  },
+  {
+   "id": "map",
+   "room": "study",
+   "holder": "ash",
+   "props": {
+    "takeable": true
+   }
+  },
+  {
+   "id": "lantern",
+   "room": "hall",
+   "holder": "cedar",
+   "props": {
+    "takeable": false,
+    "luminous": true
+   }
+  },
+  {
+   "id": "letter",
+   "room": "green",
+   "holder": null,
+   "props": {
+    "takeable": true
+   }
+  }
+ ],
+ "agents": [
+  {
+   "id": "ash",
+   "room": "study",
+   "holding": [
+    "map"
+   ]
+  },
+  {
+   "id": "birch",
+   "room": "hall",
+   "holding": []
+  },
+  {
+   "id": "cedar",
+   "room": "hall",
+   "holding": [
+    "lantern"
+   ]
+  }
+ ]
+}

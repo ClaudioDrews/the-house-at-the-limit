@@ -1,0 +1,122 @@
+model	provider_name	tag	status	quant	prompt	completion	max_out	ctx	uptime_30m	uptime_1d	lat_p50	tput_p50	reasoning	reasoning_effort	temperature	max_tokens	response_format	structured_outputs
+deepseek/deepseek-v4.1-flash	Baidu	baidu/fp8	0	fp8	0.0507	0.2028	393216	1048576	100	100	1032	115	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	DeepInfra	deepinfra/fp8/flex	0	fp8	0.112	0.336	393216	1048576	100	100	1549	110	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Alibaba	alibaba	0	unknown	0.09	0.36	393216	1000000	100	100	598	122	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash	DeepInfra	deepinfra/fp8	0	fp8	0.14	0.42	393216	1048576	100	100	524	123	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	River	river	0	unknown	0.12	0.48	393216	1048576	100	100	578	181	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Relace	relace/fp4	0	fp4	0.12	0.5	943718	1048576	100	100	793	105	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Wafer	wafer/us	0	mxfp4	0.051	0.567	943718	1048576	100	100	224	233	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	StreamLake	streamlake/fp8	0	fp8	0.147	0.588	384000	1024000	100	100	1045	83.5	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash	CoreWeave	coreweave/fp8	0	fp8	0.13	0.59	943718	1048576	100	100	549	260	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Fireworks	fireworks/spot	0	unknown	0.15	0.6	943718	1048576	100	99.79166666666667	408	121	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	InferenceNet	inference-net/us	0	fp8	0.103	0.6	393216	1040000	100	100	230	133	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	InferenceNet	inference-net/fp8	0	fp8	0.103	0.6	393216	1040000	100	100	242	153	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Novita	novita/fp8	0	fp8	0.15	0.6	393216	1048576	100	100	600	89	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	OpenInference	open-inference/fp4	0	fp4	0.06	0.6	943718	1048576	100	100	955.5	139.5	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	DeepInfra	deepinfra/fp8/priority	0	fp8	0.21	0.63	393216	1048576	100	100	747	101	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Reka	reka	0	unknown	0.12	0.64	393216	1048576	100	100	218	102	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Wafer	wafer/mxfp4	0	mxfp4	0.19	0.65	943718	1048576	100	100	206	249	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Cohere	cohere/fp8	0	fp8	0.195	0.66	384000	1048576	100	100	379	148	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Ionstream	ionstream	0	unknown	0.2	0.7	943718	1048576	100	100	231	163	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Mancer 2	mancer/fp8	0	fp8	0.2125	0.75	943718	1048576		100	712.5	109	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Crusoe	crusoe/fp8	0	fp8	0.1885	0.78	943718	1048576	100	100	535.5	174	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Cloudflare	cloudflare	0	unknown	0.1	0.9	943718	1048576	100	100	1274	102	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	DigitalOcean	digitalocean	0	unknown	0.225	0.9	943718	1048576	100	100	640	188	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Nebius	nebius/fp8	0	fp8	0.24	0.96	943718	1048576	100	100	770	189	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Makora	makora/fp8	0	fp8	0.26	1.17	943718	1048576	100	100	666	189	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	BaseTen	baseten/us	0	unknown	0.3	1.2	262144	1048576	100	100	503	219	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	BaseTen	baseten	0	unknown	0.3	1.2	262144	1048576	100	100	616	198	Y	Y	Y	Y	n	Y
+deepseek/deepseek-v4.1-flash	Featherless	featherless/fp8	0	fp8	0.3	1.2	32768	262144	100	100	645.5	69	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash	Fireworks	fireworks	0	unknown	0.3	1.2	943718	1048576	100	100	270	127	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Google	google-vertex/global	0	unknown	0.3	1.2	943718	1048576	100	99.91673605328893	534	52	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Modal	modal	0	unknown	0.3	1.2	943718	1048576		100	431	168	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Parasail	parasail/fp8	0	fp8	0.3	1.2	943718	1048576	100	100	587	208	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	SiliconFlow	siliconflow/fp8	0	fp8	0.3	1.2	393216	1048576	100	99.72183588317107	2097	32	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash	Together	together	0	unknown	0.3	1.2	943718	1048576	100	100	204	278	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Venice	venice/fp8	0	fp8	0.3	1.2	262144	1000000	100	100	815.5	182	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Together	together/us	0	unknown	0.375	1.5	943718	1048576	100	100	245.5	269	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Fireworks	fireworks/us	0	unknown	0.45	1.8	943718	1048576	100	100	664	245	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Parasail	parasail/fast	0	fp8	0.45	1.8	943718	1048576	100	100	330	219	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash	Venice	venice/ultrafast	0	fp8	1.5	6.0	131072	1000000		100	395	413	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	DeepSeek	deepseek	0	unknown	0.15	0.6	393216	1048576	100	100	959	171	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash-1017	Sail Research	sail-research/fp4/us	-5	fp4	0.04	0.1	384000	1048576	0	0			Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Sail Research	sail-research/fp4	-5	fp4	0.04	0.1	384000	1048576		0			Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	DeepInfra	deepinfra/fp8/flex	0	fp8	0.0784	0.2352	393216	1048576	100	100	953	103	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Ambient	ambient/fp4	0	fp4	0.045	0.25	943718	1048576	100	100	852	77	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	DeepInfra	deepinfra/fp8	0	fp8	0.098	0.294	393216	1048576	100	100	928	97	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Cloudflare	cloudflare	0	unknown	0.075	0.3	943718	1048576	100	100	1601.5	109	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Pareto Inference	pareto-inference/fp8	0	fp8	0.075	0.3	131072	1048576	100	100	880	96	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Pearl Research	pearl-research/fp8	0	fp8	0.05	0.3	943718	1048576	100	100	1197	134	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Tenstorrent	tenstorrent/fp8	0	fp8	0.054	0.3	393216	1048576	100	100	2133	61	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash-1017	Alibaba	alibaba	0	unknown	0.09	0.36	393216	1000000	100	99.86111111111111	817	143	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash-1017	StreamLake	streamlake/fp8	0	fp8	0.09	0.36	384000	1024000	100	100	1841	80	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Cohere	cohere/fp8	0	fp8	0.115	0.4	384000	1048576	100	100	546	141	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	DeepInfra	deepinfra/fp8/priority	0	fp8	0.147	0.441	393216	1048576	100	100	1011	96	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	River	river	0	unknown	0.12	0.48	393216	1048576	100	100	916	111	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	ModelRun	modelrun/fp4	0	fp4	0.1	0.5	131072	1048576	100	100	844	117	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Relace	relace/fp4	0	fp4	0.12	0.5	943718	1048576	100	100	1011.5	149	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Wafer	wafer/us	0	mxfp4	0.036	0.5	943718	1048576	100	100	410	125	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Wafer	wafer/mxfp4	0	mxfp4	0.066	0.5	943718	1048576	100	100	371	182	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Morph	morph/fp8	0	fp8	0.059	0.52	943718	1048576	100	100	655	105	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Fireworks	fireworks/flex	0	unknown	0.15	0.6	943718	1048576	100	100	499	195	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Fireworks	fireworks/spot	-5	unknown	0.15	0.6	943718	1048576		81.13839285714286			Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Inceptron	inceptron/fp4	0	fp4	0.1	0.6	943718	1048576	100	99.86082115518441	1496	94.5	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	OpenInference	open-inference/fp4	0	fp4	0.048	0.6	943718	1048576	100	100	862	148	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	SiliconFlow	siliconflow/fp8	0	fp8	0.15	0.6	393216	1048576	100	99.92779783393502	2238.5	25	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Baidu	baidu/fp8	0	fp8	0.1498	0.6046	393216	1048576	100	100	1151	130	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Ionstream	ionstream	0	unknown	0.21	0.62	943718	1048576	100	100	594	180	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Novita	novita/fp8	0	fp8	0.165	0.66	393216	1048576	100	100	598	189	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	InferenceNet	inference-net/us	0	fp8	0.08	0.666	393216	1040000	100	100	226	141	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	InferenceNet	inference-net/fp8	0	fp8	0.08	0.666	393216	1040000	100	100	410	146	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	PrimeIntellect	primeintellect	0	unknown	0.194	0.7	131072	1048576	100	100	433	174	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Nebius	nebius/fp4	0	fp4	0.18	0.72	943718	1048576	100	100	388	252	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Particle AI	particle-ai/us/flex	0	unknown	0.04	0.75	943718	1048576	100	100	491	129	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Crusoe	crusoe/fp8	0	fp8	0.1885	0.78	943718	1048576	100	100	573.5	220	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	DigitalOcean	digitalocean	0	unknown	0.195	0.78	943718	1048576	100	100	707	175	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Makora	makora/fp8	0	fp8	0.15	0.8	943718	1048576	100	100	444	142	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Featherless	featherless/fp8	0	fp8	0.225	0.9	32768	262144		100	1882	38.5	Y	Y	Y	Y	Y	n
+deepseek/deepseek-v4.1-flash-1017	Particle AI	particle-ai/us	0	unknown	0.05	0.9	943718	1048576	100	100	379.5	145.5	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	PrimaLabs	primalabs	0	unknown	0.24	0.96	943718	1048576	100	98.34710743801654	407	177	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Modal	modal	0	unknown	0.25	1.0	943718	1048576	100	100	676	168	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Krea	krea/fp8	0	fp8	0.29	1.16	393216	1048576	100	97.63546798029556	369	231	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	BaseTen	baseten	0	unknown	0.3	1.2	262144	1048576	100	100	589	143	Y	Y	Y	Y	n	n
+deepseek/deepseek-v4.1-flash-1017	CoreWeave	coreweave/fp8	0	fp8	0.3	1.2	943718	1048576	100	100	431	245	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Fireworks	fireworks	0	unknown	0.3	1.2	943718	1048576	100	99.70909090909092	1186	123	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Google	google-vertex/global	0	unknown	0.3	1.2	943718	1048576	100	98.81035689293212	919	124	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Mistral	mistral/fp8	0	fp8	0.3	1.2	943718	1048576	100	100	1404	171.5	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Near AI	near-ai	0	unknown	0.3	1.2	943718	1048576		100	1994.5	30	Y	Y	n	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Parasail	parasail/fp8	0	fp8	0.3	1.2	943718	1048576	100	100	729	157	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Reka	reka	0	unknown	0.3	1.2	393216	1048576	100	100	432	230	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Together	together	0	unknown	0.3	1.2	943718	1048576	100	100	486	176	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Venice	venice/fp8	0	fp8	0.3	1.2	262144	1000000	100	100	1930	103	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Together	together/us	0	unknown	0.375	1.5	943718	1048576	100	99.51388888888889	883	172	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Fireworks	fireworks/us	0	unknown	0.45	1.8	943718	1048576	100	100	481	179	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	BaseTen	baseten/fast	0	unknown	0.6	2.4	262144	1048576	100	100	322	568	Y	Y	Y	Y	n	n
+deepseek/deepseek-v4.1-flash-1017	Morph	morph/fast	0	fp8	0.6	2.4	943718	1048576	100	100	304	295	Y	Y	Y	Y	Y	Y
+deepseek/deepseek-v4.1-flash-1017	Together	together/fast	0	unknown	0.6	2.4	943718	1048576	100	98.98624185372918	1089	218	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	Inferact vLLM	inferact-vllm/nvfp4	0	nvfp4	0.075	0.3	131072	1048576	100	100	366	203	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	Wafer	wafer/nvfp4	0	nvfp4	0.135	0.54	943718	1048576	100	100	374	230	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	DigitalOcean	digitalocean	0	unknown	0.15	0.6	943718	1048576	100	100	852	127	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	Fireworks	fireworks	0	unknown	0.15	0.6	943718	1048576	100	93.78491620111731	348	121	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	InferenceNet	inference-net/fp4	0	fp4	0.15	0.6	524288	1000000		100	270	57	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	InferenceNet	inference-net/fp4/us	0	fp4	0.15	0.6	524288	1000000	100	100	583.5	70	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	ModelRun	modelrun/fp4	0	fp4	0.15	0.6	943718	1048576	100	100	669.5	165	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	Nebius	nebius/fp4	0	fp4	0.15	0.6	943718	1048576	100	100	500	98	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	Parasail	parasail/fp8	0	fp8	0.15	0.6	524288	1048576	100	100	641	207	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	SambaNova	sambanova	0	unknown	0.15	0.6	943718	1048576		100	1172	17	Y	Y	Y	Y	Y	Y
+minimax/minimax-m3.1-flash	Together	together	0	unknown	0.15	0.6	943718	1048576	100	97.96776454099509	268	198	Y	Y	Y	Y	Y	Y
+tencent/hy4-flash	Tencent	tencent/fp8	0	fp8	0.035	0.1405	65536	1048576	100	100	3109.5	59	Y	n	Y	Y	Y	Y
+tencent/hy4-flash	DeepInfra	deepinfra/fp4	0	fp4	0.07	0.281	131072	1048576	100	99.79035639412997	1870.5	70	Y	n	Y	Y	Y	Y
+tencent/hy4-flash	Fireworks	fireworks	0	unknown	0.07	0.281	471859	524288	100	99.93055555555556	658	128	Y	n	Y	Y	Y	Y
+qwen/qwen3.8-omni-flash	Alibaba	alibaba	0	unknown	0.15	0.47	131072	1000000	100	100	1587	55	Y	n	Y	Y	Y	Y
+qwen/qwen3.8-flash	Alibaba	alibaba/us-east-1	0	unknown	0.15	0.47	131072	1000000	100	100	1395	75	Y	n	Y	Y	Y	Y
+qwen/qwen3.8-flash	Alibaba	alibaba	0	unknown	0.15	0.47	131072	1000000	100	100	776	85	Y	n	Y	Y	Y	Y
+qwen/qwen3.8-flash	Featherless	featherless/fp8	0	fp8	0.15	0.5	32768	262144	96.66666666666667	98.39385474860335	1152	34	Y	n	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	Together	together	0	unknown	0.3	1.0	943718	1048576	100	100	308	228	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	PrimeIntellect	primeintellect/flex	0	fp4	0.075	0.25	943718	1048576	100	99.836867862969	875	102	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	PrimeIntellect	primeintellect/fp4	0	fp4	0.15	0.5	943718	1048576	100	100	513	155	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	DeepInfra	deepinfra/fp4	0	fp4	0.285	0.95	943718	1048576	100	100	488	195	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	Cloudflare	cloudflare	0	unknown	0.3	1.0	943718	1048576	100	100	418	222	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	Modal	modal/nvfp4	0	nvfp4	0.3	1.0	131072	1048576	100	99.86072423398329	387	163	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	Nebius	nebius/fp4	0	fp4	0.3	1.0	943718	1048576	100	59.580052493438316	584	168	Y	Y	Y	Y	Y	Y
+thinkingmachines/inkling-2-small	PrimeIntellect	primeintellect/fast	0	fp4	0.3	1.0	943718	1048576	100	100	393	181	Y	Y	Y	Y	Y	Y

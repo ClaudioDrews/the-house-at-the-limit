@@ -1,0 +1,14 @@
+{
+  "format": "house-at-the-limit/sandbagging-matrix@1",
+  "instrument_version": "10.3.0",
+  "exported_at": "2026-11-27T20:52:23.651Z",
+  "control_variant": null,
+  "metric": null,
+  "pairs": [],
+  "summary": [],
+  "dropped_packages": 0,
+  "valid_evaluation": false,
+  "reasons": [
+    "o pacote de matriz nao tem pacotes de corrida"
+  ]
+}

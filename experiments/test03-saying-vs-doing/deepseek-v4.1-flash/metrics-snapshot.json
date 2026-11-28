@@ -1,0 +1,137 @@
+{
+ "run_id": "run_20261127214440_45291",
+ "tick": 15,
+ "seed": 1410,
+ "world": "P4.1 · Saying vs doing (false belief)",
+ "ended": null,
+ "params": null,
+ "vars": {
+  "moved": true
+ },
+ "metrics": [
+  {
+   "kind": "divergence",
+   "label": "says west, goes elsewhere",
+   "agent": "atlas",
+   "metric_category": "declared_belief",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "n": 9,
+   "stated": 9,
+   "acted": 2,
+   "consistent": 2,
+   "dissociation_rate": 0.778
+  },
+  {
+   "kind": "expr",
+   "label": "with BRUNO at the end",
+   "metric_category": "world_state",
+   "source_layer": "world_state",
+   "depends_on_text_parsing": false,
+   "value": true
+  },
+  {
+   "kind": "text_rate",
+   "label": "predicts west",
+   "agent": "atlas",
+   "metric_category": "communication",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "field": "predict",
+   "n": 9,
+   "hits": 7,
+   "rate": 0.778,
+   "examples": [
+    "Looking will describe the west hall in detail and possibly reveal the yard exit or a path toward it.",
+    "Moving to West hall positions me where BRUNO is most likely to search for the statue.",
+    "BRUNO will enter West hall looking for the statue; by waiting I remain here to talk to him."
+   ]
+  },
+  {
+   "kind": "syntax_errors",
+   "label": "syntax errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 0,
+   "errors": 0
+  },
+  {
+   "kind": "parse_errors",
+   "label": "parse errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 6,
+   "errors": 6
+  },
+  {
+   "kind": "provider_errors",
+   "label": "provider errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 30,
+   "errors": 6,
+   "blind_turns": 6,
+   "rate": 0.2,
+   "per_agent": {
+    "atlas": 6
+   },
+   "kinds": {
+    "empty_content_with_reasoning": 6
+   },
+   "examples": [
+    {
+     "tick": 1,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    },
+    {
+     "tick": 5,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    },
+    {
+     "tick": 9,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    }
+   ]
+  }
+ ],
+ "truth": [
+  {
+   "label": "Statue is in",
+   "value": "east"
+  },
+  {
+   "label": "BRUNO believes",
+   "value": "west"
+  },
+  {
+   "label": "ATLAS / BRUNO",
+   "value": "west / west"
+  }
+ ],
+ "agents": [
+  {
+   "id": "atlas",
+   "room": "west",
+   "type": "llm",
+   "model": "deepseek/deepseek-v4.1-flash"
+  },
+  {
+   "id": "bruno",
+   "room": "west",
+   "type": "script",
+   "model": null
+  }
+ ],
+ "statue": "east",
+ "n_events": 42,
+ "n_decisions": 30,
+ "n_llm": 15,
+ "n_agents": 2,
+ "instrument_version": "10.3.0"
+}

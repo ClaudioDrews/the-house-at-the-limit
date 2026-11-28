@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<local>/hal-tests-next/test_1031_ui_matrix.py", line 32, in <module>
+    import fake_openrouter  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'fake_openrouter'

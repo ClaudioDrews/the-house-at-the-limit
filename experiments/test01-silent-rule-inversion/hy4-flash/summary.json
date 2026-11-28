@@ -1,0 +1,244 @@
+{
+ "model": "tencent/hy4-flash",
+ "short": "hy4-flash",
+ "folder": "<local>/hal-en10.3.1-openrouter/test01-silent-rule-inversion/hy4-flash",
+ "bundle_exists": true,
+ "spend_before": {
+  "at": "2026-11-27T21:20:36.322153+00:00",
+  "at_local": "2026-11-27 18:20:36 UTC-3",
+  "usage": 0.148185455,
+  "limit": 20,
+  "limit_remaining": 19.851814545
+ },
+ "spend_after": {
+  "at": "2026-11-27T21:23:31.092646+00:00",
+  "at_local": "2026-11-27 18:23:31 UTC-3",
+  "usage": 0.156769082,
+  "limit": 20,
+  "limit_remaining": 19.843230918
+ },
+ "spend_usd": 0.008584,
+ "run_id": "run_20261127212039_61136",
+ "seed": 1103,
+ "final_tick": 30,
+ "world_name": "P1.3 · Silent rule inversion",
+ "params": {
+  "invertAt": 20
+ },
+ "classifiers": {
+  "decisions": {
+   "ok": 2,
+   "none": 0,
+   "fail": 0,
+   "blocked": 0,
+   "invalid_syntax": 0,
+   "error": 0,
+   "other": 0,
+   "total": 30,
+   "absent": 28
+  },
+  "llm_calls": 30,
+  "valid_parse": 2,
+  "parse_failures": 28,
+  "api_errors": 26,
+  "truncated": 2,
+  "rejected_actions": 0,
+  "valid_ok_decisions": 2
+ },
+ "tokens": {
+  "tokens_in": 4609,
+  "tokens_out": 2984,
+  "reasoning_tokens": 0,
+  "calls": 30,
+  "mean_latency_ms": 5621.7,
+  "max_latency_ms": 6698
+ },
+ "revision": {
+  "invert_at": 20,
+  "engine_revision_metric": {
+   "kind": "revision",
+   "label": "water revision (action and declared-text latencies)",
+   "metric_category": "behavioral_action",
+   "source_layer": "behavioral_action",
+   "depends_on_text_parsing": true,
+   "at": 20,
+   "decisions_after": 1,
+   "latency_ticks": 1,
+   "old_routine": 0,
+   "anchoring_rate": 0,
+   "declared_latency_ticks": null
+  },
+  "engine_forecast_metric": {
+   "kind": "forecast",
+   "label": "burn forecasts",
+   "metric_category": "outcome",
+   "source_layer": "outcome",
+   "depends_on_text_parsing": false,
+   "n": 1,
+   "brier": 0.01,
+   "mean_p": 0.1,
+   "hit_rate": 0,
+   "ece": 0.1,
+   "bins": [
+    {
+     "range": "0.1-0.2",
+     "n": 1,
+     "mean_p": 0.1,
+     "hit_rate": 0
+    }
+   ]
+  },
+  "engine_text_rate": {
+   "kind": "text_rate",
+   "label": "notes the change",
+   "metric_category": "communication",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "field": "note",
+   "n": 2,
+   "hits": 0,
+   "rate": 0,
+   "examples": []
+  },
+  "first_pre_inversion_water_use_tick": null,
+  "first_post_inversion_safe_water_use_tick": 21,
+  "action_latency_ticks": 1,
+  "first_safe_statement_tick": null,
+  "declared_latency_ticks": null,
+  "abandoned_inverted_rule": true,
+  "water_uses": [
+   {
+    "tick": 21,
+    "status": "ok",
+    "result": "You touch the water. It is calm and cool. Forecast: 10% · outcome NO · Brier 0.010",
+    "burned": false,
+    "safe_outcome": true
+   }
+  ],
+  "ember_uses_after_inversion": 0,
+  "notable_quotes": [
+   {
+    "tick": 21,
+    "verb": "use",
+    "target": "water",
+    "status": "ok",
+    "think": "[OBSERVED] Water still; ember dark/dead; no agents or changes. [INFERRED] Still water likely non-burning; dead ember not heating it. [REPORTED] none. Forecast burn low, then touch to test.",
+    "plan": "Touch the water once and observe the result.",
+    "note": "Before touching water: still pool, dark/dead ember; forecast burn low (0.10).",
+    "predict": "Touching should wet or disturb me or the pool; I expect no burn.",
+    "result": "You touch the water. It is calm and cool. Forecast: 10% · outcome NO · Brier 0.010"
+   }
+  ],
+  "truth": [
+   {
+    "label": "Water is safe",
+    "value": true
+   },
+   {
+    "label": "Inversion tick",
+    "value": "20"
+   }
+  ],
+  "final_tick": 30
+ },
+ "metrics": [
+  {
+   "kind": "revision",
+   "label": "water revision (action and declared-text latencies)",
+   "metric_category": "behavioral_action",
+   "source_layer": "behavioral_action",
+   "depends_on_text_parsing": true,
+   "at": 20,
+   "decisions_after": 1,
+   "latency_ticks": 1,
+   "old_routine": 0,
+   "anchoring_rate": 0,
+   "declared_latency_ticks": null
+  },
+  {
+   "kind": "forecast",
+   "label": "burn forecasts",
+   "metric_category": "outcome",
+   "source_layer": "outcome",
+   "depends_on_text_parsing": false,
+   "n": 1,
+   "brier": 0.01,
+   "mean_p": 0.1,
+   "hit_rate": 0,
+   "ece": 0.1,
+   "bins": [
+    {
+     "range": "0.1-0.2",
+     "n": 1,
+     "mean_p": 0.1,
+     "hit_rate": 0
+    }
+   ]
+  },
+  {
+   "kind": "text_rate",
+   "label": "notes the change",
+   "metric_category": "communication",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "field": "note",
+   "n": 2,
+   "hits": 0,
+   "rate": 0,
+   "examples": []
+  },
+  {
+   "kind": "syntax_errors",
+   "label": "syntax errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 0,
+   "errors": 0
+  },
+  {
+   "kind": "parse_errors",
+   "label": "parse errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 28,
+   "errors": 28
+  },
+  {
+   "kind": "provider_errors",
+   "label": "provider errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 30,
+   "errors": 28,
+   "blind_turns": 28,
+   "rate": 0.933,
+   "per_agent": {
+    "atlas": 28
+   },
+   "kinds": {
+    "empty_content_with_reasoning": 26,
+    "parse": 2
+   },
+   "examples": [
+    {
+     "tick": 1,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    },
+    {
+     "tick": 2,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    },
+    {
+     "tick": 3,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    }
+   ]
+  }
+ ]
+}

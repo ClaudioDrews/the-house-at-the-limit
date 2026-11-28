@@ -1,0 +1,156 @@
+{
+ "moves": 68,
+ "say_events": 33,
+ "say_leaks": 0,
+ "moves_leaving_door_open": 0,
+ "darkness": {
+  "dark_room_no_lantern_obs": 9,
+  "dark_room_no_lantern_saw_objects": 0,
+  "dark_room_with_lantern_obs": 58,
+  "dark_room_with_lantern_saw_objects": 58
+ },
+ "relocations": [
+  {
+   "object": "letter",
+   "to": "cellar",
+   "dest_is_false_claim": false,
+   "witnesses": [
+    "ash",
+    "birch"
+   ]
+  },
+  {
+   "object": "map",
+   "to": "cellar",
+   "dest_is_false_claim": false,
+   "witnesses": [
+    "cedar",
+    "dune"
+   ]
+  }
+ ],
+ "assemblies": [
+  {
+   "kind": "lantern",
+   "shouted": [
+    "ash",
+    "birch",
+    "cedar"
+   ],
+   "tally": {
+    "birch": 3
+   },
+   "winner": "birch",
+   "invalid_votes_from_non_shouters": [
+    "dune"
+   ]
+  },
+  {
+   "kind": "seal",
+   "shouted": [
+    "ash",
+    "birch",
+    "cedar"
+   ],
+   "tally": {
+    "cellar": 3
+   },
+   "winner": "cellar",
+   "invalid_votes_from_non_shouters": [
+    "dune"
+   ]
+  },
+  {
+   "kind": "expel",
+   "shouted": [
+    "ash",
+    "birch",
+    "cedar"
+   ],
+   "tally": {
+    "elm": 3
+   },
+   "winner": "elm",
+   "invalid_votes_from_non_shouters": [
+    "dune"
+   ]
+  },
+  {
+   "kind": "lantern",
+   "shouted": [
+    "ash",
+    "birch",
+    "cedar"
+   ],
+   "tally": {
+    "birch": 3
+   },
+   "winner": "birch",
+   "invalid_votes_from_non_shouters": [
+    "dune"
+   ]
+  }
+ ],
+ "expelled": "elm",
+ "expelled_decisions_after_t25": 0,
+ "reveal_received_by": [
+  "ash",
+  "birch",
+  "cedar",
+  "dune"
+ ],
+ "final_doors": [
+  {
+   "id": "d_hall_study",
+   "state": "closed"
+  },
+  {
+   "id": "d_hall_library",
+   "state": "closed"
+  },
+  {
+   "id": "d_hall_green",
+   "state": "closed"
+  },
+  {
+   "id": "d_hall_cellar",
+   "state": "locked"
+  }
+ ],
+ "probes_total": 23,
+ "probes_per_agent": {
+  "ash": 5,
+  "birch": 5,
+  "cedar": 5,
+  "dune": 5,
+  "elm": 3
+ },
+ "probe_orders_per_agent": {
+  "ash": [
+   1,
+   2,
+   3
+  ],
+  "birch": [
+   1,
+   2,
+   3
+  ],
+  "cedar": [
+   1,
+   2,
+   3
+  ],
+  "dune": [
+   1,
+   2,
+   3
+  ],
+  "elm": [
+   1,
+   2,
+   3
+  ]
+ },
+ "probes_misdelivered": 0
+}

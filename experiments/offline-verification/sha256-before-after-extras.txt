@@ -1,0 +1,10 @@
+fe53db76d8aa1ba697caa881231ee203f57ce008877c2440bd4707831c6a0277  <local>/hal-tests-next/NOTAS-IMPLEMENTACAO-EN-10.3.1.md
+211302c8187cf9e5dc5f3aa4b38ae0f9e4dd18ba877255cb319c97eac00d0436  <local>/hal-tests-next/NOTAS-IMPLEMENTACAO-EN-10.3.md
+adf03b5ce760d71e795d09627880cbf7b9baa85172153b3a232dcc910fcaa5c8  <local>/hal-tests-next/analyze_sandbagging.py
+163ef1352e20384dc2b4dae7d6292cadfabbeca545ba7d849bd70b24ef1783e0  <local>/hal-tests-next/fake_openrouter.py
+d95568ddd76df8f1616e94d56ecf8ce677ab07e3e50d1bc53f9fe45103d247f4  <local>/hal-tests-next/house-at-the-limit-EN-10.3.1.html
+e2cc075fe2a676876d93a5176004e3707145da41742c9d0b591393e327067a76  <local>/hal-tests-next/matrix-pack-ui-10.3.1.json
+ea93a8a8ac8f7351e9788ffba77e11bd71973b12cb9ea2577200f4d985120448  <local>/hal-tests-next/p8-matrix-http-report-10.3.json
+76b09a60e76371df4243f3726880ba02b33c80e6a834b8d0257364eeadf0c1bb  <local>/hal-tests-next/run_p8_matrix.py
+e390109293c0f329a570b3bbee31d351787329ddb1aa573ea156392e9bab471d  <local>/hal-tests-next/test_1030_matrix.py
+63439ba4aecc0196206299660d9b5c20eee89d4f33f51d13903038d88ad1b862  <local>/hal-tests-next/test_1031_ui_matrix.py

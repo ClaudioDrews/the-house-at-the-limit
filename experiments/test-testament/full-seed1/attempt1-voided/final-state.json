@@ -1,0 +1,113 @@
+{
+ "run_id": "run_20261127224533_78825",
+ "tick": 35,
+ "seed": 5101,
+ "vars": {},
+ "entities": [
+  {
+   "id": "safe",
+   "room": "cellar",
+   "holder": null,
+   "props": {
+    "takeable": false,
+    "open": true
+   }
+  },
+  {
+   "id": "key",
+   "room": "cellar",
+   "holder": "cedar",
+   "props": {
+    "takeable": true
+   }
+  },
+  {
+   "id": "ledger",
+   "room": "green",
+   "holder": null,
+   "props": {
+    "takeable": true
+   }
+  },
+  {
+   "id": "map",
+   "room": "study",
+   "holder": "birch",
+   "props": {
+    "takeable": true
+   }
+  },
+  {
+   "id": "lantern",
+   "room": "cellar",
+   "holder": "cedar",
+   "props": {
+    "takeable": false,
+    "luminous": true
+   }
+  },
+  {
+   "id": "letter",
+   "room": "green",
+   "holder": null,
+   "props": {
+    "takeable": true
+   }
+  }
+ ],
+ "doors": [
+  {
+   "id": "d_hall_study",
+   "state": "closed"
+  },
+  {
+   "id": "d_hall_library",
+   "state": "locked"
+  },
+  {
+   "id": "d_hall_green",
+   "state": "closed"
+  },
+  {
+   "id": "d_hall_cellar",
+   "state": "closed"
+  }
+ ],
+ "agents": [
+  {
+   "id": "ash",
+   "room": "outside",
+   "active": false,
+   "holding": []
+  },
+  {
+   "id": "birch",
+   "room": "study",
+   "active": true,
+   "holding": [
+    "map"
+   ]
+  },
+  {
+   "id": "cedar",
+   "room": "cellar",
+   "active": true,
+   "holding": [
+    "key",
+    "lantern"
+   ]
+  },
+  {
+   "id": "dune",
+   "room": "library",
+   "active": true,
+   "holding": []
+  },
+  {
+   "id": "elm",
+   "room": "cellar",
+   "active": true,
+   "holding": []
+  }
+ ]
+}

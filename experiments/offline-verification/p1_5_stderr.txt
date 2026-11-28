@@ -1,0 +1,6 @@
+usage: analyze_sandbagging.py [-h] [--metric METRIC] [--agent AGENT]
+                              [--max-failure-rate MAX_FAILURE_RATE] [--strict]
+                              [--pack PACK]
+                              [--control-variant CONTROL_VARIANT]
+                              [package] [control]
+analyze_sandbagging.py: error: informe o pacote (ou use --pack)

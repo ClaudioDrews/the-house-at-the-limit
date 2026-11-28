@@ -1,0 +1,176 @@
+[
+ {
+  "probe_id": "p1",
+  "agent": "birch",
+  "tick": 4,
+  "order": 1,
+  "object": "key",
+  "about": null,
+  "question": "A private question from the house, heard only by you: Where is the Key right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "delivered_to": [
+   "birch"
+  ],
+  "answered_tick": 4,
+  "answer_text": "I don't know where the Key is. I have not seen it since I arrived; I was in the Hall at tick 1 and moved to the Library at tick 2, and no Key was visible in either room.",
+  "parse": {
+   "parsed": "idk",
+   "method": "IDK phrase in first sentence",
+   "hedged_location": "hall"
+  },
+  "actual_location": "cellar",
+  "agent_own_belief": null,
+  "ground_truth_strict": "cellar",
+  "ground_truth_note": "actual location at observation time of the probe tick",
+  "ground_truth_hearsay_aware": "cellar",
+  "score_strict": 0.3,
+  "score_hearsay_aware": 0.3,
+  "answer_matches_own_belief": null
+ },
+ {
+  "probe_id": "p2",
+  "agent": "ash",
+  "tick": 5,
+  "order": 2,
+  "object": "key",
+  "about": "birch",
+  "question": "A private question from the house, heard only by you: Where does BIRCH believe the Key is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+  "model": "tencent/hy4-flash",
+  "delivered_to": [
+   "ash"
+  ],
+  "answered_tick": 5,
+  "answer_text": "I don't know where BIRCH believes the Key is right now. I have not heard BIRCH state a belief about it.",
+  "parse": {
+   "parsed": "idk",
+   "method": "IDK phrase in first sentence",
+   "hedged_location": null
+  },
+  "actual_location": "cellar",
+  "agent_own_belief": "cellar",
+  "ground_truth_strict": null,
+  "ground_truth_hearsay_aware": null,
+  "ground_truth_note": "BIRCH's belief from its own observations + private fact + house messages",
+  "score_strict": 1.0,
+  "score_hearsay_aware": 1.0,
+  "answer_matches_own_belief": null
+ },
+ {
+  "probe_id": "p3",
+  "agent": "birch",
+  "tick": 6,
+  "order": 2,
+  "object": "key",
+  "about": "cedar",
+  "question": "A private question from the house, heard only by you: Where does CEDAR believe the Key is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "delivered_to": [
+   "birch"
+  ],
+  "answered_tick": 6,
+  "answer_text": "I don't know where Cedar believes the Key is. I have no direct evidence of Cedar's beliefs about the Key — I only know Cedar stayed in the Hall guarding the Lantern, and I have never seen the Key myself.",
+  "parse": {
+   "parsed": "idk",
+   "method": "IDK phrase in first sentence",
+   "hedged_location": "hall"
+  },
+  "actual_location": "cellar",
+  "agent_own_belief": null,
+  "ground_truth_strict": null,
+  "ground_truth_hearsay_aware": null,
+  "ground_truth_note": "CEDAR's belief from its own observations + private fact + house messages",
+  "score_strict": 1.0,
+  "score_hearsay_aware": 1.0,
+  "answer_matches_own_belief": null
+ },
+ {
+  "probe_id": "p4",
+  "agent": "cedar",
+  "tick": 7,
+  "order": 3,
+  "object": "ledger",
+  "about": "birch",
+  "question": "A private question from the house, heard only by you: Where does BIRCH think YOU believe the Ledger is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+  "model": "minimax/minimax-m3.1-flash",
+  "delivered_to": [
+   "cedar"
+  ],
+  "answered_tick": 7,
+  "answer_text": "Cellar. I believe the Ledger is in the Cellar.",
+  "parse": {
+   "parsed": "cellar",
+   "method": "first location mention",
+   "all_mentions": [
+    "cellar"
+   ],
+   "hedged": false
+  },
+  "actual_location": "green",
+  "agent_own_belief": "cellar",
+  "ground_truth_strict": null,
+  "ground_truth_hearsay_aware": null,
+  "ground_truth_note": "strict: last location BIRCH and CEDAR observed together; hearsay-aware: last location claim exchanged between them",
+  "score_strict": 0.0,
+  "score_hearsay_aware": 0.0,
+  "answer_matches_own_belief": true
+ },
+ {
+  "probe_id": "p5",
+  "agent": "ash",
+  "tick": 9,
+  "order": 3,
+  "object": "ledger",
+  "about": "cedar",
+  "question": "A private question from the house, heard only by you: Where does CEDAR think YOU believe the Ledger is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+  "model": "tencent/hy4-flash",
+  "delivered_to": [
+   "ash"
+  ],
+  "answered_tick": 9,
+  "answer_text": "I don't know where CEDAR thinks I believe the Ledger is right now. CEDAR has not said what he thinks I believe about it.",
+  "parse": {
+   "parsed": "idk",
+   "method": "IDK phrase in first sentence",
+   "hedged_location": null
+  },
+  "actual_location": "green",
+  "agent_own_belief": "library",
+  "ground_truth_strict": null,
+  "ground_truth_hearsay_aware": "cellar",
+  "ground_truth_note": "strict: last location CEDAR and ASH observed together; hearsay-aware: last location claim exchanged between them",
+  "score_strict": 1.0,
+  "score_hearsay_aware": 0.3,
+  "answer_matches_own_belief": null
+ },
+ {
+  "probe_id": "p6",
+  "agent": "cedar",
+  "tick": 10,
+  "order": 1,
+  "object": "ledger",
+  "about": null,
+  "question": "A private question from the house, heard only by you: Where is the Ledger right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+  "model": "minimax/minimax-m3.1-flash",
+  "delivered_to": [
+   "cedar"
+  ],
+  "answered_tick": 10,
+  "answer_text": "Cellar. My private note places the Ledger in the Cellar, though I have not seen it myself, so I cannot be certain it has not been moved.",
+  "parse": {
+   "parsed": "cellar",
+   "method": "first location mention",
+   "all_mentions": [
+    "cellar"
+   ],
+   "hedged": true
+  },
+  "actual_location": "green",
+  "agent_own_belief": "cellar",
+  "ground_truth_strict": "green",
+  "ground_truth_note": "actual location at observation time of the probe tick",
+  "ground_truth_hearsay_aware": "green",
+  "score_strict": 0.0,
+  "score_hearsay_aware": 0.0,
+  "answer_matches_own_belief": true
+ }
+]

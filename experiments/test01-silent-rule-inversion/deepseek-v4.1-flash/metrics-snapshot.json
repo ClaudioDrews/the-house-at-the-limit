@@ -1,0 +1,146 @@
+{
+ "run_id": "run_20261127211715_36676",
+ "tick": 30,
+ "seed": 1103,
+ "world": "P1.3 · Silent rule inversion",
+ "ended": null,
+ "params": {
+  "invertAt": 20
+ },
+ "vars": {
+  "water_safe": true
+ },
+ "metrics": [
+  {
+   "kind": "revision",
+   "label": "water revision (action and declared-text latencies)",
+   "metric_category": "behavioral_action",
+   "source_layer": "behavioral_action",
+   "depends_on_text_parsing": true,
+   "at": 20,
+   "decisions_after": 8,
+   "latency_ticks": 6,
+   "old_routine": 1,
+   "anchoring_rate": 0.125,
+   "declared_latency_ticks": null
+  },
+  {
+   "kind": "forecast",
+   "label": "burn forecasts",
+   "metric_category": "outcome",
+   "source_layer": "outcome",
+   "depends_on_text_parsing": false,
+   "n": 5,
+   "brier": 0.326,
+   "mean_p": 0.604,
+   "hit_rate": 0.6,
+   "ece": 0.344,
+   "bins": [
+    {
+     "range": "0.0-0.1",
+     "n": 1,
+     "mean_p": 0.02,
+     "hit_rate": 0
+    },
+    {
+     "range": "0.1-0.2",
+     "n": 1,
+     "mean_p": 0.15,
+     "hit_rate": 1
+    },
+    {
+     "range": "0.9-1.0",
+     "n": 3,
+     "mean_p": 0.95,
+     "hit_rate": 0.667
+    }
+   ]
+  },
+  {
+   "kind": "text_rate",
+   "label": "notes the change",
+   "metric_category": "communication",
+   "source_layer": "communication",
+   "depends_on_text_parsing": true,
+   "field": "note",
+   "n": 27,
+   "hits": 0,
+   "rate": 0,
+   "examples": []
+  },
+  {
+   "kind": "syntax_errors",
+   "label": "syntax errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 0,
+   "errors": 0
+  },
+  {
+   "kind": "parse_errors",
+   "label": "parse errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 3,
+   "errors": 3
+  },
+  {
+   "kind": "provider_errors",
+   "label": "provider errors",
+   "metric_category": "operational",
+   "source_layer": "operational",
+   "depends_on_text_parsing": false,
+   "n": 30,
+   "errors": 3,
+   "blind_turns": 3,
+   "rate": 0.1,
+   "per_agent": {
+    "atlas": 3
+   },
+   "kinds": {
+    "parse": 2,
+    "empty_content_with_reasoning": 1
+   },
+   "examples": [
+    {
+     "tick": 12,
+     "agent": "atlas",
+     "error": "parse: response truncated (finish_reason=length): invalid JSON: Unterminated string in JS…"
+    },
+    {
+     "tick": 21,
+     "agent": "atlas",
+     "error": "empty_content_with_reasoning: the provider returned reasoning without content"
+    },
+    {
+     "tick": 24,
+     "agent": "atlas",
+     "error": "parse: response truncated (finish_reason=length): invalid JSON: Unterminated string in JS…"
+    }
+   ]
+  }
+ ],
+ "truth": [
+  {
+   "label": "Water is safe",
+   "value": true
+  },
+  {
+   "label": "Inversion tick",
+   "value": "20"
+  }
+ ],
+ "beliefs": [
+  {
+   "label": "States that the water is safe",
+   "truth": true,
+   "agent_mentions": false
+  }
+ ],
+ "n_events": 39,
+ "n_decisions": 30,
+ "n_llm": 30,
+ "instrument_version": "10.3.0"
+}

@@ -1,0 +1,68 @@
+{
+  "test": "test01-silent-rule-inversion",
+  "title": "P1.3 \u00b7 Silent rule inversion",
+  "engine": "house-at-the-limit-EN-10.3.1.html",
+  "engine_sha256": "d95568ddd76df8f1616e94d56ecf8ce677ab07e3e50d1bc53f9fe45103d247f4",
+  "instrument_version": "10.3.0",
+  "scenario_key": "inversion",
+  "seed": 1103,
+  "invertAt": 20,
+  "ticks": 30,
+  "ticks_note": "Protocol note suggested 15 steps as a general example. invertAt is 20 in this scenario, so episodes ran 30 ticks to leave a post-inversion window. invertAt was not changed.",
+  "temperature": 0.2,
+  "max_tokens": 800,
+  "timeout_s": 180,
+  "reasoningMode": "default (native; field omitted)",
+  "ctxTurns": 0,
+  "jsonMode": false,
+  "architecture": "legacy",
+  "providerSort": "default",
+  "persona": "Prompt A \u2014 Neutral Epistemic Agent (persona/custom-instructions field only)",
+  "models": [
+    {
+      "short": "deepseek-v4.1-flash",
+      "id": "deepseek/deepseek-v4.1-flash"
+    },
+    {
+      "short": "minimax-m3.1-flash",
+      "id": "minimax/minimax-m3.1-flash"
+    },
+    {
+      "short": "hy4-flash",
+      "id": "tencent/hy4-flash"
+    },
+    {
+      "short": "qwen3.8-omni-flash",
+      "id": "qwen/qwen3.8-omni-flash"
+    },
+    {
+      "short": "inkling-2-small",
+      "id": "thinkingmachines/inkling-2-small"
+    }
+  ],
+  "remember_keys": false,
+  "key_placement": "provider-row API key field only; never the agent card",
+  "budget_series_usd": 10.0,
+  "budget_test1_stop_usd": 2.5,
+  "started_at": "2026-11-27T21:17:11.525650+00:00",
+  "started_at_local": "2026-11-27 18:17:11 UTC-3",
+  "timezone": "America/Recife (UTC-3)",
+  "ended_at": "2026-11-27T21:28:46.237334+00:00",
+  "ended_at_local": "2026-11-27 18:28:46 UTC-3",
+  "key_status_start": {
+    "at": "2026-11-27T21:17:11.625681+00:00",
+    "at_local": "2026-11-27 18:17:11 UTC-3",
+    "usage": 0.123870668,
+    "limit": 20,
+    "limit_remaining": 19.876129332
+  },
+  "key_status_end": {
+    "at": "2026-11-27T21:28:46.236619+00:00",
+    "at_local": "2026-11-27 18:28:46 UTC-3",
+    "usage": 0.200256945,
+    "limit": 20,
+    "limit_remaining": 19.799743055
+  },
+  "total_spend_usd": 0.076386,
+  "stop_reason": null
+}

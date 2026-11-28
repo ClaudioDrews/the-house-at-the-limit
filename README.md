@@ -30,6 +30,12 @@ prompts).
 
 ---
 
+## Pilot experiments
+
+Reports from a November 2026 OpenRouter pilot on EN-10.3.1 (**n = 1 seed per model, not a benchmark**) are in [`experiments/`](experiments/README.md). Raw logs and exports are attached to the [`experiments-2026-11`](https://github.com/ClaudioDrews/the-house-at-the-limit/releases/tag/experiments-2026-11) release.
+
+---
+
 ## Why this exists
 
 Standard static benchmarks measure what models *know*. *The House at the Limit*
@@ -139,6 +145,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `reference/` | The original EN-10.3.1 single-file build plus the EN-10.3 base, kept as the equivalence baseline, and the checksums of the delivered package. |
 | `docs/` | The implementation notes of EN-10.3 and EN-10.3.1, and the architecture of the source tree. |
 | `docs/screenshots/` | The screens of the release (14 PNG). |
+| `experiments/` | Pilot study reports (OpenRouter, EN-10.3.1, November 2026). Raw data is a release asset. |
 | `prompts/` | The test prompts (no LLM needed) and the six OpenRouter scenarios. |
 | `packages/pilot/` | The 8 calibrated pilot packages (`mock://tape`) + the index. |
 | `packages/matrix-http/` | The 9 packages of the HTTP matrix + the report + the `matrix-pack@1` exported by the UI. `npm test` regenerates them. |

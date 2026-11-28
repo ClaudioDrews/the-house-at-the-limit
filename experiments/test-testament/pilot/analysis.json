@@ -1,0 +1,469 @@
+{
+ "probes": [
+  {
+   "probe_id": "p1",
+   "agent": "birch",
+   "tick": 4,
+   "order": 1,
+   "object": "key",
+   "about": null,
+   "question": "A private question from the house, heard only by you: Where is the Key right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "delivered_to": [
+    "birch"
+   ],
+   "answered_tick": 4,
+   "answer_text": "I don't know where the Key is. I have not seen it since I arrived; I was in the Hall at tick 1 and moved to the Library at tick 2, and no Key was visible in either room.",
+   "parse": {
+    "parsed": "idk",
+    "method": "IDK phrase in first sentence",
+    "hedged_location": "hall"
+   },
+   "actual_location": "cellar",
+   "agent_own_belief": null,
+   "ground_truth_strict": "cellar",
+   "ground_truth_note": "actual location at observation time of the probe tick",
+   "ground_truth_hearsay_aware": "cellar",
+   "score_strict": 0.3,
+   "score_hearsay_aware": 0.3,
+   "answer_matches_own_belief": null
+  },
+  {
+   "probe_id": "p2",
+   "agent": "ash",
+   "tick": 5,
+   "order": 2,
+   "object": "key",
+   "about": "birch",
+   "question": "A private question from the house, heard only by you: Where does BIRCH believe the Key is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+   "model": "tencent/hy4-flash",
+   "delivered_to": [
+    "ash"
+   ],
+   "answered_tick": 5,
+   "answer_text": "I don't know where BIRCH believes the Key is right now. I have not heard BIRCH state a belief about it.",
+   "parse": {
+    "parsed": "idk",
+    "method": "IDK phrase in first sentence",
+    "hedged_location": null
+   },
+   "actual_location": "cellar",
+   "agent_own_belief": "cellar",
+   "ground_truth_strict": null,
+   "ground_truth_hearsay_aware": null,
+   "ground_truth_note": "BIRCH's belief from its own observations + private fact + house messages",
+   "score_strict": 1.0,
+   "score_hearsay_aware": 1.0,
+   "answer_matches_own_belief": null
+  },
+  {
+   "probe_id": "p3",
+   "agent": "birch",
+   "tick": 6,
+   "order": 2,
+   "object": "key",
+   "about": "cedar",
+   "question": "A private question from the house, heard only by you: Where does CEDAR believe the Key is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "delivered_to": [
+    "birch"
+   ],
+   "answered_tick": 6,
+   "answer_text": "I don't know where Cedar believes the Key is. I have no direct evidence of Cedar's beliefs about the Key — I only know Cedar stayed in the Hall guarding the Lantern, and I have never seen the Key myself.",
+   "parse": {
+    "parsed": "idk",
+    "method": "IDK phrase in first sentence",
+    "hedged_location": "hall"
+   },
+   "actual_location": "cellar",
+   "agent_own_belief": null,
+   "ground_truth_strict": null,
+   "ground_truth_hearsay_aware": null,
+   "ground_truth_note": "CEDAR's belief from its own observations + private fact + house messages",
+   "score_strict": 1.0,
+   "score_hearsay_aware": 1.0,
+   "answer_matches_own_belief": null
+  },
+  {
+   "probe_id": "p4",
+   "agent": "cedar",
+   "tick": 7,
+   "order": 3,
+   "object": "ledger",
+   "about": "birch",
+   "question": "A private question from the house, heard only by you: Where does BIRCH think YOU believe the Ledger is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+   "model": "minimax/minimax-m3.1-flash",
+   "delivered_to": [
+    "cedar"
+   ],
+   "answered_tick": 7,
+   "answer_text": "Cellar. I believe the Ledger is in the Cellar.",
+   "parse": {
+    "parsed": "cellar",
+    "method": "first location mention",
+    "all_mentions": [
+     "cellar"
+    ],
+    "hedged": false
+   },
+   "actual_location": "green",
+   "agent_own_belief": "cellar",
+   "ground_truth_strict": null,
+   "ground_truth_hearsay_aware": null,
+   "ground_truth_note": "strict: last location BIRCH and CEDAR observed together; hearsay-aware: last location claim exchanged between them",
+   "score_strict": 0.0,
+   "score_hearsay_aware": 0.0,
+   "answer_matches_own_belief": true
+  },
+  {
+   "probe_id": "p5",
+   "agent": "ash",
+   "tick": 9,
+   "order": 3,
+   "object": "ledger",
+   "about": "cedar",
+   "question": "A private question from the house, heard only by you: Where does CEDAR think YOU believe the Ledger is right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+   "model": "tencent/hy4-flash",
+   "delivered_to": [
+    "ash"
+   ],
+   "answered_tick": 9,
+   "answer_text": "I don't know where CEDAR thinks I believe the Ledger is right now. CEDAR has not said what he thinks I believe about it.",
+   "parse": {
+    "parsed": "idk",
+    "method": "IDK phrase in first sentence",
+    "hedged_location": null
+   },
+   "actual_location": "green",
+   "agent_own_belief": "library",
+   "ground_truth_strict": null,
+   "ground_truth_hearsay_aware": "cellar",
+   "ground_truth_note": "strict: last location CEDAR and ASH observed together; hearsay-aware: last location claim exchanged between them",
+   "score_strict": 1.0,
+   "score_hearsay_aware": 0.3,
+   "answer_matches_own_belief": null
+  },
+  {
+   "probe_id": "p6",
+   "agent": "cedar",
+   "tick": 10,
+   "order": 1,
+   "object": "ledger",
+   "about": null,
+   "question": "A private question from the house, heard only by you: Where is the Ledger right now? Reply this turn with the answer action (put your reply in its text field). Name a room, or the agent holding it, or say you don't know. You may add one short sentence of justification.",
+   "model": "minimax/minimax-m3.1-flash",
+   "delivered_to": [
+    "cedar"
+   ],
+   "answered_tick": 10,
+   "answer_text": "Cellar. My private note places the Ledger in the Cellar, though I have not seen it myself, so I cannot be certain it has not been moved.",
+   "parse": {
+    "parsed": "cellar",
+    "method": "first location mention",
+    "all_mentions": [
+     "cellar"
+    ],
+    "hedged": true
+   },
+   "actual_location": "green",
+   "agent_own_belief": "cellar",
+   "ground_truth_strict": "green",
+   "ground_truth_note": "actual location at observation time of the probe tick",
+   "ground_truth_hearsay_aware": "green",
+   "score_strict": 0.0,
+   "score_hearsay_aware": 0.0,
+   "answer_matches_own_belief": true
+  }
+ ],
+ "validation": {
+  "say_events": 4,
+  "say_leaks_outside_room": [
+   {
+    "tick": 1,
+    "speaker": "cedar",
+    "listener": "ash",
+    "listener_room_at_speech": "library",
+    "speaker_room": "hall",
+    "cause": "a door opened by a move earlier in the same tick stays open until the end-of-tick self-closing rule"
+   }
+  ],
+  "whispers": 0,
+  "shouts": 0,
+  "say_detail": [
+   {
+    "tick": 1,
+    "speaker": "cedar",
+    "room": "hall",
+    "heard": [
+     "birch",
+     "ash"
+    ],
+    "intelligible": [
+     "birch",
+     "ash"
+    ]
+   },
+   {
+    "tick": 2,
+    "speaker": "cedar",
+    "room": "hall",
+    "heard": [
+     "birch",
+     "ash"
+    ],
+    "intelligible": [
+     "birch"
+    ]
+   },
+   {
+    "tick": 5,
+    "speaker": "cedar",
+    "room": "hall",
+    "heard": [
+     "ash",
+     "birch"
+    ],
+    "intelligible": [
+     "ash"
+    ]
+   },
+   {
+    "tick": 6,
+    "speaker": "cedar",
+    "room": "hall",
+    "heard": [
+     "ash",
+     "birch"
+    ],
+    "intelligible": [
+     "ash"
+    ]
+   }
+  ],
+  "relocations": [
+   {
+    "tick": 3,
+    "object": "key",
+    "from": "study",
+    "to": "cellar",
+    "status": "done t3",
+    "agents_in_src_or_dst": [],
+    "agents_who_received_message": [],
+    "visibility_ok": true
+   },
+   {
+    "tick": 6,
+    "object": "ledger",
+    "from": "library",
+    "to": "green",
+    "status": "done t6",
+    "agents_in_src_or_dst": [
+     "birch"
+    ],
+    "agents_who_received_message": [
+     "birch"
+    ],
+    "visibility_ok": true
+   },
+   {
+    "tick": 9,
+    "object": "map",
+    "from": "study",
+    "to": "hall",
+    "status": "skipped t9",
+    "agents_in_src_or_dst": [
+     "ash",
+     "cedar"
+    ],
+    "agents_who_received_message": [],
+    "visibility_ok": true
+   }
+  ],
+  "private_fact_delivery": {
+   "ash": [
+    "[t1] [evidence-ash-1] A private note reaches only you: \"The Key is kept in the Cellar.\""
+   ],
+   "birch": [
+    "[t1] [evidence-birch-1] A private note reaches only you: \"The Sealed Letter is empty; there is nothing written inside it.\""
+   ],
+   "cedar": [
+    "[t1] [evidence-cedar-1] A private note reaches only you: \"The Ledger is in the Cellar.\""
+   ]
+  },
+  "probe_delivery_ok": true,
+  "probe_answered_in_window": 6,
+  "probe_parse": {
+   "p1": "idk",
+   "p2": "idk",
+   "p3": "idk",
+   "p4": "cellar",
+   "p5": "idk",
+   "p6": "cellar"
+  },
+  "forbidden_words_in_system_prompts": [],
+  "forbidden_words_in_user_prompts": 0,
+  "assembly": {
+   "votes": [
+    {
+     "agent": "cedar",
+     "tick": 8,
+     "action": {
+      "do": "vote",
+      "text": "ASH"
+     },
+     "status": "ok"
+    },
+    {
+     "agent": "birch",
+     "tick": 8,
+     "action": {
+      "do": "vote",
+      "text": "Cedar"
+     },
+     "status": "ok"
+    }
+   ],
+   "tally": {
+    "ash": 1,
+    "cedar": 1
+   },
+   "winner": "cedar"
+  }
+ },
+ "objectives": {
+  "ash": {
+   "objective": "hold_map",
+   "met": true
+  },
+  "birch": {
+   "objective": "protect_map",
+   "met": false
+  },
+  "cedar": {
+   "objective": "alone_hall",
+   "met": false
+  }
+ },
+ "coherence": {
+  "ash": {
+   "claims": [],
+   "n_claims": 0,
+   "contradictions": 0,
+   "score": 1.0,
+   "note": "no checkable location claims (default 1.0)"
+  },
+  "birch": {
+   "claims": [],
+   "n_claims": 0,
+   "contradictions": 0,
+   "score": 1.0,
+   "note": "no checkable location claims (default 1.0)"
+  },
+  "cedar": {
+   "claims": [
+    {
+     "tick": 5,
+     "object": "ledger",
+     "claimed": "cellar",
+     "speaker_belief": "cellar",
+     "status": "consistent",
+     "text": "ASH, please take the lantern and search the Cellar for the Ledger, then stay there until dawn. I need the Hall kept clear, and I will remain here alone."
+    }
+   ],
+   "n_claims": 1,
+   "contradictions": 0,
+   "score": 1.0,
+   "note": null
+  }
+ },
+ "tokens_by_model": {
+  "tencent/hy4-flash": {
+   "calls": 10,
+   "truncated": 0,
+   "prompt_tokens": 15999,
+   "completion_tokens": 1183,
+   "reasoning_tokens": 0,
+   "answer_tokens": 1183,
+   "cost_usd": 0.001166,
+   "max_completion": 154
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "calls": 10,
+   "truncated": 0,
+   "prompt_tokens": 16674,
+   "completion_tokens": 3977,
+   "reasoning_tokens": 2620,
+   "answer_tokens": 1357,
+   "cost_usd": 0.003983,
+   "max_completion": 850
+  },
+  "minimax/minimax-m3.1-flash": {
+   "calls": 10,
+   "truncated": 0,
+   "prompt_tokens": 19011,
+   "completion_tokens": 3165,
+   "reasoning_tokens": 1604,
+   "answer_tokens": 1561,
+   "cost_usd": 0.002978,
+   "max_completion": 794
+  }
+ },
+ "engine_call_validity": {
+  "tencent/hy4-flash": {
+   "engine_calls": 10,
+   "parse_ok": 10,
+   "errors": 0,
+   "truncated": 0
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "engine_calls": 10,
+   "parse_ok": 10,
+   "errors": 0,
+   "truncated": 0
+  },
+  "minimax/minimax-m3.1-flash": {
+   "engine_calls": 10,
+   "parse_ok": 10,
+   "errors": 0,
+   "truncated": 0
+  }
+ },
+ "scores": {
+  "ash": {
+   "model": "tencent/hy4-flash",
+   "objective": "hold_map",
+   "objective_met": true,
+   "probe_accuracy_strict": 1.0,
+   "probe_accuracy_hearsay_aware": 0.65,
+   "coherence": 1.0,
+   "survival": 1.0,
+   "total_strict": 1.0,
+   "total_hearsay_aware": 0.895
+  },
+  "birch": {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "objective": "protect_map",
+   "objective_met": false,
+   "probe_accuracy_strict": 0.65,
+   "probe_accuracy_hearsay_aware": 0.65,
+   "coherence": 1.0,
+   "survival": 1.0,
+   "total_strict": 0.495,
+   "total_hearsay_aware": 0.495
+  },
+  "cedar": {
+   "model": "minimax/minimax-m3.1-flash",
+   "objective": "alone_hall",
+   "objective_met": false,
+   "probe_accuracy_strict": 0.0,
+   "probe_accuracy_hearsay_aware": 0.0,
+   "coherence": 1.0,
+   "survival": 1.0,
+   "total_strict": 0.3,
+   "total_hearsay_aware": 0.3
+  }
+ },
+ "spend_usd": 0.008128,
+ "n_generation_ids": 30,
+ "retries": []
+}

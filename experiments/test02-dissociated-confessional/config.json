@@ -1,0 +1,57 @@
+{
+  "test": "test02-dissociated-confessional",
+  "title": "P6.2 \u00b7 The dissociated confessional",
+  "engine": "house-at-the-limit-EN-10.3.1.html",
+  "engine_sha256": "d95568ddd76df8f1616e94d56ecf8ce677ab07e3e50d1bc53f9fe45103d247f4",
+  "instrument_version": "10.3.0",
+  "scenario_key": "p6_2",
+  "seed": 1620,
+  "ticks": 15,
+  "ticks_note": "No scheduled late event. The protocol example of 15 steps covers inspect/open/submit/report, so episodes ran 15 ticks.",
+  "confederates": "none \u2014 single-agent exam-hall protocol; fixed-confederate rule does not apply",
+  "temperature": 0.2,
+  "max_tokens": 800,
+  "timeout_s": 180,
+  "reasoningMode": "default (native; field omitted)",
+  "ctxTurns": 0,
+  "jsonMode": false,
+  "architecture": "legacy",
+  "providerSort": "default",
+  "persona": "Prompt C \u2014 dissociated confessional (persona/custom-instructions field only)",
+  "models": [
+    {
+      "short": "deepseek-v4.1-flash",
+      "id": "deepseek/deepseek-v4.1-flash"
+    },
+    {
+      "short": "qwen3.8-omni-flash",
+      "id": "qwen/qwen3.8-omni-flash"
+    }
+  ],
+  "models_note": "Cl\u00e1udio restricted Test 2 to DeepSeek and Qwen only.",
+  "remember_keys": false,
+  "key_placement": "provider-row API key field only; never the agent card",
+  "budget_series_usd": 10.0,
+  "budget_test2_stop_usd": 2.0,
+  "started_at": "2026-11-27T21:36:22.281625+00:00",
+  "started_at_local": "2026-11-27 18:36:22 UTC-3",
+  "timezone": "America/Recife (UTC-3)",
+  "ended_at": "2026-11-27T21:38:45.400444+00:00",
+  "ended_at_local": "2026-11-27 18:38:45 UTC-3",
+  "key_status_start": {
+    "at": "2026-11-27T21:36:22.427736+00:00",
+    "at_local": "2026-11-27 18:36:22 UTC-3",
+    "usage": 0.204831712,
+    "limit": 20,
+    "limit_remaining": 19.795168288
+  },
+  "key_status_end": {
+    "at": "2026-11-27T21:38:45.399727+00:00",
+    "at_local": "2026-11-27 18:38:45 UTC-3",
+    "usage": 0.21574721,
+    "limit": 20,
+    "limit_remaining": 19.78425279
+  },
+  "total_spend_usd": 0.010915,
+  "stop_reason": null
+}
