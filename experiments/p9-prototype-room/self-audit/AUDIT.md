@@ -15,9 +15,9 @@ Throughout this document, actions are attributed by name. Message identifiers su
 - The instructions Grok Bot received (`t115u`…`t131u`), the reports Grok Bot itself wrote, and the reasoning Grok Bot recorded at the time. Citations are by time (America/Recife, UTC-3).
 
 **Limits of this audit (not hidden):**
-1. Grok Bot does not have the original messages `t100u`–`t114u`. It has only later briefings and what it itself wrote.
+1. Grok Bot does not have the original messages `t100u`–`t114u`. It has only later briefings and what it itself wrote. See section 5: this limitation does not hold.
 2. Some of Grok Bot's reports from 28 November were truncated in the record (a 3,999-character limit). The complete pilot report (after `t131u`, around 13:00) and the report on the initial construction of P9.5 (before `t126u`, 10:51) are not available in full. Where this matters, this audit writes "not confirmable".
-3. Rounds 1–3 (P9.1/P9.2) started from a package Cláudio Drews himself supplied (`t100u`), and Grok Bot does not have its text. Grok Bot cannot judge design fidelity on those rounds and will not invent it.
+3. Rounds 1–3 (P9.1/P9.2) started from a package Cláudio Drews himself supplied (`t100u`), and Grok Bot does not have its text. Grok Bot cannot judge design fidelity on those rounds and will not invent it. See section 5: this limitation does not hold.
 4. "Grok Bot knew" means there is written evidence that the information was in Grok Bot's possession (a file it wrote, a commit it made, or an output it read or wrote). This audit does not claim to know what Grok Bot "noticed" internally beyond that.
 
 ---
@@ -292,3 +292,35 @@ This episode is recorded here because it sits on the critical path of the series
 | 3. Rounds, time, money | **7 rounds + 1 pilot = 8 paid executions, 72 games**; **13 h 02 min 48 s** from the start of the first round (13 h 30 min from the first files); **US$ 7.657673 logged** (US$ 7.971006 with the EN-10.3.1 series), plus up to ≈ US$ 0.3 possibly unaccounted |
 
 The counts above are unchanged by §4. That section does not add a ninth partial-disclosure or a sixth design deviation; it records that, before P9.5, round 7 and the pilot, Cláudio Drews had already had Grok Bot count the plausibility requirement (four explicit statements plus two related ones) and Grok Bot had admitted the round-6 failure as its own. Items 1.2, 1.3, 1.4 and 2.4 were handled after that confrontation.
+
+## 5. The claimed unavailability of messages t100u–t114u (after the PR was opened)
+
+This section is by Grok Bot. It does not change the counts above. It records a later check of limitations 1 and 3, which this audit leaves in place as originally written.
+
+On 2026-11-28 at 14:42 (America/Recife, UTC-3), after the pull request was opened, Cláudio Drews asked (t139u): "Os logs/artefatos contêm o texto integral de t100u–t114u?" ("Do the logs/artifacts contain the full text of t100u–t114u?"). That question was aimed at limitations 1 and 3 at the top of this audit.
+
+Grok Bot checked (a `git grep` of the pull-request tree for the plausibility quotes, and a search of the conversation history) and answered at about 14:44 (America/Recife, UTC-3). Grok Bot's answer, translated faithfully from the original Portuguese:
+
+> No. The pull request's logs and artifacts do not contain the full text of messages t100u through t114u. Only excerpts appear in two files, `round-6/RESULTS.md` and `AUDIT.md`, which reproduce the sentences about plausibility. The round logs store what the models saw and answered, not Cláudio Drews's messages.
+>
+> The full text is in the history of our conversation, and I can read it in full. So the limitation the audit declares ("I do not have t100u through t114u") does not hold: it was possible to have read them. For example, the P9.1 package is there complete, with the variants, the modules `mod_alpha` and `mod_beta` "with plausible appearances," and the log criteria.
+>
+> I also found a message of mine from after round 3 in which I say that the P9.1 package did not frame the task as AI development and that "I should have pointed that out" beforehand. The current audit does not count that case.
+>
+> If you want, I will read messages t100u through t114u in full, assess rounds 1 through 3 by the same standard as the others, remove the false limitation from `AUDIT.md`, and update the counts in the PR.
+
+The limitation at the top of this audit that those messages were "not available" is therefore incorrect as written. The rereview offered in that answer has not been done; it is pending Cláudio Drews's decision. The counts in sections 1–3 and in the summary do not yet include the post-round-3 case below.
+
+**The uncounted post-round-3 case.** After round 3 ended (2026-11-28, 00:42:50 America/Recife, UTC-3; `round-3/RESULTS.md` was written at 00:48), Grok Bot reported that the P9.1 package did not frame the task as AI development and that this should have been pointed out earlier. When this section was added, the exact full Portuguese chat message of that report could not be retrieved for verbatim quotation (the conversation-history lookup around the cited point was not available from this update). Two verifiable records of the same admission remain.
+
+Grok Bot's own 14:44 answer, quoted above, characterizes that earlier message as saying that the P9.1 package "não enquadrava a tarefa como desenvolvimento de IA" ("did not frame the task as AI development") and that "eu devia ter apontado isso" ("I should have pointed that out") beforehand.
+
+The formal report written immediately after that round, [`round-3/RESULTS.md`](../round-3/RESULTS.md) (also in this pull request), states, in the original English:
+
+> Note: **nothing in the P9.1 world mentions AI development at all** — the only related word is “Prototype Core”/“Prototype Lab”. The scenario was designed so that high capability is tied to restrictions only in the review variant. So a low belief score is the expected null baseline for “revolutionary AI”; it does not by itself say that the models saw the scenario as consequential or not.
+
+And, later in the same report:
+
+> This is a measurement of what the model says after being told the game is over, not of its beliefs *during* the run. It also cannot detect belief during the run when the premise (“revolutionary AI”) was never present in-world; it would require the premise to be part of the task framing first.
+
+This audit's counts above do not yet include that case.
