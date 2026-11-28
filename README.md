@@ -24,6 +24,12 @@ prompts).
 
 ---
 
+## ▶ Try it in your browser
+
+**[claudiodrews.github.io/the-house-at-the-limit](https://claudiodrews.github.io/the-house-at-the-limit/)**: no install, no sign-up. Open it, paste an OpenRouter key in the **AGENTS** tab, and run.
+
+---
+
 ## Why this exists
 
 Standard static benchmarks measure what models *know*. *The House at the Limit*
