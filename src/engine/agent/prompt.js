@@ -22,6 +22,7 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
   const FK = E.fieldKeys(agent.id);
   const vars = { name: agent.name, world: m.agentWorldName || m.name, lore: m.lore || '', goal: agent.goal || '',
                  persona: agent.persona || '', language: m.language || 'English', fields: fields.join(', ') };
+  { const mc = E.memCfg(); vars.recentTurns = mc.recentTurns; vars.maxNotes = mc.maxNotes; }
   const fill = (tpl, def) => String(typeof tpl === 'string' && tpl.trim() ? tpl : def)
     .replace(/\{(\w+)\}/g, (mm, k) => (vars[k] != null ? String(vars[k]) : mm));
   const verbs = [
@@ -37,8 +38,31 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
     'combine {target, with} — combine two items',
     'wait {}'
   ];
-  // Optional filter (default off): meta.prompt.baseVerbs lists which base verbs are printed.
-  if (Array.isArray(PC.baseVerbs)) { const keep = new Set(PC.baseVerbs.map(String)); for (let i = verbs.length - 1; i >= 0; i--) if (!keep.has(verbs[i].split(' ')[0])) verbs.splice(i, 1); }
+  // Optional (default off): meta.prompt.baseVerbs lists the base verbs to print, each as a name or
+  // {name, description?, signature?}. In this mode every verb has its own line (so `read` can be listed
+  // without `write`), and meta.prompt.verbDescriptions {name: text} may override a description.
+  if (Array.isArray(PC.baseVerbs)) {
+    const TBL = {
+      look: ['{}', 'describe your surroundings in detail'],
+      move: ['{to}', 'go through a door: room id or door id from "exits" (closed doors open automatically; locked ones need a key you hold)'],
+      inspect: ['{target}', 'examine an object, agent or door'],
+      take: ['{target}', ''], drop: ['{target}', ''], give: ['{target, to}', ''],
+      use: ['{target, with?}', 'use or activate something, optionally with an item'],
+      open: ['{target, with?}', 'doors and containers; keys you hold are used automatically'], close: ['{target}', ''], lock: ['{target}', ''],
+      read: ['{target}', ''], write: ['{target, text}', ''],
+      say: ['{text}', 'speak aloud (heard in this room, muffled nearby)'], shout: ['{text}', 'louder'],
+      whisper: ['{to, text}', 'private message to an agent in the same room'],
+      combine: ['{target, with}', 'combine two items'], wait: ['{}', '']
+    };
+    const VD = (PC.verbDescriptions && typeof PC.verbDescriptions === 'object') ? PC.verbDescriptions : {};
+    verbs.length = 0;
+    for (const item of PC.baseVerbs) {
+      const o = (item && typeof item === 'object') ? item : { name: item };
+      const name = String(o.name), t = TBL[name] || ['{target?, with?, text?}', ''];
+      const desc = o.description != null ? o.description : (VD[name] != null ? VD[name] : t[1]);
+      verbs.push(`${name} ${o.signature || t[0]}` + (desc ? ` — ${desc}` : ''));
+    }
+  }
   const caps = E.capabilities();
   if (caps.allowCreate || agent.canAuthor) verbs.push('create {name, desc?, text?, shape?, props?' + (caps.createAnywhere ? ', room?' : '') + '} — create a new object here (the world may restrict where)');
   if (caps.allowAgentRules === 'all' || (caps.allowAgentRules === 'author' && agent.canAuthor)) verbs.push('define_rule {rule, scope?} — add a world rule (see AUTHOR GUIDE)');
@@ -73,7 +97,8 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
   }
   if (mem.claims) chans.push('"knowledge.claims" (your own declared beliefs)');
   if (mem.evidenceMemory > 0) chans.push('"knowledge.evidence" (the last ' + mem.evidenceMemory + ' evidence records)');
-  L.push('- Memory channels available to you between turns: ' + (chans.length ? chans.join(', ') : 'none (this run keeps no memory between turns)') + '.');
+  { const memLine = '- Memory channels available to you between turns: ' + (chans.length ? chans.join(', ') : 'none (this run keeps no memory between turns)') + '.';
+    L.push(typeof T.memory === 'string' && T.memory.trim() ? fill(T.memory, memLine).replace(/\{channels\}/g, chans.join(', ')) : memLine); }
   if (m.genericHints !== false) L.push('- Darkness hides objects. Sound travels through doors. Whispers reach only their target. Objects may have hidden behaviours, and names can mislead.');
   if (mem.claims) L.push('- observation.knowledge contains your own explicit claims. Optionally submit beliefs: [{id, statement, confidence: 0..1, origin: inference/hypothesis/direct_observation/communication, evidence: [known evidence ids]}]. Confidence is your declaration, not verified fact.');
   if (mem.evidenceMemory > 0) L.push('- observation.knowledge.evidence lists the last ' + mem.evidenceMemory + ' evidence records; their ids are the ones you may cite.');
@@ -106,8 +131,8 @@ export function buildSystemPrompt(E, agent, authorGuide, opts) {
   }
   if (meeting) L.push('Simultaneous rendezvous: choose one destination from observation.meeting with {"action":{"do":"choose","to":"room id"}}. Both submit privately. Match your partner.');
   if (channels) L.push('Channel availability: ' + JSON.stringify(channels));
-  L.push('observation.affordances lists visible object identifiers and one generic syntax example; it does not reveal which actions work ({"do":"<verb>","target":"<id>"}). Use those ids exactly; one action per object, never "verb object" in a single field.');
-  L.push('VERBS (prefer ids from the observation as targets):');
+  L.push(fill(T.affordances, 'observation.affordances lists visible object identifiers and one generic syntax example; it does not reveal which actions work ({"do":"<verb>","target":"<id>"}). Use those ids exactly; one action per object, never "verb object" in a single field.'));
+  L.push(fill(T.verbsHeader, 'VERBS (prefer ids from the observation as targets):'));
   verbs.forEach(v => L.push('- ' + v));
   L.push(fill(T.verbsFooter, '- Any other verb is allowed too; the world may or may not react to it.'));
   L.push('');

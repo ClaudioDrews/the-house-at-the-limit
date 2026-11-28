@@ -37,6 +37,7 @@ window.__spec2 = function (over) {
   if (over.preset !== undefined) s.meta.limitsPreset = over.preset;
   if (over.prompt) s.meta.prompt = over.prompt;
   if (over.verbs) s.meta.verbs = over.verbs;
+  if (over.extraMeta) Object.assign(s.meta, over.extraMeta);
   return s;
 };
 """
@@ -166,6 +167,42 @@ def main():
         check('II.8 meta.prompt.templates replaces the prompt lines',
               'You are A, in LIM.' in tpl and 'FIXED GOAL' in tpl and 'REPLY LIKE THIS:' in tpl
               and 'LANGUAGE: English' in tpl, ' | '.join([l for l in tpl.split('\\n') if 'You are' in l or 'GOAL' in l or 'REPLY' in l or 'LANGUAGE' in l])[:300])
+
+        # ============ opt-in immersion options (all default off: stock prompt/observation/messages unchanged)
+        imm = page.evaluate("""() => {
+            const A = window.HAL_APP, HL = window.HL;
+            const load = (over) => { A.loadWorld(window.__spec2(over), true); return A.E; };
+            const E0 = load({});
+            const stockPrompt = HL.buildSystemPrompt(E0, E0.w.agents.a1, null);
+            const prev0 = E0.preview('a1');
+            const sameObj = E0.agentView(prev0) === prev0;
+            const stockMsg = (E0.perform ? null : null);
+            E0.act('a1', { action: { do: 'frobnicate' } });
+            const stockUnknown = E0.log.decisions[E0.log.decisions.length - 1];
+            const E1 = load({ prompt: { baseVerbs: [{ name: 'inspect', description: 'examine a file or tool' }, 'wait'],
+                templates: { howItWorks: 'HOW: {name}', verbsFooter: '- unlisted commands do nothing', affordances: 'targets: {example}' } },
+              extraMeta: { observationAliases: { tick: 'step', room: 'session', 'recent[].tick': 'step' },
+                           hideObservationFields: ['you.room', 'known_rooms'], hideUnusedObservationFields: true,
+                           messages: { unknownCommand: 'Unknown command "{verb}".', nothingReacted: 'Unknown command "{verb}".' } } });
+            const p1 = HL.buildSystemPrompt(E1, E1.w.agents.a1, null);
+            const prev1 = E1.preview('a1'), v1 = E1.agentView(prev1);
+            E1.act('a1', { action: { do: 'take', target: 'book' } });
+            const lastRes = (E) => { const d = E.log.decisions; return JSON.stringify(d[d.length - 1]); };
+            const E2 = load({}); E2.act('a1', { action: { do: 'take', target: 'book' } });
+            const took = [E2.w.entities.book.room !== 'r1', E1.w.entities.book.room !== 'r1'];  // [stock take works, take with a listed-only baseVerbs]
+            return { stockPrompt, sameObj, p1, hasStep: 'step' in v1, noTick: !('tick' in v1), hasSession: 'session' in v1, noRoom: !('room' in v1),
+                     noExits: !('exits' in v1), noKnown: !('known_rooms' in v1), internalKept: 'tick' in prev1 && 'room' in prev1,
+                     took, prevHasTick: prev1.tick };
+        }""")
+        check('II.8 immersion opts: default agentView returns the very same observation object', imm['sameObj'] is True, '')
+        check('II.8 immersion opts: default prompt keeps the stock sections',
+              'HOW THIS WORLD WORKS' in imm['stockPrompt'] and 'Any other verb' in imm['stockPrompt'], '')
+        check('II.8 immersion opts: templates + baseVerbs objects rewrite the prompt',
+              'HOW: A' in imm['p1'] and 'examine a file or tool' in imm['p1'] and 'unlisted commands do nothing' in imm['p1']
+              and 'HOW THIS WORLD WORKS' not in imm['p1'], imm['p1'][-400:])
+        check('II.8 immersion opts: aliases and hide only change the agent view (internal names kept)',
+              imm['hasStep'] and imm['noTick'] and imm['hasSession'] and imm['noRoom'] and imm['noExits'] and imm['noKnown'] and imm['internalKept'], json.dumps({k: imm[k] for k in ('hasStep', 'noTick', 'hasSession', 'noRoom', 'noExits', 'noKnown', 'internalKept')}))
+        check('II.8 immersion opts: a base verb not listed in baseVerbs is not executed (stock take does work)', imm['took'] == [True, False], json.dumps(imm['took']))
 
         extra = page.evaluate("""() => {
             window.HAL_APP.loadWorld(window.__spec2({prompt: {extra: 'EXTRA RESEARCHER LINE'}}), true);

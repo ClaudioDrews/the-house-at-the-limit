@@ -66,7 +66,9 @@ export class Sim {
   async decideLLM(a, obs) {
     const E = this.E, ctl = a.controller, prov = providers[ctl.provider || 'openrouter'];
     const sys = buildSystemPrompt(E, a, AUTHOR_GUIDE); const sh = hashStr(sys).toString(36); E.log.prompts[sh] = sys;
-    const user = 'OBSERVATION:\n' + JSON.stringify(obs);
+    // opt-in agent-facing shape (meta.observationAliases etc.); identical to `obs` when not configured
+    const view = E.agentView(obs);
+    const user = 'OBSERVATION:\n' + JSON.stringify(view);
     const mind = E.mind(a.id); const turns = Math.max(0, Math.floor(Number(ctl.ctxTurns) || 0));
     const hist = turns > 0 ? mind.chat.slice(-turns * 2) : [];
     const messages = [{ role: 'system', content: sys }, ...hist, { role: 'user', content: user }];
@@ -82,6 +84,7 @@ export class Sim {
       output_schema: outputSchemaOf(ctl),
       request: null
     };
+    if (view !== obs) call.request_payload.observation_sent = view;   // exactly what the model received
     E.log.llm.push(call);
     const t0 = performance.now();
     try {
@@ -125,7 +128,7 @@ export class Sim {
           const delta = { tick: obs.tick, room: obs.you && obs.you.room,
             perceived: (obs.perceived || []).slice(-3), result: obs.last_result || null,
             notes: (obs.notes || []).slice(-2), action: r.text };
-          mind.chat.push({ role: 'user', content: 'DELTA: ' + JSON.stringify(delta) }, { role: 'assistant', content: r.text });
+          mind.chat.push({ role: 'user', content: 'DELTA: ' + JSON.stringify(E.agentView(delta)) }, { role: 'assistant', content: r.text });
         } else {
           mind.chat.push({ role: 'user', content: user }, { role: 'assistant', content: r.text });
         }

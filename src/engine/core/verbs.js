@@ -19,7 +19,7 @@ export function hasKey(E, a, key, item) {
 
 export function needEntity(E, a, act, c, opts = {}) {
   const ref = act.target != null ? act.target : (act.object != null ? act.object : act.item);
-  if (ref == null || ref === '') return 'Provide "target".';
+  if (ref == null || ref === '') return E.msgText('needTarget', 'Provide "target".');
   const t = E.findThing(a, ref, Object.assign({ agents: false, doors: false }, opts));
   if (!t) return E._notFound(a, ref);
   c.scope.target = t; return null;
@@ -27,7 +27,7 @@ export function needEntity(E, a, act, c, opts = {}) {
 
 export const VERBS = {
   look: { prep() { return null; }, run(a) { return { status: 'ok', text: this.describe(a) }; } },
-  wait: { prep() { return null; }, run() { return { status: 'ok', text: 'You wait.' }; } },
+  wait: { prep() { return null; }, run() { return { status: 'ok', text: this.msgText('wait', 'You wait.') }; } },
   move: {
     prep(a, act, c) {
       const ref = act.to != null ? act.to : (act.target != null ? act.target : (act.room != null ? act.room : act.door));
@@ -76,7 +76,7 @@ export const VERBS = {
       const props = Object.entries(t.props).filter(([key]) => key[0] !== '_' && key !== 'hidden' && key !== 'key');
       let s = `${t.name}: ${t.desc || 'no description.'}`;
       if (props.length) s += ' [' + props.map(([key, v]) => key + '=' + (typeof v === 'object' ? JSON.stringify(v) : v)).join(', ') + ']';
-      if (t.props.locked) s += ' It is locked/sealed.'; else if (t.text) s += ' Something is written on it.';
+      if (t.props.locked) s += ' It is locked/sealed.'; else if (t.text) s += this.msgText('hasText', ' Something is written on it.');
       if (t.props.writable) s += ' You can write on it.';
       if (t.holder && t.holder !== a.id) s += ` ${this.w.agents[t.holder].name} has it.`;
       return { status: 'ok', text: s };

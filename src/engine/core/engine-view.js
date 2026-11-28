@@ -107,12 +107,56 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const ags = this.agentsIn(a.room).filter(o => o !== a && this.agentVisible(a, o));
     const exits = this.doorsOf(a.room).map(d => { const o = this.other(d, a.room); return (this.knowsRoom(a.id, o) ? this.w.rooms[o].name : '? (' + o + ')') + ' [' + stateName(d.state) + ']'; });
     let s = lit ? `${r.name}: ${this._roomDesc(r)}` : `${r.name}: dark.`;
-    s += ' You see: ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
+    s += ' ' + this.msgText('seeLead', 'You see') + ': ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
     if (ags.length) s += ' Present: ' + ags.map(o => o.name).join(', ') + '.';
-    s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
+    // hideUnusedObservationFields (opt-in): no "Exits: none visible." sentence when there are no exits
+    if (exits.length || !(this.w.meta && this.w.meta.hideUnusedObservationFields === true)) s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
     return s;
   },
-  _notFound(a, ref) { return this.isLit(a.room) ? `You do not perceive "${trunc(ref, 40)}" here.` : `It is too dark to make out "${trunc(ref, 40)}".`; },
+  _notFound(a, ref) {
+    if (this.isLit(a.room)) return this.msgText('notFound', `You do not perceive "${trunc(ref, 40)}" here.`, { ref: trunc(ref, 40) });
+    return `It is too dark to make out "${trunc(ref, 40)}".`;
+  },
+  // Opt-in message override (default off): meta.messages.<key> replaces the engine's stock text for that
+  // key; {name} placeholders are filled from vars. Without meta.messages the stock text is returned as is.
+  msgText(key, def, vars) {
+    const M = this.w && this.w.meta && this.w.meta.messages;
+    const t = M && typeof M === 'object' ? M[key] : null;
+    if (typeof t !== 'string' || !t.trim()) return def;
+    return t.replace(/\{(\w+)\}/g, (mm, k) => (vars && vars[k] != null ? String(vars[k]) : mm));
+  },
+  // Opt-in agent-facing shape of the observation (default off: returns `obs` itself, untouched).
+  //   meta.observationAliases            { 'tick': 'step', 'room': 'session', 'recent[].tick': 'step', ... }
+  //                                      dotted paths on the INTERNAL names; arrays of objects use '[]'.
+  //   meta.hideObservationFields         [paths always omitted from the agent-facing view]
+  //   meta.hideUnusedObservationFields   true: omit empty exits / agents / known_rooms / you.holding and room.lit when true
+  // Only the view sent to the model changes. E.observe(), E.preview(), E.log.observations and the exported
+  // data keep the internal names. Also applied to the DELTA history line (top-level keys).
+  agentView(obs) {
+    const m = this.w && this.w.meta || {};
+    const al = (m.observationAliases && typeof m.observationAliases === 'object') ? m.observationAliases : null;
+    const hide = Array.isArray(m.hideObservationFields) ? new Set(m.hideObservationFields.map(String)) : null;
+    const unused = m.hideUnusedObservationFields === true;
+    if (!obs || typeof obs !== 'object' || (!(al && Object.keys(al).length) && !(hide && hide.size) && !unused)) return obs;
+    const isEmpty = v => v == null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
+    const isUnused = (path, v) => (path === 'exits' || path === 'agents' || path === 'known_rooms' || path === 'you.holding') ? isEmpty(v)
+      : (path === 'room.lit' ? v === true : false);
+    const plain = v => v && typeof v === 'object' && !Array.isArray(v);
+    const walk = (o, prefix) => {
+      const out = {};
+      for (const k of Object.keys(o)) {
+        const path = prefix ? prefix + '.' + k : k, v = o[k];
+        if (hide && hide.has(path)) continue;
+        if (unused && isUnused(path, v)) continue;
+        let nv = v;
+        if (plain(v)) nv = walk(v, path);
+        else if (Array.isArray(v) && v.some(plain)) nv = v.map(x => plain(x) ? walk(x, path + '[]') : x);
+        out[al && Object.prototype.hasOwnProperty.call(al, path) ? al[path] : k] = nv;
+      }
+      return out;
+    };
+    return walk(obs, '');
+  },
   findThing(agent, ref, opts = {},
 ) {
     if (ref == null || ref === '') return null;

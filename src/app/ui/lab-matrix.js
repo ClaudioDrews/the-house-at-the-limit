@@ -618,7 +618,7 @@ Object.assign(App, {
     if (st.inspB == null || !calls.some(c => c.id === st.inspB)) st.inspB = (calls[1] || calls[0]).id;
     const rows = calls.map(c => {
       const rp = c.request_payload || {};
-      const sys = String(rp.system_prompt || ''), obs = JSON.stringify(rp.observation_json == null ? null : rp.observation_json), hist = JSON.stringify(rp.history || []);
+      const sys = String(rp.system_prompt || ''), obs = JSON.stringify((rp.observation_sent != null ? rp.observation_sent : rp.observation_json) == null ? null : (rp.observation_sent != null ? rp.observation_sent : rp.observation_json)), hist = JSON.stringify(rp.history || []);
       return `<tr data-insp="${c.id}" style="cursor:pointer"><td>${c.tick}</td><td>${esc(c.agent || '')}</td><td>${esc(c.model || '')}</td>
         <td>${c.parse_ok ? 'ok' : esc(String(c.error || '—').slice(0, 40))}</td>
         <td>${sys.length}</td><td>${Math.ceil(sys.length / 4)}</td>
@@ -648,7 +648,7 @@ Object.assign(App, {
         <button id="inspSameTick">PAIR BY TICK</button></div>
       ${block('SYSTEM PROMPT', rpA.system_prompt, rpB.system_prompt)}
       ${block('HISTORY (as sent)', JSON.stringify(rpA.history || []), JSON.stringify(rpB.history || []))}
-      ${block('OBSERVATION (as sent)', JSON.stringify(rpA.observation_json == null ? null : rpA.observation_json), JSON.stringify(rpB.observation_json == null ? null : rpB.observation_json))}
+      ${block('OBSERVATION (as sent)', JSON.stringify((rpA.observation_sent != null ? rpA.observation_sent : rpA.observation_json) == null ? null : (rpA.observation_sent != null ? rpA.observation_sent : rpA.observation_json)), JSON.stringify((rpB.observation_sent != null ? rpB.observation_sent : rpB.observation_json) == null ? null : (rpB.observation_sent != null ? rpB.observation_sent : rpB.observation_json)))}
       ${block('TECHNICAL BODY', JSON.stringify(rpA.request || null), JSON.stringify(rpB.request || null))}
       ${block('RAW RESPONSE', rawA.content, rawB.content)}
       <h3>OUTPUT SCHEMA REQUIRED</h3>
