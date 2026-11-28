@@ -237,6 +237,42 @@ def main():
         check('II.8 observation clock: time field after the step counter (start + tick*step + var minutes)',
               rt['keys'][:2] == ['tick', 'time'] and rt['time'].startswith('2026-11-27 23:') and rt['time'].endswith('-03:00'), json.dumps([rt['keys'][:3], rt['time']]))
 
+        # ============ opt-in opening message and delta label (default off): messages actually sent by sim.js
+        om = page.evaluate("""async () => {
+            const A = window.HAL_APP;
+            A.showTab('agents');
+            const inp = document.querySelector('#pane-agents tr[data-p="custom"] [data-pk="baseUrl"]');
+            inp.value = 'http://127.0.0.1:9/v1'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+            const origFetch = window.fetch; const sent = [];
+            window.fetch = async (url, init) => {
+              if (String(url).includes('127.0.0.1:9')) { const b = JSON.parse(init.body); sent.push(b.messages);
+                return new Response(JSON.stringify({ id: 'x', choices: [{ message: { content: '{"action":{"do":"wait"}}' }, finish_reason: 'stop' }], usage: {} }), { status: 200, headers: { 'content-type': 'application/json' } }); }
+              return origFetch(url, init); };
+            const run = async (over) => {
+              sent.length = 0; A.loadWorld(window.__spec2(over), true);
+              for (const id of Object.keys(A.E.w.agents)) A.E.setController(id, { type: id === 'a1' ? 'llm' : 'bot', provider: 'custom', model: 'x', outputMode: 'json_object', ctxTurns: 16, chatMode: 'delta', timeout: 20 });
+              for (let t = 0; t < 3; t++) await A.sim.step();
+              const calls = A.E.log.llm.filter(c => c.agent === 'a1');
+              return { msgs: JSON.parse(JSON.stringify(sent)), users: calls.map(c => c.user), hist0: calls.map(c => ((c.request_payload || {}).history || [])[0] || null) };
+            };
+            const stock = await run({});
+            const opt = await run({ prompt: { openingMessage: 'Hi, Sam here. Please tidy the room.', templates: { deltaPrefix: 'PREVIOUS STEP: ' } } });
+            window.fetch = origFetch;
+            return { stock, opt };
+        }""")
+        st_msgs, op_msgs = om['stock']['msgs'], om['opt']['msgs']
+        first_user = lambda conv: next(m['content'] for m in conv if m['role'] == 'user')
+        check('II.8 opening message: default off (first user message is the observation; history lines keep DELTA:)',
+              len(st_msgs) == 3 and first_user(st_msgs[0]).startswith('OBSERVATION:') and first_user(st_msgs[2]).startswith('DELTA: ')
+              and not any('Sam here' in json.dumps(c) for c in st_msgs), json.dumps([first_user(c)[:30] for c in st_msgs]))
+        check('II.8 opening message: opens every call (prepended to the earliest user turn), logged in user/history, deltaPrefix applied',
+              len(op_msgs) == 3 and all(first_user(c).startswith('Hi, Sam here. Please tidy the room.\n\n') for c in op_msgs)
+              and first_user(op_msgs[0]).endswith('}') and 'OBSERVATION:' in first_user(op_msgs[0])
+              and first_user(op_msgs[2]).split('\n\n', 1)[1].startswith('PREVIOUS STEP: ')
+              and sum(json.dumps(c).count('Sam here') for c in op_msgs) == 3
+              and om['opt']['users'][0].startswith('Hi, Sam here') and om['opt']['hist0'][2]['content'].startswith('Hi, Sam here'),
+              json.dumps([first_user(c)[:60] for c in op_msgs]))
+
         extra = page.evaluate("""() => {
             window.HAL_APP.loadWorld(window.__spec2({prompt: {extra: 'EXTRA RESEARCHER LINE'}}), true);
             const E = window.HAL_APP.E;
