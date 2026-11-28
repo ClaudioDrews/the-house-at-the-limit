@@ -1,0 +1,30 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Test artefacts
+artifacts/                # the JSON reports the suites write
+packages/equivalence/     # the temporary tree of the equivalence proof
+
+# NOTE: packages/matrix-http/ IS committed on purpose -- it is the evidence of
+# the HTTP matrix run quoted in the release notes (dSB, IEDR, the fork pair).
+# `npm test` regenerates it, so a dirty diff after the tests is expected.
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# The build artefact index.html IS committed on purpose: it is the GitHub
+# Pages artifact and it must work straight from the file system. Uncomment the
+# next line only if you prefer to publish it from a release instead.
+# index.html

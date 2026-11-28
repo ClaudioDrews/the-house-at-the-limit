@@ -1,0 +1,3 @@
+#journal{display:none;overflow:auto;min-height:0;flex:1;white-space:pre-wrap;margin:0;padding:10px;line-height:1.65}
+.private-view #journal{display:block}
+.private-view #log,.private-view .logbar,.private-view #tabs,.private-view #vSecrets,.private-view #scenario,.private-view #status{display:none}

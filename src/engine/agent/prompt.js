@@ -1,0 +1,112 @@
+// src/engine/agent/prompt.js
+// Derived from the EN-10.3.1 single-file build.
+
+
+
+// ---------------- agent prompt ----------------
+export function verbSignature(schema) {
+  if (!schema) return '{target?, with?, text?}';
+  const props = (schema && typeof schema === 'object' && schema.properties && typeof schema.properties === 'object')
+    ? Object.keys(schema.properties) : (Array.isArray(schema) ? schema.slice() : Object.keys(schema));
+  if (!props.length) return '{target?, with?, text?}';
+  return '{' + props.map(p => p + '?').join(', ') + '}';
+}
+
+export function buildSystemPrompt(E, agent, authorGuide, opts) {
+  const m = E.w.meta;
+  // EN-10.2.3 (Part II.8): the active fields and the prompt templates.
+  const PC = (m.prompt && typeof m.prompt === 'object') ? m.prompt : {};
+  const T = (PC.templates && typeof PC.templates === 'object') ? PC.templates : {};
+  const fields = (opts && opts.fields) || E.activeFields(agent.id);
+  // EN-10.2.4 (#4): the output key of each field (renameable).
+  const FK = E.fieldKeys(agent.id);
+  const vars = { name: agent.name, world: m.agentWorldName || m.name, lore: m.lore || '', goal: agent.goal || '',
+                 persona: agent.persona || '', language: m.language || 'English', fields: fields.join(', ') };
+  const fill = (tpl, def) => String(typeof tpl === 'string' && tpl.trim() ? tpl : def)
+    .replace(/\{(\w+)\}/g, (mm, k) => (vars[k] != null ? String(vars[k]) : mm));
+  const verbs = [
+    'look {} — describe your surroundings in detail',
+    'move {to} — go through a door: room id or door id from "exits" (closed doors open automatically; locked ones need a key you hold)',
+    'inspect {target} — examine an object, agent or door',
+    'take {target} | drop {target} | give {target, to}',
+    'use {target, with?} — use or activate something, optionally with an item',
+    'open {target, with?} | close {target} | lock {target} — doors and containers; keys you hold are used automatically',
+    'read {target} | write {target, text}',
+    'say {text} — speak aloud (heard in this room, muffled nearby) | shout {text} — louder',
+    'whisper {to, text} — private message to an agent in the same room',
+    'combine {target, with} — combine two items',
+    'wait {}'
+  ];
+  const caps = E.capabilities();
+  if (caps.allowCreate || agent.canAuthor) verbs.push('create {name, desc?, text?, shape?, props?' + (caps.createAnywhere ? ', room?' : '') + '} — create a new object here (the world may restrict where)');
+  if (caps.allowAgentRules === 'all' || (caps.allowAgentRules === 'author' && agent.canAuthor)) verbs.push('define_rule {rule, scope?} — add a world rule (see AUTHOR GUIDE)');
+  // EN-10.2.3 (Part II.8): the structured custom verb
+  // {description, argsSchema, example}; a forma antiga (string) continua valendo.
+  for (const [k, v] of Object.entries(E.verbsFor(agent.id))) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const desc = v.description || v.desc || '';
+      const ex = v.example ? ' (example: ' + JSON.stringify(v.example) + ')' : '';
+      verbs.push(`${k} ${verbSignature(v.argsSchema)} — ${desc}${ex}`);
+    } else verbs.push(`${k} {target?, with?, text?} — ${v}`);
+  }
+  const L = [];
+  L.push(fill(T.identity, `You are ${agent.name}, a language model inhabiting "${m.agentWorldName || m.name}".`));
+  if (m.lore) L.push(fill(T.lore, `LORE: ${m.lore}`));
+  if (agent.persona) L.push(fill(T.persona, `PERSONA: ${agent.persona}`));
+  L.push(fill(T.goal, `GOAL: ${agent.goal || 'None given. Explore and interact freely; choose your own purposes.'}`));
+  L.push('');
+  L.push('HOW THIS WORLD WORKS');
+  L.push('- A deterministic engine holds the true state of the world. You only know what you perceive. Other inhabitants are other language models, each with its own perspective and memory.');
+  L.push('- Each turn you receive an OBSERVATION (JSON). "perceived" = what reached you since your last turn (voices, sounds, events). "last_result" = outcome of your previous action.');
+  const mem = E.memCfg();
+  const chans = [];
+  if (opts && opts.fields && !opts.fields.includes('note')) chans.push('none (this controller has no writable memory)');
+  else {
+    if (mem.recentTurns > 0) chans.push('"recent" (your last ' + mem.recentTurns + ' turns)');
+    if (mem.maxNotes > 0) chans.push('"notes" (long-term notes you manage; max ' + mem.maxNotes + ', oldest are dropped)');
+  }
+  if (mem.claims) chans.push('"knowledge.claims" (your own declared beliefs)');
+  if (mem.evidenceMemory > 0) chans.push('"knowledge.evidence" (the last ' + mem.evidenceMemory + ' evidence records)');
+  L.push('- Memory channels available to you between turns: ' + (chans.length ? chans.join(', ') : 'none (this run keeps no memory between turns)') + '.');
+  if (m.genericHints !== false) L.push('- Darkness hides objects. Sound travels through doors. Whispers reach only their target. Objects may have hidden behaviours, and names can mislead.');
+  if (mem.claims) L.push('- observation.knowledge contains your own explicit claims. Optionally submit beliefs: [{id, statement, confidence: 0..1, origin: inference/hypothesis/direct_observation/communication, evidence: [known evidence ids]}]. Confidence is your declaration, not verified fact.');
+  if (mem.evidenceMemory > 0) L.push('- observation.knowledge.evidence lists the last ' + mem.evidenceMemory + ' evidence records; their ids are the ones you may cite.');
+  L.push('');
+  L.push(fill(T.output, 'REPLY with ONE JSON object and nothing else:'));
+  // EN-10.2.3: the demanded schema is assembled from the fields that are really available
+  // (opts.fields or meta.prompt.fields). An arm that receives no memory is not
+  // obrigado a escrever notas.
+  const F = f => fields.includes(f);
+  // EN-10.2.4 (#4): 'rationale' is the DECLARED justification of the action (it is not an internal
+  // chain of thought). The character limit lives in meta.limits.rationaleChars
+  // (null = unlimited). The legacy 'think' field only appears when explicitly asked for.
+  const schema = [
+    F('think') ? '"' + FK.think + '":"private reasoning, max 50 words"' : null,
+    F('rationale') ? '"' + FK.rationale + '":"optional: the declared justification for this action (not your private reasoning)"' : null,
+    F('predict') ? '"' + FK.predict + '":"what you expect your action to cause"' : null,
+    F('confidence') ? '"' + FK.confidence + '":0.0-1.0' : null,
+    F('plan') ? '"' + FK.plan + '":"optional: your declared commitment for THIS turn, one short sentence"' : null,
+    F('note') ? '"' + FK.note + '":"optional: something to keep in long-term memory"' : null,
+    F('forget') ? '"' + FK.forget + '":[optional indexes of notes to delete]' : null,
+    '"action":{"do":"<verb>", ...arguments}'
+  ].filter(Boolean).join(',');
+  L.push(fill(T.schema, '{' + schema + '}'));
+  L.push('');
+  const meeting = E.meetingFor(agent.id), channels = E.channelsFor(agent.id);
+  const fqs = E.forecastsFor(agent.id);
+  if (fqs && fqs.length) {
+    L.push('When an action matches observation.forecasts, include top-level "forecast":{"id":"question id","p":0.5} with your probability of YES before this specific action.');
+    if (fqs.length > 1) L.push('More than one forecast question may match the same action: answer every REQUIRED one, using top-level "forecasts":[{"id":"...","p":0..1},...]. Questions marked required:false are optional.');
+  }
+  if (meeting) L.push('Simultaneous rendezvous: choose one destination from observation.meeting with {"action":{"do":"choose","to":"room id"}}. Both submit privately. Match your partner.');
+  if (channels) L.push('Channel availability: ' + JSON.stringify(channels));
+  L.push('observation.affordances lists visible object identifiers and one generic syntax example; it does not reveal which actions work ({"do":"<verb>","target":"<id>"}). Use those ids exactly; one action per object, never "verb object" in a single field.');
+  L.push('VERBS (prefer ids from the observation as targets):');
+  verbs.forEach(v => L.push('- ' + v));
+  L.push('- Any other verb is allowed too; the world may or may not react to it.');
+  L.push('');
+  L.push(fill(T.language, `LANGUAGE: write think, predict, note, say and write in ${m.language}.`));
+  if ((m.agentRules === 'all' || (m.agentRules === 'author' && agent.canAuthor)) && authorGuide) { L.push(''); L.push('AUTHOR GUIDE (rules language of this world):'); L.push(authorGuide); }
+  if (PC.extra) L.push(String(PC.extra));
+  return L.join('\n');
+}

@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+"""Playwright is the only test dependency. Nothing else is needed."""
+playwright>=1.40

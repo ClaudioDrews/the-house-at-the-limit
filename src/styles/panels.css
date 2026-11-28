@@ -1,0 +1,24 @@
+/* forms */
+.card{border:1px solid var(--dimmer);padding:6px 8px;margin:0 0 8px}
+.card .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:5px}
+.card .top b{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}
+.row .f{display:flex;align-items:center;gap:4px}
+.row .f span{color:var(--dim)}
+.muted{color:var(--dim)}
+.amber{color:var(--amber)}
+.red{color:var(--red)}
+textarea.code{width:100%;font-size:12px;line-height:1.35;resize:vertical;white-space:pre;tab-size:2}
+#worldText{height:46vh;min-height:180px}
+#patchText{height:110px}
+.out{white-space:pre-wrap;margin-top:4px;font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 16px;margin:6px 0}
+.kv span{color:var(--dim)}
+table.t{border-collapse:collapse;margin:6px 0;font-size:12px}
+table.t td,table.t th{border:1px solid var(--dimmer);padding:2px 8px;text-align:left}
+table.t th{color:var(--dim);font-weight:normal}
+h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
+.lab3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}.lab3>div{min-width:0;overflow-x:auto}
+.labhead{color:var(--fg2);letter-spacing:.08em;margin-bottom:4px}.labcard{border:1px solid var(--dimmer);padding:6px 10px;margin:4px 0}.labcard ol{margin:4px 0;padding-left:20px}
+@media (max-width:900px){.lab3{grid-template-columns:1fr}}
+.guide{font-size:11.5px;color:#8fd6a3;border-left:1px solid var(--dimmer);padding-left:8px}

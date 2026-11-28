@@ -1,0 +1,10 @@
+{
+  "files": [
+    "base.css",
+    "layout.css",
+    "terminal.css",
+    "panels.css",
+    "overlay.css",
+    "journal.css"
+  ]
+}

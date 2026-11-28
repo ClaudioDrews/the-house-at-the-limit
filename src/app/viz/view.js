@@ -1,0 +1,433 @@
+// src/app/viz/view.js
+// Derived from the EN-10.3.1 single-file build.
+
+import { trunc } from './../api.js';
+import { FG, DIM, AMBER, FG2 } from './palette.js';
+import { clamp } from './../util/dom.js';
+import { disposeObj, glowTex, makeSprite, shapeGeo, wrapText } from './graphics.js';
+import { say } from './../../world/catalog/registry.js';
+
+
+
+// ---------------- 3D view ----------------
+export const CELL = 12, ROOM = 10.4, WALL_H = 2.4, GAP = 2.4;
+
+export class View {
+  constructor(canvas, app) {
+    this.app = app; this.canvas = canvas;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setClearColor(0x000000, 1);
+    this.scene = new THREE.Scene();
+    this.ortho = new THREE.OrthographicCamera(-10, 10, 10, -10, -500, 500);
+    this.persp = new THREE.PerspectiveCamera(72, 1, 0.05, 300);
+    this.static = new THREE.Group(); this.dyn = new THREE.Group(); this.scene.add(this.static, this.dyn);
+    this.cam = { tx: 12, tz: 12, az: 0, pol: 0.0001, tAz: 0, tPol: 0.0001, zoom: 1, h0: 20 };
+    this.mode = 'plan'; this.pov = null; this.yaw = 0; this.pitch = -0.1;
+    this.showSecrets = false; this.showLabels = true; this.selected = null;
+    this.ents = new Map(); this.agents = new Map(); this.slots = {}; this.slotOf = {}; this.pickStatic = []; this.labels = new Set();
+    this.sig = ''; this.t = 0;
+    const M = this.m = {
+      line: new THREE.LineBasicMaterial({ color: FG }),
+      lineDim: new THREE.LineBasicMaterial({ color: DIM }),
+      grid: new THREE.LineBasicMaterial({ color: 0x0f5a26, transparent: true, opacity: 0.55 }),
+      gridDark: new THREE.LineBasicMaterial({ color: 0x0f5a26, transparent: true, opacity: 0.16 }),
+      amber: new THREE.LineDashedMaterial({ color: AMBER, dashSize: 0.45, gapSize: 0.3 }),
+      floor: new THREE.MeshBasicMaterial({ color: 0x021407 }),
+      floorDark: new THREE.MeshBasicMaterial({ color: 0x000000 }),
+      thresh: new THREE.MeshBasicMaterial({ color: 0x063a16 }),
+      wall: new THREE.MeshBasicMaterial({ color: 0x010a03, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+      leafFill: new THREE.MeshBasicMaterial({ color: 0x020f05, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+      hit: new THREE.MeshBasicMaterial({ visible: false })
+    };
+    this.raycaster = new THREE.Raycaster();
+    this._bindInput();
+    const ro = new ResizeObserver(() => this._resize()); ro.observe(canvas.parentElement);
+    this._resize();
+    this.clock = new THREE.Clock();
+    const loop = () => { requestAnimationFrame(loop); this._frame(); };
+    loop();
+  }
+  setEngine(E) {
+    this.E = E;
+    for (const o of this.ents.values()) { this.dyn.remove(o.group); disposeObj(o.group); }
+    for (const o of this.agents.values()) { this.dyn.remove(o.group); disposeObj(o.group); }
+    this.ents.clear(); this.agents.clear(); this.slots = {}; this.slotOf = {}; this.sig = ''; this.shownCount = null;
+    if (this.mode === 'pov') this.exitPov();
+    this.refresh(true); this.fit();
+  }
+  // ----- layout -----
+  layout() {
+    const rooms = Object.values(this.E.w.rooms); const used = new Set(); this.rect = {};
+    let maxR = -1; rooms.forEach(r => { if (r.grid) { used.add(r.grid[0] + ',' + r.grid[1]); maxR = Math.max(maxR, r.grid[1]); } });
+    let ac = 0, ar = maxR + 1;
+    for (const r of rooms) {
+      let g = r.grid;
+      if (!g) { while (used.has(ac + ',' + ar)) { ac++; if (ac > 4) { ac = 0; ar++; } } g = [ac, ar]; used.add(g.join(',')); }
+      const w = r.size ? clamp(Number(r.size[0]) || ROOM, 3, ROOM) : ROOM, d = r.size ? clamp(Number(r.size[1]) || ROOM, 3, ROOM) : ROOM;
+      this.rect[r.id] = { cx: g[0] * CELL, cz: g[1] * CELL, w, d, g };
+    }
+  }
+  roomRevealed(rid) { return Object.values(this.E.w.doors).some(d => (d.a === rid || d.b === rid) && !d.hidden); }
+  roomShown(rid) { if (this.mode === 'pov' && this.E.w.agents[this.pov]) return this.E.w.agents[this.pov].room === rid; const r = this.E.w.rooms[rid]; if (!r) return false; return !r.hidden || this.roomRevealed(rid) || this.showSecrets; }
+  doorGeom(d) {
+    const A = this.rect[d.a], B = this.rect[d.b]; if (!A || !B) return null;
+    const dx = B.g[0] - A.g[0], dz = B.g[1] - A.g[1];
+    if (Math.abs(dx) + Math.abs(dz) === 1) {
+      if (dx !== 0) {
+        const ea = dx > 0 ? A.cx + A.w / 2 : A.cx - A.w / 2, eb = dx > 0 ? B.cx - B.w / 2 : B.cx + B.w / 2;
+        return { adj: true, axis: 'x', x: (ea + eb) / 2, z: (A.cz + B.cz) / 2, gapLen: Math.abs(eb - ea), sideA: dx > 0 ? 'E' : 'W', sideB: dx > 0 ? 'W' : 'E' };
+      }
+      const ea = dz > 0 ? A.cz + A.d / 2 : A.cz - A.d / 2, eb = dz > 0 ? B.cz - B.d / 2 : B.cz + B.d / 2;
+      return { adj: true, axis: 'z', x: (A.cx + B.cx) / 2, z: (ea + eb) / 2, gapLen: Math.abs(eb - ea), sideA: dz > 0 ? 'S' : 'N', sideB: dz > 0 ? 'N' : 'S' };
+    }
+    return { adj: false, x: (A.cx + B.cx) / 2, z: (A.cz + B.cz) / 2, a: [A.cx, A.cz], b: [B.cx, B.cz] };
+  }
+  signature() {
+    const E = this.E; const parts = [this.showSecrets ? 1 : 0, Object.keys(E.w.rooms).length];
+    for (const r of Object.values(E.w.rooms)) parts.push(r.id + (E.isLit(r.id) ? 'L' : 'D') + (this.roomShown(r.id) ? 'S' : 'h') + r.name);
+    for (const d of Object.values(E.w.doors)) parts.push(d.id + d.state[0] + (d.hidden ? 'h' : 'v'));
+    return parts.join('|');
+  }
+  refresh(force) {
+    if (!this.E) return;
+    const s = this.signature();
+    if (force || s !== this.sig) {
+      this.sig = s; this.rebuildStatic();
+      const shown = Object.keys(this.E.w.rooms).filter(id => this.roomShown(id)).length;
+      if (this.shownCount != null && shown !== this.shownCount && this.mode === 'plan') this.fit();
+      this.shownCount = shown;
+    }
+    this.syncEntities(); this.syncAgents(); this.applyVisibility();
+  }
+  rebuildStatic() {
+    this.layout();
+    for (const c of [...this.static.children]) { this.static.remove(c); disposeObj(c); }
+    this.pickStatic = [];
+    const E = this.E; const lineP = [], amberP = [], gridL = [], gridD = [], dimP = [];
+    const doors = [];
+    for (const d of Object.values(E.w.doors)) { const g = this.doorGeom(d); if (g) doors.push({ d, g, show: this.mode === 'pov' ? (!d.hidden && g.adj && (this.roomShown(d.a) || this.roomShown(d.b))) : ((!d.hidden || this.showSecrets) && this.roomShown(d.a) && this.roomShown(d.b)) }); }
+    for (const r of Object.values(E.w.rooms)) {
+      if (!this.roomShown(r.id)) continue;
+      const R = this.rect[r.id]; const secret = r.hidden && !this.roomRevealed(r.id); const lit = E.isLit(r.id);
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(R.w, R.d), lit ? this.m.floor : this.m.floorDark);
+      fl.rotation.x = -Math.PI / 2; fl.position.set(R.cx, 0, R.cz); fl.userData = { kind: 'room', id: r.id };
+      this.static.add(fl); this.pickStatic.push(fl);
+      const G = lit ? gridL : gridD; const st = 1.3;
+      for (let x = R.cx - R.w / 2 + st; x < R.cx + R.w / 2 - 0.05; x += st) G.push(x, 0.01, R.cz - R.d / 2, x, 0.01, R.cz + R.d / 2);
+      for (let z = R.cz - R.d / 2 + st; z < R.cz + R.d / 2 - 0.05; z += st) G.push(R.cx - R.w / 2, 0.01, z, R.cx + R.w / 2, 0.01, z);
+      for (const side of ['N', 'S', 'W', 'E']) {
+        const horiz = side === 'N' || side === 'S';
+        const fixed = side === 'N' ? R.cz - R.d / 2 : side === 'S' ? R.cz + R.d / 2 : side === 'W' ? R.cx - R.w / 2 : R.cx + R.w / 2;
+        const a0 = horiz ? R.cx - R.w / 2 : R.cz - R.d / 2, a1 = horiz ? R.cx + R.w / 2 : R.cz + R.d / 2;
+        const gaps = doors.filter(x => x.show && x.g.adj && ((x.d.a === r.id && x.g.sideA === side) || (x.d.b === r.id && x.g.sideB === side))).map(x => (horiz ? x.g.x : x.g.z)).sort((a, b) => a - b);
+        const segs = []; let cur = a0;
+        for (const gc of gaps) { const g0 = gc - GAP / 2, g1 = gc + GAP / 2; if (g0 > cur) segs.push([cur, g0]); cur = Math.max(cur, g1); }
+        if (cur < a1) segs.push([cur, a1]);
+        for (const [s0, s1] of segs) {
+          const len = s1 - s0; if (len < 0.05) continue;
+          const P = secret ? amberP : lineP;
+          const p = (u, y) => (horiz ? [u, y, fixed] : [fixed, y, u]);
+          P.push(...p(s0, 0), ...p(s1, 0), ...p(s0, WALL_H), ...p(s1, WALL_H), ...p(s0, 0), ...p(s0, WALL_H), ...p(s1, 0), ...p(s1, WALL_H));
+          if (!secret) {
+            const wm = new THREE.Mesh(new THREE.PlaneGeometry(len, WALL_H), this.m.wall); const mid = (s0 + s1) / 2;
+            if (horiz) wm.position.set(mid, WALL_H / 2, fixed); else { wm.position.set(fixed, WALL_H / 2, mid); wm.rotation.y = Math.PI / 2; }
+            this.static.add(wm);
+          }
+        }
+      }
+      const lbl = this.label([r.name.toUpperCase() + (lit ? '' : ' ◐')], { font: 30, color: secret ? AMBER : FG, bold: true, glow: 8 }, 15, 0, 0.4, [0, 1]);
+      lbl.position.set(R.cx - R.w / 2 + 0.25, 0.05, R.cz - R.d / 2 + 0.25); lbl.userData.room = true; lbl.renderOrder = 25;
+      this.static.add(lbl);
+    }
+    for (const { d, g, show } of doors) {
+      if (!show) continue;
+      const P = d.hidden ? amberP : (d.state === 'locked' ? amberP : lineP);
+      if (g.adj) {
+        const alongZ = g.axis === 'x';
+        const tw = alongZ ? g.gapLen : GAP, td = alongZ ? GAP : g.gapLen;
+        const th = new THREE.Mesh(new THREE.PlaneGeometry(tw, td), this.m.thresh); th.rotation.x = -Math.PI / 2; th.position.set(g.x, 0.005, g.z);
+        th.userData = { kind: 'door', id: d.id }; this.static.add(th); this.pickStatic.push(th);
+        if (d.hidden || d.state !== 'open') {
+          const lw = alongZ ? 0.07 : GAP, ld = alongZ ? GAP : 0.07, lh = WALL_H * 0.92;
+          if (!d.hidden) { const leaf = new THREE.Mesh(new THREE.BoxGeometry(lw, lh, ld), this.m.leafFill); leaf.position.set(g.x, lh / 2, g.z); this.static.add(leaf); }
+          const x0 = g.x - lw / 2, x1 = g.x + lw / 2, z0 = g.z - ld / 2, z1 = g.z + ld / 2;
+          if (alongZ) P.push(g.x, 0, z0, g.x, 0, z1, g.x, lh, z0, g.x, lh, z1, g.x, 0, z0, g.x, lh, z0, g.x, 0, z1, g.x, lh, z1);
+          else P.push(x0, 0, g.z, x1, 0, g.z, x0, lh, g.z, x1, lh, g.z, x0, 0, g.z, x0, lh, g.z, x1, 0, g.z, x1, lh, g.z);
+          if (d.state === 'locked' && !d.hidden) { if (alongZ) P.push(g.x, 0.3, z0 + 0.4, g.x, lh - 0.3, z1 - 0.4, g.x, 0.3, z1 - 0.4, g.x, lh - 0.3, z0 + 0.4); else P.push(x0 + 0.4, 0.3, g.z, x1 - 0.4, lh - 0.3, g.z, x1 - 0.4, 0.3, g.z, x0 + 0.4, lh - 0.3, g.z); }
+        } else {
+          if (alongZ) dimP.push(g.x - g.gapLen / 2, 0.02, g.z - GAP / 2, g.x + g.gapLen / 2, 0.02, g.z - GAP / 2, g.x - g.gapLen / 2, 0.02, g.z + GAP / 2, g.x + g.gapLen / 2, 0.02, g.z + GAP / 2);
+          else dimP.push(g.x - GAP / 2, 0.02, g.z - g.gapLen / 2, g.x - GAP / 2, 0.02, g.z + g.gapLen / 2, g.x + GAP / 2, 0.02, g.z - g.gapLen / 2, g.x + GAP / 2, 0.02, g.z + g.gapLen / 2);
+        }
+      } else {
+        (d.hidden ? amberP : dimP).push(g.a[0], 0.05, g.a[1], g.b[0], 0.05, g.b[1]);
+      }
+    }
+    const add = (arr, mat, dashed) => { if (!arr.length) return; const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); const ls = new THREE.LineSegments(geo, mat); if (dashed) ls.computeLineDistances(); this.static.add(ls); };
+    add(gridL, this.m.grid); add(gridD, this.m.gridDark); add(lineP, this.m.line); add(dimP, this.m.lineDim); add(amberP, this.m.amber, true);
+  }
+  // labels: constant screen size in plan/3D, world size in the first-person view
+  label(lines, o, px, offPx, world, center, offWorld) {
+    const s = makeSprite(lines, o, 0.2);
+    s.userData = { px, offPx: offPx || 0, offWorld: offWorld || 0, world: world || 0.3, aspect: s.scale.x / s.scale.y, center: center || null, label: true };
+    this.labels.add(s); return s;
+  }
+  // ----- entities -----
+  makeEntity(e) {
+    const g = new THREE.Group(); const geo = shapeGeo(e.shape);
+    const fillMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: FG, transparent: true, opacity: 1 });
+    const body = new THREE.Group(); body.add(new THREE.Mesh(geo, fillMat)); body.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), edgeMat));
+    const baseY = -geo.boundingBox.min.y + 0.02; body.position.y = baseY; g.add(body);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), this.m.hit); hit.position.y = baseY; hit.userData = { kind: 'entity', id: e.id }; g.add(hit);
+    const label = this.label([trunc(e.name, 26)], { font: 26, color: FG2 }, 15, -6, 0.2, null, -0.35); label.position.y = baseY; g.add(label);
+    const head = String(e.name).split(/\s+of\s+/i)[0].trim().split(/\s+/); const short = head[head.length - 1]; // English names: 'Sealed Scroll' -> 'Scroll', 'Seed of Meaning' -> 'Seed'
+    const labelShort = this.label([trunc(short, 12)], { font: 26, color: FG2 }, 14, -5, 0.2, null, -0.35); labelShort.position.y = baseY; labelShort.visible = false; g.add(labelShort);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(3.2, 3.2, 1); glow.position.y = baseY; glow.visible = false; g.add(glow);
+    this.dyn.add(g);
+    return { group: g, body, hit, label, labelShort, glow, fillMat, edgeMat, shape: e.shape, name: e.name, baseY, held: null };
+  }
+  entitySlot(e, rid) {
+    const R = this.rect[rid]; if (e.pos && Array.isArray(e.pos)) return { x: R.cx + clamp(+e.pos[0] || 0, -R.w / 2 + 0.5, R.w / 2 - 0.5), z: R.cz + clamp(+e.pos[1] || 0, -R.d / 2 + 0.5, R.d / 2 - 0.5) };
+    if (this.slotOf[e.id] && this.slotOf[e.id].room !== rid) { const old = this.slotOf[e.id]; const arr = this.slots[old.room]; if (arr) arr[old.i] = null; delete this.slotOf[e.id]; }
+    let s = this.slotOf[e.id];
+    if (!s) { const arr = this.slots[rid] || (this.slots[rid] = []); let i = arr.indexOf(null); if (i < 0) { i = arr.length; arr.push(null); } arr[i] = e.id; s = this.slotOf[e.id] = { room: rid, i }; }
+    const n = 10, ring = Math.floor(s.i / n), k = s.i % n;
+    const rad = Math.min(R.w, R.d) * (ring === 0 ? 0.36 : ring === 1 ? 0.22 : 0.44);
+    const ang = (k / n) * Math.PI * 2 + Math.PI / n + ring * 0.3;
+    return { x: R.cx + Math.cos(ang) * rad, z: R.cz + Math.sin(ang) * rad * (R.d / R.w) };
+  }
+  freeSlot(id) { const s = this.slotOf[id]; if (s) { const arr = this.slots[s.room]; if (arr) arr[s.i] = null; delete this.slotOf[id]; } }
+  syncEntities() {
+    const E = this.E; const seen = new Set();
+    for (const e of Object.values(E.w.entities)) {
+      const rid = E.roomOf(e); if (!rid || !this.rect[rid]) continue;
+      seen.add(e.id);
+      let o = this.ents.get(e.id);
+      if (!o || o.shape !== e.shape || o.name !== e.name) { if (o) { this.dyn.remove(o.group); disposeObj(o.group); } o = this.makeEntity(e); this.ents.set(e.id, o); }
+      o.room = rid; o.shown = this.roomShown(rid) && !(e.props && e.props.hidden);
+      if (e.holder) { o.held = e.holder; this.freeSlot(e.id); }
+      else { o.held = null; const p = this.entitySlot(e, rid); o.group.position.set(p.x, 0, p.z); o.group.scale.setScalar(1); }
+      const glowing = E.emitsLight(e); o.glow.visible = glowing;
+      const lit = E.isLit(rid);
+      o.edgeMat.color.set(glowing ? '#e8ff9a' : (e.props && e.props.hidden ? AMBER : FG));
+      o.edgeMat.opacity = lit || glowing ? 1 : 0.35;
+    }
+    for (const [id, o] of this.ents) if (!seen.has(id)) { this.dyn.remove(o.group); disposeObj(o.group); this.ents.delete(id); this.freeSlot(id); }
+  }
+  // ----- agents -----
+  makeAgent(a) {
+    const col = this.app.colorOf(a.id); const g = new THREE.Group();
+    const geo = shapeGeo(a.shape || 'octa', 1.8);
+    const body = new THREE.Group();
+    body.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x000000, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+    body.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 15), new THREE.LineBasicMaterial({ color: col })));
+    body.position.y = 1.3; g.add(body);
+    const ringMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.82, 0.98, 40), ringMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02; g.add(ring);
+    const stem = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0.02, 0, 0, 0.6, 0], 3)), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.5 })); g.add(stem);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(1.25, 8, 6), this.m.hit); hit.position.y = 1.1; hit.userData = { kind: 'agent', id: a.id }; g.add(hit);
+    const o = { group: g, body, ring, ringMat, hit, color: col, label: null, bubble: null, bubbleT: 0, think: null, thinking: false, path: [], pos: new THREE.Vector3(), room: a.room, shape: a.shape, phase: Math.random() * 6, labelKey: '' };
+    const think = this.label(['thinking · · ·'], { font: 26, color: AMBER, glow: 10 }, 15, 40, 0.24, null, 0.85); think.position.y = 1.3; think.visible = false; g.add(think); o.think = think;
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(5, 5, 1); glow.position.y = 1.2; glow.visible = false; g.add(glow); o.glow = glow;
+    this.dyn.add(g); this.updateAgentLabel(a, o);
+    return o;
+  }
+  updateAgentLabel(a, o) {
+    const key = a.name + '|' + a.model;
+    if (o.labelKey === key) return; o.labelKey = key;
+    if (o.label) { o.group.remove(o.label); disposeObj(o.label); }
+    o.label = this.label([a.name, trunc(a.model || '', 26)], { font: 28, colors: [o.color, DIM], bold: true }, 30, 6, 0.55, null, 0.85); o.label.position.y = 1.3; o.group.add(o.label);
+  }
+  agentSlot(a) {
+    const R = this.rect[a.room]; if (!R) return new THREE.Vector3();
+    const here = Object.values(this.E.w.agents).filter(x => x.active && x.room === a.room).map(x => x.id).sort();
+    const i = here.indexOf(a.id), n = here.length;
+    if (n <= 1) return new THREE.Vector3(R.cx, 0, R.cz + 0.4);
+    const ang = (i / n) * Math.PI * 2 - Math.PI / 2 + 0.6, rad = Math.min(2.4, 1.7 + n * 0.15);
+    return new THREE.Vector3(R.cx + Math.cos(ang) * rad, 0, R.cz + Math.sin(ang) * rad);
+  }
+  doorPoint(fromRoom, toRoom) {
+    const d = Object.values(this.E.w.doors).find(d => (d.a === fromRoom && d.b === toRoom) || (d.b === fromRoom && d.a === toRoom));
+    if (!d) return null; const g = this.doorGeom(d); if (!g || !g.adj) return null;
+    return new THREE.Vector3(g.x, 0, g.z);
+  }
+  syncAgents() {
+    const E = this.E; const seen = new Set();
+    for (const a of Object.values(E.w.agents)) {
+      if (!this.rect[a.room]) continue;
+      seen.add(a.id);
+      let o = this.agents.get(a.id);
+      if (o && o.shape !== a.shape) { this.dyn.remove(o.group); disposeObj(o.group); this.agents.delete(a.id); o = null; }
+      if (!o) { o = this.makeAgent(a); o.pos.copy(this.agentSlot(a)); o.group.position.copy(o.pos); this.agents.set(a.id, o); }
+      this.updateAgentLabel(a, o);
+      o.group.visible = a.active;
+      const slot = this.agentSlot(a);
+      if (o.room !== a.room) {
+        const pts = []; const dp = this.doorPoint(o.room, a.room); if (dp) pts.push(dp); pts.push(slot);
+        o.path = pts; o.room = a.room;
+      } else if (o.path.length) o.path[o.path.length - 1] = slot;
+      else if (o.pos.distanceTo(slot) > 0.05) o.path = [slot];
+      o.glow.visible = E.inventory(a.id).some(e => E.emitsLight(e));
+    }
+    for (const [id, o] of this.agents) if (!seen.has(id)) { this.dyn.remove(o.group); disposeObj(o.group); this.agents.delete(id); }
+  }
+  setThinking(ids) { for (const [id, o] of this.agents) o.thinking = ids.includes(id); }
+  say(aid, text, kind) {
+    const o = this.agents.get(aid); if (!o) return;
+    if (o.bubble) { o.group.remove(o.bubble); disposeObj(o.bubble); }
+    const pre = kind === 'whisper' ? '⋯ ' : kind === 'shout' ? '‼ ' : '';
+    const lines = wrapText(pre + text, 30, 4);
+    o.bubble = this.label(lines, { font: 26, color: kind === 'whisper' ? DIM : FG2, bg: 'rgba(0,12,4,0.88)', border: kind === 'shout' ? AMBER : DIM, pad: 12, glow: 3 }, 15 * lines.length + 14, 40, 0.24 * lines.length + 0.25, null, 0.85);
+    o.bubble.position.y = 1.3; o.group.add(o.bubble); o.bubbleT = 5 + Math.min(5, text.length / 30);
+  }
+  applyVisibility() {
+    const E = this.E; const pov = this.mode === 'pov' && this.pov ? E.w.agents[this.pov] : null;
+    for (const [id, o] of this.ents) {
+      const e = E.w.entities[id]; if (!e) continue;
+      let vis = o.shown;
+      if (pov) vis = vis && o.room === pov.room && e.holder !== pov.id && E.canSee(pov, e);
+      if (o.held && this.agents.has(o.held) && !this.agents.get(o.held).group.visible) vis = false;
+      o.group.visible = vis;
+    }
+    for (const [id, o] of this.agents) {
+      const a = E.w.agents[id]; if (!a) continue;
+      let vis = a.active && this.roomShown(a.room);
+      if (pov) vis = vis && id !== pov.id && E.agentVisible(pov, a);
+      o.group.visible = vis;
+      o.ringMat.opacity = this.selected === id ? 1 : 0.55;
+    }
+    const top = this.canvas.parentElement;
+    top.classList.toggle('darkpov', !!(pov && !E.isLit(pov.room)));
+  }
+  // ----- camera -----
+  _resize() {
+    const el = this.canvas.parentElement; const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight);
+    this.renderer.setSize(w, h, false); this.aspect = w / h;
+    this.persp.aspect = this.aspect; this.persp.updateProjectionMatrix();
+    this._orthoFrustum();
+  }
+  _orthoFrustum() { const h0 = this.cam.h0, a = this.aspect || 1; this.ortho.left = -h0 * a; this.ortho.right = h0 * a; this.ortho.top = h0; this.ortho.bottom = -h0; this.ortho.zoom = this.cam.zoom; this.ortho.updateProjectionMatrix(); }
+  fit() {
+    if (!this.E) return; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const r of Object.values(this.E.w.rooms)) { if (!this.roomShown(r.id)) continue; const R = this.rect[r.id]; x0 = Math.min(x0, R.cx - R.w / 2); x1 = Math.max(x1, R.cx + R.w / 2); z0 = Math.min(z0, R.cz - R.d / 2); z1 = Math.max(z1, R.cz + R.d / 2); }
+    if (x0 > x1) { x0 = -6; x1 = 6; z0 = -6; z1 = 6; }
+    this.cam.tx = (x0 + x1) / 2; this.cam.tz = (z0 + z1) / 2;
+    this.cam.h0 = Math.max((z1 - z0) / 2, (x1 - x0) / 2 / (this.aspect || 1)) * 1.08 + 1; this.cam.zoom = 1; this._orthoFrustum();
+  }
+  setView(kind) { if (this.mode === 'pov') this.exitPov(); if (kind === 'plan') { this.cam.tPol = 0.0001; this.cam.tAz = 0; this.fit(); } else { this.cam.tPol = 0.95; this.cam.tAz = 0.55; } this.mode = kind; }
+  enterPov(id) {
+    if (!this.agents.has(id)) return; const E = this.E, a = E.w.agents[id];
+    this.mode = 'pov'; this.pov = id; this.refresh(true);
+    const o = this.agents.get(id); const R = this.rect[a.room];
+    // face the last target, else the centre of what is visible, else the room centre
+    const last = [...E.log.decisions].reverse().find(d => d.agent === id);
+    let tgt = null;
+    const tid = last && last.action && (last.action.target || last.action.to);
+    if (tid && this.ents.has(tid) && this.ents.get(tid).group.visible && !this.ents.get(tid).held) tgt = this.ents.get(tid).group.position.clone();
+    if (!tgt) { const vis = [...this.ents.values()].filter(x => x.group.visible && !x.held); if (vis.length) { tgt = new THREE.Vector3(); vis.forEach(x => tgt.add(x.group.position)); tgt.multiplyScalar(1 / vis.length); } }
+    if (!tgt) tgt = new THREE.Vector3(R.cx, 0, R.cz);
+    const v = new THREE.Vector3(tgt.x - o.pos.x, 0, tgt.z - o.pos.z);
+    this.yaw = v.length() < 0.3 ? 0 : Math.atan2(-v.x, -v.z); this.pitch = -0.18;
+  }
+  exitPov() { this.mode = this.cam.tPol > 0.05 ? 'iso' : 'plan'; this.pov = null; this.refresh(true); }
+  panBy(dx, dy) {
+    const wpp = (this.ortho.top - this.ortho.bottom) / this.ortho.zoom / Math.max(1, this.canvas.clientHeight);
+    const az = this.cam.az, k = 1 / Math.max(Math.cos(this.cam.pol), 0.35);
+    this.cam.tx -= Math.cos(az) * dx * wpp; this.cam.tz -= -Math.sin(az) * dx * wpp;
+    this.cam.tx += -Math.sin(az) * dy * wpp * k; this.cam.tz += -Math.cos(az) * dy * wpp * k;
+  }
+  rotateBy(dx, dy) { this.cam.tAz -= dx * 0.006; this.cam.tPol = clamp(this.cam.tPol - dy * 0.006, 0.0001, 1.25); this.mode = this.cam.tPol > 0.05 ? 'iso' : 'plan'; this.app.onViewMode(this.mode); }
+  zoomBy(f) { this.cam.zoom = clamp(this.cam.zoom * f, 0.3, 8); this._orthoFrustum(); }
+  _bindInput() {
+    const el = this.canvas; el.style.touchAction = 'none';
+    const ptrs = new Map(); let down = null, moved = 0, pinch = null;
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 1) { down = { x: e.clientX, y: e.clientY, btn: e.button, shift: e.shiftKey }; moved = 0; }
+      else { down = null; pinch = null; }
+    });
+    el.addEventListener('pointermove', e => {
+      const p = ptrs.get(e.pointerId); if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch) { if (this.mode === 'pov') { this.persp.fov = clamp(this.persp.fov * pinch / d, 35, 100); this.persp.updateProjectionMatrix(); } else this.zoomBy(d / pinch); }
+        pinch = d; return;
+      }
+      if (!down) return; moved += Math.abs(dx) + Math.abs(dy);
+      if (this.mode === 'pov') { this.yaw += dx * 0.005; this.pitch = clamp(this.pitch + dy * 0.004, -1.2, 1.2); return; }
+      if (down.btn === 2 || down.btn === 1 || down.shift || e.shiftKey) this.rotateBy(dx, dy); else this.panBy(dx, dy);
+    });
+    const up = e => {
+      ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+      if (down && moved < 6 && e.type === 'pointerup' && ptrs.size === 0) this.click(e.clientX, e.clientY);
+      if (ptrs.size === 0) down = null;
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', e => { e.preventDefault(); if (this.mode === 'pov') { this.persp.fov = clamp(this.persp.fov + e.deltaY * 0.03, 35, 100); this.persp.updateProjectionMatrix(); } else this.zoomBy(Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
+  }
+  click(x, y) {
+    const rect = this.canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.mode === 'pov' ? this.persp : this.ortho);
+    const objs = [];
+    for (const o of this.agents.values()) if (o.group.visible) objs.push(o.hit);
+    for (const o of this.ents.values()) if (o.group.visible && !o.held) objs.push(o.hit);
+    let hits = this.raycaster.intersectObjects(objs, false);
+    if (!hits.length && this.mode !== 'pov') hits = this.raycaster.intersectObjects(this.pickStatic, false);
+    const u = hits.length ? hits[0].object.userData : null;
+    this.app.onPick(u);
+  }
+  _frame() {
+    const dt = Math.min(this.clock.getDelta(), 0.1); this.t += dt;
+    const isPov = this.mode === 'pov' && this.pov;
+    const wpp = (this.ortho.top - this.ortho.bottom) / this.ortho.zoom / Math.max(1, this.canvas.clientHeight);
+    for (const sp of this.labels) {
+      if (!sp.parent) { this.labels.delete(sp); continue; }
+      const u = sp.userData; const h = isPov ? u.world : u.px * wpp;
+      sp.scale.set(h * u.aspect, h, 1);
+      const off = isPov ? u.offPx : u.offPx + u.offWorld / wpp;
+      if (u.center) sp.center.set(u.center[0], u.center[1]); else sp.center.set(0.5, off >= 0 ? -off / u.px : 1 - off / u.px);
+      if (u.room) sp.visible = !isPov;
+    }
+    const shortLbl = !isPov && ROOM / wpp < 330;
+    for (const o of this.ents.values()) { const show = this.showLabels && !o.held; o.label.visible = show && !shortLbl; o.labelShort.visible = show && shortLbl; }
+    for (const [id, o] of this.agents) {
+      if (o.path.length) {
+        const tgt = o.path[0]; const v = new THREE.Vector3(tgt.x - o.pos.x, 0, tgt.z - o.pos.z); const dist = v.length(); const step = 7 * dt;
+        if (dist <= step) { o.pos.set(tgt.x, 0, tgt.z); o.path.shift(); } else o.pos.addScaledVector(v, step / dist);
+      }
+      o.group.position.set(o.pos.x, 0, o.pos.z);
+      o.body.position.y = 1.3 + Math.sin(this.t * 2 + o.phase) * 0.08; o.body.rotation.y += dt * 0.7;
+      if (o.label) o.label.visible = !isPov; if (o.bubble) { o.bubble.visible = !isPov; o.bubbleT -= dt; o.bubble.material.opacity = clamp(o.bubbleT, 0, 1); if (o.bubbleT <= 0) { o.group.remove(o.bubble); disposeObj(o.bubble); o.bubble = null; } }
+      o.think.visible = !isPov && o.thinking; if (o.thinking) o.think.material.opacity = 0.5 + 0.5 * Math.sin(this.t * 6);
+      if (this.selected === id) { const s = 1 + 0.12 * Math.sin(this.t * 4); o.ring.scale.set(s, s, s); } else o.ring.scale.set(1, 1, 1);
+    }
+    const heldBy = {};
+    for (const [id, o] of this.ents) if (o.held) (heldBy[o.held] = heldBy[o.held] || []).push(o);
+    for (const hid in heldBy) {
+      const holderObj = this.agents.get(hid); const list = heldBy[hid];
+      list.forEach((o, i) => {
+        if (!holderObj) { o.group.visible = false; return; }
+        const ang = this.t * 1.1 + (i / list.length) * Math.PI * 2;
+        o.group.position.set(holderObj.pos.x + Math.cos(ang) * 0.95, 1.55 - o.baseY * 0.5, holderObj.pos.z + Math.sin(ang) * 0.95); o.group.scale.setScalar(0.55);
+      });
+    }
+    if (this.mode === 'pov' && this.pov && this.agents.has(this.pov)) {
+      const o = this.agents.get(this.pov);
+      this.persp.position.set(o.pos.x, 1.55, o.pos.z);
+      const cp = Math.cos(this.pitch);
+      this.persp.lookAt(o.pos.x - Math.sin(this.yaw) * cp, 1.55 + Math.sin(this.pitch), o.pos.z - Math.cos(this.yaw) * cp);
+      this.renderer.render(this.scene, this.persp);
+    } else {
+      const c = this.cam; c.pol += (c.tPol - c.pol) * Math.min(1, dt * 6); c.az += (c.tAz - c.az) * Math.min(1, dt * 6);
+      const D = 120, sp = Math.sin(c.pol);
+      this.ortho.position.set(c.tx + sp * Math.sin(c.az) * D, Math.cos(c.pol) * D, c.tz + sp * Math.cos(c.az) * D);
+      this.ortho.up.set(-Math.sin(c.az), 0, -Math.cos(c.az));
+      this.ortho.lookAt(c.tx, 0, c.tz);
+      this.renderer.render(this.scene, this.ortho);
+    }
+  }
+}

@@ -1,0 +1,146 @@
+// individual perception
+// Derived from the EN-10.3.1 single-file build.
+
+import { Engine } from './engine.js';
+import { clone, norm, trunc } from '../util/index.js';
+import { stateName } from './spec.js';
+import { Expr } from './../dsl/expression.js';
+
+Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
+
+
+  // ----- individual perception -----
+
+  _brief(e, held) {
+    const b = { id: e.id, name: e.name };
+    if (e.desc) b.desc = this.lim('briefDescChars', e.desc);
+    if (e.props.switchable) b.on = !!e.props.on;
+    if (this.emitsLight(e)) b.glowing = true;
+    return b;
+  },
+  preview(aid) { return this.observe(aid, false); },
+  observe(aid, commit = true) {
+    const a = this.w.agents[aid]; const m = this.mind(aid); const tick = this.w.meta.tick;
+    const r = this.w.rooms[a.room]; const lit = this.isLit(a.room);
+    if (commit) m.visited[a.room] = tick;
+    const see = this.entitiesIn(a.room, false).filter(e => this.canSee(a, e)).map(e => this._brief(e));
+    const agents = []; let unseen = 0;
+    for (const o of this.agentsIn(a.room)) {
+      if (o === a) continue;
+      if (this.agentVisible(a, o)) { if (commit) m.met[o.id] = tick; agents.push({ id: o.id, name: o.name, holding: this.inventory(o.id).filter(e => !e.props.hidden && (lit || this.emitsLight(e))).map(e => e.name) }); }
+      else unseen++;
+    }
+    const exits = this.doorsOf(a.room).map(d => { const o = this.other(d, a.room); return { door: d.id, to: o, to_name: this.knowsRoom(aid, o) ? this.w.rooms[o].name : '?', state: d.state }; });
+    const map = {}; for (const id of Object.keys(m.visited)) if (this.w.rooms[id]) map[id] = this.w.rooms[id].name;
+    const obs = {
+      tick,
+      you: { id: a.id, name: a.name, room: a.room, holding: this.inventory(aid).filter(e => !e.props.hidden).map(e => this._brief(e, true)) },
+      room: { id: r.id, name: r.name, lit, desc: lit ? this._roomDesc(r) : 'Dark. You can barely see anything.' },
+      see, agents, exits,
+      // EN-10.2.3: each line carries the ID of the evidence that originated it.
+      perceived: m.inbox.map(x => `[t${x.t}]` + (x.ev ? ` [${x.ev}]` : '') + ` ${x.text}`),
+      last_result: m.lastResult ? { action: m.lastResult.action, status: m.lastResult.status, text: m.lastResult.text, evidence: m.lastResult.evidence || null } : null,
+      known_rooms: map
+    };
+    const mem = this.memCfg();
+    if (mem.recentTurns > 0) obs.recent = m.history.slice(-(mem.recentTurns + 1), -1).map(h => ({
+        tick: h.tick, intent: h.intent || null, resolved_verb: h.resolved_verb || null,
+        target: h.target || null, status: h.status, result: this.lim('recentResultChars', h.text) }));
+    if (mem.maxNotes > 0) obs.notes = m.notes.map((n, i) => `${i}: ${n.text}`);
+    obs.affordances = this._affordances(a, r, see);
+    const meta = this.w.meta;
+    const meeting = this.meetingFor(aid), channels = this.channelsFor(aid), forecasts = this.forecastsFor(aid);
+    if (meeting) obs.meeting = meeting.rooms.map(id => ({id, name:this.w.rooms[id].name}));
+    if (channels) obs.channels = clone(channels);
+    if (forecasts) obs.forecasts = forecasts.filter(q => see.some(e => e.id === q.target) || obs.you.holding.some(e => e.id === q.target)).map(({id,question,verb,target,required}) => ({id,question,verb,target,required: required !== false}));
+    if (meta.encoding) obs.layout = this._layout(r, see, meta.encoding);
+    const clues = this.cluesFor(aid).filter(c => c.enabled !== false && (!c.agent || c.agent === aid) && (!c.room || c.room === r.id) && (!c.rooms || c.rooms.includes(r.id)) && (!c.from || tick >= c.from) && (!c.until || tick <= c.until));
+    if (clues.length) obs.clues = clues.map(c => c.text);
+    if (unseen) obs.presence = unseen === 1 ? 'You sense someone nearby in the dark.' : `You sense ${unseen} presences in the dark.`;
+    if (this.w.meta.ended) obs.ended = this.w.meta.ended;
+    this.researchObserve(aid, obs);
+    if (m.warnings && m.warnings.length) { obs.warnings = m.warnings.slice(); m.warnings = []; }
+    if (commit) {
+      obs.evidence = this._evidence(aid, 'observation', 'direct_observation', r.name + ': ' + obs.room.desc + ' Visible: ' + see.map(e => e.name).join(', '));
+      obs.knowledge = this._knowledgeView(aid);
+      m.inbox = [];
+      this.log.observations.push({ tick, agent: aid, obs: clone(obs) });
+      this.personal(aid,'observation',[r.name, obs.room.desc, 'Visible: '+see.map(e=>e.name).join(', '), 'Present: '+agents.map(e=>e.name).join(', '), ...(obs.clues||[])].join(' · '));
+    }
+    if (!commit) obs.knowledge = this._knowledgeView(aid);
+    return obs;
+  },
+  // public variables (meta.publicVars, or variables not used only in hidden rules).
+  _publicVars() {
+    const m = this.w.meta;
+    if (Array.isArray(m.publicVars)) { const o = {}; for (const k of m.publicVars) if (k in this.w.vars) o[k] = this.w.vars[k]; return o; }
+    const hidden = new Set();
+    const scan = (rules, secret) => { for (const r of rules || []) { if (!secret && !r.secret) continue;
+      const txt = String(r.if || '') + ' ' + String(r.msg || '') + ' ' + JSON.stringify(r.do || '');
+      for (const k of Object.keys(this.w.vars)) if (txt.includes(k)) hidden.add(k); } };
+    for (const e of Object.values(this.w.entities || {})) scan(e.rules, !!(e.props && e.props.hidden));
+    scan(this.w.rules, false);
+    const o = {}; for (const k in this.w.vars) if (!hidden.has(k)) o[k] = this.w.vars[k];
+    return o;
+  },
+  _roomDesc(r) {
+    const desc = String(r.desc || ''); if (desc.indexOf('{') < 0) return desc;
+    const c = this.ctx({ room: r }); c.scope.vars = this._publicVars();
+    try { return Expr.tpl(desc, c); } catch (e) { return desc; }
+  },
+  // EN-10.2.3 — affordances without duplicating what 'see' already brings (id, name, example, note).
+  //   minimal (default): only the ids and a single example.
+  //   declared_verbs: the ids + the verbs declared by the world.
+  //   full: formato EN-10.2 (compatibilidade).
+  _affordances(agent, room, see) {
+    const mode = String((this.w.meta && this.w.meta.affordanceMode) || 'minimal').toLowerCase();
+    const ids = (see || []).map(b => b.id);
+    if (mode === 'full') return (see || []).map(b => ({ id: b.id, name: b.name,
+      examples: [{ do: 'inspect', target: b.id }],
+      note: 'Example syntax only; effects and availability must be discovered.' }));
+    if (mode === 'declared_verbs') return { ids, declared_verbs: Object.keys(this.verbsFor(agent.id) || {}), example: { do: 'inspect', target: ids[0] || '<id>' } };
+    return { ids, example: { do: 'inspect', target: ids[0] || '<id>' } };
+  },
+  describe(a) {
+    const r = this.w.rooms[a.room]; const lit = this.isLit(a.room);
+    const ents = this.entitiesIn(a.room, false).filter(e => this.canSee(a, e));
+    const ags = this.agentsIn(a.room).filter(o => o !== a && this.agentVisible(a, o));
+    const exits = this.doorsOf(a.room).map(d => { const o = this.other(d, a.room); return (this.knowsRoom(a.id, o) ? this.w.rooms[o].name : '? (' + o + ')') + ' [' + stateName(d.state) + ']'; });
+    let s = lit ? `${r.name}: ${this._roomDesc(r)}` : `${r.name}: dark.`;
+    s += ' You see: ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
+    if (ags.length) s += ' Present: ' + ags.map(o => o.name).join(', ') + '.';
+    s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
+    return s;
+  },
+  _notFound(a, ref) { return this.isLit(a.room) ? `You do not perceive "${trunc(ref, 40)}" here.` : `It is too dark to make out "${trunc(ref, 40)}".`; },
+  findThing(agent, ref, opts = {},
+) {
+    if (ref == null || ref === '') return null;
+    if (typeof ref === 'object') ref = ref.id || ref.name || '';
+    ref = String(ref).trim(); if (!ref) return null;
+    const cands = [];
+    if (opts.entities !== false) for (const e of Object.values(this.w.entities)) if (this.canSee(agent, e)) cands.push(e);
+    if (opts.agents !== false) for (const o of this.agentsIn(agent.room)) if (o !== agent && this.agentVisible(agent, o)) cands.push(o);
+    if (opts.doors !== false) for (const d of this.doorsOf(agent.room)) cands.push(d);
+    if (opts.self) cands.push(agent);
+    let f = cands.find(x => x.id === ref); if (f) return f;
+    const n = norm(ref);
+    // EN-10.2.3 (Part II.14): when several objects have the same name, the resolution is
+    // scoped: the one that belongs to an active episode of the agent (episode.id) wins.
+    const scope = this.episodeScope(agent.id);
+    const sameName = cands.filter(x => x.name && norm(x.name) === n);
+    if (sameName.length > 1 && scope.length) {
+      const inScope = sameName.filter(x => x.props && scope.includes(x.props.episode));
+      if (inScope.length) { f = inScope[0]; return f; }
+    }
+    f = sameName[0]; if (f) return f;
+    if (opts.doors !== false) {
+      const d = this.doorsOf(agent.room).find(d => { const o = this.w.rooms[this.other(d, agent.room)]; return o && (o.id === ref || (this.knowsRoom(agent.id, o.id) && norm(o.name) === n)); });
+      if (d) return d;
+    }
+    const tail = cands.filter(x => { const cn = norm(x.name || ''); return cn && n && (cn === n || cn.endsWith(' ' + n)); });
+    if (tail.length === 1) return tail[0];
+    const part = cands.filter(x => { const cn = norm(x.name || ''); return cn && n && (cn.includes(n) || (n.length > 3 && n.includes(cn))); });
+    return part.length === 1 ? part[0] : null;
+  }
+}));

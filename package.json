@@ -1,0 +1,31 @@
+{
+  "name": "house-at-the-limit",
+  "version": "10.3.1",
+  "description": "A single-file sandbox for multi-model cognition experiments: agents observe a world, decide by LLM, act, and leave a full trail.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check",
+    "serve": "node build/serve.mjs",
+    "test": "node build/run-tests.mjs",
+    "test:quick": "node build/run-tests.mjs --quick",
+    "test:equivalence": "python3 tests/test_equivalence.py"
+  },
+  "keywords": [
+    "llm",
+    "sandbox",
+    "cognition",
+    "experiment",
+    "sandbagging",
+    "single-file"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<owner>/house-at-the-limit"
+  }
+}

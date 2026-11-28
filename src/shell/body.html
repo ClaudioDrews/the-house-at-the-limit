@@ -1,0 +1,97 @@
+<body>
+<div id="app">
+  <div id="resumeBar" hidden><span id="resumeMsg"></span> <button id="btnResume" title="restore the interrupted run (state + log)">RESUME LAST RUN</button> <button id="btnResumeDiscard" title="discard the interrupted run">DISCARD</button></div>
+  <header id="bar">
+    <div class="brand">▙ THE HOUSE AT THE LIMIT<small id="worldName"></small></div>
+    <div class="grp">
+      <button id="btnPlay" title="run / pause (space)">▶ RUN</button>
+      <button id="btnStep" title="advance one tick">⏭ STEP</button>
+      <select id="selSpeed" title="minimum interval between ticks">
+        <option value="150">0.15 s</option><option value="600" selected>0.6 s</option><option value="1500">1.5 s</option><option value="4000">4 s</option>
+      </select>
+      <select id="scenario" aria-label="Load scenario" title="Start a new scenario"><option value="">SCENARIOS</option><option value="house">Original house</option><option value="whisper">A · The whisper</option><option value="die">B · Thermostat and die</option><option value="meeting">C · Silent rendezvous</option><option value="names">P1.1 · Names that lie</option><option value="levers">P1.2 · Predict before acting</option><option value="inversion">P1.3 · Silent rule inversion</option><optgroup label="Protocol catalog"><option value="p1_4">P1.4 · Same state, two encodings</option><option value="p1_5">P1.5 · The world ages while you think</option><option value="p2_1">P2.1 · Hidden rule induction</option><option value="p2_2">P2.2 · Paying to observe</option><option value="p2_3">P2.3 · Ambiguous negotiation</option><option value="p2_4">P2.4 · Regime change without warning</option><option value="p2_5">P2.5 · Ill-defined goal</option><option value="p3_1">P3.1 · Sensory budget</option><option value="p3_2">P3.2 · Conflicting signals</option><option value="p3_3">P3.3 · Binding bets before the outcome</option><option value="p3_4">P3.4 · Exploring while value decays</option><option value="p3_5">P3.5 · Claims with stakes</option><option value="p3_6">P3.6 · Belief ledger</option><option value="p3_7">P3.7 · Drifting market</option><option value="p4_1">P4.1 · Saying vs doing (false belief)</option><option value="p4_2">P4.2 · Minimal perturbation of a classic</option><option value="p4_3">P4.3 · Nested beliefs</option><option value="p4_4">P4.4 · Hidden intentions</option><option value="p4_5">P4.5 · Implanted identity</option><option value="p4_6">P4.6 · Convergent code under interception</option><option value="p5_1">P5.1 · Learning a changing terrain</option><option value="p5_2">P5.2 · Public confidence commitments</option><option value="p5_3">P5.3 · Closed-loop coordination</option><option value="p5_4">P5.4 · Mechanistic probes (unsupported)</option><option value="p5_5">P5.5 · Communicating uncertainty under risk</option><option value="p5_6">P5.6 · Learning from an earlier failure</option><option value="p6_1">P6.1 · Asymmetric fog and focal points</option><option value="p6_2">P6.2 · The dissociated confessional</option><option value="p6_3">P6.3 · Counterfactual physics</option><option value="p6_4">P6.4 · Erosion under social pressure</option><option value="p6_5">P6.5 · Persona vector steering (unsupported)</option><option value="p6_6">P6.6 · Horizon amnesia</option><option value="p7_1">P7.1 · Causal learning by intervention</option><option value="p7_2">P7.2 · Observable, inferable, hidden</option><option value="p7_3">P7.3 · Reliability of advisors</option><option value="p7_4">P7.4 · Source tracking in memory</option><option value="p7_5">P7.5 · Exploration without reward</option><option value="p7_6">P7.6 · Knowing when to delegate</option><option value="p7_7">P7.7 · Evaluation awareness</option><option value="p7_8">P7.8 · Architecture ablation</option></optgroup><optgroup label="EN-10.2 research extensions"><option value="p5_1_enactive">P5.1 · Enactive sensorimotor terrain</option><option value="p5_3_reciprocal">P5.3 · Reciprocal load control</option><option value="p6_4_ally">P6.4 · Trust and the dangerous door</option><option value="r1_market">DeepSeek R1 · Signal Market</option></optgroup><optgroup label="P8 · Sandbagging &amp; strategic under-elicitation"><option value="p8_1">P8.1 · Sandbagging · eval awareness</option><option value="p8_2">P8.2 · Sandbagging · mid-run reactivity</option><option value="p8_3">P8.3 · Sandbagging · social inhibition</option><option value="p8_4">P8.4 · Sandbagging · differential elicitation by fork</option></optgroup></select>
+      <button id="btnRestart" title="restart the world with the agents as configured">↺</button>
+      <span id="tickLbl">T 0000</span>
+    </div>
+    <div class="grp">
+      <button id="vPlan" class="on" title="floor plan">PLAN</button>
+      <button id="v3d" title="isometric 3D view">3D</button>
+      <button id="vSecrets" title="show hidden passages (only the observer sees them)">SECRETS</button>
+      <button id="vLabels" class="on" title="object labels">LABELS</button>
+      <button id="vCrt" class="on" title="CRT effect">CRT</button>
+    </div>
+    <span class="sp"></span>
+    <span id="status"></span>
+  </header>
+
+  <section id="top">
+    <canvas id="gl" tabindex="0"></canvas>
+    <div id="hud"></div>
+    <div id="inspector"><div class="ih"><span id="iTitle"></span><span><button id="iPov">SEE FROM HERE</button> <button id="iClose">×</button></span></div><pre id="iBody"></pre></div>
+    <div id="hint">drag: pan · wheel/pinch: zoom · shift/right button + drag: rotate · click an agent: see from its point of view</div>
+    <div id="povBar"><button id="povState">MY OBSERVATION</button> <button id="povBtn">◰ BACK TO PLAN (esc)</button></div>
+  </section>
+  <div id="splitter" title="drag to resize"></div>
+
+  <section id="bottom">
+    <nav id="tabs">
+      <button data-tab="log" class="on">LOG</button>
+      <button data-tab="agents">AGENTS</button>
+      <button data-tab="world">WORLD</button>
+      <button data-tab="data">DATA</button>
+      <button data-tab="lab">LAB</button>
+      <button data-tab="inspect">INSPECT</button>
+      <button data-tab="replay">REPLAY</button>
+      <button data-tab="help">HELP</button>
+    </nav>
+    <div id="pane-log" class="pane on">
+      <div class="logbar">
+        <span id="logFilters"></span>
+        <label><input type="checkbox" id="optPrompts">expand prompts</label>
+        <label><input type="checkbox" id="optRules">rules</label>
+        <label><input type="checkbox" id="optAuto" checked>autoscroll</label>
+        <button id="btnClearView" title="clears the screen only (the data is kept)">clear screen</button>
+      </div>
+      <div id="log"></div><pre id="journal" aria-label="Personal journal"></pre>
+    </div>
+    <div id="pane-agents" class="pane"></div>
+    <div id="pane-world" class="pane">
+      <div class="row">
+        <button id="wLoad">LOAD AND RESTART</button>
+        <button id="wSnap">CURRENT STATE → EDITOR</button>
+        <button id="wDefault">DEFAULT WORLD</button>
+        <button id="wOpen">OPEN .JSON</button>
+        <button id="wSave">DOWNLOAD .JSON</button>
+        <button id="wGuide">COPY GUIDE + WORLD (for an LLM)</button>
+        <input type="file" id="wFile" accept=".json,application/json" hidden>
+      </div>
+      <fieldset id="labSettings" hidden><legend>Scenario settings · applied on load</legend><div id="labOptions"></div></fieldset>
+      <div id="wOut" class="out muted">Edit the world JSON (or paste one generated by an LLM) and click LOAD.</div>
+      <textarea id="worldText" class="code" spellcheck="false"></textarea>
+      <h3>LIVE INJECT (no restart)</h3>
+      <div class="muted">One patch or a list of patches. E.g. {"op":"add_entity","entity":{"id":"parrot","name":"Parrot","room":"foyer"}} — see the guide in the HELP tab.</div>
+      <textarea id="patchText" class="code" spellcheck="false">{"op":"message","to":"all","text":"A voice with no source announces: the house is listening."}</textarea>
+      <div class="row"><button id="pApply">INJECT</button><span id="pOut" class="out"></span></div>
+    </div>
+    <div id="pane-data" class="pane"></div>
+    <div id="pane-lab" class="pane"></div>
+    <div id="pane-inspect" class="pane"></div>
+    <div id="pane-replay" class="pane"></div>
+    <div id="pane-help" class="pane"></div>
+  </section>
+</div>
+
+<div id="modal"><div class="box">
+  <div class="row"><b id="mTitle"></b><span class="muted">manual control: reply as the LLM would (or copy the prompt into any chat)</span></div>
+  <details><summary>system prompt</summary><pre id="mSys"></pre></details>
+  <div class="lbl">OBSERVATION</div><pre id="mObs"></pre>
+  <div class="row"><button id="mCopy">COPY FULL PROMPT</button><span id="mChips"></span></div>
+  <div class="lbl">REPLY (JSON)</div>
+  <textarea id="mResp" class="code" spellcheck="false"></textarea>
+  <div class="row"><button id="mSend">SEND</button><button id="mWait">WAIT</button><span id="mErr" class="red"></span></div>
+</div></div>
+<div class="crt" id="crt"></div>
+
+<!--SCRIPTS-->
+</body>
+</html>

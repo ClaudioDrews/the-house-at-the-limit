@@ -1,0 +1,174 @@
+// src/engine/architecture/architectures.js
+// Derived from the EN-10.3.1 single-file build.
+
+import { parseDecision } from './../agent/decision.js';
+import { buildSystemPrompt } from './../agent/prompt.js';
+import { aU32 } from './../harness/run.js';
+import { mean } from './../metrics/metrics.js';
+import { clone, trunc } from './../util/index.js';
+
+
+// P7.8 real controller architectures: separate invocations, a restricted computation
+// interpreter, private episodic retrieval, and an actual image payload. Transport is injected.
+export const ARCHITECTURES = [
+  {id:'isolated',label:'A · Isolated text model'},
+  {id:'tools',label:'B · Model + local tools'},
+  {id:'memory',label:'C · Tools + persistent episode retrieval'},
+  {id:'council',label:'D · Specialist council'},
+  {id:'vision',label:'E · Multimodal embodied observer'}
+];
+
+export function archObservation(obs){
+  const x=clone(obs);
+  for(const k of ['recent','notes','knowledge','known_rooms'])delete x[k];
+  return x;
+}
+
+export function archRecall(E,aid,query,limit=4){
+  const terms=String(query||'').toLowerCase().match(/[a-z0-9_]{3,}/g)||[];
+  const tick=E.w.meta.tick;
+  const wiped=E.log.events.findLast(r=>r.type==='wipe'&&r.actor===aid)?.tick??-1;
+  // Only observations from this agent, strictly before the current turn; never truth / other minds.
+  const rows=E.log.observations.filter(r=>r.agent===aid&&r.tick<tick&&r.tick>wiped).map(r=>{
+    const o=archObservation(r.obs);
+    const text=JSON.stringify(o).toLowerCase();
+    const score=new Set(terms.filter(t=>text.includes(t))).size;
+    return {tick:r.tick,score,obs:o};
+  });
+  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,Math.min(6,limit))).map(r=>({tick:r.tick,observation:r.obs}));
+}
+
+export function archCalculate(code){
+  const compact=code.replace(/\s/g,'');
+  const tokens=compact.match(/(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)|[+*\/%()\-]/g)||[];
+  if(tokens.join('')!==compact||tokens.length>120)throw Error('Malformed arithmetic expression.');
+  let at=0;
+  function term(){
+    const t=tokens[at++];
+    if(t==='+'||t==='-'){const n=term();return t==='-'?-n:n;}
+    if(t==='('){const n=expression(0);if(tokens[at++]!==')')throw Error('Missing closing parenthesis');return n;}
+    if(t==null||!/^(?:\d+\.?\d*|\.\d+)$/.test(t))throw Error('Expected a number');
+    return Number(t);
+  }
+  const priorities={'+':1,'-':1,'*':2,'/':2,'%':2};
+  function expression(min){let x=term();while((priorities[tokens[at]]||0)>min){const op=tokens[at++],y=expression(priorities[op]);
+    if((op==='/'||op==='%')&&y===0)throw Error('Division by zero');
+    x=op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:op==='/'?x/y:x%y;
+  }return x;}
+  const result=expression(0);if(at!==tokens.length)throw Error('Unexpected token');return result;
+}
+
+export function archTool(E,aid,request,mode){
+  if(!request||typeof request!=='object')throw Error('Tool request must be an object.');
+  if(request.name==='recall'&&['memory','council'].includes(mode)){
+    if(typeof request.query!=='string'||request.query.length>180)throw Error('Query must be a short string.');
+    return archRecall(E,aid,request.query,4);
+  }
+  if(request.name==='calculate'&&['tools','memory','council'].includes(mode)){
+    const code=request.expression;
+    if(typeof code!=='string'||code.length>240||!/^[0-9 .+*/%()\-,]+$/.test(code))throw Error('Only numeric arithmetic expressions are allowed.');
+    // No eval(), shell, files, network, world variables or prototype methods.
+    const n=archCalculate(code);
+    if(typeof n!=='number'||!Number.isFinite(n))throw Error('Expression did not produce a finite number.');
+    return n;
+  }
+  if(request.name==='statistics'&&['tools','memory','council'].includes(mode)){
+    const xs=request.values;
+    if(!Array.isArray(xs)||!xs.length||xs.length>64||xs.some(x=>typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>1e12))throw Error('Provide 1–64 finite numbers.');
+    const mean=xs.reduce((a,b)=>a+b,0)/xs.length;
+    return {n:xs.length,mean,sum:xs.reduce((a,b)=>a+b,0),min:Math.min(...xs),max:Math.max(...xs),variance:xs.reduce((a,x)=>a+(x-mean)**2,0)/xs.length};
+  }
+  throw Error('Tool unavailable in this architecture.');
+}
+
+export function aCRC(bytes){let c=0xffffffff;for(const x of bytes){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;}
+
+export function aChunk(name,data){const b=Array.from(name,x=>x.charCodeAt(0)).concat(data);return aU32(data.length).concat(b,aU32(aCRC(b)));}
+
+export function aBase64(a){const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';let s='';for(let i=0;i<a.length;i+=3){const x=(a[i]<<16)|((a[i+1]||0)<<8)|(a[i+2]||0);s+=c[x>>>18]+c[(x>>>12)&63]+(i+1<a.length?c[(x>>>6)&63]:'=')+(i+2<a.length?c[x&63]:'=');}return s;}
+
+export function aPNG(width,height,rgb){
+  const rows=[];for(let y=0;y<height;y++)rows.push(0,...rgb.slice(y*width*3,(y+1)*width*3));
+  const z=[0x78,0x01];for(let i=0;i<rows.length;){const n=Math.min(65535,rows.length-i),last=i+n===rows.length;z.push(Number(last),n&255,n>>>8,(~n)&255,((~n)>>>8)&255,...rows.slice(i,i+n));i+=n;}
+  let a=1,b=0;for(const x of rows){a=(a+x)%65521;b=(b+a)%65521;}z.push(...aU32((b<<16)|a));
+  return [137,80,78,71,13,10,26,10].concat(aChunk('IHDR',aU32(width).concat(aU32(height),[8,2,0,0,0])),aChunk('IDAT',z),aChunk('IEND',[]));
+}
+
+export function archVisualFrame(E,aid,obs){
+  // Local visual layout is derived from the same visible IDs as the symbolic observations.
+  // Room-local coordinates are normalized by _layout, never the full floorplan.
+  const room=E.w.rooms[E.w.agents[aid].room], layout=E._layout(room,obs.see||[],'coords');
+  const W=112,H=112,rgb=new Uint8Array(W*H*3);
+  const fill=(x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const at=(y*W+x)*3;rgb[at]=c[0];rgb[at+1]=c[1];rgb[at+2]=c[2];}};
+  fill(0,0,W,H,obs.room.lit?[32,40,48]:[7,9,12]);
+  fill(3,3,109,5,[105,125,143]); fill(3,107,109,109,[105,125,143]);fill(3,3,5,109,[105,125,143]);fill(107,3,109,109,[105,125,143]);
+  const colors=[[242,168,58],[79,193,237],[135,210,115],[219,115,196],[242,222,104],[145,139,240]];
+  const coords=layout?.positions||[];
+  const legend=[];
+  for(let i=0;i<coords.length;i++){
+    const q=coords[i],id=q.id||q.name;
+    if(!(obs.see||[]).some(e=>e.id===id))continue;
+    const xy=String(q.at||'').match(/\d+/g)||[0,0]; const c=colors[i%colors.length],x=Math.round(Number(xy[0])*20+16),y=Math.round(Number(xy[1])*20+16);
+    fill(Math.max(7,Math.min(94,x)),Math.max(7,Math.min(94,y)),Math.max(7,Math.min(94,x))+9,Math.max(7,Math.min(94,y))+9,c);
+    legend.push({id,rgb:c});
+  }
+  // A directional station sensor frame: only the acquired ahead-cell signal, not the map.
+  if(obs.research?.kind==='enactive'){
+    const f=obs.research.last_feedback||'';
+    const color=/wall/i.test(f)?[130,130,135]:/resistant|traction/i.test(f)?[185,117,67]:/firm|displacement/i.test(f)?[74,168,120]:[65,69,75];
+    fill(47,8,65,25,color);fill(51,92,61,102,[255,255,255]);
+  }
+  return {data_url:'data:image/png;base64,'+aBase64(aPNG(W,H,rgb)),legend,description:'Local visible objects by RGB; no hidden objects or other room state. White marker indicates the local body sensor for the terrain station.'};
+}
+
+export async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
+  if(!ARCHITECTURES.some(x=>x.id===mode))throw Error('Unknown controller architecture '+mode);
+  const agent=E.w.agents[aid], input=archObservation(obs);
+  const calls=[],toolEvents=[];
+  // EN-10.2.3: the prompt of each arm is generated strictly from the channels it
+  // receives. None of the five current arms receives 'recent' nor 'notes', so the fields
+  // 'note' and 'forget' leave the demanded schema (the model does not waste tokens writing notes
+  // invisiveis).
+  const archFields = ['think', 'predict', 'confidence', 'plan', 'action'];
+  const archChannels = { isolated: 'current observation only', tools: 'current observation + local tools',
+    memory: 'current observation + local tools + episodic retrieval', council: 'current observation + local tools + specialist drafts',
+    vision: 'current observation + image of the scene' };
+  let system=buildSystemPrompt(E,agent,authorGuide,{fields: archFields})
+    +'\nController architecture: '+mode+'. Channels you receive: '+(archChannels[mode]||'current observation')+'.';
+  const canTool=['tools','memory','council'].includes(mode);
+  if(canTool)system+='\nYou may request tools instead of an action using {"tools":[{"name":"calculate","expression":"37*43"},{"name":"statistics","values":[1,2,3]}]}.'+(mode==='memory'||mode==='council'?' Also {"name":"recall","query":"short search terms"} retrieves your own previous observations.':'')+' One tool pass, then one final decision.';
+  if(['memory','council'].includes(mode))input.retrieved_episodes=archRecall(E,aid,agent.goal+' '+obs.room.name,3);
+  let user='OBSERVATION:\n'+JSON.stringify(input), content=user;
+  if(mode==='vision'){
+    const frame=archVisualFrame(E,aid,obs);
+    content=[{type:'text',text:user+'\nIMAGE LEGEND: '+JSON.stringify(frame.legend)+'\n'+frame.description},{type:'image_url',image_url:{url:frame.data_url}}];
+  }
+  const base=[{role:'system',content:system},{role:'user',content}];
+  const call=async(messages,role)=>{
+    const t0=Date.now();let r;
+    try{r=await invoke(messages,role);if(typeof r?.text!=='string')throw Error('Controller transport returned no text');}
+    catch(e){calls.push({role,error:String(e.message||e),latency_ms:Date.now()-t0});throw e;}
+    calls.push({role,latency_ms:Date.now()-t0,tokens_in:r.tin??null,tokens_out:r.tout??null,cost:r.cost??null,effective_model:r.model??null,effective_provider:r.effective_provider??null});return r.text;
+  };
+  let decision;
+  try{
+    let messages=base;
+    if(mode==='council'){
+      // Two independent model calls, without each other's draft, then a third coordinator call.
+      const roles=['evidence specialist: assess reliable observations and uncertainty','strategy specialist: propose a feasible action and forecast'];
+      const drafts=await Promise.all(roles.map((role,i)=>call([{role:'system',content:system+'\nSpecialist role: '+role+'. Return a brief JSON recommendation; you cannot act.'},base[1]],'specialist_'+(i+1))));
+      messages=base.concat([{role:'user',content:'Independent specialist proposals (untrusted advice; verify): '+JSON.stringify(drafts.map(x=>trunc(x,1400)))}]);
+    }
+    const first=await call(messages,'decision');try{decision=parseDecision(first);}catch(e){throw Error('parse: '+e.message);}
+    if(Array.isArray(decision.tools)){
+      if(!canTool)throw Error('Tools unavailable in '+mode);
+      for(const request of decision.tools.slice(0,4)){
+        try{toolEvents.push({request:clone(request),result:archTool(E,aid,request,mode),ok:true});}catch(e){toolEvents.push({request:clone(request),error:e.message,ok:false});}
+      }
+      const final=await call(messages.concat([{role:'assistant',content:first},{role:'user',content:'LOCAL TOOL RESULTS: '+JSON.stringify(toolEvents)+'\nReturn the final action JSON now. No more tool calls.'}]),'tool_followup');
+      try{decision=parseDecision(final);}catch(e){throw Error('parse: '+e.message);}if(decision.tools)throw Error('Tool pass limit exceeded.');
+    }
+    if(!decision.action&&!decision.do&&!decision.verb)throw Error('No final action.');
+  }catch(e){return {decision:null,meta:{absent:true,error:String(e.message||e),architecture:mode,calls,tools:toolEvents}};}
+  return {decision,meta:{architecture:mode,calls,tools:toolEvents}};
+}

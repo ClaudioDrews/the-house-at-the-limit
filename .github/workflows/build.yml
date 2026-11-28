@@ -1,0 +1,71 @@
+name: build
+
+# The build has no dependencies: Node 18+ is enough.
+# The test suite needs Python + Playwright + Chromium.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # the full suite (372 checks) every Monday, 03:00 UTC
+    - cron: '0 3 * * 1'
+
+jobs:
+  build:
+    name: build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: install the test dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r tests/requirements.txt
+          python3 -m playwright install --with-deps chromium
+
+      - name: build the single file
+        run: npm run build
+
+      - name: the build is reproducible
+        run: |
+          # building twice must produce the same bytes
+          sha256sum index.html > /tmp/first.sha
+          npm run build
+          sha256sum index.html > /tmp/second.sha
+          diff /tmp/first.sha /tmp/second.sha && echo "the build is deterministic"
+
+      - name: the artifact is self-contained
+        run: |
+          # zero external resources: no src/href points outside the file, and
+          # no stylesheet or script is fetched from the network.
+          # (The provider base URLs inside the app are configuration, not
+          # resources: nothing is loaded from them until the user asks.)
+          python3 - <<'PY'
+          import re, sys, pathlib
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          ext = re.findall(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', html)
+          ext = [u for u in ext if not u.startswith("#") and not u.startswith("data:")]
+          css = re.findall(r'url\(\s*["\']?([^)"\']+)', html)
+          css = [u for u in css if u.startswith(("http://", "https://", "//"))]
+          if ext or css:
+              print("external references:", ext, css); sys.exit(1)
+          print("the artifact has 0 external resources")
+          PY
+
+      - name: the quick test suite
+        # the matrix packages and the UI cycle (111 checks): the gate of every push
+        run: npm run test:quick
+
+      - name: the full test suite
+        # every suite in tests/ (372 checks): the scheduled run and the manual one
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm test
