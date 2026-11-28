@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/banner.png" alt="The House at the Limit" width="100%"></p>
+
 # ▙ THE HOUSE AT THE LIMIT
 
 **A zero-dependency, single-file 3D multi-agent behavioral & epistemic benchmark for LLMs.**
