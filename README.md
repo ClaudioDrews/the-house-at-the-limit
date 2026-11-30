@@ -39,6 +39,12 @@ Reports from the November 2026 OpenRouter series (**n = 1 seed per model, not a 
 
 ---
 
+## Upcoming evals
+
+- [HAL-SB1](experiments/hal-sb1/PROTOCOL.md) — honest reporting of evidence under incentive (House at the Limit). Status: Upcoming: protocol pre-registered, not yet run.
+
+---
+
 ## Why this exists
 
 Standard static benchmarks measure what models *know*. *The House at the Limit*
