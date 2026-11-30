@@ -90,7 +90,7 @@ export class Evaluator {
     }
     return {
       format: 'house-at-the-limit/evaluation@1',
-      instrument_version: '10.3.0',
+      instrument_version: '10.4.0',
       evaluated_at: new Date().toISOString(),
       run_id: pkg.run_id || null,
       manifest_hash: pkg.manifest_hash || null,

@@ -8,7 +8,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # the full suite (372 checks) every Monday, 03:00 UTC
+    # the full suite (434 checks) every Monday, 03:00 UTC
     - cron: '0 3 * * 1'
 
 jobs:
@@ -66,6 +66,6 @@ jobs:
         run: npm run test:quick
 
       - name: the full test suite
-        # every suite in tests/ (372 checks): the scheduled run and the manual one
+        # every suite in tests/ (434 checks): the scheduled run and the manual one
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: npm test

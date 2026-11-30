@@ -305,7 +305,7 @@ Object.assign(App, {
     if (id === 'p8Pilot') { await this.runP8Pilot(); return; }
     if (id === 'p8Fork') { await this.runP8ForkPair(); return; }
     if (id === 'p8Export') {
-      const payload = { format: 'house-at-the-limit/p8pilot@1', instrument_version: '10.3.0',
+      const payload = { format: 'house-at-the-limit/p8pilot@1', instrument_version: '10.4.0',
         exported_at: new Date().toISOString(), pilot: this.st.p8Pilot || [], fork: this.st.p8Fork || null,
         packages: {} };
       for (const r of (this.st.p8Pilot || [])) {

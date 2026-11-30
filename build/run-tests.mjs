@@ -11,17 +11,17 @@
  *      tests/test_regression_core.py       26    EN-10.2.3a regression
  *      tests/test_regression_resume.py     20    EN-10.2.3a regression
  *      tests/test_regression_capabilities.py 21  EN-10.2.3a regression
- *      tests/test_regression_limits.py     18    EN-10.2.3a regression
+ *      tests/test_regression_limits.py     29    EN-10.2.3a regression
  *      tests/test_regression_turnmode.py   19    EN-10.2.3a regression
  *      tests/test_regression_matrix_runner.py 10 EN-10.2.3a regression
  *      tests/test_openrouter.py            48    EN-10.2.4 regression
  *      tests/test_invariance.py            13    invariance
  *      tests/test_features.py              43    EN-10.2.4 features
- *      tests/test_p8.py                    43    the P8 suite
+ *      tests/test_p8.py                    94    the P8 suite and P9
  *      tests/test_matrix_http.py           83    the matrix over HTTP
  *      tests/test_ui_matrix.py             28    the matrix cycle through the UI
  *                                           ---
- *                                           372
+ *                                           434
  *
  * `--quick` runs only the last two (111 checks): the fast loop while editing.
  *

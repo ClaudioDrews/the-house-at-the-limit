@@ -289,8 +289,8 @@ with sync_playwright() as pw:
           cp['payload_equals_serialize'] is True, 'bytes=%d' % len(cp['payload'] or ''))
     check('E4 the bundle (run@2) carries the same canonical string',
           cp['bundle_has'] and cp['bundle_equals'] is True, json.dumps({'equal': cp['bundle_equals']}))
-    check('E5 the instrument of the package is the EN-10.3 one',
-          cp['instrument'] == '10.3.0', cp['instrument'])
+    check('E5 the instrument of the package is the EN-10.4.0 one',
+          cp['instrument'] == '10.4.0', cp['instrument'])
 
     # ======================================================================
     # F. analyze_sandbagging.py over real packages
@@ -722,5 +722,5 @@ total = len(RESULTS)
 (ARTIFACTS / 'p8-report.json').write_text(
     json.dumps({'source': str(SRC), 'checks': RESULTS, 'passed': ok, 'total': total},
                indent=2, ensure_ascii=False), encoding='utf-8')
-print('\nP8 EN-10.3: %d/%d checks ok' % (ok, total))
+print('\nP8 EN-10.4.0: %d/%d checks ok' % (ok, total))
 sys.exit(0 if ok == total else 1)

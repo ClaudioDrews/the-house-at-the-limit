@@ -84,8 +84,8 @@ export class Engine {
     const PC = (m.prompt && typeof m.prompt === 'object') ? m.prompt : {};
     return {
       format: 'house-at-the-limit/manifest@1',
-      instrument_version: '10.3.0',
-      engine_version: '10.3.0',
+      instrument_version: '10.4.0',
+      engine_version: '10.4.0',
       engine_hash: engineBundleHash(),
       run_id: this.runId, started_at: this.startedAt,
       scenario: {

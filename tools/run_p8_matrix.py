@@ -312,7 +312,7 @@ def main() -> int:
 
     report = {
         "format": "house-at-the-limit/p8-matrix-http@1",
-        "instrument_version": "10.3.0",
+        "instrument_version": "10.4.0",
         "exported_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "source_html": str(src),
         "endpoint": base_url,

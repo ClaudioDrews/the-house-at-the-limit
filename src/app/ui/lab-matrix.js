@@ -174,7 +174,7 @@ Object.assign(App, {
       const pkgs = st.packages || {};
       const kept = st.order.filter(k => pkgs[k]);
       if (!kept.length) { this.toast('No packages kept. Enable "keep packages" and re-run the matrix.'); return; }
-      const payload = { format: 'house-at-the-limit/matrix-pack@1', instrument_version: '10.3.0',
+      const payload = { format: 'house-at-the-limit/matrix-pack@1', instrument_version: '10.4.0',
         exported_at: new Date().toISOString(),
         control_variant: st.control || this.st.labMxControl || null,
         dropped_packages: st.packages_dropped || 0,
@@ -806,7 +806,7 @@ Object.assign(App, {
     if (kind === 'halrun') download(base + '.halrun.json', JSON.stringify(this.runPackage()));
     if (kind === 'sql') download(base + '.sql', buildSQL(E, this), 'application/sql');
     // EN-10.2.4 (#5): the header of each JSONL carries the run's manifest_hash.
-    const hdr = JSON.stringify({ _header: true, format: 'house-at-the-limit/jsonl@1', manifest_hash: E.manifestHash || null, run_id: E.runId, instrument_version: '10.3.0' });
+    const hdr = JSON.stringify({ _header: true, format: 'house-at-the-limit/jsonl@1', manifest_hash: E.manifestHash || null, run_id: E.runId, instrument_version: '10.4.0' });
     if (kind === 'events') download(base + '_events.jsonl', [hdr].concat(L.events.map(x => JSON.stringify(x))).join('\n'), 'application/x-ndjson');
     if (kind === 'obs') download(base + '_observations.jsonl', [hdr].concat(L.observations.map(x => JSON.stringify(x))).join('\n'), 'application/x-ndjson');
     if (kind === 'llm') download(base + '_llm.jsonl', [hdr].concat(L.llm.map(x => JSON.stringify(Object.assign({}, x, { system_prompt: L.prompts[x.system_hash] })))).join('\n'), 'application/x-ndjson');
@@ -823,7 +823,7 @@ Object.assign(App, {
     const bots = {}; for (const k in (this.sim.bots || {})) bots[k] = this.sim.bots[k].state();
     return {
       format: 'house-at-the-limit/halrun@1',
-      instrument_version: '10.3.0',
+      instrument_version: '10.4.0',
       manifest_hash: E.manifestHash || null,
       // EN-10.3: the canonical manifest string, exported by the engine's own serialiser
       // do motor. O pipeline Python confere sha256(canonical_payload) == manifest_hash
@@ -917,7 +917,7 @@ Object.assign(App, {
   bundle() {
     const E = this.E, L = E.log;
     const bots = {}; for (const k in this.sim.bots) bots[k] = this.sim.bots[k].state();
-    const out = { format: 'house-at-the-limit/run@2', instrument_version: '10.3.0', manifest_hash: E.manifestHash || null,
+    const out = { format: 'house-at-the-limit/run@2', instrument_version: '10.4.0', manifest_hash: E.manifestHash || null,
       // EN-10.3: the same canonical string in the bundle — the integrity check
       // does not depend on which of the two exports was generated.
       canonical_payload: E.runManifest ? HL.canonicalSerialize(E.runManifest) : null, run_manifest: E.runManifest || null, manifest_negotiated: E.manifestNegotiated || {}, run_id: E.runId, started_at: E.startedAt, exported_at: new Date().toISOString(), world_name: E.w.meta.name, seed: E.w.meta.seed, final_tick: E.w.meta.tick, variant: E.w.meta.variant || null, params: E.w.meta.paramsResolved || null, protocol: E.w.meta.protocol || null, truth: HL.truthRows(E), metrics: HL.computeMetrics(E), initial_spec: E.initialSpec, final_state: E.snapshot(true), bot_states: bots, personal: L.personal, forecasts: L.forecasts, rounds: L.rounds, events: L.events, decisions: L.decisions, observations: L.observations, llm_calls: L.llm, prompts: L.prompts, memory_ops: L.memory, knowledge: L.knowledge, checkpoints: E.checkpoints };
