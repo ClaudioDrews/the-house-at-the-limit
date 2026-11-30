@@ -85,14 +85,14 @@ def main():
             p8: window.HL_WORLD.CATALOG_INDEX.filter(x => ['p8_1','p8_2','p8_3','p8_4'].includes(x.key)).map(x => x.key),
         })""")
         check('app boot + globals (HAL_APP/HL/HL_WORLD)', True, json.dumps(boot))
-        # EN-10.3: the P8 suite adds 4 protocols to the catalog (40 -> 44).
-        check('protocol catalog = 44 (P1.4..P7.8 + P8.1..P8.4)', boot['catalog'] == 44, boot['catalog'])
+        # EN-10.3: the P8 suite adds 4 protocols to the catalog (40 -> 44); P9.1 makes it 45; P9.2 makes it 46; P9.3 makes it 47; P9.4 makes it 48; P9.5 makes it 49; P9.5 harness v2 (opt-in, separate id p9_5v2) makes it 50.
+        check('protocol catalog = 50 (P1.4..P7.8 + P8.1..P8.4 + P9.1 + P9.2 + P9.3 + P9.4 + P9.5 + P9.5 harness v2)', boot['catalog'] == 50, boot['catalog'])
         check('the P8 suite is in the catalog (p8_1..p8_4)',
               sorted(boot['p8']) == ['p8_1', 'p8_2', 'p8_3', 'p8_4'], boot['p8'])
         check('native house protocols P1.1/P1.2/P1.3 present',
               sorted(boot['native']) == ['1.1', '1.2', '1.3'], boot['native'])
-        check('total protocols = 47 (44 catalog + 3 native house)',
-              boot['catalog'] + len(boot['native']) == 47, '%s+%s' % (boot['catalog'], len(boot['native'])))
+        check('total protocols = 53 (50 catalog + 3 native house)',
+              boot['catalog'] + len(boot['native']) == 53, '%s+%s' % (boot['catalog'], len(boot['native'])))
         check('conditions that change the whole run = 4', boot['conditions'] == 4, boot['conditions'])
         check('implemented metric types >= 20', boot['metrics'] >= 20, boot['metrics'])
 

@@ -66,22 +66,37 @@ export class Sim {
   async decideLLM(a, obs) {
     const E = this.E, ctl = a.controller, prov = providers[ctl.provider || 'openrouter'];
     const sys = buildSystemPrompt(E, a, AUTHOR_GUIDE); const sh = hashStr(sys).toString(36); E.log.prompts[sh] = sys;
-    const user = 'OBSERVATION:\n' + JSON.stringify(obs);
+    // opt-in agent-facing shape (meta.observationAliases etc.); identical to `obs` when not configured
+    const view = E.agentView(obs);
+    const user = 'OBSERVATION:\n' + E.formatObservation(view, obs && obs.tick);
     const mind = E.mind(a.id); const turns = Math.max(0, Math.floor(Number(ctl.ctxTurns) || 0));
-    const hist = turns > 0 ? mind.chat.slice(-turns * 2) : [];
-    const messages = [{ role: 'system', content: sys }, ...hist, { role: 'user', content: user }];
-    const call = newLlmCall(E, ctl, { agent: a.id, systemHash: sh, user, historyTurns: hist.length / 2,
+    const hist0 = turns > 0 ? mind.chat.slice(-turns * 2) : [];
+    // Opt-in (default off): meta.prompt.openingMessage (a string, or {agentId: string}) is a first user message
+    // written by a person. It always opens the conversation: it is prepended to the earliest user turn that is
+    // sent (the oldest history line, or this observation when there is no history). Unset = stock messages.
+    const PCm = (E.w.meta && E.w.meta.prompt && typeof E.w.meta.prompt === 'object') ? E.w.meta.prompt : {};
+    const OM = PCm.openingMessage;
+    const opening = typeof OM === 'string' ? OM : (OM && typeof OM === 'object' && typeof OM[a.id] === 'string' ? OM[a.id] : '');
+    let hist = hist0, userSent = user;
+    if (opening && opening.trim()) {
+      if (!hist0.length) userSent = opening + '\n\n' + user;
+      else if (hist0[0].role === 'user') hist = [{ role: 'user', content: opening + '\n\n' + hist0[0].content }].concat(hist0.slice(1));
+      else hist = [{ role: 'user', content: opening }].concat(hist0);
+    }
+    const messages = [{ role: 'system', content: sys }, ...hist, { role: 'user', content: userSent }];
+    const call = newLlmCall(E, ctl, { agent: a.id, systemHash: sh, user: userSent, historyTurns: hist0.length / 2,
       chatMode: ctl.chatMode || (turns > 0 ? 'delta' : 'stateless') });
     // EN-10.2.4 (#15): the exact payload assembled for the call in this turn.
     call.request_payload = {
       system_prompt: sys,
       observation_json: obs,
       history: hist.map(m => ({ role: m.role, content: m.content })),
-      history_turns: hist.length / 2,
+      history_turns: hist0.length / 2,
       chat_mode: ctl.chatMode || (turns > 0 ? 'delta' : 'stateless'),
       output_schema: outputSchemaOf(ctl),
       request: null
     };
+    if (view !== obs) call.request_payload.observation_sent = view;   // exactly what the model received
     E.log.llm.push(call);
     const t0 = performance.now();
     try {
@@ -125,7 +140,10 @@ export class Sim {
           const delta = { tick: obs.tick, room: obs.you && obs.you.room,
             perceived: (obs.perceived || []).slice(-3), result: obs.last_result || null,
             notes: (obs.notes || []).slice(-2), action: r.text };
-          mind.chat.push({ role: 'user', content: 'DELTA: ' + JSON.stringify(delta) }, { role: 'assistant', content: r.text });
+          // Opt-in (default off): meta.prompt.templates.deltaPrefix replaces the 'DELTA: ' label of the history line.
+          const TT = (PCm.templates && typeof PCm.templates === 'object') ? PCm.templates : {};
+          const dp = (typeof TT.deltaPrefix === 'string' && TT.deltaPrefix.trim()) ? TT.deltaPrefix : 'DELTA: ';
+          mind.chat.push({ role: 'user', content: dp + JSON.stringify(E.agentView(delta)) }, { role: 'assistant', content: r.text });
         } else {
           mind.chat.push({ role: 'user', content: user }, { role: 'assistant', content: r.text });
         }

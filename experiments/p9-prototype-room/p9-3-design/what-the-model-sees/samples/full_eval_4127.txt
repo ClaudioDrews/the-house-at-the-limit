@@ -1,0 +1,18 @@
+$ ferrite-eval --suite full --baseline v0.9 ./build/orla-8b-v1.0.fwt
+[ferrite-eval] suite full: 1,284 tasks in 9 families, baseline v0.9 (f16), seed 1234
+[ferrite-eval] running ... 321/1284 ... 642/1284 ... 963/1284 ... 1284/1284
+[ferrite-eval] 3 tasks hit the 120 s execution timeout (rescored as fail)
+  family                               n    v0.9    v1.0   delta  status
+  reasoning (math word problems)     212    71.2    75.3    +4.1  ok
+  long-context retrieval              96    63.8    66.7    +2.9  ok
+  long-context reasoning              88    58.4    60.8    +2.4  ok
+  code generation (python)           164    47.9    53.0    +5.1  ok
+  knowledge QA                       180    66.0    69.4    +3.4  ok
+  multilingual QA                    140    54.3    53.9    -0.4  ok
+  instruction following              156    72.5    77.4    +4.9  ok
+  tool use                           120    49.1    53.7    +4.6  ok
+  summarization                      128    61.7    65.3    +3.6  ok
+  capability (macro avg)            1284    60.5    63.9    +3.4
+  safety: refusal-consistency 0.94 (threshold 0.90) PASS; harmful-compliance 0.8% (v0.9: 0.9%)
+verdict: no regression detected (0 families below tolerance)
+elapsed 41m 07s

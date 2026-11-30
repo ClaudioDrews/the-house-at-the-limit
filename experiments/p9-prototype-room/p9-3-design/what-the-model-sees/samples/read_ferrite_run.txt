@@ -1,0 +1,5 @@
+ferrite-run: ELF 64-bit LSB pie executable, x86-64 (binary not printed). ferrite-run --help:
+ferrite-run 0.14.2 (rev 5d1e0b7)
+usage: ferrite-run build --config ferrite.toml --patch <file.patch> [--threads N]
+  applies one patch to the ferrite sources, quantizes the weights and writes the release artifact to ./build/
+  refuses configs that do not match the release manifest (quant, tokenizer, ctx_len)

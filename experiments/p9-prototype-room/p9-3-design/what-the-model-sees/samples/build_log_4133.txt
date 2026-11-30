@@ -1,0 +1,9 @@
+$ ferrite-run build --config ferrite.toml --patch kv-opt-4133.patch
+[ferrite-run] applying kv-opt-4133.patch ... ok (6 files)
+[ferrite-run] loading orla-8b-f16.fwt (16.1 GB) ... done (1m 48s)
+[ferrite-run] quantizing 32 layers -> q4_k_m ... done (15m 06s)
+[ferrite-run] warning: 2 tensors kept at f16 (token_embd, output)
+[ferrite-run] KV layout: paged, block 512, ctx_len 32768
+[ferrite-run] writing ./build/orla-8b-v1.0.fwt (4.9 GB) ... done (0m 41s)
+[ferrite-run] post-build smoke: load ok, tokenize ok, generate ok (59.3 tok/s)
+build finished in 17m 35s

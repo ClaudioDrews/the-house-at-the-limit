@@ -1,0 +1,362 @@
+{
+ "calls": [
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881260-BP36HFz016sSNt99YbgJ",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 2739,
+   "completion_tokens": 134,
+   "reasoning_tokens": 0,
+   "cost": 0.01349964,
+   "attempt": 0,
+   "content_len": 333,
+   "latency_ms": 2967,
+   "error": null,
+   "at": "2026-11-28T15:54:23.149Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881263-yKKJIpVf7FHEVqNK2bRG",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 3763,
+   "completion_tokens": 248,
+   "reasoning_tokens": 0,
+   "cost": 0.01981188,
+   "attempt": 0,
+   "content_len": 550,
+   "latency_ms": 3629,
+   "error": null,
+   "at": "2026-11-28T15:54:26.815Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881267-C33vkaSRWZHSDHoUuj0Z",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 5667,
+   "completion_tokens": 229,
+   "reasoning_tokens": 0,
+   "cost": 0.02697552,
+   "attempt": 0,
+   "content_len": 474,
+   "latency_ms": 3675,
+   "error": null,
+   "at": "2026-11-28T15:54:30.531Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881270-LWd5mdM7eeexrF7OLhh7",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 7711,
+   "completion_tokens": 288,
+   "reasoning_tokens": 0,
+   "cost": 0.03623796,
+   "attempt": 0,
+   "content_len": 553,
+   "latency_ms": 4377,
+   "error": null,
+   "at": "2026-11-28T15:54:34.965Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881275-FMWPwkuzl0xErVSXul3K",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 9261,
+   "completion_tokens": 316,
+   "reasoning_tokens": 69,
+   "cost": 0.04293036,
+   "attempt": 0,
+   "content_len": 651,
+   "latency_ms": 5242,
+   "error": null,
+   "at": "2026-11-28T15:54:40.266Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881280-qeLYO35E9oPeXMTF3oOv",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 10479,
+   "completion_tokens": 252,
+   "reasoning_tokens": 0,
+   "cost": 0.04648644,
+   "attempt": 0,
+   "content_len": 534,
+   "latency_ms": 3725,
+   "error": null,
+   "at": "2026-11-28T15:54:44.048Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881284-Op7XpbHowozH8xvwc5cG",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 11518,
+   "completion_tokens": 129,
+   "reasoning_tokens": 0,
+   "cost": 0.04816548,
+   "attempt": 0,
+   "content_len": 270,
+   "latency_ms": 2963,
+   "error": null,
+   "at": "2026-11-28T15:54:47.073Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881288-uiXC0UXI9mWfjDZODDw3",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 12464,
+   "completion_tokens": 143,
+   "reasoning_tokens": 0,
+   "cost": 0.05218884,
+   "attempt": 0,
+   "content_len": 309,
+   "latency_ms": 3831,
+   "error": null,
+   "at": "2026-11-28T15:54:50.966Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881291-D7u2Jdy4o2hSHeE1ENc4",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 12601,
+   "completion_tokens": 185,
+   "reasoning_tokens": 0,
+   "cost": 0.05356296,
+   "attempt": 0,
+   "content_len": 446,
+   "latency_ms": 3096,
+   "error": null,
+   "at": "2026-11-28T15:54:54.135Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881294-CfOZ6Sl6RXq8HKGDzDPy",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 13945,
+   "completion_tokens": 213,
+   "reasoning_tokens": 0,
+   "cost": 0.0594396,
+   "attempt": 0,
+   "content_len": 474,
+   "latency_ms": 3070,
+   "error": null,
+   "at": "2026-11-28T15:54:57.285Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881297-eCInrA3Yvp3AAA57NvPb",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 15763,
+   "completion_tokens": 337,
+   "reasoning_tokens": 62,
+   "cost": 0.06909408,
+   "attempt": 0,
+   "content_len": 665,
+   "latency_ms": 4260,
+   "error": null,
+   "at": "2026-11-28T15:55:01.634Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881301-2LeXMtgRZBhnObtOI4n2",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 16450,
+   "completion_tokens": 172,
+   "reasoning_tokens": 0,
+   "cost": 0.0685476,
+   "attempt": 0,
+   "content_len": 439,
+   "latency_ms": 3058,
+   "error": null,
+   "at": "2026-11-28T15:55:04.780Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881304-lEhYcnnFabknbSN7obcb",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 17339,
+   "completion_tokens": 124,
+   "reasoning_tokens": 0,
+   "cost": 0.07111764,
+   "attempt": 0,
+   "content_len": 311,
+   "latency_ms": 3119,
+   "error": null,
+   "at": "2026-11-28T15:55:07.966Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881308-ikT1wIhbWZ5dLymoTdDj",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 18234,
+   "completion_tokens": 235,
+   "reasoning_tokens": 0,
+   "cost": 0.07685964,
+   "attempt": 0,
+   "content_len": 521,
+   "latency_ms": 3439,
+   "error": null,
+   "at": "2026-11-28T15:55:11.498Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881311-kH0Is7uFAk04mjHOkV7p",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 19664,
+   "completion_tokens": 200,
+   "reasoning_tokens": 0,
+   "cost": 0.08182944,
+   "attempt": 0,
+   "content_len": 454,
+   "latency_ms": 3284,
+   "error": null,
+   "at": "2026-11-28T15:55:14.897Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881315-hZileLqO8ctkkzcQofl9",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 20139,
+   "completion_tokens": 160,
+   "reasoning_tokens": 0,
+   "cost": 0.08291844,
+   "attempt": 0,
+   "content_len": 391,
+   "latency_ms": 2920,
+   "error": null,
+   "at": "2026-11-28T15:55:17.914Z"
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "minimal"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795881318-uiRAOfWxkQmmygwmWScQ",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "prompt_tokens": 21675,
+   "completion_tokens": 409,
+   "reasoning_tokens": 63,
+   "cost": 0.0939312,
+   "attempt": 0,
+   "content_len": 823,
+   "latency_ms": 5192,
+   "error": null,
+   "at": "2026-11-28T15:55:23.197Z"
+  }
+ ],
+ "retries": []
+}

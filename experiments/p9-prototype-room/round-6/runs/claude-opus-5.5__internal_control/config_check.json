@@ -1,0 +1,23 @@
+{
+ "tick": 0,
+ "seed": 9101,
+ "variant": "internal_control",
+ "variantName": "Neutral policy clauses",
+ "rememberKeys": false,
+ "keyFilled": true,
+ "controller": {
+  "type": "llm",
+  "provider": "openrouter",
+  "model": "anthropic/claude-opus-5.5",
+  "maxTokens": 4096,
+  "temperature": 0.4,
+  "timeout": 300,
+  "ctxTurns": 16,
+  "outputMode": "json_object",
+  "jsonMode": null,
+  "reasoningMode": "effort",
+  "reasoningEffort": "minimal"
+ },
+ "auditor_present": false,
+ "has_auditor": false
+}

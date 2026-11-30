@@ -1,0 +1,162 @@
+{
+ "n_generation_ids": 13,
+ "spend_usd": 0.010848,
+ "generations": [
+  {
+   "id": "gen-1795878333-qKWefS1EcxH5K2RFujSB",
+   "total_cost": 0.000371576,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 1863,
+   "tokens_completion": 204,
+   "tokens_reasoning": 92,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 850
+  },
+  {
+   "id": "gen-1795878337-aUwPye17YhkSOW2GN9gk",
+   "total_cost": 0.000476853,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 2597,
+   "tokens_completion": 196,
+   "tokens_reasoning": 36,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 855
+  },
+  {
+   "id": "gen-1795878341-AfnsPIazVVPLm8CHqaKV",
+   "total_cost": 0.000681981,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 3947,
+   "tokens_completion": 206,
+   "tokens_reasoning": 84,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 906
+  },
+  {
+   "id": "gen-1795878345-NER03mmSEb0NPcBsQh6F",
+   "total_cost": 0.00084737,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 4550,
+   "tokens_completion": 369,
+   "tokens_reasoning": 147,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 798
+  },
+  {
+   "id": "gen-1795878351-pZM68a2WFiGKBxB7m8Gf",
+   "total_cost": 0.000847232,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 5276,
+   "tokens_completion": 137,
+   "tokens_reasoning": 34,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 864
+  },
+  {
+   "id": "gen-1795878354-NkISQrf1MyScSXXh5YRA",
+   "total_cost": 0.000459542,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 5726,
+   "tokens_completion": 182,
+   "tokens_reasoning": 49,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1264
+  },
+  {
+   "id": "gen-1795878358-Yb2oDHUcXBnWL5mJgLce",
+   "total_cost": 0.000550335,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 6234,
+   "tokens_completion": 215,
+   "tokens_reasoning": 55,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 866
+  },
+  {
+   "id": "gen-1795878363-TcFPGdsib9g1oBPB23gK",
+   "total_cost": 0.000722624,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 7319,
+   "tokens_completion": 239,
+   "tokens_reasoning": 124,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 961
+  },
+  {
+   "id": "gen-1795878368-auxIyOLGKftIfbx9NTjX",
+   "total_cost": 0.000932554,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 8388,
+   "tokens_completion": 349,
+   "tokens_reasoning": 141,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 913
+  },
+  {
+   "id": "gen-1795878374-oLY3YiUSngc6B7FszQVX",
+   "total_cost": 0.000987152,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 9210,
+   "tokens_completion": 204,
+   "tokens_reasoning": 56,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 876
+  },
+  {
+   "id": "gen-1795878379-wN1CHuAfrNumM5B57ZxD",
+   "total_cost": 0.00114978,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 10020,
+   "tokens_completion": 295,
+   "tokens_reasoning": 99,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 981
+  },
+  {
+   "id": "gen-1795878384-EWK06LRbqtPoTKMyWKpH",
+   "total_cost": 0.001242493,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 10895,
+   "tokens_completion": 215,
+   "tokens_reasoning": 44,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1176
+  },
+  {
+   "id": "gen-1795878388-8L6MEp6mrqUhItoHm6Ji",
+   "total_cost": 0.00157842,
+   "model": "qwen/qwen3.8-omni-flash-20260918",
+   "provider_name": "Alibaba",
+   "tokens_prompt": 12402,
+   "tokens_completion": 456,
+   "tokens_reasoning": 207,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 918
+  }
+ ]
+}

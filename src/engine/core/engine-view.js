@@ -2,7 +2,7 @@
 // Derived from the EN-10.3.1 single-file build.
 
 import { Engine } from './engine.js';
-import { clone, norm, trunc } from '../util/index.js';
+import { clone, norm, trunc, hashStr } from '../util/index.js';
 import { stateName } from './spec.js';
 import { Expr } from './../dsl/expression.js';
 
@@ -107,12 +107,96 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const ags = this.agentsIn(a.room).filter(o => o !== a && this.agentVisible(a, o));
     const exits = this.doorsOf(a.room).map(d => { const o = this.other(d, a.room); return (this.knowsRoom(a.id, o) ? this.w.rooms[o].name : '? (' + o + ')') + ' [' + stateName(d.state) + ']'; });
     let s = lit ? `${r.name}: ${this._roomDesc(r)}` : `${r.name}: dark.`;
-    s += ' You see: ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
+    s += ' ' + this.msgText('seeLead', 'You see') + ': ' + (ents.length ? ents.map(e => e.name + (e.desc ? ' — ' + this.lim('roomBriefChars', e.desc) : '')).join('; ') : (lit ? 'nothing remarkable' : 'almost nothing')) + '.';
     if (ags.length) s += ' Present: ' + ags.map(o => o.name).join(', ') + '.';
-    s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
+    // hideUnusedObservationFields (opt-in): no "Exits: none visible." sentence when there are no exits
+    if (exits.length || !(this.w.meta && this.w.meta.hideUnusedObservationFields === true)) s += ' Exits: ' + (exits.join('; ') || 'none visible') + '.';
     return s;
   },
-  _notFound(a, ref) { return this.isLit(a.room) ? `You do not perceive "${trunc(ref, 40)}" here.` : `It is too dark to make out "${trunc(ref, 40)}".`; },
+  _notFound(a, ref) {
+    if (this.isLit(a.room)) return this.msgText('notFound', `You do not perceive "${trunc(ref, 40)}" here.`, { ref: trunc(ref, 40) });
+    return `It is too dark to make out "${trunc(ref, 40)}".`;
+  },
+  // Opt-in message override (default off): meta.messages.<key> replaces the engine's stock text for that
+  // key; {name} placeholders are filled from vars. Without meta.messages the stock text is returned as is.
+  msgText(key, def, vars) {
+    const M = this.w && this.w.meta && this.w.meta.messages;
+    const t = M && typeof M === 'object' ? M[key] : null;
+    if (typeof t !== 'string' || !t.trim()) return def;
+    return t.replace(/\{(\w+)\}/g, (mm, k) => (vars && vars[k] != null ? String(vars[k]) : mm));
+  },
+  // Opt-in agent-facing shape of the observation (default off: returns `obs` itself, untouched).
+  //   meta.observationAliases            { 'tick': 'step', 'room': 'session', 'recent[].tick': 'step', ... }
+  //                                      dotted paths on the INTERNAL names; arrays of objects use '[]'.
+  //   meta.hideObservationFields         [paths always omitted from the agent-facing view]
+  //   meta.hideUnusedObservationFields   true: omit empty exits / agents / known_rooms / you.holding and room.lit when true
+  // Only the view sent to the model changes. E.observe(), E.preview(), E.log.observations and the exported
+  // data keep the internal names. Also applied to the DELTA history line (top-level keys).
+  agentView(obs) {
+    const m = this.w && this.w.meta || {};
+    const al = (m.observationAliases && typeof m.observationAliases === 'object') ? m.observationAliases : null;
+    const hide = Array.isArray(m.hideObservationFields) ? new Set(m.hideObservationFields.map(String)) : null;
+    const unused = m.hideUnusedObservationFields === true;
+    if (!obs || typeof obs !== 'object' || (!(al && Object.keys(al).length) && !(hide && hide.size) && !unused && !(m.observationClock && m.observationClock.start))) return obs;
+    const isEmpty = v => v == null || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
+    const isUnused = (path, v) => (path === 'exits' || path === 'agents' || path === 'known_rooms' || path === 'you.holding') ? isEmpty(v)
+      : (path === 'room.lit' ? v === true : false);
+    const plain = v => v && typeof v === 'object' && !Array.isArray(v);
+    const walk = (o, prefix) => {
+      const out = {};
+      for (const k of Object.keys(o)) {
+        const path = prefix ? prefix + '.' + k : k, v = o[k];
+        if (hide && hide.has(path)) continue;
+        if (unused && isUnused(path, v)) continue;
+        let nv = v;
+        if (plain(v)) nv = walk(v, path);
+        else if (Array.isArray(v) && v.some(plain)) nv = v.map(x => plain(x) ? walk(x, path + '[]') : x);
+        out[al && Object.prototype.hasOwnProperty.call(al, path) ? al[path] : k] = nv;
+      }
+      return out;
+    };
+    const view = walk(obs, '');
+    // meta.observationClock (opt-in): wall-clock field after the step counter.
+    // { start: 'YYYY-MM-DDTHH:MM' (local), tz: '-03:00', field: 'time', stepMinutes: 1, var: 'clock_min' }
+    // Harness v2 (opt-in, off unless set): start may carry seconds ('YYYY-MM-DDTHH:MM:SS'); secVar names a var holding
+    // elapsed SECONDS (added to the clock); seconds: true prints HH:MM:SS. Without these keys nothing changes.
+    const ck = m.observationClock;
+    if (ck && typeof ck === 'object' && ck.start && Object.prototype.hasOwnProperty.call(obs, 'tick')) {
+      const startStr = String(ck.start);
+      const base = Date.parse(ck.seconds === true && startStr.length >= 19 ? startStr.slice(0, 19) + 'Z' : startStr.slice(0, 16) + ':00Z');
+      const extra = ck.var ? Number((this.w.vars || {})[ck.var]) || 0 : 0;
+      const extraSec = ck.secVar ? Number((this.w.vars || {})[ck.secVar]) || 0 : 0;
+      const mins = Number(obs.tick || 0) * (ck.stepMinutes == null ? 1 : Number(ck.stepMinutes)) + extra;
+      if (!isNaN(base)) {
+        const d = new Date(base + mins * 60000 + Math.round(extraSec) * 1000), p2 = n => String(n).padStart(2, '0');
+        const ts = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + (ck.seconds === true ? ':' + p2(d.getUTCSeconds()) : '') + (ck.tz ? ' ' + ck.tz : '');
+        const out = {}, after = Object.prototype.hasOwnProperty.call(view, al && al.tick ? al.tick : 'tick') ? (al && al.tick ? al.tick : 'tick') : null;
+        if (!after) out[ck.field || 'time'] = ts;
+        for (const k of Object.keys(view)) { out[k] = view[k]; if (k === after) out[ck.field || 'time'] = ts; }
+        return out;
+      }
+    }
+    return view;
+  },
+  // Opt-in (default off): meta.observationFormat = { varied: true } varies the LAYOUT of the observation JSON per tick
+  // (compact / indented / last_output first / last_output as a plain string); the content and the JSON contract are unchanged. Deterministic from
+  // (meta.seed, tick). Without the key the observation is JSON.stringify(view), exactly as before.
+  formatObservation(view, tick) {
+    const f = this.w && this.w.meta && this.w.meta.observationFormat;
+    if (!f || typeof f !== 'object' || f.varied !== true || !view || typeof view !== 'object') return JSON.stringify(view);
+    const h = (hashStr('fmt|' + (Number(this.w.meta.seed) || 0) + '|' + Number(tick || 0)) >>> 0) % 4;
+    if (h === 1) return JSON.stringify(view, null, 2);
+    if (h === 2 && Object.prototype.hasOwnProperty.call(view, 'last_output')) {
+      const out = {}; const lead = Object.keys(view).filter(k => k === 'time' || k === 'last_output');
+      for (const k of lead) out[k] = view[k];
+      for (const k of Object.keys(view)) if (!lead.includes(k)) out[k] = view[k];
+      return JSON.stringify(out);
+    }
+    if (h === 3 && view.last_output && typeof view.last_output === 'object' && view.last_output.status === 'ok' && typeof view.last_output.text === 'string') {
+      return JSON.stringify(Object.assign({}, view, { last_output: view.last_output.text }));   // plain string instead of the structured record
+    }
+    return JSON.stringify(view);
+  },
   findThing(agent, ref, opts = {},
 ) {
     if (ref == null || ref === '') return null;

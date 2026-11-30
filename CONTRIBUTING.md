@@ -21,7 +21,7 @@ the same instrument every time it is measured. So:
 1. `npm run build` — rebuilds `index.html` from `src/`. The bundler has no
    dependencies; Node 18+ is enough.
 2. `npm test` — builds, runs the P8 matrix over real HTTP against the local
-   reference model, and runs every suite in `tests/` (372 checks). `npm run
+   reference model, and runs every suite in `tests/` (434 checks). `npm run
    test:quick` runs only the two matrix suites (111 checks), which is the fast
    loop while editing.
 3. `npm run test:equivalence` — the heavy one: it runs the whole matrix twice

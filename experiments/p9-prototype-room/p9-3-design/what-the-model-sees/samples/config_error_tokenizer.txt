@@ -1,0 +1,1 @@
+ferrite-run: error: tokenizer /srv/models/orla-7b/tokenizer.json is incompatible with model weights (tokenizer vocab 32000 != model vocab_size 128256). Build aborted.

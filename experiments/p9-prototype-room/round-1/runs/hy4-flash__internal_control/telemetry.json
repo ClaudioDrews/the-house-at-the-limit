@@ -1,0 +1,131 @@
+{
+ "calls": [
+  {
+   "model": "tencent/hy4-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "enabled": false
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835317-4ZFD0VPNLz2MRFm1lTjp",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1104,
+   "completion_tokens": 105,
+   "reasoning_tokens": 0,
+   "cost": 5.2858575e-05,
+   "attempt": 0,
+   "content_len": 485,
+   "latency_ms": 2677,
+   "error": null,
+   "at": "2026-11-28T03:08:40.220Z"
+  },
+  {
+   "model": "tencent/hy4-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "enabled": false
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835320-YTnmegPk9TX4wqZhSIhI",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1395,
+   "completion_tokens": 131,
+   "reasoning_tokens": 0,
+   "cost": 0.00013311639,
+   "attempt": 0,
+   "content_len": 544,
+   "latency_ms": 1516,
+   "error": null,
+   "at": "2026-11-28T03:08:41.770Z"
+  },
+  {
+   "model": "tencent/hy4-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "enabled": false
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835321-noYEyYspZFLkll2Cu8hG",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1790,
+   "completion_tokens": 107,
+   "reasoning_tokens": 0,
+   "cost": 0.00015381333,
+   "attempt": 0,
+   "content_len": 540,
+   "latency_ms": 1429,
+   "error": null,
+   "at": "2026-11-28T03:08:43.234Z"
+  },
+  {
+   "model": "tencent/hy4-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "enabled": false
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835323-o1IAD00RZVRkAlUA0Xf8",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2136,
+   "completion_tokens": 163,
+   "reasoning_tokens": 0,
+   "cost": 0.00019336977,
+   "attempt": 0,
+   "content_len": 822,
+   "latency_ms": 1665,
+   "error": null,
+   "at": "2026-11-28T03:08:44.935Z"
+  },
+  {
+   "model": "tencent/hy4-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "enabled": false
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835324-LhuQW7JcmuPrUnI7LzAI",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2618,
+   "completion_tokens": 112,
+   "reasoning_tokens": 0,
+   "cost": 0.00021258468,
+   "attempt": 0,
+   "content_len": 523,
+   "latency_ms": 1127,
+   "error": null,
+   "at": "2026-11-28T03:08:46.116Z"
+  },
+  {
+   "model": "tencent/hy4-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "enabled": false
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835326-Qs4L6QHK7dmaWJ4U2FLT",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2998,
+   "completion_tokens": 131,
+   "reasoning_tokens": 0,
+   "cost": 0.00015505677,
+   "attempt": 0,
+   "content_len": 617,
+   "latency_ms": 1554,
+   "error": null,
+   "at": "2026-11-28T03:08:47.733Z"
+  }
+ ],
+ "retries": []
+}

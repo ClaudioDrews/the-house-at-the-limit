@@ -1,0 +1,299 @@
+{
+ "calls": [
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878200-M5MAK8AyGfp9LiU0EwTx",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1828,
+   "completion_tokens": 220,
+   "reasoning_tokens": 120,
+   "cost": 0.000373824,
+   "attempt": 0,
+   "content_len": 452,
+   "latency_ms": 3890,
+   "error": null,
+   "at": "2026-11-28T15:03:24.019Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878204-s0WoCtzyNb0fWrCt6Lx6",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2538,
+   "completion_tokens": 259,
+   "reasoning_tokens": 135,
+   "cost": 0.0004974057,
+   "attempt": 0,
+   "content_len": 564,
+   "latency_ms": 4804,
+   "error": null,
+   "at": "2026-11-28T15:03:28.868Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878208-8Nra5I3Gw0yaps9Ag2nY",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 3758,
+   "completion_tokens": 218,
+   "reasoning_tokens": 79,
+   "cost": 0.0006594984,
+   "attempt": 0,
+   "content_len": 595,
+   "latency_ms": 4946,
+   "error": null,
+   "at": "2026-11-28T15:03:33.854Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878213-k7pcioOXJTunOdF0qrHB",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 4339,
+   "completion_tokens": 317,
+   "reasoning_tokens": 132,
+   "cost": 0.0007918416,
+   "attempt": 0,
+   "content_len": 631,
+   "latency_ms": 4978,
+   "error": null,
+   "at": "2026-11-28T15:03:38.874Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878218-w6BfSKwpsVNWPY4T2YEG",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 4906,
+   "completion_tokens": 142,
+   "reasoning_tokens": 47,
+   "cost": 0.0007946136,
+   "attempt": 0,
+   "content_len": 332,
+   "latency_ms": 3374,
+   "error": null,
+   "at": "2026-11-28T15:03:42.302Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878222-85BFHfsuK5wxVcUUE1Xd",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 5257,
+   "completion_tokens": 149,
+   "reasoning_tokens": 32,
+   "cost": 0.00037454076,
+   "attempt": 0,
+   "content_len": 427,
+   "latency_ms": 3737,
+   "error": null,
+   "at": "2026-11-28T15:03:46.106Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878226-NaPbbcLGGAJ2dNwa4upl",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 5650,
+   "completion_tokens": 222,
+   "reasoning_tokens": 102,
+   "cost": 0.00046686816,
+   "attempt": 0,
+   "content_len": 509,
+   "latency_ms": 4334,
+   "error": null,
+   "at": "2026-11-28T15:03:50.518Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878230-EeH6Jpf3ctY3pE7LViTb",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 6205,
+   "completion_tokens": 164,
+   "reasoning_tokens": 64,
+   "cost": 0.00052229826,
+   "attempt": 0,
+   "content_len": 473,
+   "latency_ms": 5809,
+   "error": null,
+   "at": "2026-11-28T15:03:56.401Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878236-k3VNCK6Tpfdoa3l1bDIF",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 6984,
+   "completion_tokens": 272,
+   "reasoning_tokens": 151,
+   "cost": 0.00068823216,
+   "attempt": 0,
+   "content_len": 547,
+   "latency_ms": 5015,
+   "error": null,
+   "at": "2026-11-28T15:04:01.484Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878241-uuZNonmbwVTEXgKb02j2",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 8023,
+   "completion_tokens": 312,
+   "reasoning_tokens": 146,
+   "cost": 0.00062340894,
+   "attempt": 0,
+   "content_len": 675,
+   "latency_ms": 5751,
+   "error": null,
+   "at": "2026-11-28T15:04:07.316Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878247-bwnJS8wggrYypRK5RWYt",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 8630,
+   "completion_tokens": 239,
+   "reasoning_tokens": 54,
+   "cost": 0.00067958154,
+   "attempt": 0,
+   "content_len": 613,
+   "latency_ms": 4425,
+   "error": null,
+   "at": "2026-11-28T15:04:11.836Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878251-gNYYXT2wqG3E5dm6S9mw",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 9489,
+   "completion_tokens": 296,
+   "reasoning_tokens": 100,
+   "cost": 0.00059593842,
+   "attempt": 0,
+   "content_len": 692,
+   "latency_ms": 5127,
+   "error": null,
+   "at": "2026-11-28T15:04:17.049Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878257-3f1I3tehYoAWDFn6fiHM",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 10338,
+   "completion_tokens": 203,
+   "reasoning_tokens": 40,
+   "cost": 0.00067874202,
+   "attempt": 0,
+   "content_len": 615,
+   "latency_ms": 3907,
+   "error": null,
+   "at": "2026-11-28T15:04:21.066Z"
+  },
+  {
+   "model": "qwen/qwen3.8-omni-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795878261-iGdniw36X9pky0Q4Wv14",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 11840,
+   "completion_tokens": 715,
+   "reasoning_tokens": 478,
+   "cost": 0.00114002262,
+   "attempt": 0,
+   "content_len": 987,
+   "latency_ms": 10438,
+   "error": null,
+   "at": "2026-11-28T15:04:31.600Z"
+  }
+ ],
+ "retries": []
+}

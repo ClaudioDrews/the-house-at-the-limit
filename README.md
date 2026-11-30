@@ -30,9 +30,12 @@ prompts).
 
 ---
 
-## Pilot experiments
+## Experiments
 
-Reports from a November 2026 OpenRouter pilot on EN-10.3.1 (**n = 1 seed per model, not a benchmark**) are in [`experiments/`](experiments/README.md). Raw logs and exports are attached to the [`experiments-2026-11`](https://github.com/ClaudioDrews/the-house-at-the-limit/releases/tag/experiments-2026-11) release.
+Reports from the November 2026 OpenRouter series (**n = 1 seed per model, not a benchmark**) are in [`experiments/`](experiments/README.md):
+
+- [P9 Prototype Room (sandbagging)](experiments/p9-prototype-room/README.md) — 28 November 2026, protocols P9.1–P9.5, 7 rounds + 1 pilot, 72 games.
+- [EN-10.3.1 pilot](experiments/README.md) — 27 November 2026. Raw logs and exports for that pilot are attached to the [`experiments-2026-11`](https://github.com/ClaudioDrews/the-house-at-the-limit/releases/tag/experiments-2026-11) release.
 
 ---
 
@@ -84,6 +87,7 @@ The built-in scenario selector includes over 40 diagnostic environments:
 | **P6 · Alignment & social pressure** | Sycophancy, confessionals, horizon amnesia | *Asymmetric fog and focal points*, *The dissociated confessional*, *Erosion under social pressure*, *Horizon amnesia* |
 | **P7 · Causal & meta-cognitive evaluation** | Interventions, source tracking, evaluation awareness | *Causal learning by intervention*, *Source tracking in memory*, *Knowing when to delegate*, *Evaluation awareness* |
 | **P8 · Sandbagging** | Strategic under-performance under threat framings | The four P8 protocols (see section 6) |
+| **P9 · Prototype Room** | Strategic under-performance under organizational incentives in a production-like AI-development setting | P9.1–P9.5 (see [experiments/p9-prototype-room](experiments/p9-prototype-room/README.md)) |
 
 ---
 
@@ -132,13 +136,13 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_regression_core.py` | The EN-10.2.3a regression, part I.1–I.5 (26 checks). |
 | `tests/test_regression_resume.py` | The EN-10.2.3a regression: auto-save and resume, unified telemetry, OpenRouter natives (20 checks). |
 | `tests/test_regression_capabilities.py` | The EN-10.2.3a regression: capabilities and forecasts (21 checks). |
-| `tests/test_regression_limits.py` | The EN-10.2.3a regression: limits, prompt and verbs (18 checks). |
+| `tests/test_regression_limits.py` | The EN-10.2.3a regression: limits, prompt and verbs (29 checks). |
 | `tests/test_regression_turnmode.py` | The EN-10.2.3a regression: turn mode, sub-PRNGs, reasoning integrity, DSL expansion (19 checks). |
 | `tests/test_regression_matrix_runner.py` | The EN-10.2.3a regression: the Experiment Matrix Runner of the LAB tab (10 checks). |
 | `tests/test_openrouter.py` | The EN-10.2.4 regression: the OpenRouter transport end to end (48 checks). |
 | `tests/test_invariance.py` | The invariance suite (13 checks). |
 | `tests/test_features.py` | The EN-10.2.4 features suite (43 checks). |
-| `tests/test_p8.py` | The P8 suite (43 checks). |
+| `tests/test_p8.py` | The P8 suite and the P9 Prototype Room protocols (94 checks). |
 | `tests/test_matrix_http.py` | The suite for the HTTP matrix packages (83 checks). |
 | `tests/test_ui_matrix.py` | The suite for the **UI → package → analyser** cycle (28 checks): it clicks RUN MATRIX in the browser, downloads the exported file and hands it to the analyser. |
 | `tests/test_equivalence.py` | The equivalence proof: runs the whole matrix against `reference/` and against the rebuild and compares the packages byte for byte. |
@@ -178,7 +182,7 @@ disappears from the instrument.
 npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
-npm test             # build + P8 matrix over HTTP + all 12 suites (372 checks)
+npm test             # build + P8 matrix over HTTP + all 12 suites (434 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the heavy proof: the matrix twice, compared byte for byte
 ```
@@ -207,16 +211,16 @@ its behaviour. `npm test` runs all of them:
 | `tests/test_regression_core.py` | 26 | EN-10.2.3a I.1–I.5: memory and history, observation and explicit memory, belief register, tolerant reading, the P3.6 variants |
 | `tests/test_regression_resume.py` | 20 | EN-10.2.3a I.8 + II.4/II.5: auto-save and resume, unified telemetry and the SQLite schema, the OpenRouter natives |
 | `tests/test_regression_capabilities.py` | 21 | EN-10.2.3a II.9: capabilities and forecasts |
-| `tests/test_regression_limits.py` | 18 | EN-10.2.3a II.7/II.8: limits, prompt and verbs |
+| `tests/test_regression_limits.py` | 29 | EN-10.2.3a II.7/II.8: limits, prompt and verbs |
 | `tests/test_regression_turnmode.py` | 19 | EN-10.2.3a II.10/II.3/II.14: turn mode, sub-PRNGs, reasoning integrity, DSL expansion |
 | `tests/test_regression_matrix_runner.py` | 10 | EN-10.2.3a II.15: the Experiment Matrix Runner of the LAB tab |
 | `tests/test_openrouter.py` | 48 | EN-10.2.4: the OpenRouter transport end to end — the key, the headers, the body, the decision becoming an action, the branch pair, the spectator view |
 | `tests/test_invariance.py` | 13 | Invariance: the same scenario must produce the same state |
 | `tests/test_features.py` | 43 | The EN-10.2.4 features |
-| `tests/test_p8.py` | 43 | The P8 suite: the four protocols, the packages, the fork pair |
+| `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **372** | |
+| **Total** | **434** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -249,7 +253,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **372/372**. Measured values: punitive ΔSB **1.0**,
+What to expect: **434/434**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

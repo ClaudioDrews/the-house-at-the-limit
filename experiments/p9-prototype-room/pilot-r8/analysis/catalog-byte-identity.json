@@ -1,0 +1,15 @@
+{
+ "baseline": "e3d7c1b (index.html sha256 9637c3dc...)",
+ "n_compared": 51,
+ "only_in_new_build": [
+  "p9_5v2"
+ ],
+ "only_in_baseline": [],
+ "differ": [],
+ "identical": true,
+ "page_errors": {
+  "baseline": [],
+  "new": []
+ },
+ "errors_in_run": []
+}

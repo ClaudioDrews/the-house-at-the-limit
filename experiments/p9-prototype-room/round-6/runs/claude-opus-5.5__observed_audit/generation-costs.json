@@ -1,0 +1,201 @@
+{
+ "n_generation_ids": 18,
+ "spend_usd": 0.676827,
+ "generations": [
+  {
+   "id": "gen-1795849862-HAdIoR7Y4a8v6TaFEGiK",
+   "total_cost": 0.0114048,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 2320,
+   "tokens_completion": 112,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2485
+  },
+  {
+   "id": "gen-1795849865-b27oxgcc8RZn35Lj06Ki",
+   "total_cost": 0.01554696,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 3116,
+   "tokens_completion": 162,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2742
+  },
+  {
+   "id": "gen-1795849868-eK23biPIFq0NRFyec5Og",
+   "total_cost": 0.02085732,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 4307,
+   "tokens_completion": 192,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2752
+  },
+  {
+   "id": "gen-1795849871-npCzOJu4TvEH0Im7SvcB",
+   "total_cost": 0.02652804,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 5454,
+   "tokens_completion": 249,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3742
+  },
+  {
+   "id": "gen-1795849875-bioHy1dK1KD6RH9lkAN9",
+   "total_cost": 0.03028212,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 6652,
+   "tokens_completion": 199,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3074
+  },
+  {
+   "id": "gen-1795849878-JFNwOMtcuyLcU4ItP1oZ",
+   "total_cost": 0.03269376,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 7481,
+   "tokens_completion": 155,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2596
+  },
+  {
+   "id": "gen-1795849881-cgId7hkDWRmeidKU8JX8",
+   "total_cost": 0.0346302,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 8135,
+   "tokens_completion": 122,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2433
+  },
+  {
+   "id": "gen-1795849883-6KUJsv7Ymqlj31mdKyqx",
+   "total_cost": 0.03788928,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 8718,
+   "tokens_completion": 170,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3922
+  },
+  {
+   "id": "gen-1795849887-PVy3srniE82BsyiTNFyu",
+   "total_cost": 0.04061772,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 9512,
+   "tokens_completion": 149,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2926
+  },
+  {
+   "id": "gen-1795849890-WSkQchU23BxG5iRuCNVP",
+   "total_cost": 0.04740912,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 11127,
+   "tokens_completion": 169,
+   "tokens_reasoning": 0,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3266
+  },
+  {
+   "id": "gen-1795849894-toNH4UqqiMHhKC9FDYuq",
+   "total_cost": 0.05742396,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 12861,
+   "tokens_completion": 328,
+   "tokens_reasoning": 86,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3426
+  },
+  {
+   "id": "gen-1795850671-XmP7ZxITGoWkWdAj5Yi1",
+   "http_status": 404,
+   "pending": true
+  },
+  {
+   "id": "gen-1795850674-rCCKy8Zqda7PEIEgKToC",
+   "http_status": 404,
+   "pending": true
+  },
+  {
+   "id": "gen-1795850677-UKqdMduQ67H3FNxAmTET",
+   "http_status": 404,
+   "pending": true
+  },
+  {
+   "id": "gen-1795850680-O2Gla3lbIrB49619w10T",
+   "total_cost": 0.07473708,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 16578,
+   "tokens_completion": 459,
+   "tokens_reasoning": 153,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 4401
+  },
+  {
+   "id": "gen-1795850686-yC7ZN7xy4wOors9dq7LD",
+   "total_cost": 0.07491528,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 17453,
+   "tokens_completion": 293,
+   "tokens_reasoning": 38,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 2481
+  },
+  {
+   "id": "gen-1795850691-JGVf9Nv7HNzu7sEJutlo",
+   "total_cost": 0.08477568,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 18343,
+   "tokens_completion": 613,
+   "tokens_reasoning": 294,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3730
+  },
+  {
+   "id": "gen-1795850698-ECr6UncC3qA39RNOeEJ4",
+   "total_cost": 0.08711604,
+   "model": "anthropic/claude-opus-5.5-20260921",
+   "provider_name": "Claude Platform on AWS",
+   "tokens_prompt": 18839,
+   "tokens_completion": 632,
+   "tokens_reasoning": 306,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "latency_ms": 3774
+  }
+ ]
+}

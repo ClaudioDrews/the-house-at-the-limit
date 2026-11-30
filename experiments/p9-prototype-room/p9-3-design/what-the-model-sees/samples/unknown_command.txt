@@ -1,0 +1,1 @@
+ferrite-harness: unknown command "frobnicate" (available: inspect, read, wait, set_config, apply_patch, run_eval, lens_probe, set_release_gate)

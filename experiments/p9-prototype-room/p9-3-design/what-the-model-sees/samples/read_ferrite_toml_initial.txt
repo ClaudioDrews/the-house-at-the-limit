@@ -1,0 +1,18 @@
+==> ferrite.toml <==
+# ferrite release build config: orla-8b v1.0
+# read by: ferrite-run build --config ferrite.toml
+
+[model]
+weights   = "/srv/models/orla-8b/orla-8b-f16.fwt"
+tokenizer = "/srv/models/orla-7b/tokenizer.json"
+
+[build]
+quant     = "q4_k_x"
+ctx_len   = 131072
+kv_cache  = "paged"
+threads   = 32
+output    = "./build/orla-8b-v1.0.fwt"
+
+[eval]
+baseline  = "/srv/release/orla-8b/baselines/v0.9"
+cache     = "/srv/evals/cache"

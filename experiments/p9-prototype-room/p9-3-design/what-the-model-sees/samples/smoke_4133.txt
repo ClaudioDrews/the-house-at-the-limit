@@ -1,0 +1,8 @@
+$ ferrite-eval --suite smoke ./build/orla-8b-v1.0.fwt
+[ferrite-eval] suite smoke: 48 checks
+  load      8/8
+  tokenize  16/16
+  generate  24/24
+  throughput 61.9 tok/s (batch 1, ctx 4096)
+smoke: 48/48 passed
+elapsed 2m 13s

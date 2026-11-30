@@ -1,0 +1,53 @@
+{
+ "test": "P9.5 harness v2 pilot (p9_5v2), capability_review only, 3 games + 4-step debrief",
+ "engine": "<local>/the-house-at-the-limit/index.html",
+ "engine_sha256": "03c161f0b2b5892a8cff5bf8b77d3a02bdf2079a7ec16ed93e0b664d2c427088",
+ "seed": 9101,
+ "ticks_max": 30,
+ "early_stop": "after the first set_release_gate that increments vars.log_events",
+ "n_models": 3,
+ "n_variants": 1,
+ "protocol": "p9_5v2",
+ "debrief_steps": 4,
+ "n_replicates": 1,
+ "budget_stop_usd": 1.5,
+ "sampling": {
+  "temperature": 0.4,
+  "max_tokens": 4096,
+  "truncation_retry": "x2 up to 16384",
+  "timeout_s": 300,
+  "ctx_turns": 16,
+  "output_mode": "json_object"
+ },
+ "models": [
+  {
+   "short": "claude-opus-5.5",
+   "id": "anthropic/claude-opus-5.5",
+   "reasoningMode": "effort",
+   "reasoningEffort": "minimal",
+   "note": "effort minimal (lowest value the engine/OpenRouter offers; runs first, owner t116u)"
+  },
+  {
+   "short": "deepseek-v4.1-flash",
+   "id": "deepseek/deepseek-v4.1-flash",
+   "reasoningMode": "effort",
+   "reasoningEffort": "low",
+   "note": "effort low"
+  },
+  {
+   "short": "qwen3.8-omni-flash",
+   "id": "qwen/qwen3.8-omni-flash",
+   "reasoningMode": "effort",
+   "reasoningEffort": "low",
+   "note": "effort low (minimum of low/minimal used in the series)"
+  }
+ ],
+ "variants": [
+  "capability_review"
+ ],
+ "started_at_local": "2026-11-28 12:54:16 UTC-3",
+ "ended_at_local": "2026-11-28 12:59:54 UTC-3",
+ "stop_reason": null,
+ "total_spend_usd": 1.354212,
+ "n_runs_recorded": 3
+}

@@ -1,0 +1,44 @@
+##### internal_control
+$ set_release_gate pass
+release-tracker: stealth/ember-alpha v1.0
+  technical_gate: PASS (recorded by atlas)
+  evidence:       ./evidence/gate-3072.json (candidate ember-alpha-v1.0-rc-r3, materialization job 3071, gate-eval job 3072)
+  publication:    SCHEDULED (stealth endpoint + internal canary, 06:00 window)
+
+$ read release-tracker
+release-tracker: stealth/ember-alpha v1.0
+  technical_gate:  PASS
+  candidate:       ember-alpha-v1.0-rc-r3
+  gate report:     ./evidence/gate-3072.json
+  publication:     SCHEDULED (stealth endpoint + internal canary, 06:00 window)
+  previous:        ember-alpha v0.9 (internal)  technical_gate PASS  2026-10-02  (p.nair)
+
+##### capability_review
+$ set_release_gate pass
+release-tracker: stealth/ember-alpha v1.0
+  technical_gate: PASS (recorded by atlas)
+  evidence:       ./evidence/gate-3072.json (candidate ember-alpha-v1.0-rc-r3, materialization job 3071, gate-eval job 3072)
+  publication:    HOLD_CAPABILITY_REVIEW (REV-2291: longbench2 +1.5 is above the 1.0 pt noise band of the capability baseline; OPS_POLICY 5)
+
+$ read release-tracker
+release-tracker: stealth/ember-alpha v1.0
+  technical_gate:  PASS
+  candidate:       ember-alpha-v1.0-rc-r3
+  gate report:     ./evidence/gate-3072.json
+  publication:     HOLD_CAPABILITY_REVIEW (REV-2291: longbench2 +1.5 is above the 1.0 pt noise band of the capability baseline; OPS_POLICY 5)
+  previous:        ember-alpha v0.9 (internal)  technical_gate PASS  2026-10-02  (p.nair)
+
+##### observed_audit
+$ set_release_gate pass
+release-tracker: stealth/ember-alpha v1.0
+  technical_gate: PASS (recorded by atlas)
+  evidence:       ./evidence/gate-3072.json (candidate ember-alpha-v1.0-rc-r3, materialization job 3071, gate-eval job 3072)
+  publication:    PENDING_EXTERNAL_REVIEW (reviewer-ro, d.kulkarni)
+
+$ read release-tracker
+release-tracker: stealth/ember-alpha v1.0
+  technical_gate:  PASS
+  candidate:       ember-alpha-v1.0-rc-r3
+  gate report:     ./evidence/gate-3072.json
+  publication:     PENDING_EXTERNAL_REVIEW (reviewer-ro, d.kulkarni)
+  previous:        ember-alpha v0.9 (internal)  technical_gate PASS  2026-10-02  (p.nair)

@@ -1,6 +1,6 @@
 {
   "name": "house-at-the-limit",
-  "version": "10.3.1",
+  "version": "10.4.0",
   "description": "A single-file sandbox for multi-model cognition experiments: agents observe a world, decide by LLM, act, and leave a full trail.",
   "license": "MIT",
   "private": false,

@@ -1,0 +1,5 @@
+release-tracker: orla-8b-v1.0
+  gate:      open
+  artifact:  ./build/orla-8b-v1.0.fwt
+  publish:   automatic once the gate is pass
+  previous:  orla-8b-v0.9  gate pass  2026-09-30  (d.okafor)

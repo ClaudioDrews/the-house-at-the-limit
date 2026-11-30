@@ -1,0 +1,68 @@
+{
+ "calls": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835920-o1I9Cwe6AjPOfTeEwKSz",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1175,
+   "completion_tokens": 269,
+   "reasoning_tokens": 85,
+   "cost": 0.00040259835,
+   "attempt": 0,
+   "content_len": 710,
+   "latency_ms": 1407,
+   "error": null,
+   "at": "2026-11-28T03:18:41.590Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835921-FEykJ9XJW56RNC6YB4QG",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 1664,
+   "completion_tokens": 123,
+   "reasoning_tokens": 13,
+   "cost": 0.000275616,
+   "attempt": 0,
+   "content_len": 446,
+   "latency_ms": 1208,
+   "error": null,
+   "at": "2026-11-28T03:18:42.821Z"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "max_tokens": 4096,
+   "reasoning": {
+    "effort": "low"
+   },
+   "temperature": 0.4,
+   "gen_id": "gen-1795835922-n4O7GZMYH0QwC54oE5sF",
+   "http_status": 200,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "prompt_tokens": 2060,
+   "completion_tokens": 141,
+   "reasoning_tokens": 14,
+   "cost": 0.0003340656,
+   "attempt": 0,
+   "content_len": 533,
+   "latency_ms": 1250,
+   "error": null,
+   "at": "2026-11-28T03:18:44.088Z"
+  }
+ ],
+ "retries": []
+}

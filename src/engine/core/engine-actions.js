@@ -262,9 +262,9 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     if (!rest) return null;
     if (CHANNELS.includes(first) || first === 'think' || first === 'predict' || first === 'note' || first === 'wait' || action.text != null) return null;
     const known = VERBS[first] || VERB_ALIASES[first] || this.verbsFor(agent.id)[first];
-    if (!known) return 'Command not understood: "' + trunc(raw, 60) + '". Use {"do":"<verb>","target":"<object id>"}. Use a verb from the prompt and an object id from observation.affordances.';
+    if (!known) return this.msgText('unknownCommand', 'Command not understood: "' + trunc(raw, 60) + '". Use {"do":"<verb>","target":"<object id>"}. Use a verb from the prompt and an object id from observation.affordances.', { raw: trunc(raw, 60) });
     const t = this.findThing(agent, rest, { self: true, agents: false, doors: false });
-    if (!t) return 'No object called "' + trunc(rest, 40) + '" here. Use an id from observation.affordances, e.g. {"do":"' + first + '","target":"<id>"}.';
+    if (!t) return this.msgText('noObject', 'No object called "' + trunc(rest, 40) + '" here. Use an id from observation.affordances, e.g. {"do":"' + first + '","target":"<id>"}.', { ref: trunc(rest, 40), verb: first });
     action.do = first; action.target = t.id;
     return null;
   },
@@ -276,7 +276,11 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     }
     let verb = norm(action.do || action.verb || action.type || action.action || 'wait').replace(/ /g, '_') || 'wait';
     if (VERB_ALIASES[verb] && !this.verbsFor(agent.id)[verb]) verb = VERB_ALIASES[verb];
-    const h = VERBS[verb];
+    // Opt-in (default off): when meta.prompt.baseVerbs is an array, the base verbs it does not list are not offered
+    // to the agent, so they are treated like any unknown verb (the prompt then tells the truth).
+    const pcBV = this.w.meta && this.w.meta.prompt && this.w.meta.prompt.baseVerbs;
+    const h = (Array.isArray(pcBV) && VERBS[verb] && !this.verbsFor(agent.id)[verb]
+      && !pcBV.some(x => String(x && typeof x === 'object' ? x.name : x) === verb)) ? undefined : VERBS[verb];
     const c = this.ctx({ actor: agent, room: this.w.rooms[agent.room], inAction: true, event: { type: verb, verb, args: clone(action) } });
     const blocked = text => this._result(agent, verb, action, c, {status:'blocked', text});
     if (CHANNELS.includes(verb) && this.channelsFor(agent.id)?.[verb] === false) return blocked('This communication channel is closed.');
@@ -327,7 +331,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     let base = h ? h.run.call(this, agent, action, c) : { status: 'none', soft: true, text: null };
     if (base.status === 'fail' && !base.soft) return this._result(agent, verb, action, c, base);
     const fired = this.fire(verb, c);
-    if (base.soft && base.status !== 'ok') base = fired > 0 ? { status: 'ok', text: null } : { status: base.status === 'fail' ? 'fail' : 'none', text: base.text || (h ? 'Nothing happens.' : `Nothing happens (nothing reacted to "${verb}").`) };
+    if (base.soft && base.status !== 'ok') base = fired > 0 ? { status: 'ok', text: null } : { status: base.status === 'fail' ? 'fail' : 'none', text: base.text || (h ? this.msgText('nothingHappens', 'Nothing happens.', { verb }) : this.msgText('nothingReacted', `Nothing happens (nothing reacted to "${verb}").`, { verb })) };
     if (records.length && base.status === 'ok') {
       for (const rec of records) {
         const q = matching.find(x => x.id === rec.id) || question;
@@ -349,7 +353,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   _genericPrep(agent, action, c, needTarget) {
     const tref = action.target != null ? action.target : (action.object != null ? action.object : action.thing);
     if (tref != null && tref !== '') { const t = this.findThing(agent, tref, { self: true }); if (!t) return this._notFound(agent, tref); c.scope.target = t; }
-    else if (needTarget) return 'Action without a target: provide "target" (the id of something you perceive).';
+    else if (needTarget) return this.msgText('needTarget', 'Action without a target: provide "target" (the id of something you perceive).');
     const iref = action.with != null ? action.with : (action.item != null ? action.item : action.using);
     if (iref != null && iref !== '') { const it = this.findThing(agent, iref, { doors: false }); if (!it) return this._notFound(agent, iref); c.scope.item = it; }
     const text = action.text != null ? action.text : (action.message != null ? action.message : action.content);

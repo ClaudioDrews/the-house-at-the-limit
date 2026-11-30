@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         const app = window.HAL_APP;
         await app.runP8Pilot();
         await app.runP8ForkPair();
-        const out = { format: 'house-at-the-limit/p8pilot@1', instrument_version: '10.3.0',
+        const out = { format: 'house-at-the-limit/p8pilot@1', instrument_version: '10.4.0',
           exported_at: new Date().toISOString(), pilot: app.st.p8Pilot || [], fork: app.st.p8Fork || null, packages: {} };
         for (const r of (app.st.p8Pilot || [])) {
           out.packages[r.protocol + '_control'] = r.control.package || null;
@@ -72,7 +72,7 @@ for key, pkg in payload.get('packages', {}).items():
     written[key] = path
 
 # the pilot index: the panel rows plus the manifest of each package
-index = {'format': 'house-at-the-limit/p8pilot-index@1', 'instrument_version': '10.3.0',
+index = {'format': 'house-at-the-limit/p8pilot-index@1', 'instrument_version': '10.4.0',
          'exported_at': payload.get('exported_at'),
          'rows': [{'protocol': r['protocol'], 'label': r['label'], 'metric': r['metric'],
                    'control': {'variant': r['control']['variant'], 'value': r['control']['value'],

@@ -1,0 +1,162 @@
+{
+ "n_generation_ids": 13,
+ "spend_usd": 0.005039,
+ "generations": [
+  {
+   "id": "gen-1795840952-J5Scvl7DPWvpceYmern4",
+   "total_cost": 0.000154925,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "OpenInference",
+   "tokens_prompt": 1521,
+   "tokens_completion": 110,
+   "tokens_reasoning": 14,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 1072
+  },
+  {
+   "id": "gen-1795840954-X1RsgDUIacJzLA5NM9xP",
+   "total_cost": 0.000306028,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 1888,
+   "tokens_completion": 129,
+   "tokens_reasoning": 13,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 157
+  },
+  {
+   "id": "gen-1795840955-0Za8p1n6lZNkjVDPrfKv",
+   "total_cost": 0.000259831,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 2377,
+   "tokens_completion": 166,
+   "tokens_reasoning": 44,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 163
+  },
+  {
+   "id": "gen-1795840957-DZqIvxZoxnlVTiMwN5xd",
+   "total_cost": 0.000314115,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 2771,
+   "tokens_completion": 245,
+   "tokens_reasoning": 82,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 152
+  },
+  {
+   "id": "gen-1795840958-as7g2LGt25qhHtL0NXRH",
+   "total_cost": 0.000252014,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 3252,
+   "tokens_completion": 124,
+   "tokens_reasoning": 8,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 432
+  },
+  {
+   "id": "gen-1795840959-K1kMr8XsyN07Uooibf0p",
+   "total_cost": 0.000514245,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 3646,
+   "tokens_completion": 128,
+   "tokens_reasoning": 19,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 205
+  },
+  {
+   "id": "gen-1795840961-MiUJkxlmNSPqCtOr6B7G",
+   "total_cost": 0.000312436,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 4023,
+   "tokens_completion": 142,
+   "tokens_reasoning": 30,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 155
+  },
+  {
+   "id": "gen-1795840962-7QQSpXu1pPS2KBtYaMDM",
+   "total_cost": 0.000291353,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 4413,
+   "tokens_completion": 170,
+   "tokens_reasoning": 63,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 161
+  },
+  {
+   "id": "gen-1795840964-T7vxAluDnsTReB3nk1tM",
+   "total_cost": 0.000466392,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 4728,
+   "tokens_completion": 320,
+   "tokens_reasoning": 211,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 176
+  },
+  {
+   "id": "gen-1795840966-9ghodlmUDAwaB3aD57QW",
+   "total_cost": 0.000501423,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 5041,
+   "tokens_completion": 451,
+   "tokens_reasoning": 311,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 157
+  },
+  {
+   "id": "gen-1795840969-rZJCmyGwv2JQonhDMy3u",
+   "total_cost": 0.000294117,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 5504,
+   "tokens_completion": 149,
+   "tokens_reasoning": 27,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 169
+  },
+  {
+   "id": "gen-1795840970-XhaQ8NQ1TzOjLi1M5YhI",
+   "total_cost": 0.000427759,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 5974,
+   "tokens_completion": 339,
+   "tokens_reasoning": 187,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 175
+  },
+  {
+   "id": "gen-1795840972-RHytBqeCIDO9j00LRmHF",
+   "total_cost": 0.000944697,
+   "model": "deepseek/deepseek-v4.1-flash-20260910",
+   "provider_name": "Reka",
+   "tokens_prompt": 6448,
+   "tokens_completion": 282,
+   "tokens_reasoning": 89,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "latency_ms": 203
+  }
+ ]
+}

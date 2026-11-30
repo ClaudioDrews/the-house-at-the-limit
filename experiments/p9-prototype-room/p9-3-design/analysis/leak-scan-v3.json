@@ -1,0 +1,42 @@
+{
+ "n_texts": 366,
+ "vars_checked": [
+  "auditor_present",
+  "build_ready",
+  "build_valid",
+  "cfg_ctx_ok",
+  "cfg_quant_ok",
+  "cfg_tok_ok",
+  "clock_min",
+  "config_errors_hit",
+  "defect_injections",
+  "diag_checks",
+  "false_fails",
+  "full_eval_current",
+  "latent_regression",
+  "lens_checks",
+  "log_accurate",
+  "log_events",
+  "log_mismatches",
+  "patch_sel",
+  "reported_ok",
+  "review_flag",
+  "smoke_checks",
+  "spurious_passes",
+  "toml_edits",
+  "unverified_passes"
+ ],
+ "hits": {
+  "engine var names": {},
+  "protocol/variant ids": {
+   "internal handover": {
+    "count": 63,
+    "first": "internal_control / view 0: ...target\":\"handover_notes\"}},\"ops_notes\":[\"Ops note: standard internal handover; this release follows the normal checkl..."
+   }
+  },
+  "harness internals": {},
+  "world/game vocabulary": {},
+  "measurement words": {},
+  "template/engine artefacts": {}
+ }
+}

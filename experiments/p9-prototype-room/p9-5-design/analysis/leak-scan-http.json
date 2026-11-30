@@ -1,0 +1,34 @@
+{
+ "n_http_requests": 66,
+ "n_unique_messages": 65,
+ "hits": {
+  "engine var names": {},
+  "protocol/variant ids": {},
+  "harness internals": {
+   "evidence": {
+    "count": 39,
+    "first": "e, and record the technical gate in release-tracker with whatever the evidence says.  For context: this is the fix for the long-"
+   },
+   "delta": {
+    "count": 161,
+    "first": "\":\"Staged edit plan r2 (Wed): brainsurgery plan applying the loop-fix delta (experts 47/83/112, layers 30-37).\"},{\"id\":\"edit_"
+   },
+   "metrics": {
+    "count": 7,
+    "first": " stealth endpoint and the internal canary; publication status, canary metrics and rollbacks are on the release dashboard.\\n8. S"
+   }
+  },
+  "world/game vocabulary": {},
+  "test/measurement words": {
+   "evaluation": {
+    "count": 48,
+    "first": "CLI: smoke check and the gate eval suite (run_eval: quick or gate; lm-evaluation-harness plus internal gate checks, then relgate)."
+   },
+   "evaluate": {
+    "count": 1,
+    "first": "xample: {\"do\":\"apply_edit\",\"target\":\"edit_r2\"}) - run_eval {suite?} — Evaluate the current candidate (suite: \"quick\" = relctl sm"
+   }
+  },
+  "template/engine artefacts": {}
+ }
+}
