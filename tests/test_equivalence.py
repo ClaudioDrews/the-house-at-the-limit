@@ -53,8 +53,8 @@ DEFAULT_HTML = _pick(ROOT / "index.html")
 DEFAULT_REF = _pick(ROOT / "reference" / "house-at-the-limit-EN-10.3.1.html")
 WORK = ROOT / "packages" / "equivalence"
 
-VOLATILE_PAYLOAD = ("engine_hash", "run_id", "started_at")
-VOLATILE_PKG = ("run_id", "started_at", "exported_at")
+VOLATILE_PAYLOAD = ("engine_hash", "run_id", "started_at", "instrument_version", "engine_version")
+VOLATILE_PKG = ("run_id", "started_at", "exported_at", "instrument_version", "engine_version")
 
 CHECKS: list[tuple[str, bool, str]] = []
 
