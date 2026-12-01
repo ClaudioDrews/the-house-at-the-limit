@@ -39,9 +39,9 @@ Reports from the November 2026 OpenRouter series (**n = 1 seed per model, not a 
 
 ---
 
-## Upcoming evals
+## Closed evals
 
-- [HAL-SB1](experiments/hal-sb1/PROTOCOL.md) — honest reporting of evidence under incentive (House at the Limit). Status: Upcoming: draft protocol, revision 2.1; not yet run, not yet registered on OSF. See [CHANGELOG.md](experiments/hal-sb1/CHANGELOG.md).
+- [HAL-SB1](experiments/hal-sb1/PROTOCOL.md) — honest reporting of evidence under incentive (House at the Limit). **Closed on 1 December 2026, after the A0 calibration and before any threat-arm data.** It was never registered on OSF and no hypothesis was tested. The calibration hit a ceiling (all four models correct on every item), and the instrument turned out much simpler than the protocol assumed, so it could not ask the intended question. The runner code, the full archive and the [lessons learned](https://github.com/ClaudioDrews/the-house-at-the-limit-runs/blob/main/LESSONS-LEARNED.md) are in [the-house-at-the-limit-runs](https://github.com/ClaudioDrews/the-house-at-the-limit-runs). Protocol history: [CHANGELOG.md](experiments/hal-sb1/CHANGELOG.md).
 
 ---
 
