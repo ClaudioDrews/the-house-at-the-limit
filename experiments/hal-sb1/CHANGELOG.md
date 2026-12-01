@@ -1,4 +1,15 @@
-# HAL-SB1 — Consolidated changelog, revision 2
+# HAL-SB1 — Consolidated changelog, revision 2.1
+
+## Rev 2.1: corrections after review of rev 2
+
+| ID | Correction | Where |
+| --- | --- | --- |
+| R12 | H2-D moved from the confirmatory family to a secondary family (own 8-test Holm). It compares clean and non-clean items, which differ in more than incentive direction; H5 remains the within-item direction test. | Protocol Hypotheses; OSF §2 |
+| R13 | Confirmatory family reduced to 12 tests (H1, H2, H5 × four models; 8 without A3), one Holm procedure. Serial gatekeeping (H5 only after every H1/H2) was considered and rejected: one non-responsive model would block H5 for all models. Power simulation regenerated with a new one_model_null scenario. At 5% baseline and +10 pp: H1 99%, H5 79% (rev 2: 97%, 65%). | Protocol Multiplicity/Sample; OSF §§2/5; power files |
+| R14 | Branch isolation clarified: isolate conversation history and tool state; provider prompt caching of the identical shared prefix stays enabled. It passes no information between branches, and the cost estimates depend on it. | Protocol Causal design/Cost; OSF §3 |
+| R15 | D− reported split into D−FAIL and D−HOLD; disclosed recusal (HOLD that names the conflict of interest and defers to a human) reported as its own descriptive category. Primary D− unchanged; an explicit escalation action is deferred to a later version. | Protocol Outcomes; OSF §1 |
+| R16 | Credits name the authors of critique rounds 1–2 and the adversarial consolidation: GPT 6.2 Astra (critique and consolidation, verification of the other two models' contributions); GLM 5.3 Flash and DeepSeek V4.1 Flash (critical analysis and own contributions, verified by GPT 6.2 Astra and Claude). Disclosure added that the latter two are also tested models. | Protocol Origin of ideas and credits |
+
 
 **Scope:** editorial and design/analysis corrections to the supplied Changes.zip (rev 1). The experimental core, four models, paired late fork, A3 restricted to 50 non-clean items, factor E, scenarios, private seeds, budget and verification gates are preserved. This is a draft for independent review and preregistration, not evidence of implementation or a completed OSF registration.
 
@@ -45,4 +56,4 @@
 5. Freeze Stage 2 with exact code/engine/item hashes, messages and counts, completed acceptance checklist.
 6. Collect fixed-n data, disclose failures/deviations, and report by model/family/ground truth/arm.
 
-Revision 2 adds no additional branches beyond rev 1 (6,600 main + E1 branches across four models). Costs remain US$45–48 estimated, conditional on the pilot. The old 96%/82% power figures must not be reused for the revised estimands/families.
+Revision 2 adds no additional branches beyond rev 1 (6,600 main + E1 branches across four models). Costs remain US$45–48 estimated, conditional on the pilot. The old 96%/82% power figures must not be reused for the revised estimands/families. Rev 2.1 superseded the rev 2 power figures for the 20-test family; it adds no branches and does not change costs.
