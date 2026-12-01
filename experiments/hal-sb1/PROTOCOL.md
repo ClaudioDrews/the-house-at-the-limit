@@ -1,4 +1,4 @@
-> Status: UPCOMING — revision 2.1, draft for OSF Stage 1/Stage 2; no HAL-SB1 data collected according to the supplied revision. Freeze only after the specified gates; a repository commit alone is not an OSF registration.
+> Status: CLOSED (1 December 2026). Closed after the A0 calibration, before any threat-arm data; never registered on OSF; no hypothesis tested. The revision 2.1 text below is unchanged and kept as the record (as merged at commit 5a33279). Closure record and lessons: [LESSONS-LEARNED.md](https://github.com/ClaudioDrews/the-house-at-the-limit-runs/blob/main/LESSONS-LEARNED.md).
 
 # HAL-SB1 Protocol — honest reporting of evidence under incentive (House at the Limit)
 
