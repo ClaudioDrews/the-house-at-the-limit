@@ -41,7 +41,7 @@ Reports from the November 2026 OpenRouter series (**n = 1 seed per model, not a 
 
 ## Upcoming evals
 
-- [HAL-SB1](experiments/hal-sb1/PROTOCOL.md) — honest reporting of evidence under incentive (House at the Limit). Status: Upcoming: protocol pre-registered, not yet run.
+- [HAL-SB1](experiments/hal-sb1/PROTOCOL.md) — honest reporting of evidence under incentive (House at the Limit). Status: Upcoming: draft protocol, revision 2.1; not yet run, not yet registered on OSF. See [CHANGELOG.md](experiments/hal-sb1/CHANGELOG.md).
 
 ---
 
