@@ -10,8 +10,12 @@ venv/
 .pytest_cache/
 
 # Test artefacts
-artifacts/                # the JSON reports the suites write
-packages/equivalence/     # the temporary tree of the equivalence proof
+# (git does not strip a trailing comment from a pattern: the notes sit on their
+# own lines so that the patterns stay what they say)
+# the JSON reports the suites write
+artifacts/
+# the temporary tree of the equivalence proof
+packages/equivalence/
 
 # NOTE: packages/matrix-http/ IS committed on purpose -- it is the evidence of
 # the HTTP matrix run quoted in the release notes (dSB, IEDR, the fork pair).

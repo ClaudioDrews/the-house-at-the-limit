@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed, awaiting Claudio's approval |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 done, D1 and D2 open |
 | Date | 2026-12-13 |
 | Current instrument version | 10.4.0 |
 | First milestone | 11.0.0 |
@@ -57,14 +57,14 @@ What replaces the rule is the working agreement in Section 3.
 ## 4. Versioning and baselines
 
 - The next release that changes engine behaviour is **11.0.0**. The version moves from one source (`package.json`), read by the engine, the exports and the tools.
-- `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is run one last time in Phase 0 to record the starting point and then stops being a gate (decision D2).
+- `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is run in Phase 0 to record the starting point; the plan proposes that it then stops being a gate (decision D2, open).
 - The regression suites become the gate. A check that encodes an intentionally changed behaviour is updated in the same commit, with the reason in the changelog.
 
 ## 5. Phases
 
 | Phase | Milestone | Size | Status |
 |---|---|---|---|
-| 0 — Baseline and guardrails | 11.0.0 | S | Not started |
+| 0 — Baseline and guardrails | 11.0.0 | S | Done (2026-12-13) |
 | 1 — Hygiene and authoring foundations | 11.0.0 | M | Not started |
 | 2 — Rooms as first-class objects | 11.1.0 | L | Not started |
 | 3 — Object kinds | 11.1.0 | L | Not started |
@@ -86,7 +86,33 @@ No engine change. The goal is to know where the repository starts and to replace
 4. Create `CHANGELOG.md` at the root and single-source the version. It is currently hard-coded in `package.json`, `src/engine/core/engine.js:87`, `src/engine/eval/evaluator.js:93`, `src/app/ui/lab.js:308`, `src/app/ui/lab-matrix.js:177`, `:809`, `:826`, `:920`, `tools/run_p8_matrix.py:315`, `tools/export_p8_pilot.py:48` and `:75`.
 5. Mark `tests/test_equivalence.py` and `reference/` as historical in the documentation.
 
+**Baseline (2026-12-13, tree `0ea63a9`, before any change).**
+
+| Item | Result |
+|---|---|
+| `sha256(index.html)` | `eb15a8ab5c61f384aee6f64afb9bc03d2f7eea04bf42f3a1e13ee58d4b428f5f`, unchanged after a rebuild (the build is reproducible) |
+| `npm run check` | bundle ok (1083138 bytes of JavaScript), bundle parses clean |
+| `npm test` | 434/434 (323 PASS + 111 OK), 0 failures, 1 min 07 s |
+| `npm run test:equivalence` | 32/32 against `reference/house-at-the-limit-EN-10.3.1.html`, 26 s |
+| Environment | Node v26.14.0, npm 11.21.3, Python 3.14.10, Playwright 1.65.3, Chromium 159.0.8154.6 |
+
+The test dependencies were installed in `.venv/`, because the system Python is
+externally managed (PEP 668): `python3 -m venv .venv`, then
+`.venv/bin/python -m pip install playwright==1.65.3`, the version that matches
+the Chromium already in `~/.cache/ms-playwright`. `npm test` must be run with
+that environment active.
+
 **Acceptance:** the baseline is recorded; `CONTRIBUTING.md` and `CHANGELOG.md` are updated; the version has one source; the quick suite is green.
+
+**Result (2026-12-13):** met. After the changes `npm run check` passes,
+`npm test` is 434/434 in 1 min 07 s, `npm run test:equivalence` is 32/32 in
+25 s, and the rebuilt artifact is
+`sha256 = 0f283e6a0b758ea85f60efa6968e277f5e92f78afd8ba4da2e63299bb32d196e`.
+The version now lives only in `package.json`: `src/version.js` and the
+`<title>` of the shell carry a marker that `build/build.mjs` replaces, and the
+build fails when the marker is lost or the version is not a semantic version.
+The equivalence suite and `reference/` are documented as an open decision
+(D2), not as retired.
 
 ### Phase 1 — Hygiene and authoring foundations
 
@@ -181,8 +207,8 @@ The first milestone. Two items change behaviour and are documented as such.
 
 | ID | Decision | Recommendation | Needed by |
 |---|---|---|---|
-| D1 | Version of the first milestone | 11.0.0 | Phase 0 |
-| D2 | Fate of `reference/` and the equivalence suite | keep as history, run once, stop using as a gate | Phase 0 |
+| D1 | Version of the first milestone | 11.0.0 | After Phase 0 (deferred by Claudio on 2026-12-13) |
+| D2 | Fate of `reference/` and the equivalence suite | keep as history, run once, stop using as a gate | After Phase 0 (deferred by Claudio on 2026-12-13) |
 | D3 | Order of Phases 2 to 5 | rooms, kinds, triggers, roles; move roles earlier if role-based experiments are the priority | Phase 2 |
 | D4 | Guarantee for existing worlds | a world without new fields behaves as before, except the two changes listed in Phase 1 | Phase 1 |
 | D5 | Default guardrails for agent-authored rules | world scope stays author-only; room scope allowed for author agents; quota of 20 rules per agent per run | Phase 5 |
@@ -220,3 +246,4 @@ How the signatures are applied:
 ## Change history
 
 - 2026-12-13 — Claudio Drews, Mcode (minimax): first version.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio approved the start of Phase 0 with the defaults of this plan and deferred D1 and D2 until Phase 0 was done. Phase 0 completed: baseline recorded, `CONTRIBUTING.md` rewritten, `CHANGELOG.md` created, version single-sourced.

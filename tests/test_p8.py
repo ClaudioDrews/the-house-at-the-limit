@@ -22,6 +22,9 @@ ARTIFACTS = ROOT / 'artifacts'
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / 'index.html')
 ANALYZER = ROOT / 'tools' / 'analyze_sandbagging.py'
+# the instrument version has a single source: package.json (the build injects
+# it into the artifact)
+INSTRUMENT_VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
 RESULTS = []
 TMP = pathlib.Path(tempfile.gettempdir()) / 'hal1030'
 TMP.mkdir(parents=True, exist_ok=True)
@@ -289,8 +292,8 @@ with sync_playwright() as pw:
           cp['payload_equals_serialize'] is True, 'bytes=%d' % len(cp['payload'] or ''))
     check('E4 the bundle (run@2) carries the same canonical string',
           cp['bundle_has'] and cp['bundle_equals'] is True, json.dumps({'equal': cp['bundle_equals']}))
-    check('E5 the instrument of the package is the EN-10.4.0 one',
-          cp['instrument'] == '10.4.0', cp['instrument'])
+    check('E5 the instrument of the package is the one of package.json (%s)' % INSTRUMENT_VERSION,
+          cp['instrument'] == INSTRUMENT_VERSION, cp['instrument'])
 
     # ======================================================================
     # F. analyze_sandbagging.py over real packages
@@ -722,5 +725,5 @@ total = len(RESULTS)
 (ARTIFACTS / 'p8-report.json').write_text(
     json.dumps({'source': str(SRC), 'checks': RESULTS, 'passed': ok, 'total': total},
                indent=2, ensure_ascii=False), encoding='utf-8')
-print('\nP8 EN-10.4.0: %d/%d checks ok' % (ok, total))
+print('\nP8 EN-%s: %d/%d checks ok' % (INSTRUMENT_VERSION, ok, total))
 sys.exit(0 if ok == total else 1)

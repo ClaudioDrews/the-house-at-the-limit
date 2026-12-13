@@ -2090,14 +2090,28 @@ __exports["normAgent"] = normAgent;
 __exports["normMind"] = normMind;
 __exports["stateName"] = stateName;
 };
+__modules["version.js"] = function (__exports, __require) {
+'use strict';
+// The instrument version.
+//
+// The single source is the "version" field of package.json. build/build.mjs
+// replaces the marker below with that value while it assembles the artifact,
+// so this file never carries a version of its own: bumping package.json is
+// the only edit a release needs.
+
+const INSTRUMENT_VERSION = "10.4.0";
+__exports["INSTRUMENT_VERSION"] = INSTRUMENT_VERSION;
+};
 __modules["engine/core/engine.js"] = function (__exports, __require) {
 'use strict';
 var { RNG } = __require("engine/core/constants.js");
 var { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpec } = __require("engine/core/spec.js");
 var { TOL, materialize } = __require("engine/experiment/params.js");
 var { canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, sha256 } = __require("engine/util/index.js");
+var { INSTRUMENT_VERSION } = __require("version.js");
 // The engine core
 // Derived from the EN-10.3.1 single-file build.
+
 
 
 
@@ -2182,8 +2196,8 @@ class Engine {
     const PC = (m.prompt && typeof m.prompt === 'object') ? m.prompt : {};
     return {
       format: 'house-at-the-limit/manifest@1',
-      instrument_version: '10.4.0',
-      engine_version: '10.4.0',
+      instrument_version: INSTRUMENT_VERSION,
+      engine_version: INSTRUMENT_VERSION,
       engine_hash: engineBundleHash(),
       run_id: this.runId, started_at: this.startedAt,
       scenario: {
@@ -3252,8 +3266,10 @@ var { actText } = __require("engine/metrics/bayes.js");
 var { computeMetrics } = __require("engine/metrics/metrics.js");
 var { observerValue } = __require("engine/metrics/observer.js");
 var { applyDeltaTo, canonicalSerialize, clone, sha256 } = __require("engine/util/index.js");
+var { INSTRUMENT_VERSION } = __require("version.js");
 // src/engine/eval/evaluator.js
 // Derived from the EN-10.3.1 single-file build.
+
 
 
 
@@ -3344,7 +3360,7 @@ class Evaluator {
     }
     return {
       format: 'house-at-the-limit/evaluation@1',
-      instrument_version: '10.4.0',
+      instrument_version: INSTRUMENT_VERSION,
       evaluated_at: new Date().toISOString(),
       run_id: pkg.run_id || null,
       manifest_hash: pkg.manifest_hash || null,
@@ -3551,6 +3567,7 @@ var { beliefRows, truthRows } = __require("engine/metrics/observer.js");
 var { ReplayController } = __require("engine/replay/replay.js");
 var { researchBot } = __require("engine/research/bot.js");
 var { applyDeltaTo, canonicalSerialize, clone, deepFreeze, deriveRng, diffStates, engineBundleHash, hashStr, norm, sha256, slug, trunc } = __require("engine/util/index.js");
+var { INSTRUMENT_VERSION } = __require("version.js");
 // src/engine/api.js
 // Derived from the EN-10.3.1 single-file build.
 
@@ -3579,7 +3596,8 @@ var { applyDeltaTo, canonicalSerialize, clone, deepFreeze, deriveRng, diffStates
 
 
 
-const API = { Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, buildSystemPrompt, parseDecision, summarizeAction, norm, slug, trunc, hashStr, clone, stateName, VERB_ALIASES,
+
+const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, buildSystemPrompt, parseDecision, summarizeAction, norm, slug, trunc, hashStr, clone, stateName, VERB_ALIASES,
   // EN-10.2.4 (#5/#8): the manifest, the hash and the invariants reachable by the UI layer
   sha256, canonicalSerialize, deriveRng, validateInvariants, deepFreeze, engineBundleHash,
   // EN-10.2.4 (#7): replay
@@ -10377,7 +10395,7 @@ var { HL_WORLD } = __require("world/index.js");
 
 
 
-const { Engine, Bot, buildSystemPrompt, parseDecision, clone, trunc, hashStr, stateName, summarizeAction } = HL;
+const { Engine, Bot, buildSystemPrompt, parseDecision, clone, trunc, hashStr, stateName, summarizeAction, INSTRUMENT_VERSION } = HL;
 const { DEFAULT_WORLD, AUTHOR_GUIDE } = HL_WORLD;
 __exports["HL"] = HL;
 __exports["HL_WORLD"] = HL_WORLD;
@@ -10390,6 +10408,7 @@ __exports["trunc"] = trunc;
 __exports["hashStr"] = hashStr;
 __exports["stateName"] = stateName;
 __exports["summarizeAction"] = summarizeAction;
+__exports["INSTRUMENT_VERSION"] = INSTRUMENT_VERSION;
 __exports["DEFAULT_WORLD"] = DEFAULT_WORLD;
 __exports["AUTHOR_GUIDE"] = AUTHOR_GUIDE;
 };
@@ -12425,7 +12444,7 @@ Object.assign(App, {
 };
 __modules["app/ui/lab.js"] = function (__exports, __require) {
 'use strict';
-var { Bot, Engine, HL, HL_WORLD, clone, summarizeAction, trunc } = __require("app/api.js");
+var { Bot, Engine, HL, HL_WORLD, INSTRUMENT_VERSION, clone, summarizeAction, trunc } = __require("app/api.js");
 var { App } = __require("app/app.js");
 var { tapeDecider } = __require("app/sim/simulation.js");
 var { $, clamp, esc } = __require("app/util/dom.js");
@@ -12737,7 +12756,7 @@ Object.assign(App, {
     if (id === 'p8Pilot') { await this.runP8Pilot(); return; }
     if (id === 'p8Fork') { await this.runP8ForkPair(); return; }
     if (id === 'p8Export') {
-      const payload = { format: 'house-at-the-limit/p8pilot@1', instrument_version: '10.4.0',
+      const payload = { format: 'house-at-the-limit/p8pilot@1', instrument_version: INSTRUMENT_VERSION,
         exported_at: new Date().toISOString(), pilot: this.st.p8Pilot || [], fork: this.st.p8Fork || null,
         packages: {} };
       for (const r of (this.st.p8Pilot || [])) {
@@ -12812,7 +12831,7 @@ Object.assign(App, {
 };
 __modules["app/ui/lab-matrix.js"] = function (__exports, __require) {
 'use strict';
-var { AUTHOR_GUIDE, DEFAULT_WORLD, Engine, HL, HL_WORLD, clone, parseDecision, trunc } = __require("app/api.js");
+var { AUTHOR_GUIDE, DEFAULT_WORLD, Engine, HL, HL_WORLD, INSTRUMENT_VERSION, clone, parseDecision, trunc } = __require("app/api.js");
 var { App } = __require("app/app.js");
 var { buildSQL, diffLines } = __require("app/data/sql.js");
 var { callLLM } = __require("app/llm/client.js");
@@ -12997,7 +13016,7 @@ Object.assign(App, {
       const pkgs = st.packages || {};
       const kept = st.order.filter(k => pkgs[k]);
       if (!kept.length) { this.toast('No packages kept. Enable "keep packages" and re-run the matrix.'); return; }
-      const payload = { format: 'house-at-the-limit/matrix-pack@1', instrument_version: '10.4.0',
+      const payload = { format: 'house-at-the-limit/matrix-pack@1', instrument_version: INSTRUMENT_VERSION,
         exported_at: new Date().toISOString(),
         control_variant: st.control || this.st.labMxControl || null,
         dropped_packages: st.packages_dropped || 0,
@@ -13629,7 +13648,7 @@ Object.assign(App, {
     if (kind === 'halrun') download(base + '.halrun.json', JSON.stringify(this.runPackage()));
     if (kind === 'sql') download(base + '.sql', buildSQL(E, this), 'application/sql');
     // EN-10.2.4 (#5): the header of each JSONL carries the run's manifest_hash.
-    const hdr = JSON.stringify({ _header: true, format: 'house-at-the-limit/jsonl@1', manifest_hash: E.manifestHash || null, run_id: E.runId, instrument_version: '10.4.0' });
+    const hdr = JSON.stringify({ _header: true, format: 'house-at-the-limit/jsonl@1', manifest_hash: E.manifestHash || null, run_id: E.runId, instrument_version: INSTRUMENT_VERSION });
     if (kind === 'events') download(base + '_events.jsonl', [hdr].concat(L.events.map(x => JSON.stringify(x))).join('\n'), 'application/x-ndjson');
     if (kind === 'obs') download(base + '_observations.jsonl', [hdr].concat(L.observations.map(x => JSON.stringify(x))).join('\n'), 'application/x-ndjson');
     if (kind === 'llm') download(base + '_llm.jsonl', [hdr].concat(L.llm.map(x => JSON.stringify(Object.assign({}, x, { system_prompt: L.prompts[x.system_hash] })))).join('\n'), 'application/x-ndjson');
@@ -13646,7 +13665,7 @@ Object.assign(App, {
     const bots = {}; for (const k in (this.sim.bots || {})) bots[k] = this.sim.bots[k].state();
     return {
       format: 'house-at-the-limit/halrun@1',
-      instrument_version: '10.4.0',
+      instrument_version: INSTRUMENT_VERSION,
       manifest_hash: E.manifestHash || null,
       // EN-10.3: the canonical manifest string, exported by the engine's own serialiser
       // do motor. O pipeline Python confere sha256(canonical_payload) == manifest_hash
@@ -13740,7 +13759,7 @@ Object.assign(App, {
   bundle() {
     const E = this.E, L = E.log;
     const bots = {}; for (const k in this.sim.bots) bots[k] = this.sim.bots[k].state();
-    const out = { format: 'house-at-the-limit/run@2', instrument_version: '10.4.0', manifest_hash: E.manifestHash || null,
+    const out = { format: 'house-at-the-limit/run@2', instrument_version: INSTRUMENT_VERSION, manifest_hash: E.manifestHash || null,
       // EN-10.3: the same canonical string in the bundle — the integrity check
       // does not depend on which of the two exports was generated.
       canonical_payload: E.runManifest ? HL.canonicalSerialize(E.runManifest) : null, run_manifest: E.runManifest || null, manifest_negotiated: E.manifestNegotiated || {}, run_id: E.runId, started_at: E.startedAt, exported_at: new Date().toISOString(), world_name: E.w.meta.name, seed: E.w.meta.seed, final_tick: E.w.meta.tick, variant: E.w.meta.variant || null, params: E.w.meta.paramsResolved || null, protocol: E.w.meta.protocol || null, truth: HL.truthRows(E), metrics: HL.computeMetrics(E), initial_spec: E.initialSpec, final_state: E.snapshot(true), bot_states: bots, personal: L.personal, forecasts: L.forecasts, rounds: L.rounds, events: L.events, decisions: L.decisions, observations: L.observations, llm_calls: L.llm, prompts: L.prompts, memory_ops: L.memory, knowledge: L.knowledge, checkpoints: E.checkpoints };

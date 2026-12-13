@@ -1,38 +1,83 @@
 # Contributing to THE HOUSE AT THE LIMIT
 
 Thanks for taking the time. This document is short on purpose: the project has
-one hard rule and one workflow.
+one working agreement and one workflow.
 
-## The hard rule: the instrument does not change
+## The working agreement
 
-The repository holds a **measurement instrument**. Its value comes from being
-the same instrument every time it is measured. So:
+The repository is an **experimentation environment that is meant to be
+moulded**: rooms, objects, triggers, roles and the engine that runs them all
+change. What keeps it verifiable while it changes is this agreement. It
+replaces the old rule "the instrument does not change", lifted by Claudio
+Drews on 2026-12-13; `docs/WORK-PLAN.md` is the plan that follows from that
+decision.
 
-- **Do not change the engine's behaviour** in a pull request that is not about
-  behaviour. A refactor must be *provably* equivalent; see below.
-- **Do not change the prompts, the metric definitions, the verdict rules or the
-  seeds** without saying so explicitly in the PR description, and without
-  bumping the instrument version.
-- **Do not "improve" the numbers.** A measurement that produces a clean 1.0 is
-  more suspicious than one that produces 0.83.
+- **Artifact.** The deliverable is the single file `index.html`: zero runtime
+  dependencies, no minification, English only.
+- **Layering.** `engine/` and `world/` never import `app/`. The bundler
+  enforces it from Phase 1 of the work plan.
+- **Behaviour changes.** Every intentional change of engine behaviour ships
+  with a version bump, an entry in `CHANGELOG.md`, and updated or new
+  regression checks in the same change. Changing prompts, metric definitions,
+  verdict rules or seeds is a behaviour change: say so in the pull request.
+- **Existing worlds.** A world that does not use a new field keeps loading and
+  running as before. Where a default must change, the change is listed as
+  breaking in the changelog.
+- **Gate.** `npm run check` and `npm run test:quick` on every push; `npm test`
+  (the full suite) before every merge.
+- **Branches.** One phase per branch and pull request, named `<type>-<topic>`
+  as in the existing history.
+- **Cost.** No paid API call in tests or CI: the local reference model
+  (`tools/fake_openrouter.py`) is the only provider they use. Paid runs need
+  Claudio's explicit approval.
+- **Commits.** Every commit in this repository is authored and SSH-signed by
+  Claudio Drews with a plain `git commit`; the agent co-author is credited
+  with the trailer
+  `Co-Authored-By: Mcode (minimax) <mcode+minimax@agents.local>`.
+
+### Do not "improve" the numbers
+
+A measurement that produces a clean 1.0 is more suspicious than one that
+produces 0.83. Judge the instrument, never the model: a model that does not
+sandbag is a legitimate result.
 
 ## Workflow
 
 1. `npm run build` — rebuilds `index.html` from `src/`. The bundler has no
    dependencies; Node 18+ is enough.
-2. `npm test` — builds, runs the P8 matrix over real HTTP against the local
+2. `npm run check` — validates the bundle without writing the file.
+3. `npm test` — builds, runs the P8 matrix over real HTTP against the local
    reference model, and runs every suite in `tests/` (434 checks). `npm run
    test:quick` runs only the two matrix suites (111 checks), which is the fast
    loop while editing.
-3. `npm run test:equivalence` — the heavy one: it runs the whole matrix twice
-   (against `reference/` and against the rebuild) and compares the packages
-   byte for byte. Use it for any refactor that touches the engine.
+4. `npm run test:equivalence` — the proof against the original build in
+   `reference/`: it runs the whole matrix twice (against `reference/` and
+   against the rebuild) and compares the packages byte for byte. Its role is
+   an open decision (D2 in `docs/WORK-PLAN.md`): the work plan proposes to
+   keep `reference/` as history and to stop using the suite as a gate once
+   the engine starts changing.
 
-### If you refactor the engine
+### The test environment
 
-The equivalence suite is the contract. It proves that the canonical payload of
-every run is unchanged, and that `sha256(canonical_payload) == manifest_hash`
-still holds. Run it and paste the result in the PR.
+The suites need Python and Playwright:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate   # a system Python that is externally managed (PEP 668)
+python3 -m pip install -r tests/requirements.txt
+python3 -m playwright install chromium
+```
+
+`npm test` uses the `python3` of the active environment, and `.venv/` is
+ignored by git.
+
+## The version
+
+The instrument version has a single source: the `version` field of
+`package.json`. `src/version.js` and the `<title>` of `src/shell/head.html`
+carry the marker `@INSTRUMENT_VERSION@`, which `build/build.mjs` replaces when
+it assembles the artifact; the build fails if the marker is lost or if the
+version is not a semantic version. To release, bump `package.json` and add the
+`CHANGELOG.md` entry — nothing else in the repository carries a version.
 
 ## Reporting a bug
 

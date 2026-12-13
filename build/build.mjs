@@ -24,6 +24,17 @@ const CHECK_ONLY = args.includes('--check');
 
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 
+// The instrument version has a single source: the "version" field of
+// package.json. src/version.js and the <title> of the shell carry the marker
+// below instead of a version, and the build replaces it. A version that is
+// not a semantic version never reaches the artifact.
+const VERSION_MARK = '@INSTRUMENT_VERSION@';
+const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+if (typeof pkg.version !== 'string' || !SEMVER.test(pkg.version)) {
+  console.error(`\n  build failed: package.json "version" must be a semantic version (found ${JSON.stringify(pkg.version)})\n`);
+  process.exit(1);
+}
+
 /** Read the stylesheets, in the order listed by styles/index.json. */
 function readStyles() {
   const manifest = JSON.parse(readFileSync(join(SRC, 'styles', 'index.json'), 'utf8'));
@@ -40,7 +51,12 @@ function readShell() {
 }
 
 const css = readStyles();
-const shell = readShell();
+const shellSource = readShell();
+if (!shellSource.includes(VERSION_MARK)) {
+  console.error(`\n  build failed: src/shell/head.html no longer carries the version marker ${VERSION_MARK}\n`);
+  process.exit(1);
+}
+const shell = shellSource.split(VERSION_MARK).join(pkg.version);
 const three = readFileSync(join(SRC, 'vendor', 'three.min.js'), 'utf8');
 
 const banner = `/*!
@@ -60,6 +76,14 @@ try {
   }
   throw err;
 }
+
+// src/version.js carries the marker inside a string literal, never a version.
+const markedLiteral = `'${VERSION_MARK}'`;
+if (!js.includes(markedLiteral)) {
+  console.error(`\n  build failed: src/version.js no longer carries the version marker ${VERSION_MARK}\n`);
+  process.exit(1);
+}
+js = js.split(markedLiteral).join(JSON.stringify(pkg.version));
 
 // The single-file artifact: the DOM shell, the styles, the vendored three.js
 // and the bundled application — nothing else.

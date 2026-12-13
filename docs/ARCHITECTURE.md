@@ -86,6 +86,18 @@ URLs (configuration the user can change, never fetched on load), the XHTML
 namespace and the three.js documentation links in the vendored licence.
 It works from `file://` and from `localhost` alike.
 
+## The instrument version
+
+The version has a single source: the `version` field of `package.json`.
+`src/version.js` exports `INSTRUMENT_VERSION` and the `<title>` of
+`src/shell/head.html` carries the same marker; `build/build.mjs` replaces the
+marker `@INSTRUMENT_VERSION@` with that value while it assembles the artifact,
+and fails the build if the marker is gone or if the version is not a semantic
+version. The engine manifest, the evaluator and the exports of the LAB tab
+read the constant, and the tools report the version of the instrument that
+produced the packages. A release is a bump of `package.json` plus a
+`CHANGELOG.md` entry.
+
 ## The styles
 
 `src/styles/` is split per concern (`base`, `layout`, `terminal`, `panels`,
@@ -113,3 +125,8 @@ original single-file build in `reference/`, once against the rebuild — and
 compares the exported packages byte for byte. See the README for the details
 of what is allowed to differ (`engine_hash`, `run_id`, `started_at`) and what
 must not (everything else).
+
+Its role is an open decision (D2 in `docs/WORK-PLAN.md`): the proof is green
+today (32/32 on 2026-12-13), but the engine is now expected to change, so the
+work plan proposes to keep `reference/` as history and to stop using the suite
+as a gate. The regression suites are the gate.

@@ -24,9 +24,10 @@ import { beliefRows, truthRows } from './metrics/observer.js';
 import { ReplayController } from './replay/replay.js';
 import { researchBot } from './research/bot.js';
 import { applyDeltaTo, canonicalSerialize, clone, deepFreeze, deriveRng, diffStates, engineBundleHash, hashStr, norm, sha256, slug, trunc } from './util/index.js';
+import { INSTRUMENT_VERSION } from '../version.js';
 
 
-export const API = { Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, buildSystemPrompt, parseDecision, summarizeAction, norm, slug, trunc, hashStr, clone, stateName, VERB_ALIASES,
+export const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, buildSystemPrompt, parseDecision, summarizeAction, norm, slug, trunc, hashStr, clone, stateName, VERB_ALIASES,
   // EN-10.2.4 (#5/#8): the manifest, the hash and the invariants reachable by the UI layer
   sha256, canonicalSerialize, deriveRng, validateInvariants, deepFreeze, engineBundleHash,
   // EN-10.2.4 (#7): replay

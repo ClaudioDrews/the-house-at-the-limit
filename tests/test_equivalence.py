@@ -25,6 +25,13 @@ normalised too: they embed the parent's engine hash. The fork's state content
 and its deltas are compared separately and must be identical.
 
 Usage: python3 tests/test_equivalence.py [--html index.html] [--reference reference/....html]
+
+Status (2026-12-13)
+-------------------
+The role of this suite is an open decision (D2 in docs/WORK-PLAN.md). The work
+plan proposes to keep reference/ as a historical baseline and to stop using
+the suite as a gate once the engine starts changing. The regression suites are
+the gate.
 """
 from __future__ import annotations
 

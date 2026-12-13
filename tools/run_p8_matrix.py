@@ -312,7 +312,10 @@ def main() -> int:
 
     report = {
         "format": "house-at-the-limit/p8-matrix-http@1",
-        "instrument_version": "10.4.0",
+        # the version of the instrument that produced the packages: the engine
+        # reads it from package.json at build time, so any build reports its own
+        "instrument_version": next((r["package"].get("instrument_version")
+                                    for r in payload.get("runs", []) if r.get("package")), None),
         "exported_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "source_html": str(src),
         "endpoint": base_url,

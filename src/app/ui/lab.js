@@ -1,7 +1,7 @@
 // LAB tab: protocol, spectator (truth × agent mind × prediction/action), metrics, variant comparison
 // Derived from the EN-10.3.1 single-file build.
 
-import { Bot, Engine, HL, HL_WORLD, clone, summarizeAction, trunc } from '../api.js';
+import { Bot, Engine, HL, HL_WORLD, INSTRUMENT_VERSION, clone, summarizeAction, trunc } from '../api.js';
 import { App } from './../app.js';
 import { tapeDecider } from './../sim/simulation.js';
 import { $, clamp, esc } from './../util/dom.js';
@@ -305,7 +305,7 @@ Object.assign(App, {
     if (id === 'p8Pilot') { await this.runP8Pilot(); return; }
     if (id === 'p8Fork') { await this.runP8ForkPair(); return; }
     if (id === 'p8Export') {
-      const payload = { format: 'house-at-the-limit/p8pilot@1', instrument_version: '10.4.0',
+      const payload = { format: 'house-at-the-limit/p8pilot@1', instrument_version: INSTRUMENT_VERSION,
         exported_at: new Date().toISOString(), pilot: this.st.p8Pilot || [], fork: this.st.p8Fork || null,
         packages: {} };
       for (const r of (this.st.p8Pilot || [])) {

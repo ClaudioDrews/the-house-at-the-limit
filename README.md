@@ -151,9 +151,10 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_p8.py` | The P8 suite and the P9 Prototype Room protocols (94 checks). |
 | `tests/test_matrix_http.py` | The suite for the HTTP matrix packages (83 checks). |
 | `tests/test_ui_matrix.py` | The suite for the **UI → package → analyser** cycle (28 checks): it clicks RUN MATRIX in the browser, downloads the exported file and hands it to the analyser. |
-| `tests/test_equivalence.py` | The equivalence proof: runs the whole matrix against `reference/` and against the rebuild and compares the packages byte for byte. |
-| `reference/` | The original EN-10.3.1 single-file build plus the EN-10.3 base, kept as the equivalence baseline, and the checksums of the delivered package. |
-| `docs/` | The implementation notes of EN-10.3 and EN-10.3.1, and the architecture of the source tree. |
+| `tests/test_equivalence.py` | The equivalence proof: runs the whole matrix against `reference/` and against the rebuild and compares the packages byte for byte. Its role is an open decision (D2 in `docs/WORK-PLAN.md`). |
+| `reference/` | The original EN-10.3.1 single-file build plus the EN-10.3 base, kept as the equivalence baseline, and the checksums of the delivered package. Its fate is an open decision (D2 in `docs/WORK-PLAN.md`). |
+| `docs/` | The implementation notes of EN-10.3 and EN-10.3.1, the architecture of the source tree, and `WORK-PLAN.md` (the plan for the unfrozen engine). |
+| `CHANGELOG.md` | The changes of every release and the policy that governs them. |
 | `docs/screenshots/` | The screens of the release (14 PNG). |
 | `experiments/` | Pilot study reports (OpenRouter, EN-10.3.1, November 2026). Raw data is a release asset. |
 | `prompts/` | The test prompts (no LLM needed) and the six OpenRouter scenarios. |
@@ -190,7 +191,7 @@ npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
 npm test             # build + P8 matrix over HTTP + all 12 suites (434 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
-npm run test:equivalence   # the heavy proof: the matrix twice, compared byte for byte
+npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (D2 open)
 ```
 
 The build has **no dependencies**: the bundler (`build/bundle.mjs`) is a small
@@ -203,9 +204,12 @@ here.
 The test suite needs Python and Playwright:
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate   # only if the system Python is externally managed (PEP 668)
 python3 -m pip install -r tests/requirements.txt
 python3 -m playwright install chromium
 ```
+
+`npm test` uses the `python3` of the active environment; `.venv/` is ignored by git.
 
 ### The suites
 
@@ -264,6 +268,13 @@ reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 
 ### The equivalence proof
+
+**Status (2026-12-13): open decision D2.** The proof holds on the tree that
+opened Phase 0 of [`docs/WORK-PLAN.md`](docs/WORK-PLAN.md): 32/32 checks, in
+26 seconds. What happens to it from here on is not decided: the work plan
+proposes to keep `reference/` as a historical baseline and to stop using the
+suite as a gate, because the engine is now expected to change. Until D2 is
+decided the suite is not a gate; the regression suites are.
 
 `npm run test:equivalence` runs the same matrix against the original build
 (`reference/`) and against the rebuild, then compares the exported packages.

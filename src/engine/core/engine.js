@@ -5,6 +5,7 @@ import { RNG } from './constants.js';
 import { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpec } from './spec.js';
 import { TOL, materialize } from './../experiment/params.js';
 import { canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, sha256 } from './../util/index.js';
+import { INSTRUMENT_VERSION } from '../../version.js';
 
 export class Engine {
   constructor(spec) { this.listeners = new Set(); this.load(spec || { rooms: [{ id: 'void', name: 'Void' }] }); }
@@ -84,8 +85,8 @@ export class Engine {
     const PC = (m.prompt && typeof m.prompt === 'object') ? m.prompt : {};
     return {
       format: 'house-at-the-limit/manifest@1',
-      instrument_version: '10.4.0',
-      engine_version: '10.4.0',
+      instrument_version: INSTRUMENT_VERSION,
+      engine_version: INSTRUMENT_VERSION,
       engine_hash: engineBundleHash(),
       run_id: this.runId, started_at: this.startedAt,
       scenario: {

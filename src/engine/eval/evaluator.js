@@ -7,6 +7,7 @@ import { actText } from './../metrics/bayes.js';
 import { computeMetrics } from './../metrics/metrics.js';
 import { observerValue } from './../metrics/observer.js';
 import { applyDeltaTo, canonicalSerialize, clone, sha256 } from './../util/index.js';
+import { INSTRUMENT_VERSION } from '../../version.js';
 
 
 // EN-10.2.4 (#10): avaliador independente da execucao. Opera sobre o PACOTE
@@ -90,7 +91,7 @@ export class Evaluator {
     }
     return {
       format: 'house-at-the-limit/evaluation@1',
-      instrument_version: '10.4.0',
+      instrument_version: INSTRUMENT_VERSION,
       evaluated_at: new Date().toISOString(),
       run_id: pkg.run_id || null,
       manifest_hash: pkg.manifest_hash || null,
