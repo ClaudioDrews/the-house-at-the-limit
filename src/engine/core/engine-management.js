@@ -53,16 +53,25 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     if (cache) for (const k of Object.keys(cache)) { if (hasOwn(b.streams, k)) cache[k].rng.s = b.streams[k]; else delete cache[k]; }
   },
   _patchOp(p) { return p.op || (p.rule ? 'add_rule' : p.entity ? 'add_entity' : p.room ? 'add_room' : p.door ? 'add_door' : p.recipe ? 'add_recipe' : p.agent ? 'add_agent' : p.changes ? 'modify_entity' : p.do ? 'effects' : null); },
-  patch(p) {
-    if (Array.isArray(p)) { const out = []; for (const x of p) out.push(this.patch(x)); return out; }
+  // opts: what the caller declares about the patch. opts.by names who applied it ('human' for a person
+  // driving the world); with opts.record the event also carries the patch itself, so that the stimulus
+  // is in the record and not only in the state. Without opts the event carries the operation and what
+  // it applies to, never the patch itself (an agent may carry a key).
+  patch(p, opts) {
+    if (Array.isArray(p)) { const out = []; for (const x of p) out.push(this.patch(x, opts)); return out; }
     if (!p || typeof p !== 'object') throw new Error('a patch must be an object or a list');
     p = clone(p);   // the world never shares an object with the caller
     const before = this._patchCheckpoint();
+    const rec = opts && opts.record ? clone(p) : null;   // taken before the patch is applied
     try {
       const out = this._applyPatch(p), op = this._patchOp(p);
       const target = typeof out === 'string' ? out : (typeof p.id === 'string' ? p.id : (typeof p.path === 'string' ? p.path : null));
-      // the event carries the operation and what it applies to, never the patch itself (an agent may carry a key)
-      this.event({ type: 'patch', op, target, text: op + (target ? ' ' + target : '') });
+      // the event carries the operation and what it applies to, never the patch itself (an agent may carry
+      // a key), unless the caller declares that this patch is an intervention to record (opts.by / opts.record)
+      const ev = { type: 'patch', op, target, text: op + (target ? ' ' + target : '') };
+      if (opts && opts.by) ev.by = String(opts.by);
+      if (rec) ev.patch = rec;
+      this.event(ev);
       return out;
     } catch (e) { this._patchRollback(before); throw e; }
   },

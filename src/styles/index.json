@@ -6,6 +6,7 @@
     "panels.css",
     "overlay.css",
     "journal.css",
+    "experiment.css",
     "responsive.css"
   ]
 }

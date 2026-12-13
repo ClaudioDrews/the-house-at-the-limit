@@ -1,0 +1,26 @@
+/* the EXPERIMENT tab (Phase 1f): configure, participants, world control, live feed */
+
+/* the tab: the full name when there is room, EXP when there is not */
+#tabs button .sm{display:none}
+@media (max-width:900px){#tabs button[data-tab="experiment"] .lg{display:none}#tabs button[data-tab="experiment"] .sm{display:inline}}
+body.compact #tabs button[data-tab="experiment"] .lg{display:none}
+body.compact #tabs button[data-tab="experiment"] .sm{display:inline}
+
+#pane-experiment .lbl{color:var(--dim);margin-top:6px;font-size:11px;letter-spacing:.08em}
+#pane-experiment textarea.code{min-height:64px}
+#pane-experiment .row .f>input,#pane-experiment .row .f>select{min-width:0}
+#expResult pre.out{max-height:260px;overflow:auto;border-left:1px solid var(--dimmer);padding:4px 8px}
+#expResult table.t,#expPeople table.t,#expMeasuresBox table.t{max-width:100%}
+#expFeed{max-width:100%}
+.xf{padding:4px 0;border-bottom:1px dashed rgba(31,138,62,.18);max-width:100%}
+.xf .xh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.xf .t{color:var(--dim)}
+.xf .ctl,.xf .lat{color:var(--dim);font-size:11px}
+.xf .xs{font-size:11px;border:1px solid var(--dimmer);padding:0 5px;white-space:nowrap}
+.xf .xs.ok{color:var(--fg2);border-color:var(--dim)}
+.xf .xs.bad{color:var(--red);border-color:var(--red)}
+.xf .xs.wait,.xf .xs.human{color:var(--amber);border-color:var(--amber)}
+.xf details{font-size:11px}
+.xf pre{border-left:1px solid var(--dimmer);margin:2px 0 6px 4px;padding:4px 8px;color:#8fd6a3;max-height:360px;overflow:auto}
+.xf .lbl{color:var(--dim);margin-top:4px}
+.xf .hum{word-break:break-word}

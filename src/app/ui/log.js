@@ -28,6 +28,7 @@ Object.assign(App, {
     this.view.refresh(); this.updateTick(); this.updateHud(); this.refreshInspector(); this.updateAgentStats();
     if (this.st.tab === 'data') this.renderData();
     if (this.st.tab === 'lab') this.renderLab();
+    if (typeof this.expAfterTick === 'function') this.expAfterTick();
     if (this.E.w.meta.ended) { this.sim.stop(); this.toast('Simulation ended: ' + this.E.w.meta.ended); }
     if (this.E.w.meta.tick % 10 === 0) this.saveSetup();
     this.autosave();

@@ -51,7 +51,7 @@ body.compact #top{flex:1 1 auto;min-height:0}
 body.compact #bottom{flex:0 0 auto;min-height:0}
 body.compact:not([data-tab="view"]) #top{display:none}
 body.compact:not([data-tab="view"]) #bottom{flex:1 1 auto}
-body.compact #tabs{order:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;border-bottom:none;border-top:1px solid var(--dimmer)}
+body.compact #tabs{order:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;border-bottom:none;border-top:1px solid var(--dimmer)}
 body.compact #tabs button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;border-right:1px solid var(--dimmer);border-bottom:1px solid var(--dimmer);font-size:11px;letter-spacing:0;overflow:hidden}
 body.compact #tabs button[data-tab="view"]{display:flex}
 
@@ -74,7 +74,7 @@ body.compact #povBar{max-width:calc(100% - 160px)}
 
 /* a phone held sideways: one row for the bar, one row for the camera pad */
 @media (orientation:landscape) and (max-height:480px){
-  body.compact #tabs{grid-template-columns:repeat(10,minmax(0,1fr))}
+  body.compact #tabs{grid-template-columns:repeat(11,minmax(0,1fr))}
   body.compact #bar{grid-template-columns:auto auto auto minmax(0,1fr) auto auto}
   body.compact #btnPlay{grid-column:1;grid-row:1}
   body.compact #btnStep{grid-column:2;grid-row:1}

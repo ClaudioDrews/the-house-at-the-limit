@@ -4,6 +4,11 @@
 #modal .box{width:min(860px,100%);max-height:100%;overflow:auto;background:var(--bg);border:1px solid var(--fg);padding:10px}
 #modal pre{max-height:32vh;overflow:auto;border:1px solid var(--dimmer);padding:6px;font-size:11px;margin:4px 0}
 #modal textarea{width:100%;height:110px}
+/* put aside (Phase 1f): the tick keeps waiting for the reply while the person uses the tabs */
+#modal.aside{background:none;pointer-events:none;align-items:flex-start;justify-content:center}
+#modal.aside .box{display:none}
+#mResume{display:none;pointer-events:auto;margin-top:8px;max-width:100%;background:var(--bg);border:1px solid var(--amber);color:var(--amber)}
+#modal.aside #mResume{display:inline-flex;align-items:center}
 #modal .lbl{color:var(--dim);margin-top:6px}
 
 /* CRT */

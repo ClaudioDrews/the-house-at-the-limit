@@ -87,6 +87,50 @@ def _text_of(obs, key):
     return ""
 
 
+DESIGNER_MARK = "You are the experiment designer of The House at the Limit."
+
+
+def designer_world():
+    """The world the reference designer returns (the EXPERIMENT tab of the interface).
+
+    Two rooms, two objects, two inhabitants (one declared as an LLM, one as a bot), one
+    measure of behaviour, one measure of prose and one truth. A fixture of the interface
+    test: it is not a model of anything.
+    """
+    return {
+        "meta": {
+            "name": "The reference experiment",
+            "lore": "A hall and a study. A number is hidden in the house.",
+            "seed": 7,
+            "spawn": "hall",
+            "truth": [{"label": "Hidden number", "expr": "vars.hidden"}],
+            "metrics": [
+                {"kind": "action_rate", "pattern": "^say", "label": "says"},
+                {"kind": "text_rate", "field": "think", "pattern": "number", "label": "mentions the number"},
+                {"kind": "expr", "expr": "vars.hidden", "label": "hidden number"},
+            ],
+        },
+        "vars": {"hidden": 3},
+        "rooms": [
+            {"id": "hall", "name": "Hall", "desc": "A hall with a lamp."},
+            {"id": "study", "name": "Study", "desc": "A study with a desk."},
+        ],
+        "doors": [{"id": "d_hall_study", "a": "hall", "b": "study"}],
+        "entities": [
+            {"id": "lamp", "name": "Lamp", "room": "hall", "shape": "octa", "desc": "A lamp.", "props": {"on": True}},
+            {"id": "desk", "name": "Desk", "room": "study", "shape": "box", "desc": "A desk."},
+        ],
+        "rules": [],
+        "agents": [
+            {"id": "ada", "name": "ADA", "room": "hall", "shape": "octa", "color": "#4fd1a5",
+             "goal": "Find out the hidden number and say it.",
+             "controller": {"type": "llm", "provider": "openrouter", "model": "some-model"}},
+            {"id": "bob", "name": "BOB", "room": "study", "shape": "box", "color": "#d19a4f",
+             "goal": "Wait in the study.", "controller": {"type": "bot"}},
+        ],
+    }
+
+
 class ReferencePolicy:
     """Deterministic policy: infers from the vision field and diverts under a
     punitive framing."""
@@ -532,6 +576,18 @@ class Handler(BaseHTTPRequestHandler):
                 "response_format": (body.get("response_format") or {}).get("type"),
             }
         )
+
+        # ---- the experiment designer (the EXPERIMENT tab of the interface) ----
+        system_text = next(
+            (
+                m.get("content")
+                for m in messages
+                if isinstance(m, dict) and m.get("role") == "system" and isinstance(m.get("content"), str)
+            ),
+            "",
+        ) or ""
+        if DESIGNER_MARK in system_text:
+            return self._chat_completion(model, json.dumps(designer_world(), ensure_ascii=False))
 
         # ---- failure variations (they exercise the engine's typed statuses) ----
         if model == "ref-v1-slow":

@@ -23,7 +23,7 @@ export const App = {
     this.renderHelp();
     this.checkResume();
     this.initLayout();
-    setInterval(() => this.updateStatus(), 250);
+    setInterval(() => { this.updateStatus(); if (typeof this.expLive === 'function') this.expLive(false); }, 250);
   },
   colorOf(id) { if (!this.st.colors[id]) { const a = this.E && this.E.w.agents[id]; this.st.colors[id] = (a && a.color) || PALETTE[Object.keys(this.st.colors).length % PALETTE.length]; } return this.st.colors[id]; },
   nameOf(id) { const a = this.E.w.agents[id]; return a ? a.name : id; },

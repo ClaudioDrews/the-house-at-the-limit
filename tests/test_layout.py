@@ -28,7 +28,7 @@ ARTIFACTS.mkdir(parents=True, exist_ok=True)
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / 'index.html')
 RESULTS = []
 
-TABS = ['view', 'log', 'agents', 'world', 'data', 'lab', 'inspect', 'replay', 'help', 'settings']
+TABS = ['view', 'log', 'agents', 'world', 'data', 'lab', 'experiment', 'inspect', 'replay', 'help', 'settings']
 PANELS = TABS[1:]
 MIN = 43.5     # 44 px, less the rounding of the layout engine (the same number is in the page helper)
 
@@ -235,7 +235,7 @@ def one_bar(page, tag):
                                                  and t['cut'] <= 0 and t['w'] >= MIN and t['h'] >= MIN for t in tabs)
     overlap = any(a['x'] < c['x'] + c['w'] - 0.5 and c['x'] < a['x'] + a['w'] - 0.5 and a['y'] < c['y'] + c['h'] - 0.5 and c['y'] < a['y'] + a['h'] - 0.5
                   for i, a in enumerate(tabs) for c in tabs[i + 1:])
-    check(tag + ' phone: the bar has VIEW and the nine panels, all on screen, none cut, none overlapping', ok and not overlap, short(tabs))
+    check(tag + ' phone: the bar has VIEW and the ten panels, all on screen, none cut, none overlapping', ok and not overlap, short(tabs))
     bar0 = page.evaluate("() => window.__layout.rect('#tabs')")
     bad = []
     for t in TABS:

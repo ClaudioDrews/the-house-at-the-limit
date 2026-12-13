@@ -15,6 +15,7 @@ import './ui/layout.js';
 import './ui/manual.js';
 import './ui/lab.js';
 import './ui/lab-matrix.js';
+import './ui/experiment.js';
 
 
 window.HAL_APP = App;

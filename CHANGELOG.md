@@ -20,17 +20,19 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [12.0.0] - 2026-12-13
 
-Phases 1b, 1c, 1d and 1e of the work plan. The internal limits of the controller
-architectures (P7.8) become the declaration of the controller: the engine
-keeps no ceiling of its own, and a controller that declares nothing is
-unrestricted. The size of the vision frame is the exception: it must be
-declared, and without it the engine refuses to run that controller until the
-user specifies it. The built-in catalog and the default house declare the
-values the engine used to impose, so that they behave as before (107 worlds,
-same behaviour before and after). Phase 1d is the first interface block: the
-isometric view becomes a free camera, and a participant can be watched in
-first and in third person. Phase 1e is the second: an interface for phones
-and for desktops, with clear controls and settings.
+Phases 1b, 1c, 1d, 1e and 1f of the work plan. The internal limits of the
+controller architectures (P7.8) become the declaration of the controller:
+the engine keeps no ceiling of its own, and a controller that declares
+nothing is unrestricted. The size of the vision frame is the exception: it
+must be declared, and without it the engine refuses to run that controller
+until the user specifies it. The built-in catalog and the default house
+declare the values the engine used to impose, so that they behave as before
+(107 worlds, same behaviour before and after). Phase 1d is the first
+interface block: the isometric view becomes a free camera, and a participant
+can be watched in first and in third person. Phase 1e is the second: an
+interface for phones and for desktops, with clear controls and settings.
+Phase 1f is the third: an EXPERIMENT tab where a chosen model configures the
+world, and the user watches it run, takes part in it and changes it.
 
 ### Breaking
 
@@ -125,6 +127,41 @@ and for desktops, with clear controls and settings.
   bar, the toolbar and the view controls on a phone, the house framed clear
   of the controls, the touch targets, the panels that fit, SETTINGS, the
   desktop layouts, the phone boundary and no page error.
+- **An experiment tab (Phase 1f).** EXPERIMENT is a tab of its own. The user
+  chooses a provider and a model, describes the experiment and what is to be
+  measured, chooses the base (a new world, or the current world as the
+  starting point) and the role of the model: it designs only; it designs and
+  is the subject; or it designs and another provider and model are the
+  subjects. One call returns a complete world. The answer is parsed,
+  validated and linted before anything is loaded, and shown as a summary —
+  rooms, objects, inhabitants and who controls them, measures, truth,
+  warnings — with LOAD, EDIT IN WORLD and ASK THE MODEL TO FIX IT. Nothing is
+  loaded without a click. The description, the measures and the designer's
+  configuration travel in `meta.experiment` of the world.
+- **Participants (Phase 1f).** After the load, one row per inhabitant with
+  its controller: bot, scripted extra, LLM (provider and model) or a person.
+  The role chosen at configuration time decides the default, and every
+  inhabitant can be changed.
+- **World control by a person (Phase 1f).** While the experiment runs: a
+  message to everyone or to one inhabitant, a variable set, or any patch the
+  engine accepts. A change asked for while a tick is in progress waits for
+  the tick to end. The engine records each one as a `patch` event with
+  `by: 'human'` and the patch itself.
+- **Observation (Phase 1f).** A live feed of the calls, newest first: tick,
+  inhabitant, model and effective provider, status (`executed`,
+  `parse_error`, `empty_response`, `timeout`, `transport_error`, `absent`,
+  or waiting), latency, tokens and cost. Each row opens on the system prompt,
+  the observation as sent, the history, the raw response, the private
+  reasoning trace, the declared decision and the result. FOLLOW puts the
+  view in third person on that inhabitant. The measures of the world and its
+  truth are listed with their current values, and each measure says whether
+  it reads prose.
+- Tests: `tests/test_experiment.py`, 51 checks in a real browser, with the
+  reference model and intercepted routes only — the world configured from a
+  description, the answer that is not loaded without a click, the invalid
+  answer sent back to the model for a fix, the roles, the participants, a
+  person answering for an inhabitant, the world control by a person, the
+  feed, the measures and no page error.
 
 ### Changed
 
@@ -162,6 +199,13 @@ and for desktops, with clear controls and settings.
   the tick, the status and the run controls, and the name of the instrument
   is left to the page title; with 1100 px of width or less, and on a touch
   screen up to 1300 px, the name of the world is dropped from the header.
+- **The manual dialog can be put aside (Phase 1f).** While a tick waits for
+  a person, the dialog can be put aside: the tick still waits, and the person
+  can read the feed or change the world; a chip brings the dialog back.
+- `Engine.patch(p, { by, record })`: the caller declares who applied the
+  patch (`by`) and whether the `patch` event also carries the patch itself
+  (`record`). Without the options the event is as before: the operation and
+  what it applies to, never the patch itself (an agent may carry a key).
 
 ## [11.0.0] - 2026-12-13
 

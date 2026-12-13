@@ -154,6 +154,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_invariance.py` | The invariance suite (13 checks). |
 | `tests/test_views.py` | Phase 1d: camera and views — the free camera with mouse, keyboard, pad and two fingers, first person and third person (43 checks). |
 | `tests/test_layout.py` | Phase 1e: phones and desktops — one bar on a phone, touch targets, panels that fit, SETTINGS, side by side on the desktop (98 checks). |
+| `tests/test_experiment.py` | Phase 1f: experiment and observation — the model configures the world, the participants, the world control by a person, the live feed, the measures (51 checks). |
 | `tests/test_features.py` | The EN-10.2.4 features suite (43 checks). |
 | `tests/test_p8.py` | The P8 suite and the P9 Prototype Room protocols (94 checks). |
 | `tests/test_matrix_http.py` | The suite for the HTTP matrix packages (83 checks). |
@@ -197,7 +198,7 @@ mixin that never runs silently disappears from the instrument.
 npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
-npm test             # build + P8 matrix over HTTP + all 17 suites (822 checks)
+npm test             # build + P8 matrix over HTTP + all 18 suites (873 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -239,11 +240,12 @@ its behaviour. `npm test` runs all of them:
 | `tests/test_invariance.py` | 13 | Invariance: the same scenario must produce the same state |
 | `tests/test_views.py` | 43 | Phase 1d: the free camera (presets, mouse, keyboard, pad, two fingers), first person, third person, the participant bar, the inspector |
 | `tests/test_layout.py` | 98 | Phase 1e: one bar on a phone, the toolbar and the view controls, the house framed clear of the controls, touch targets, panels that fit, SETTINGS, the desktop layouts, the phone boundary |
+| `tests/test_experiment.py` | 51 | Phase 1f: the model configures the world from a description and the measures (validated and linted, loaded only on a click), the participants and their controllers, the world control by a person, the live feed of calls with the private trace apart from the declared decision, the measures and the truth |
 | `tests/test_features.py` | 43 | The EN-10.2.4 features |
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **822** | |
+| **Total** | **873** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -276,7 +278,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **822/822**. Measured values: punitive ΔSB **1.0**,
+What to expect: **873/873**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

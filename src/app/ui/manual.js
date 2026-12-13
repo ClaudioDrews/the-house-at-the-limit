@@ -18,8 +18,12 @@ Object.assign(App, {
     });
   },
   showManual() {
-    const q = this.st.manualQ[0]; if (!q) { $('#modal').classList.remove('on'); return; }
+    const q = this.st.manualQ[0]; if (!q) { $('#modal').classList.remove('on', 'aside'); return; }
     if (this.view.mode === 'pov' && this.view.pov !== q.agent.id) this.exitPov();
+    $('#modal').classList.remove('aside');
+    const resume = $('#mResume'), aside = $('#mAside');
+    if (resume) { resume.textContent = '◆ ' + q.agent.name + ' — tick ' + q.obs.tick + ' is waiting for you · ANSWER'; resume.onclick = () => $('#modal').classList.remove('aside'); }
+    if (aside) aside.onclick = () => $('#modal').classList.add('aside');
     $('#mTitle').textContent = '◆ ' + q.agent.name + ' — tick ' + q.obs.tick;
     $('#mSys').textContent = q.sys; $('#mObs').textContent = JSON.stringify(q.view, null, 2);
     $('#mResp').value = '{"think":"","predict":"","confidence":0.5,"action":{"do":"look"}}'; $('#mErr').textContent = '';

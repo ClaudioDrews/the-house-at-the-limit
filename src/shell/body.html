@@ -47,6 +47,7 @@
       <button data-tab="world">WORLD</button>
       <button data-tab="data">DATA</button>
       <button data-tab="lab">LAB</button>
+      <button data-tab="experiment" title="experiment: the model configures the world, you watch it run"><span class="lg">EXPERIMENT</span><span class="sm">EXP</span></button>
       <button data-tab="inspect">INSPECT</button>
       <button data-tab="replay">REPLAY</button>
       <button data-tab="help">HELP</button>
@@ -85,6 +86,7 @@
     </div>
     <div id="pane-data" class="pane"></div>
     <div id="pane-lab" class="pane"></div>
+    <div id="pane-experiment" class="pane"></div>
     <div id="pane-inspect" class="pane"></div>
     <div id="pane-replay" class="pane"></div>
     <div id="pane-help" class="pane"></div>
@@ -100,8 +102,8 @@
   <div class="row"><button id="mCopy">COPY FULL PROMPT</button><span id="mChips"></span></div>
   <div class="lbl">REPLY (JSON)</div>
   <textarea id="mResp" class="code" spellcheck="false"></textarea>
-  <div class="row"><button id="mSend">SEND</button><button id="mWait">WAIT</button><span id="mErr" class="red"></span></div>
-</div></div>
+  <div class="row"><button id="mSend">SEND</button><button id="mWait">WAIT</button><button id="mAside" title="put the dialog aside: the tick keeps waiting and you can use the tabs (the world control of the EXPERIMENT tab, for example)">PUT ASIDE</button><span id="mErr" class="red"></span></div>
+</div><button id="mResume" title="the tick is waiting for your reply: open the dialog again"></button></div>
 <div class="crt" id="crt"></div>
 
 <!--SCRIPTS-->
