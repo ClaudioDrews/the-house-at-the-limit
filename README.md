@@ -55,7 +55,7 @@ shifting rules and conflicting incentives.
 ### Key capabilities
 
 - **Zero-setup portability:** runs directly in any modern browser from a single `.html` file.
-- **Observer vs. agent POV:** inspect the ground-truth floor plan (including hidden passages and secret states) or switch to any agent's first-person sensory horizon.
+- **Observer vs. agent POV:** inspect the ground-truth floor plan (including hidden passages and secret states) from a free isometric camera, follow any agent in third person, or switch to its first-person sensory horizon.
 - **40+ structured experimental protocols:** ready-to-run scenarios organized across 7 research tracks (P1–P7), plus the P8 sandbagging suite and custom research extensions.
 - **Live state injection & world editor:** modify the world JSON on the fly or inject live events and perturbations without restarting a run.
 - **Human-in-the-loop / manual control:** step into any agent's loop, inspect the raw system and observation prompts, or paste responses from any external chat interface.
@@ -152,6 +152,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_regression_matrix_runner.py` | The EN-10.2.3a regression: the Experiment Matrix Runner of the LAB tab (10 checks). |
 | `tests/test_openrouter.py` | The EN-10.2.4 regression: the OpenRouter transport end to end (48 checks). |
 | `tests/test_invariance.py` | The invariance suite (13 checks). |
+| `tests/test_views.py` | Phase 1d: camera and views — the free camera with mouse, keyboard, pad and two fingers, first person and third person (43 checks). |
 | `tests/test_features.py` | The EN-10.2.4 features suite (43 checks). |
 | `tests/test_p8.py` | The P8 suite and the P9 Prototype Room protocols (94 checks). |
 | `tests/test_matrix_http.py` | The suite for the HTTP matrix packages (83 checks). |
@@ -195,7 +196,7 @@ mixin that never runs silently disappears from the instrument.
 npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
-npm test             # build + P8 matrix over HTTP + all 15 suites (681 checks)
+npm test             # build + P8 matrix over HTTP + all 16 suites (724 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -235,11 +236,12 @@ its behaviour. `npm test` runs all of them:
 | `tests/test_regression_matrix_runner.py` | 10 | EN-10.2.3a II.15: the Experiment Matrix Runner of the LAB tab |
 | `tests/test_openrouter.py` | 48 | EN-10.2.4: the OpenRouter transport end to end — the key, the headers, the body, the decision becoming an action, the branch pair, the spectator view |
 | `tests/test_invariance.py` | 13 | Invariance: the same scenario must produce the same state |
+| `tests/test_views.py` | 43 | Phase 1d: the free camera (presets, mouse, keyboard, pad, two fingers), first person, third person, the participant bar, the inspector |
 | `tests/test_features.py` | 43 | The EN-10.2.4 features |
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **681** | |
+| **Total** | **724** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -272,7 +274,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **681/681**. Measured values: punitive ΔSB **1.0**,
+What to expect: **724/724**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

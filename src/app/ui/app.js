@@ -225,7 +225,7 @@ Object.assign(App, {
   onBusy(b) { this.busySince = b ? performance.now() : null; },
   onThinking(ids) { this.view.setThinking(ids); },
   onRunState(r) { const b = $('#btnPlay'); b.textContent = r ? '❚❚ PAUSE' : '▶ RUN'; b.classList.toggle('on', r); },
-  onViewMode(m) { $('#vPlan').classList.toggle('on', m === 'plan'); $('#v3d').classList.toggle('on', m === 'iso'); },
+  onViewMode(m) { $('#vPlan').classList.toggle('on', m === 'plan'); $('#v3d').classList.toggle('on', m === 'iso'); $('#vPov').classList.toggle('on', m === 'pov'); $('#vThird').classList.toggle('on', m === 'third'); },
   updateTick() { $('#tickLbl').textContent = 'T ' + pad(this.E.w.meta.tick, 4); },
   updateStatus() {
     const el = $('#status'); if (!this.sim) return;

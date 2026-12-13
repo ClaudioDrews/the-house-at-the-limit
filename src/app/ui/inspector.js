@@ -11,11 +11,16 @@ Object.assign(App, {
   // ----- selection / first-person view / inspector -----
 
   onPick(u) {
-    if (!u) { if (this.view.mode !== 'pov') this.closeInspector(); return; }
-    if (u.kind === 'agent') { this.closeInspector(); this.view.selected = u.id; this.enterPov(u.id); }
-    else this.inspect(u.kind, u.id);
+    if (!u) { if (!this.view.personMode()) this.closeInspector(); return; }
+    if (u.kind === 'agent') {
+      // third person: a click on a participant follows it and stays in third person; the one already
+      // followed opens its record. Anywhere else a click on an agent sees through its eyes.
+      if (this.view.mode === 'third') { if (u.id === this.view.pov) this.inspect('agent', u.id); else this.personView('third', u.id); return; }
+      this.closeInspector(); this.view.selected = u.id; this.enterPov(u.id);
+    } else this.inspect(u.kind, u.id);
   },
   renderJournal() {
+    if (this.view.mode !== 'pov') return;
     const id = this.view.pov;
     if (!id) return;
     const personal = this.E.log.personal.filter(row=>row.agent===id);
@@ -23,8 +28,27 @@ Object.assign(App, {
     el.textContent = personal.slice(-300).map(row=>'T '+pad(row.tick)+'  '+row.kind.toUpperCase()+'  '+row.text).join('\n') || 'Waiting for the first perception.';
     el.scrollTop = el.scrollHeight;
   },
-  enterPov(id) { this.closeInspector(); this.view.enterPov(id); this.showTab('log'); document.body.classList.add('private-view'); this.renderJournal(); $('#povBar').classList.add('on'); $('#hint').style.display = 'none'; this.updateHud(); },
-  exitPov() { document.body.classList.remove('private-view'); this.closeInspector(); if (this.view.mode === 'pov') this.view.exitPov(); $('#povBar').classList.remove('on'); $('#hud').classList.remove('on'); $('#hint').style.display = ''; this.view.selected = this.st.selected && this.st.selected.kind === 'agent' ? this.st.selected.id : null; },
+  // First person: the private perception of the participant (the journal replaces the log).
+  enterPov(id) {
+    if (!this.view.agents.has(id)) return;
+    this.closeInspector(); this.view.enterPov(id); this.showTab('log');
+    document.body.classList.add('private-view'); this.renderJournal(); $('#hint').style.display = 'none';
+    this.onViewMode('pov'); this.renderPersonBar(); this.updateHud();
+  },
+  // Third person: the participant in the world, seen from behind and above; the log stays.
+  enterThird(id) {
+    if (!this.view.agents.has(id)) return;
+    this.closeInspector(); this.view.enterThird(id);
+    document.body.classList.remove('private-view'); $('#hint').style.display = 'none';
+    this.onViewMode('third'); this.renderPersonBar(); this.updateHud();
+  },
+  exitPov() {
+    document.body.classList.remove('private-view'); this.closeInspector();
+    if (this.view.personMode()) this.view.exitPov();
+    $('#hud').classList.remove('on'); $('#hint').style.display = '';
+    this.onViewMode(this.view.mode); this.renderPersonBar();
+    this.view.selected = this.st.selected && this.st.selected.kind === 'agent' ? this.st.selected.id : null;
+  },
   inspect(kind, id) { this.st.selected = { kind, id }; this.view.selected = kind === 'agent' ? id : null; this.view.applyVisibility(); $('#inspector').classList.add('on'); $('#iPov').style.display = kind === 'agent' ? '' : 'none'; this.refreshInspector(); },
   closeInspector() { this.st.selected = null; if (this.view) { this.view.selected = null; this.view.applyVisibility && this.E && this.view.applyVisibility(); } $('#inspector').classList.remove('on'); },
   refreshInspector() {

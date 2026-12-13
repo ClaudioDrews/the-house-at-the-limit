@@ -410,6 +410,8 @@ Object.assign(App, {
     $('#btnRestart').onclick = () => { try { this.loadWorld(this.restartSpec()); } catch (e) { this.toast('Restart failed: ' + e.message); } };
     $('#vPlan').onclick = () => { this.exitPov(); this.view.setView('plan'); this.onViewMode('plan'); };
     $('#v3d').onclick = () => { this.exitPov(); this.view.setView('iso'); this.onViewMode('iso'); };
+    $('#vPov').onclick = () => this.personView('pov');
+    $('#vThird').onclick = () => this.personView('third');
     $('#vSecrets').onclick = e => { this.view.showSecrets = !this.view.showSecrets; e.target.classList.toggle('on', this.view.showSecrets); this.view.refresh(true); };
     $('#vLabels').onclick = e => { this.view.showLabels = !this.view.showLabels; e.target.classList.toggle('on', this.view.showLabels); this.view.applyVisibility(); };
     $('#vCrt').onclick = e => { const off = $('#crt').classList.toggle('off'); e.target.classList.toggle('on', !off); LS.set('crt', !off); };
@@ -417,7 +419,12 @@ Object.assign(App, {
     if (bResume) bResume.onclick = () => this.resume();
     if (bDiscard) bDiscard.onclick = () => this.discardResume();
     $('#povBtn').onclick = () => this.exitPov();
-    $('#povState').onclick = () => { if (this.view.pov) this.inspect('agent', this.view.pov); };
+    $('#pvState').onclick = () => { if (this.view.pov) this.inspect('agent', this.view.pov); };
+    $('#pvPrev').onclick = () => this.personStep(-1);
+    $('#pvNext').onclick = () => this.personStep(1);
+    $('#pvFirst').onclick = () => this.personView('pov');
+    $('#pvThird').onclick = () => this.personView('third');
+    this.bindCamera();
     $('#iClose').onclick = () => { this.closeInspector(); };
     $('#iPov').onclick = () => { const s = this.st.selected; if (s && s.kind === 'agent') this.enterPov(s.id); };
     $$('#tabs button').forEach(b => b.onclick = () => this.showTab(b.dataset.tab));
@@ -510,10 +517,20 @@ Object.assign(App, {
     // keyboard
     document.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key === 'Escape') { if (this.view.mode === 'pov') this.exitPov(); else this.closeInspector(); }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Escape') { if (this.view.personMode()) this.exitPov(); else this.closeInspector(); }
       else if (e.key === ' ') { e.preventDefault(); this.toggleRun(); }
       else if (e.key === 'n' || e.key === 'N') this.stepOnce();
-      else if (/^[1-9]$/.test(e.key)) { const ids = Object.keys(this.E.w.agents); const id = ids[Number(e.key) - 1]; if (id) { this.view.selected = id; this.enterPov(id); } }
+      else if (/^[1-9]$/.test(e.key)) { const ids = Object.keys(this.E.w.agents); const id = ids[Number(e.key) - 1]; if (id) this.personView(this.st.personMode || 'pov', id); }
+      else if (e.key === '[' || e.key === '{') this.personStep(-1);
+      else if (e.key === ']' || e.key === '}') this.personStep(1);
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); this.camNudge('left'); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); this.camNudge('right'); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.camNudge('up'); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); this.camNudge('down'); }
+      else if (e.key === '+' || e.key === '=') this.camNudge('in');
+      else if (e.key === '-' || e.key === '_') this.camNudge('out');
+      else if (e.key === '0') this.camNudge('reset');
     });
   },
   showTab(t) {
@@ -973,11 +990,11 @@ Object.assign(App, {
   },
   // ----- HELP tab -----
   renderHelp() {
-    $('#pane-help').innerHTML = `<h3>EXPERIMENTS</h3><p>Choose SCENARIOS, then STEP. In A, click each agent to compare their journals. MY OBSERVATION opens the actual input for their last turn. In B, STEP several times to sample the dial. Edit meta.clues in WORLD to hide, delay or redirect the hint. Each roll needs a forecast. In C, both choices resolve together. The demos default to local bots. For independent model decisions, set each controller in AGENTS to LLM and configure its provider before stepping. Full run JSON includes the complete records.</p><h3>WHAT THIS IS</h3>
+    $('#pane-help').innerHTML = `<h3>EXPERIMENTS</h3><p>Choose SCENARIOS, then STEP. In A, click each agent to compare their journals. The participant's name in the bar opens the actual input for its last turn. In B, STEP several times to sample the dial. Edit meta.clues in WORLD to hide, delay or redirect the hint. Each roll needs a forecast. In C, both choices resolve together. The demos default to local bots. For independent model decisions, set each controller in AGENTS to LLM and configure its provider before stepping. Full run JSON includes the complete records.</p><h3>WHAT THIS IS</h3>
 <div>A house made for language models. The engine (deterministic, seeded) holds reality; each agent receives only what it perceives — as compact JSON — and replies with an action in JSON. The top half is a visual projection of that activity; the bottom half is the record of prompts and actions.</div>
 <h3>CONTROLS</h3>
-<div>▶ runs the ticks · ⏭ advances one · ↺ restarts the world with the agents as currently configured · space = run/pause, N = step, 1–9 = first-person view of agent n, Esc = leave first-person view.<br>
-View: drag to pan, wheel/pinch to zoom, shift or right button to rotate. PLAN = floor plan, 3D = isometric. Click an agent to see through its eyes (only what it perceives is shown; in the dark, almost nothing). Click objects, rooms and doors to inspect their true state. SECRETS shows hidden passages (to you only).</div>
+<div>▶ runs the ticks · ⏭ advances one · ↺ restarts the world with the agents as currently configured · space = run/pause, N = step, 1–9 = person view of agent n, [ and ] = previous/next participant, Esc = leave the person view.<br>
+View: drag to pan, wheel/pinch to zoom, shift or right button to rotate, arrows rotate and tilt, + and − zoom, 0 resets. PLAN and ISO are presets of the same free camera (the button frames the world again); the pad in the corner of the view does the same with the fingers. 1ST = first person (the eyes of a participant: only what it perceives is shown; in the dark, almost nothing), 3RD = third person (the participant in the world, the camera behind it). Click an agent to follow it; the bar at the bottom of the view shows who is followed, switches between first and third person and steps through the participants. Click objects, rooms and doors to inspect their true state. SECRETS shows hidden passages (to you only).</div>
 <h3>CONNECTING LLMs</h3>
 <div>AGENTS tab: choose the "LLM" controller, the provider and the model id, and fill in the provider's key. Agents start as <b>bots</b> (local heuristic, free) so the world works at no cost; nothing calls an API until you switch.<br>
 • <b>OpenRouter</b>, <b>OpenAI</b>, <b>DeepSeek</b> and <b>Anthropic</b> work straight from the browser (CORS allowed).<br>

@@ -76,7 +76,7 @@ sandbag is a legitimate result.
    dependencies; Node 18+ is enough.
 2. `npm run check` — validates the bundle without writing the file.
 3. `npm test` — builds, runs the P8 matrix over real HTTP against the local
-   reference model, and runs every suite in `tests/` (681 checks). `npm run
+   reference model, and runs every suite in `tests/` (724 checks). `npm run
    test:quick` runs only the two matrix suites (111 checks), which is the fast
    loop while editing.
 4. `npm run test:equivalence` — the proof against the original build in

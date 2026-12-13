@@ -15,7 +15,9 @@
     </div>
     <div class="grp">
       <button id="vPlan" class="on" title="floor plan">PLAN</button>
-      <button id="v3d" title="isometric 3D view">3D</button>
+      <button id="v3d" title="free isometric view: drag, arrows, two fingers">ISO</button>
+      <button id="vPov" title="first person: the eyes of a participant">1ST</button>
+      <button id="vThird" title="third person: a participant in the world, seen from behind">3RD</button>
       <button id="vSecrets" title="show hidden passages (only the observer sees them)">SECRETS</button>
       <button id="vLabels" class="on" title="object labels">LABELS</button>
       <button id="vCrt" class="on" title="CRT effect">CRT</button>
@@ -28,8 +30,9 @@
     <canvas id="gl" tabindex="0"></canvas>
     <div id="hud"></div>
     <div id="inspector"><div class="ih"><span id="iTitle"></span><span><button id="iPov">SEE FROM HERE</button> <button id="iClose">×</button></span></div><pre id="iBody"></pre></div>
-    <div id="hint">drag: pan · wheel/pinch: zoom · shift/right button + drag: rotate · click an agent: see from its point of view</div>
-    <div id="povBar"><button id="povState">MY OBSERVATION</button> <button id="povBtn">◰ BACK TO PLAN (esc)</button></div>
+    <div id="hint">drag: pan · wheel/pinch: zoom · shift/right button + drag: rotate · arrows: rotate and tilt · click an agent: follow it</div>
+    <div id="povBar"><button id="pvPrev" title="previous participant ([)">◀</button><button id="pvState" title="the participant being followed — click to inspect it"></button><button id="pvNext" title="next participant (])">▶</button><button id="pvFirst" title="first person: see through its eyes">1ST</button><button id="pvThird" title="third person: see it in the world">3RD</button><button id="povBtn" title="back to the free view (esc)">◰ BACK</button></div>
+    <div id="camPad" aria-label="Camera controls"><button data-cam="left" title="rotate left (←)">◀</button><button data-cam="up" title="tilt up (↑)">▲</button><button data-cam="right" title="rotate right (→)">▶</button><button data-cam="out" title="zoom out (−)">−</button><button data-cam="down" title="tilt down (↓)">▼</button><button data-cam="in" title="zoom in (+)">+</button><button data-cam="reset" class="wide" title="reset the view (0)">RESET</button></div>
   </section>
   <div id="splitter" title="drag to resize"></div>
 

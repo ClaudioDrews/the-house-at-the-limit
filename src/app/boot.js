@@ -10,6 +10,7 @@ import './util/io.js';
 import './ui/log.js';
 import './ui/app.js';
 import './ui/inspector.js';
+import './ui/camera.js';
 import './ui/manual.js';
 import './ui/lab.js';
 import './ui/lab-matrix.js';

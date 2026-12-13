@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b and 1c done and merged locally, not published; D1 to D12 decided; the interface of this version (Phases 1d to 1g) not started |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b, 1c and 1d done and merged locally, not published; D1 to D12 decided; the interface of this version: Phase 1d done, Phases 1e to 1g not started |
 | Date | 2026-12-13 |
 | Current instrument version | 12.0.0 (local, not published) |
 | First milestone | 11.0.0 |
@@ -78,7 +78,7 @@ What replaces the rule is the working agreement in Section 3.
 | 1 — Hygiene and authoring foundations | 11.0.0 | M | Done (2026-12-13), merged into `main` |
 | 1b — Configurable controller architectures | 12.0.0 | S | Done (2026-12-13), on `feat-controller-architecture-limits` |
 | 1c — Behaviour hash, declared vision frame, last ceilings | 12.0.0 | S | Done (2026-12-13), on `feat-engine-hash-frame-ceilings` |
-| 1d — Camera and views | 12.0.0 | M | Not started |
+| 1d — Camera and views | 12.0.0 | M | Done (2026-12-13), on `feat-camera-views` |
 | 1e — Phones and desktops | 12.0.0 | M | Not started |
 | 1f — Experiment and observation | 12.0.0 | L | Not started |
 | 1g — Control by the harness, with the house open | 12.0.0 | M | Not started |
@@ -200,6 +200,21 @@ Claudio confirmed the order on 2026-12-13: the engine block first (Phase 1c), th
 4. **Phase 1g — Control by the harness, with the house open.** In Claudio's words, the harness already controls the house (the agent drives it to test while working on the code); what is missing is that the house can be opened while the harness is controlling it, so that the user can see what is happening. The reading this plan works with, to be confirmed when the phase starts: a browser session driven by the harness that stays open and visible on the user's desktop, with a command line any harness can use — not a bridge into a page the user already has open.
 
 The decisions this work rests on are in Section 7.
+
+### Phase 1d — Camera and views
+
+The first interface block of this version: what Claudio asked for — more freedom to manipulate the isometric view, and first- and third-person views of the participants.
+
+1. **Free isometric view.** The orthographic camera rotates 360°, tilts from the floor plan to near the horizon, zooms and pans. Drag pans; shift, right or middle button + drag rotates and tilts; the wheel zooms around the pointer; two fingers pinch to zoom and twist or drag to rotate and tilt; the arrows rotate and tilt, `+` and `-` zoom, `0` resets; an on-screen pad offers the same actions and repeats while it is held. PLAN and ISO are presets of the same free camera.
+2. **Walls.** A wall is filled only on the side that faces its room, so that the walls between the camera and the interior never hide it. In the third-person view a wall crossed by the line from the camera to the participant is not filled either.
+3. **First person.** What it was — the participant's own perception, drag to look, wheel to change the field of view — with the arrows, the pad and a reset.
+4. **Third person.** A camera that follows a participant from behind and above: drag, two fingers or the arrows orbit, the wheel or a pinch changes the distance. It shows the world as the overview does, with the participant in it.
+5. **Choosing the participant and the view.** 1ST and 3RD in the toolbar; a bar in the view with the previous and next participant, the 1ST/3RD switch and BACK; `[` and `]` for the previous and next participant, 1–9 for a participant, Esc to leave.
+6. **Proof.** `tests/test_views.py`, a new suite.
+
+**Acceptance:** the isometric view can be rotated, tilted, zoomed and panned with the mouse, the keyboard, the pad and two fingers, and reset; the interior of a room stays visible from any angle; a participant can be watched in first and in third person, changed with the bar and the keys, and left with Esc; the existing suites stay green; no page error.
+
+**Result (2026-12-13):** met on `feat-camera-views`. `npm run check` passes and `npm test` is 724/724 (16 suites), 43 of them new in `tests/test_views.py`. The free camera (mouse, keyboard, pad, two fingers), the walls filled only on the room side, first person and third person are in the same change as the toolbar, the participant bar, the camera pad and the HELP text. Two defects were found and fixed while the suite was being written: the pinch lost the movement of the first finger (the reference is now taken when the second finger lands), and the labels of the third-person view were larger at the edges of the screen (they are scaled by the depth along the line of sight).
 
 ### Phase 2 — Rooms as first-class objects
 
@@ -343,3 +358,4 @@ How the signatures are applied:
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio decided D7: the limits of the controller architectures become configurable on the controller of the agent (`controller.architectureLimits`), with no ceiling by default; the catalog and the default house declare the old values; the change of default is breaking (12.0.0) and ships in a short phase of its own before Phase 2. The milestones of Phases 2 to 8 move with it (12.1.0 to 13.0.0).
 - 2026-12-13 — Claudio Drews, Mcode (minimax): after Phase 1b, Claudio decided D6 (the full suite runs on every pull request) and D8 to D12 (evidence belongs to the design of each test; the behaviour hash lives in the engine, switchable and configurable; the vision frame must be declared, with a refusal until the user specifies it; the ceilings left in the engine are removed and become configurable, with a warning before a run proceeds without them; nothing is published without an explicit request). He asked for the interface work of this version: a free isometric view, first- and third-person views, phones and desktops, experiments configured by a chosen model, live observation, and control by the harness in use.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio confirmed the order of this version: the engine block first (Phase 1c), then the interface in four blocks (camera and views; phones and desktops; experiment and observation; control by the harness with the house open). He clarified that the harness already controls the house and that what is missing is that the house can be opened while the harness controls it, so that the user can see what is happening. Phase 1c completed on `feat-engine-hash-frame-ceilings`: the behaviour hash in the engine, the vision frame declared or refused, the last ceilings configurable; the catalog and the default house behave as before.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1d completed on `feat-camera-views`: the free isometric camera, the walls filled only on the room side, first person and third person, the participant bar and the camera pad; 43 new checks in `tests/test_views.py`.

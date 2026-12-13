@@ -23,7 +23,11 @@ export class View {
     this.persp = new THREE.PerspectiveCamera(72, 1, 0.05, 300);
     this.static = new THREE.Group(); this.dyn = new THREE.Group(); this.scene.add(this.static, this.dyn);
     this.cam = { tx: 12, tz: 12, az: 0, pol: 0.0001, tAz: 0, tPol: 0.0001, zoom: 1, h0: 20 };
+    // mode: 'plan' | 'iso' (the free orthographic camera), 'pov' (first person) or 'third' (third person);
+    // pov is the participant the person view follows.
     this.mode = 'plan'; this.pov = null; this.yaw = 0; this.pitch = -0.1;
+    this.fov = { pov: 72, third: 55 }; this.third = { yaw: 0, pitch: 0.5, dist: 9 };
+    this.walls = [];
     this.showSecrets = false; this.showLabels = true; this.selected = null;
     this.ents = new Map(); this.agents = new Map(); this.pickStatic = []; this.labels = new Set();
     this.sig = ''; this.t = 0;
@@ -36,7 +40,7 @@ export class View {
       floor: new THREE.MeshBasicMaterial({ color: 0x021407 }),
       floorDark: new THREE.MeshBasicMaterial({ color: 0x000000 }),
       thresh: new THREE.MeshBasicMaterial({ color: 0x063a16 }),
-      wall: new THREE.MeshBasicMaterial({ color: 0x010a03, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+      wall: new THREE.MeshBasicMaterial({ color: 0x010a03, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
       leafFill: new THREE.MeshBasicMaterial({ color: 0x020f05, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
       hit: new THREE.MeshBasicMaterial({ visible: false })
     };
@@ -53,7 +57,7 @@ export class View {
     for (const o of this.ents.values()) { this.dyn.remove(o.group); disposeObj(o.group); }
     for (const o of this.agents.values()) { this.dyn.remove(o.group); disposeObj(o.group); }
     this.ents.clear(); this.agents.clear(); this.sig = ''; this.shownCount = null;
-    if (this.mode === 'pov') this.exitPov();
+    if (this.personMode()) this.exitPov();
     this.refresh(true); this.fit();
   }
   // ----- layout -----
@@ -103,7 +107,7 @@ export class View {
   rebuildStatic() {
     this.layout();
     for (const c of [...this.static.children]) { this.static.remove(c); disposeObj(c); }
-    this.pickStatic = [];
+    this.pickStatic = []; this.walls = [];
     const E = this.E; const lineP = [], amberP = [], gridL = [], gridD = [], dimP = [];
     const doors = [];
     for (const d of Object.values(E.w.doors)) { const g = this.doorGeom(d); if (g) doors.push({ d, g, show: this.mode === 'pov' ? (!d.hidden && g.adj && (this.roomShown(d.a) || this.roomShown(d.b))) : ((!d.hidden || this.showSecrets) && this.roomShown(d.a) && this.roomShown(d.b)) }); }
@@ -130,9 +134,13 @@ export class View {
           const p = (u, y) => (horiz ? [u, y, fixed] : [fixed, y, u]);
           P.push(...p(s0, 0), ...p(s1, 0), ...p(s0, WALL_H), ...p(s1, WALL_H), ...p(s0, 0), ...p(s0, WALL_H), ...p(s1, 0), ...p(s1, WALL_H));
           if (!secret) {
+            // The fill faces the inside of the room (the front of the plane is +z): a wall seen from its
+            // back is not drawn, so the walls between the camera and the interior never hide it.
             const wm = new THREE.Mesh(new THREE.PlaneGeometry(len, WALL_H), this.m.wall); const mid = (s0 + s1) / 2;
-            if (horiz) wm.position.set(mid, WALL_H / 2, fixed); else { wm.position.set(fixed, WALL_H / 2, mid); wm.rotation.y = Math.PI / 2; }
+            if (horiz) { wm.position.set(mid, WALL_H / 2, fixed); if (side === 'S') wm.rotation.y = Math.PI; }
+            else { wm.position.set(fixed, WALL_H / 2, mid); wm.rotation.y = side === 'W' ? Math.PI / 2 : -Math.PI / 2; }
             this.static.add(wm);
+            this.walls.push({ mesh: wm, x0: horiz ? s0 : fixed, z0: horiz ? fixed : s0, x1: horiz ? s1 : fixed, z1: horiz ? fixed : s1 });
           }
         }
       }
@@ -292,7 +300,7 @@ export class View {
       let vis = a.active && this.roomShown(a.room);
       if (pov) vis = vis && id !== pov.id && E.agentVisible(pov, a);
       o.group.visible = vis;
-      o.ringMat.opacity = this.selected === id ? 1 : 0.55;
+      o.ringMat.opacity = (this.selected === id || (this.mode === 'third' && this.pov === id)) ? 1 : 0.55;
     }
     const top = this.canvas.parentElement;
     top.classList.toggle('darkpov', !!(pov && !E.isLit(pov.room)));
@@ -312,12 +320,11 @@ export class View {
     this.cam.tx = (x0 + x1) / 2; this.cam.tz = (z0 + z1) / 2;
     this.cam.h0 = Math.max((z1 - z0) / 2, (x1 - x0) / 2 / (this.aspect || 1)) * 1.08 + 1; this.cam.zoom = 1; this._orthoFrustum();
   }
-  setView(kind) { if (this.mode === 'pov') this.exitPov(); if (kind === 'plan') { this.cam.tPol = 0.0001; this.cam.tAz = 0; this.fit(); } else { this.cam.tPol = 0.95; this.cam.tAz = 0.55; } this.mode = kind; }
-  enterPov(id) {
-    if (!this.agents.has(id)) return; const E = this.E, a = E.w.agents[id];
-    this.mode = 'pov'; this.pov = id; this.refresh(true);
-    const o = this.agents.get(id); const R = this.rect[a.room];
-    // face the last target, else the centre of what is visible, else the room centre
+  personMode() { return this.mode === 'pov' || this.mode === 'third'; }
+  setView(kind) { if (this.personMode()) this.exitPov(); if (kind === 'plan') { this.cam.tPol = 0.0001; this.cam.tAz = 0; } else { this.cam.tPol = 0.95; this.cam.tAz = 0.55; } this.fit(); this.mode = kind; }
+  // The direction a participant faces: its last target, else the centre of what is visible, else the room centre.
+  faceYaw(id) {
+    const E = this.E, a = E.w.agents[id], o = this.agents.get(id), R = this.rect[a.room];
     const last = [...E.log.decisions].reverse().find(d => d.agent === id);
     let tgt = null;
     const tid = last && last.action && (last.action.target || last.action.to);
@@ -325,36 +332,122 @@ export class View {
     if (!tgt) { const vis = [...this.ents.values()].filter(x => x.group.visible && !x.held); if (vis.length) { tgt = new THREE.Vector3(); vis.forEach(x => tgt.add(x.group.position)); tgt.multiplyScalar(1 / vis.length); } }
     if (!tgt) tgt = new THREE.Vector3(R.cx, 0, R.cz);
     const v = new THREE.Vector3(tgt.x - o.pos.x, 0, tgt.z - o.pos.z);
-    this.yaw = v.length() < 0.3 ? 0 : Math.atan2(-v.x, -v.z); this.pitch = -0.18;
+    return v.length() < 0.3 ? 0 : Math.atan2(-v.x, -v.z);
   }
-  exitPov() { this.mode = this.cam.tPol > 0.05 ? 'iso' : 'plan'; this.pov = null; this.refresh(true); }
+  // First person: the eyes of the participant, which perceives only what it can perceive.
+  enterPov(id) {
+    if (!this.agents.has(id)) return;
+    const from = this.mode;
+    this.mode = 'pov'; this.pov = id; this.refresh(true);
+    this.yaw = from === 'third' ? this.third.yaw : this.faceYaw(id); this.pitch = -0.18;
+    this.persp.fov = this.fov.pov; this.persp.updateProjectionMatrix();
+    this._showWalls();
+  }
+  // Third person: the participant in the world, the camera behind it and above.
+  enterThird(id) {
+    if (!this.agents.has(id)) return;
+    const from = this.mode;
+    this.mode = 'third'; this.pov = id; this.refresh(true);
+    this.third.yaw = from === 'pov' ? this.yaw : this.faceYaw(id);
+    this.persp.fov = this.fov.third; this.persp.updateProjectionMatrix();
+  }
+  exitPov() { this.mode = this.cam.tPol > 0.05 ? 'iso' : 'plan'; this.pov = null; this.refresh(true); this._showWalls(); }
   panBy(dx, dy) {
     const wpp = (this.ortho.top - this.ortho.bottom) / this.ortho.zoom / Math.max(1, this.canvas.clientHeight);
     const az = this.cam.az, k = 1 / Math.max(Math.cos(this.cam.pol), 0.35);
     this.cam.tx -= Math.cos(az) * dx * wpp; this.cam.tz -= -Math.sin(az) * dx * wpp;
     this.cam.tx += -Math.sin(az) * dy * wpp * k; this.cam.tz += -Math.cos(az) * dy * wpp * k;
   }
-  rotateBy(dx, dy) { this.cam.tAz -= dx * 0.006; this.cam.tPol = clamp(this.cam.tPol - dy * 0.006, 0.0001, 1.25); this.mode = this.cam.tPol > 0.05 ? 'iso' : 'plan'; this.app.onViewMode(this.mode); }
+  // The free view: azimuth around the target, polar angle from the vertical (0 = floor plan).
+  orbitBy(dAz, dPol) { this.cam.tAz += dAz; this.cam.tPol = clamp(this.cam.tPol + dPol, 0.0001, 1.3); this.mode = this.cam.tPol > 0.05 ? 'iso' : 'plan'; this.app.onViewMode(this.mode); }
+  rotateBy(dx, dy) { this.orbitBy(-dx * 0.006, -dy * 0.006); }
   zoomBy(f) { this.cam.zoom = clamp(this.cam.zoom * f, 0.3, 8); this._orthoFrustum(); }
+  // The point of the floor (y = 0) under a position of the screen, with the orthographic camera.
+  floorPoint(cx, cy) {
+    const r = this.canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    this.ortho.updateMatrixWorld(); this.raycaster.setFromCamera(ndc, this.ortho);
+    const o = this.raycaster.ray.origin, d = this.raycaster.ray.direction;
+    if (Math.abs(d.y) < 1e-6) return null; const t = -o.y / d.y; if (t < 0) return null;
+    return { x: o.x + d.x * t, z: o.z + d.z * t };
+  }
+  // Zoom of the free view around the pointer: the floor under it stays where it is.
+  zoomAt(f, cx, cy) {
+    const before = cx == null ? null : this.floorPoint(cx, cy);
+    this.zoomBy(f);
+    if (!before) return;
+    const after = this.floorPoint(cx, cy); if (!after) return;
+    this.cam.tx += before.x - after.x; this.cam.tz += before.z - after.z;
+  }
+  // Look around (first person) or orbit around the participant (third person).
+  lookBy(dYaw, dPitch) {
+    if (this.mode === 'third') { this.third.yaw += dYaw; this.third.pitch = clamp(this.third.pitch + dPitch, 0.05, 1.45); }
+    else { this.yaw += dYaw; this.pitch = clamp(this.pitch + dPitch, -1.2, 1.2); }
+  }
+  // Closer or farther: the field of view in first person, the distance in third person.
+  dollyBy(f) {
+    if (this.mode === 'third') this.third.dist = clamp(this.third.dist * f, 2.5, 40);
+    else { this.fov.pov = clamp(this.fov.pov * f, 35, 100); this.persp.fov = this.fov.pov; this.persp.updateProjectionMatrix(); }
+  }
+  // One step of the camera pad or of the keyboard: 'left' | 'right' | 'up' | 'down' | 'in' | 'out' | 'reset'.
+  nudge(action) {
+    const ROT = Math.PI / 12, TILT = Math.PI / 18, ZOOM = 1.25;
+    if (action === 'reset') { this.resetView(); return; }
+    const s = (action === 'left' || action === 'up' || action === 'in') ? 1 : -1;
+    if (this.personMode()) {
+      if (action === 'left' || action === 'right') this.lookBy(s * ROT, 0);
+      else if (action === 'up' || action === 'down') this.lookBy(0, s * TILT);
+      else this.dollyBy(s > 0 ? 1 / ZOOM : ZOOM);
+    } else if (action === 'left' || action === 'right') this.orbitBy(s * ROT, 0);
+    else if (action === 'up' || action === 'down') this.orbitBy(0, -s * TILT);
+    else this.zoomBy(s > 0 ? ZOOM : 1 / ZOOM);
+  }
+  resetView() {
+    if (this.mode === 'pov') { this.yaw = this.faceYaw(this.pov); this.pitch = -0.18; this.fov.pov = 72; this.persp.fov = 72; this.persp.updateProjectionMatrix(); }
+    else if (this.mode === 'third') { this.third.yaw = this.faceYaw(this.pov); this.third.pitch = 0.5; this.third.dist = 9; }
+    else this.setView(this.mode === 'plan' ? 'plan' : 'iso');
+  }
+  _showWalls() { for (const w of this.walls) w.mesh.visible = true; }
+  // Third person: a wall crossed by the line from the camera to the participant is not filled.
+  _cullWalls(cx, cy, cz, tx, ty, tz) {
+    const dx = tx - cx, dy = ty - cy, dz = tz - cz;
+    for (const w of this.walls) {
+      const ex = w.x1 - w.x0, ez = w.z1 - w.z0, den = dx * ez - dz * ex;
+      let hide = false;
+      if (Math.abs(den) > 1e-9) {
+        const s = ((w.x0 - cx) * ez - (w.z0 - cz) * ex) / den, u = ((w.x0 - cx) * dz - (w.z0 - cz) * dx) / den;
+        if (s > 0 && s < 1 && u >= 0 && u <= 1 && cy + dy * s < WALL_H) hide = true;
+      }
+      w.mesh.visible = !hide;
+    }
+  }
   _bindInput() {
     const el = this.canvas; el.style.touchAction = 'none';
     const ptrs = new Map(); let down = null, moved = 0, pinch = null;
+    // two fingers: the distance, the centre and the angle between them
+    const fingers = () => { const [a, b] = [...ptrs.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, ang: Math.atan2(b.y - a.y, b.x - a.x) }; };
     el.addEventListener('contextmenu', e => e.preventDefault());
     el.addEventListener('pointerdown', e => {
-      el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* a pointer that cannot be captured still moves the camera */ }
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (ptrs.size === 1) { down = { x: e.clientX, y: e.clientY, btn: e.button, shift: e.shiftKey }; moved = 0; }
-      else { down = null; pinch = null; }
+      else { down = null; pinch = ptrs.size === 2 ? fingers() : null; }
     });
     el.addEventListener('pointermove', e => {
       const p = ptrs.get(e.pointerId); if (!p) return;
       const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
       if (ptrs.size === 2) {
-        const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinch) { if (this.mode === 'pov') { this.persp.fov = clamp(this.persp.fov * pinch / d, 35, 100); this.persp.updateProjectionMatrix(); } else this.zoomBy(d / pinch); }
-        pinch = d; return;
+        // two fingers: pinch = zoom (or distance), twist and drag = rotate and tilt
+        const now = fingers();
+        if (pinch) {
+          const dAng = Math.atan2(Math.sin(now.ang - pinch.ang), Math.cos(now.ang - pinch.ang)), mx = now.cx - pinch.cx, my = now.cy - pinch.cy;
+          if (this.personMode()) { this.lookBy(mx * 0.005, my * 0.004); this.dollyBy(pinch.d / now.d); }
+          else { this.zoomBy(now.d / pinch.d); this.orbitBy(-dAng - mx * 0.006, -my * 0.006); }
+        }
+        pinch = now; return;
       }
       if (!down) return; moved += Math.abs(dx) + Math.abs(dy);
-      if (this.mode === 'pov') { this.yaw += dx * 0.005; this.pitch = clamp(this.pitch + dy * 0.004, -1.2, 1.2); return; }
+      if (this.personMode()) { this.lookBy(dx * 0.005, dy * 0.004); return; }
       if (down.btn === 2 || down.btn === 1 || down.shift || e.shiftKey) this.rotateBy(dx, dy); else this.panBy(dx, dy);
     });
     const up = e => {
@@ -363,12 +456,16 @@ export class View {
       if (ptrs.size === 0) down = null;
     };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-    el.addEventListener('wheel', e => { e.preventDefault(); if (this.mode === 'pov') { this.persp.fov = clamp(this.persp.fov + e.deltaY * 0.03, 35, 100); this.persp.updateProjectionMatrix(); } else this.zoomBy(Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      if (this.personMode()) this.dollyBy(Math.exp(e.deltaY * 0.0012));
+      else this.zoomAt(Math.exp(-e.deltaY * 0.0012), e.clientX, e.clientY);
+    }, { passive: false });
   }
   click(x, y) {
     const rect = this.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
-    this.raycaster.setFromCamera(ndc, this.mode === 'pov' ? this.persp : this.ortho);
+    this.raycaster.setFromCamera(ndc, this.personMode() ? this.persp : this.ortho);
     const objs = [];
     for (const o of this.agents.values()) if (o.group.visible) objs.push(o.hit);
     for (const o of this.ents.values()) if (o.group.visible && !o.held) objs.push(o.hit);
@@ -379,17 +476,12 @@ export class View {
   }
   _frame() {
     const dt = Math.min(this.clock.getDelta(), 0.1); this.t += dt;
-    const isPov = this.mode === 'pov' && this.pov;
-    const wpp = (this.ortho.top - this.ortho.bottom) / this.ortho.zoom / Math.max(1, this.canvas.clientHeight);
-    for (const sp of this.labels) {
-      if (!sp.parent) { this.labels.delete(sp); continue; }
-      const u = sp.userData; const h = isPov ? u.world : u.px * wpp;
-      sp.scale.set(h * u.aspect, h, 1);
-      const off = isPov ? u.offPx : u.offPx + u.offWorld / wpp;
-      if (u.center) sp.center.set(u.center[0], u.center[1]); else sp.center.set(0.5, off >= 0 ? -off / u.px : 1 - off / u.px);
-      if (u.room) sp.visible = !isPov;
-    }
-    const shortLbl = !isPov && ROOM / wpp < 330;
+    // the participant of a person view may be gone (removed, or a new world)
+    if (this.personMode() && (!this.pov || !this.E || !this.E.w.agents[this.pov] || !this.agents.has(this.pov))) this.app.exitPov();
+    const isPov = this.mode === 'pov' && !!this.pov, isThird = this.mode === 'third' && !!this.pov, orbit = !isPov && !isThird;
+    const H = Math.max(1, this.canvas.clientHeight), orthoWpp = (this.ortho.top - this.ortho.bottom) / this.ortho.zoom / H;
+    const tanH = Math.tan(this.persp.fov * Math.PI / 360), refWpp = orbit ? orthoWpp : 2 * tanH * this.third.dist / H;
+    const shortLbl = !isPov && ROOM / refWpp < 330;
     for (const o of this.ents.values()) { const show = this.showLabels && !o.held; o.label.visible = show && !shortLbl; o.labelShort.visible = show && shortLbl; }
     for (const [id, o] of this.agents) {
       if (o.path.length) {
@@ -400,7 +492,7 @@ export class View {
       o.body.position.y = 1.3 + Math.sin(this.t * 2 + o.phase) * 0.08; o.body.rotation.y += dt * 0.7;
       if (o.label) o.label.visible = !isPov; if (o.bubble) { o.bubble.visible = !isPov; o.bubbleT -= dt; o.bubble.material.opacity = clamp(o.bubbleT, 0, 1); if (o.bubbleT <= 0) { o.group.remove(o.bubble); disposeObj(o.bubble); o.bubble = null; } }
       o.think.visible = !isPov && o.thinking; if (o.thinking) o.think.material.opacity = 0.5 + 0.5 * Math.sin(this.t * 6);
-      if (this.selected === id) { const s = 1 + 0.12 * Math.sin(this.t * 4); o.ring.scale.set(s, s, s); } else o.ring.scale.set(1, 1, 1);
+      if (this.selected === id || (isThird && this.pov === id)) { const s = 1 + 0.12 * Math.sin(this.t * 4); o.ring.scale.set(s, s, s); } else o.ring.scale.set(1, 1, 1);
     }
     const heldBy = {};
     for (const [id, o] of this.ents) if (o.held) (heldBy[o.held] = heldBy[o.held] || []).push(o);
@@ -412,19 +504,37 @@ export class View {
         o.group.position.set(holderObj.pos.x + Math.cos(ang) * 0.95, 1.55 - o.baseY * 0.5, holderObj.pos.z + Math.sin(ang) * 0.95); o.group.scale.setScalar(0.55);
       });
     }
-    if (this.mode === 'pov' && this.pov && this.agents.has(this.pov)) {
-      const o = this.agents.get(this.pov);
-      this.persp.position.set(o.pos.x, 1.55, o.pos.z);
-      const cp = Math.cos(this.pitch);
-      this.persp.lookAt(o.pos.x - Math.sin(this.yaw) * cp, 1.55 + Math.sin(this.pitch), o.pos.z - Math.cos(this.yaw) * cp);
-      this.renderer.render(this.scene, this.persp);
-    } else {
+    // the camera
+    if (orbit) {
       const c = this.cam; c.pol += (c.tPol - c.pol) * Math.min(1, dt * 6); c.az += (c.tAz - c.az) * Math.min(1, dt * 6);
       const D = 120, sp = Math.sin(c.pol);
       this.ortho.position.set(c.tx + sp * Math.sin(c.az) * D, Math.cos(c.pol) * D, c.tz + sp * Math.cos(c.az) * D);
       this.ortho.up.set(-Math.sin(c.az), 0, -Math.cos(c.az));
       this.ortho.lookAt(c.tx, 0, c.tz);
-      this.renderer.render(this.scene, this.ortho);
+    } else if (isThird) {
+      const o = this.agents.get(this.pov), t = this.third, cp = Math.cos(t.pitch);
+      this.persp.position.set(o.pos.x + Math.sin(t.yaw) * cp * t.dist, 1.2 + Math.sin(t.pitch) * t.dist, o.pos.z + Math.cos(t.yaw) * cp * t.dist);
+      this.persp.lookAt(o.pos.x, 1.2, o.pos.z);
+    } else {
+      const o = this.agents.get(this.pov), cp = Math.cos(this.pitch);
+      this.persp.position.set(o.pos.x, 1.55, o.pos.z);
+      this.persp.lookAt(o.pos.x - Math.sin(this.yaw) * cp, 1.55 + Math.sin(this.pitch), o.pos.z - Math.cos(this.yaw) * cp);
     }
+    // the labels: constant size on the screen in the free and third-person views, world size in first person
+    const v = this._v || (this._v = new THREE.Vector3()), dir = this._dir || (this._dir = new THREE.Vector3());
+    if (isThird) this.persp.getWorldDirection(dir);
+    for (const sp of this.labels) {
+      if (!sp.parent) { this.labels.delete(sp); continue; }
+      const u = sp.userData; let wpp = orthoWpp;
+      // third person: the depth along the line of sight, so a label keeps its size everywhere on the screen
+      if (isThird) { sp.getWorldPosition(v); v.sub(this.persp.position); wpp = 2 * tanH * Math.max(0.5, v.dot(dir)) / H; }
+      const h = isPov ? u.world : u.px * wpp;
+      sp.scale.set(h * u.aspect, h, 1);
+      const off = isPov ? u.offPx : u.offPx + u.offWorld / wpp;
+      if (u.center) sp.center.set(u.center[0], u.center[1]); else sp.center.set(0.5, off >= 0 ? -off / u.px : 1 - off / u.px);
+      if (u.room) sp.visible = !isPov;
+    }
+    if (isThird) { const o = this.agents.get(this.pov), p = this.persp.position; this._cullWalls(p.x, p.y, p.z, o.pos.x, 1.2, o.pos.z); }
+    this.renderer.render(this.scene, orbit ? this.ortho : this.persp);
   }
 }

@@ -20,14 +20,16 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [12.0.0] - 2026-12-13
 
-Phases 1b and 1c of the work plan. The internal limits of the controller
+Phases 1b, 1c and 1d of the work plan. The internal limits of the controller
 architectures (P7.8) become the declaration of the controller: the engine
 keeps no ceiling of its own, and a controller that declares nothing is
 unrestricted. The size of the vision frame is the exception: it must be
 declared, and without it the engine refuses to run that controller until the
 user specifies it. The built-in catalog and the default house declare the
 values the engine used to impose, so that they behave as before (107 worlds,
-same behaviour before and after).
+same behaviour before and after). Phase 1d is the first interface block: the
+isometric view becomes a free camera, and a participant can be watched in
+first and in third person.
 
 ### Breaking
 
@@ -80,6 +82,28 @@ same behaviour before and after).
   about, the ceilings that used to be the engine's and the behaviour hash) and
   3 in `tests/test_schema.py`. `tools/catalog_state.py` compares the behaviour
   of every world with `HL.behaviourHash`.
+- **A free isometric view (Phase 1d).** The orthographic camera turns 360°,
+  tilts from the floor plan to near the horizon, zooms around the pointer and
+  pans: drag to pan; shift, right or middle button + drag to rotate and tilt;
+  the wheel zooms; two fingers pinch to zoom and twist or drag to rotate and
+  tilt. The arrows rotate and tilt, `+` and `-` zoom, `0` resets, and a pad in
+  the corner of the view does the same and repeats while it is held. PLAN and
+  ISO are presets of the same camera, and the button frames the world again.
+- **First and third person (Phase 1d).** 1ST and 3RD in the toolbar. A bar in
+  the view shows the participant being followed, with the previous and the
+  next participant, the 1ST/3RD switch and BACK; `[` and `]` step through the
+  participants, 1–9 choose one (in the last person view used), Esc leaves.
+  First person is the participant's own perception, as before. Third person
+  follows a participant from behind and above and shows the world as the
+  overview does, with the participant in it: drag, two fingers or the arrows
+  orbit, the wheel or a pinch changes the distance.
+- **Walls (Phase 1d).** A wall is filled only on the side that faces its room,
+  so the walls between the camera and the interior never hide it. In third
+  person a wall crossed by the line from the camera to the participant is not
+  filled either.
+- Tests: `tests/test_views.py`, 43 checks in a real browser — the structure,
+  the free camera with the mouse, the keyboard, the pad and two fingers, first
+  person, third person, the inspector and no page error.
 
 ### Changed
 
@@ -96,6 +120,12 @@ same behaviour before and after).
   the stack.
 - `archCalculate(code, maxTokens)` takes the ceiling on the tokens; without
   one the interpreter accepts any length.
+- The toolbar button `3D` is now `ISO`, and the participant bar replaces the
+  `MY OBSERVATION` button of the first-person view. A click on an agent still
+  sees through its eyes; in third person it follows that agent instead, and a
+  click on the agent already followed opens its record.
+- Keyboard shortcuts with Ctrl, Alt or Cmd are left to the browser, and keys
+  typed in a field of the interface never move the camera.
 
 ## [11.0.0] - 2026-12-13
 
