@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved by Claudio on 2026-12-13; Phase 0 done, D1 and D2 open |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 done; D1 and D2 decided |
 | Date | 2026-12-13 |
 | Current instrument version | 10.4.0 |
 | First milestone | 11.0.0 |
@@ -56,8 +56,8 @@ What replaces the rule is the working agreement in Section 3.
 
 ## 4. Versioning and baselines
 
-- The next release that changes engine behaviour is **11.0.0**. The version moves from one source (`package.json`), read by the engine, the exports and the tools.
-- `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is run in Phase 0 to record the starting point; the plan proposes that it then stops being a gate (decision D2, open).
+- The next release that changes engine behaviour is **11.0.0** (decision D1, 2026-12-13). The version moves from one source (`package.json`), read by the engine, the exports and the tools.
+- `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is no longer a gate (decision D2, 2026-12-13): it was run in Phase 0 to record the starting point and stays available on demand.
 - The regression suites become the gate. A check that encodes an intentionally changed behaviour is updated in the same commit, with the reason in the changelog.
 
 ## 5. Phases
@@ -111,8 +111,8 @@ that environment active.
 The version now lives only in `package.json`: `src/version.js` and the
 `<title>` of the shell carry a marker that `build/build.mjs` replaces, and the
 build fails when the marker is lost or the version is not a semantic version.
-The equivalence suite and `reference/` are documented as an open decision
-(D2), not as retired.
+The equivalence suite and `reference/` are documented as historical and no
+longer a gate (D2, decided on 2026-12-13).
 
 ### Phase 1 — Hygiene and authoring foundations
 
@@ -207,12 +207,19 @@ The first milestone. Two items change behaviour and are documented as such.
 
 | ID | Decision | Recommendation | Needed by |
 |---|---|---|---|
-| D1 | Version of the first milestone | 11.0.0 | After Phase 0 (deferred by Claudio on 2026-12-13) |
-| D2 | Fate of `reference/` and the equivalence suite | keep as history, run once, stop using as a gate | After Phase 0 (deferred by Claudio on 2026-12-13) |
 | D3 | Order of Phases 2 to 5 | rooms, kinds, triggers, roles; move roles earlier if role-based experiments are the priority | Phase 2 |
 | D4 | Guarantee for existing worlds | a world without new fields behaves as before, except the two changes listed in Phase 1 | Phase 1 |
 | D5 | Default guardrails for agent-authored rules | world scope stays author-only; room scope allowed for author agents; quota of 20 rules per agent per run | Phase 5 |
 | D6 | Full suite on every pull request | decide after the Phase 0 timing | Phase 8 |
+
+### Decided
+
+Claudio decided D1 and D2 on 2026-12-13, after Phase 0.
+
+| ID | Decision | Outcome |
+|---|---|---|
+| D1 | Version of the first milestone | **11.0.0**. The version is bumped in the change that alters the engine's behaviour (Phase 1); Phase 0 keeps 10.4.0. |
+| D2 | Fate of `reference/` and the equivalence suite | `reference/` stays as a historical baseline. The suite stays in the repository and can be run on demand, but it is no longer a gate; the regression suites are. |
 
 ## 8. Signatures
 
@@ -247,3 +254,4 @@ How the signatures are applied:
 
 - 2026-12-13 — Claudio Drews, Mcode (minimax): first version.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio approved the start of Phase 0 with the defaults of this plan and deferred D1 and D2 until Phase 0 was done. Phase 0 completed: baseline recorded, `CONTRIBUTING.md` rewritten, `CHANGELOG.md` created, version single-sourced.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): after Phase 0, Claudio decided D1 (the first milestone is 11.0.0, bumped with the first change of engine behaviour, in Phase 1) and D2 (`reference/` stays as a historical baseline; the equivalence suite is no longer a gate). Phase 0 moved to `main`.

@@ -126,7 +126,7 @@ compares the exported packages byte for byte. See the README for the details
 of what is allowed to differ (`engine_hash`, `run_id`, `started_at`) and what
 must not (everything else).
 
-Its role is an open decision (D2 in `docs/WORK-PLAN.md`): the proof is green
-today (32/32 on 2026-12-13), but the engine is now expected to change, so the
-work plan proposes to keep `reference/` as history and to stop using the suite
-as a gate. The regression suites are the gate.
+It is historical and no longer a gate (decision D2 in `docs/WORK-PLAN.md`):
+the proof was green when the engine was unfrozen (32/32 on 2026-12-13), and
+`reference/` stays as a baseline of record, but the engine is now expected to
+change. The regression suites are the gate.

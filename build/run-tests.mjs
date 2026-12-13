@@ -27,7 +27,8 @@
  *
  * The heavy equivalence suite (tests/test_equivalence.py, which runs the whole
  * matrix twice and compares the packages byte for byte) is NOT part of `npm
- * test`: run it with `npm run test:equivalence`.
+ * test`: run it with `npm run test:equivalence`. It is historical and no
+ * longer a gate (decision D2 in docs/WORK-PLAN.md).
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';

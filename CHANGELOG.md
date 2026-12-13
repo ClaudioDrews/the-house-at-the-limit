@@ -43,8 +43,9 @@ behaviour: the version stays `10.4.0`.
   instead of a literal.
 - `CONTRIBUTING.md`: the rule "the instrument does not change" is replaced by
   the working agreement of the work plan.
-- `README.md` and `docs/ARCHITECTURE.md`: the role of the equivalence suite
-  and of `reference/` is documented as an open decision (D2).
+- `README.md`, `docs/ARCHITECTURE.md` and `CONTRIBUTING.md`: the equivalence
+  suite and `reference/` are documented as historical and no longer a gate
+  (decision D2).
 
 ### Fixed
 

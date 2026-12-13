@@ -52,10 +52,10 @@ sandbag is a legitimate result.
    loop while editing.
 4. `npm run test:equivalence` — the proof against the original build in
    `reference/`: it runs the whole matrix twice (against `reference/` and
-   against the rebuild) and compares the packages byte for byte. Its role is
-   an open decision (D2 in `docs/WORK-PLAN.md`): the work plan proposes to
-   keep `reference/` as history and to stop using the suite as a gate once
-   the engine starts changing.
+   against the rebuild) and compares the packages byte for byte. It is
+   historical and no longer a gate (decision D2 in `docs/WORK-PLAN.md`):
+   `reference/` stays as a baseline of record and the suite can be run on
+   demand.
 
 ### The test environment
 
