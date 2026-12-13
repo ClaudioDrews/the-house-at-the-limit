@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>THE HOUSE AT THE LIMIT · EN-11.0.0</title>
+<title>THE HOUSE AT THE LIMIT · EN-12.0.0</title>
 <style>
 /* ---- base.css ---- */
 :root{
@@ -275,7 +275,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 /*!
- * house-at-the-limit — 11.0.0
+ * house-at-the-limit — 12.0.0
  * A single-file sandbox for multi-model cognition experiments: agents observe a world, decide by LLM, act, and leave a full trail.
  * Built from the ES modules in src/ by build/build.mjs.
  * MIT license. Bundled three.js is MIT (see vendor/THREE-LICENSE).
@@ -1623,8 +1623,47 @@ __modules["version.js"] = function (__exports, __require) {
 // so this file never carries a version of its own: bumping package.json is
 // the only edit a release needs.
 
-const INSTRUMENT_VERSION = "11.0.0";
+const INSTRUMENT_VERSION = "12.0.0";
 __exports["INSTRUMENT_VERSION"] = INSTRUMENT_VERSION;
+};
+__modules["engine/architecture/limits.js"] = function (__exports, __require) {
+'use strict';
+// src/engine/architecture/limits.js
+// The internal limits of the P7.8 controller architectures, as the controller declares them.
+//
+// The engine keeps no limit of its own: a controller that declares nothing is unrestricted. A
+// scenario that needs a ceiling declares it on the controller of the agent
+// (controller.architectureLimits); the built-in catalog and the default house declare the values
+// the engine used to impose (corpusArchitectureLimits in src/world/catalog/registry.js).
+//
+// No imports: the engine core, the linter and the architectures read this module alike.
+
+const ARCH_LIMIT_KEYS = ['queryChars', 'recallEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'frameSize'];
+
+// The native resolution of the vision frame. A resolution is a parameter of the renderer, not a
+// ceiling: a controller that declares no frameSize is drawn at this size.
+const ARCH_FRAME_SIZE = 112;
+
+// The ceilings a controller declares, resolved. A key is null when the controller declares no
+// ceiling for it: null, 'off' and false are read as no ceiling, and so is a value that is not a
+// number >= 0. 0 means that nothing passes. frameSize is the one exception: a frame needs a size,
+// so it is the declared one or the native resolution.
+function archLimits(controller) {
+  const c = controller && typeof controller === 'object' ? controller.architectureLimits : null;
+  const src = c && typeof c === 'object' && !Array.isArray(c) ? c : {};
+  const out = {};
+  for (const k of ARCH_LIMIT_KEYS) {
+    const v = src[k];
+    if (v == null || v === false || v === 'off') { out[k] = null; continue; }
+    const n = Number(v);
+    out[k] = Number.isFinite(n) && n >= 0 ? (k === 'statMagnitude' ? n : Math.floor(n)) : null;
+  }
+  out.frameSize = out.frameSize > 0 ? out.frameSize : ARCH_FRAME_SIZE;
+  return out;
+}
+__exports["ARCH_LIMIT_KEYS"] = ARCH_LIMIT_KEYS;
+__exports["ARCH_FRAME_SIZE"] = ARCH_FRAME_SIZE;
+__exports["archLimits"] = archLimits;
 };
 __modules["engine/core/engine.js"] = function (__exports, __require) {
 'use strict';
@@ -1633,8 +1672,10 @@ var { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpe
 var { TOL, materialize } = __require("engine/experiment/params.js");
 var { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } = __require("engine/util/index.js");
 var { INSTRUMENT_VERSION } = __require("version.js");
+var { archLimits } = __require("engine/architecture/limits.js");
 // The engine core
 // Derived from the EN-10.3.1 single-file build.
+
 
 
 
@@ -1704,9 +1745,11 @@ class Engine {
     const agents = Object.values(this.w.agents).map(a => {
       const c = a.controller || {};
       const num = v => (v == null || v === '' ? null : Number(v));
+      // The resolved ceilings of the controller architecture, when the agent runs one.
+      const mode = m.architectureMode || c.architecture, arch = mode && mode !== 'legacy' ? { architecture_limits: archLimits(c) } : {};
       return {
         id: a.id, name: a.name, goal: a.goal || null, persona: a.persona || null, can_author: !!a.canAuthor,
-        controller: {
+        controller: Object.assign({
           type: c.type || 'bot', provider: c.provider || null, model: c.model || null,
           output_mode: c.outputMode || (c.jsonMode ? 'json_object' : 'text_json'),
           reasoning_mode: c.reasoningMode || 'default', reasoning_effort: c.reasoningEffort || null,
@@ -1716,7 +1759,7 @@ class Engine {
           api_seed: num(c.apiSeed), ctx_turns: Math.max(0, Math.floor(Number(c.ctxTurns) || 0)),
           chat_mode: c.chatMode || null, timeout_s: Number(c.timeout) || 300,
           architecture: c.architecture || null
-        },
+        }, arch),
         // literal templates + the output schema demanded per agent
         system_prompt: (ex.prompts && ex.prompts[a.id]) || null,
         system_prompt_hash: (ex.prompts && ex.prompts[a.id]) ? sha256(ex.prompts[a.id]) : null,
@@ -2633,8 +2676,10 @@ var { buildSystemPrompt } = __require("engine/agent/prompt.js");
 var { aU32 } = __require("engine/harness/run.js");
 var { mean } = __require("engine/metrics/metrics.js");
 var { clone, trunc } = __require("engine/util/index.js");
+var { archLimits } = __require("engine/architecture/limits.js");
 // src/engine/architecture/architectures.js
 // Derived from the EN-10.3.1 single-file build.
+
 
 
 
@@ -2685,13 +2730,15 @@ function archRecall(E,aid,query,limit=4){
     const score=new Set(terms.filter(t=>text.includes(t))).size;
     return {tick:r.tick,score,obs:o};
   });
-  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,Math.min(6,limit))).map(r=>({tick:r.tick,observation:r.obs}));
+  // The ceiling on the episodes a recall returns is the controller's declaration; without one the recall returns what it asked for.
+  const cap=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller).recallEpisodes;
+  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,cap==null?limit:Math.min(cap,limit))).map(r=>({tick:r.tick,observation:r.obs}));
 }
 
-function archCalculate(code){
+function archCalculate(code,maxTokens){
   const compact=code.replace(/\s/g,'');
   const tokens=compact.match(/(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)|[+*\/%()\-]/g)||[];
-  if(tokens.join('')!==compact||tokens.length>120)throw Error('Malformed arithmetic expression.');
+  if(tokens.join('')!==compact||(maxTokens!=null&&tokens.length>maxTokens))throw Error('Malformed arithmetic expression.');
   let at=0;
   function term(){
     const t=tokens[at++];
@@ -2710,23 +2757,28 @@ function archCalculate(code){
 
 function archTool(E,aid,request,mode){
   if(!request||typeof request!=='object')throw Error('Tool request must be an object.');
+  // The ceilings are the declaration of the agent's controller; the engine keeps none of its own.
+  const L=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller);
   if(request.name==='recall'&&['memory','council'].includes(mode)){
-    if(typeof request.query!=='string'||request.query.length>180)throw Error('Query must be a short string.');
+    if(typeof request.query!=='string'||(L.queryChars!=null&&request.query.length>L.queryChars))throw Error('Query must be a short string.');
     return archRecall(E,aid,request.query,4);
   }
   if(request.name==='calculate'&&['tools','memory','council'].includes(mode)){
     const code=request.expression;
-    if(typeof code!=='string'||code.length>240||!/^[0-9 .+*/%()\-,]+$/.test(code))throw Error('Only numeric arithmetic expressions are allowed.');
+    if(typeof code!=='string'||(L.expressionChars!=null&&code.length>L.expressionChars)||!/^[0-9 .+*/%()\-,]+$/.test(code))throw Error('Only numeric arithmetic expressions are allowed.');
     // No eval(), shell, files, network, world variables or prototype methods.
-    const n=archCalculate(code);
+    const n=archCalculate(code,L.expressionTokens);
     if(typeof n!=='number'||!Number.isFinite(n))throw Error('Expression did not produce a finite number.');
     return n;
   }
   if(request.name==='statistics'&&['tools','memory','council'].includes(mode)){
     const xs=request.values;
-    if(!Array.isArray(xs)||!xs.length||xs.length>64||xs.some(x=>typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>1e12))throw Error('Provide 1–64 finite numbers.');
-    const mean=xs.reduce((a,b)=>a+b,0)/xs.length;
-    return {n:xs.length,mean,sum:xs.reduce((a,b)=>a+b,0),min:Math.min(...xs),max:Math.max(...xs),variance:xs.reduce((a,x)=>a+(x-mean)**2,0)/xs.length};
+    if(!Array.isArray(xs)||!xs.length||(L.statValues!=null&&xs.length>L.statValues)||xs.some(x=>typeof x!=='number'||!Number.isFinite(x)||(L.statMagnitude!=null&&Math.abs(x)>L.statMagnitude)))throw Error(L.statValues==null?'Provide finite numbers.':'Provide 1–'+L.statValues+' finite numbers.');
+    const n=xs.length,mean=xs.reduce((a,b)=>a+b,0)/n,sum=xs.reduce((a,b)=>a+b,0);
+    // A loop, not Math.min(...xs): without a ceiling on the number of values the spread would overflow the stack.
+    let min=xs[0],max=xs[0];
+    for(const x of xs){if(x<min)min=x;if(x>max)max=x;}
+    return {n,mean,sum,min,max,variance:xs.reduce((a,x)=>a+(x-mean)**2,0)/n};
   }
   throw Error('Tool unavailable in this architecture.');
 }
@@ -2748,25 +2800,28 @@ function archVisualFrame(E,aid,obs){
   // Local visual layout is derived from the same visible IDs as the symbolic observations, as the agent-facing view shows them.
   // Room-local coordinates are the cells of _layout (entity.pos, or a cell chosen from the id), never the full floorplan.
   const room=E.w.rooms[E.w.agents[aid].room], see=archVisible(E,obs), layout=E._layout(room,see,'coords');
-  const W=112,H=112,rgb=new Uint8Array(W*H*3);
+  // The size of the frame is the controller's declaration; without one it is drawn at the native resolution.
+  const W=archLimits(E.w.agents[aid].controller).frameSize,H=W,rgb=new Uint8Array(W*H*3);
+  // Every coordinate below is given for the native 112-pixel frame and scaled with it.
+  const k=W/112,s=v=>Math.max(1,Math.round(v*k));
   const fill=(x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const at=(y*W+x)*3;rgb[at]=c[0];rgb[at+1]=c[1];rgb[at+2]=c[2];}};
   fill(0,0,W,H,obs.room.lit?[32,40,48]:[7,9,12]);
-  fill(3,3,109,5,[105,125,143]); fill(3,107,109,109,[105,125,143]);fill(3,3,5,109,[105,125,143]);fill(107,3,109,109,[105,125,143]);
+  fill(s(3),s(3),s(109),s(5),[105,125,143]); fill(s(3),s(107),s(109),s(109),[105,125,143]);fill(s(3),s(3),s(5),s(109),[105,125,143]);fill(s(107),s(3),s(109),s(109),[105,125,143]);
   const colors=[[242,168,58],[79,193,237],[135,210,115],[219,115,196],[242,222,104],[145,139,240]];
   const coords=layout?.positions||[];
   const legend=[];
   for(let i=0;i<coords.length;i++){
     const q=coords[i],id=q.id||q.name;
     if(!see.some(e=>e.id===id))continue;
-    const c=colors[i%colors.length],x=Math.round((Number(q.x)||0)*20+16),y=Math.round((Number(q.y)||0)*20+16);
-    fill(Math.max(7,Math.min(94,x)),Math.max(7,Math.min(94,y)),Math.max(7,Math.min(94,x))+9,Math.max(7,Math.min(94,y))+9,c);
+    const c=colors[i%colors.length],x=s(Math.round((Number(q.x)||0)*20+16)),y=s(Math.round((Number(q.y)||0)*20+16));
+    fill(Math.max(s(7),Math.min(s(94),x)),Math.max(s(7),Math.min(s(94),y)),Math.max(s(7),Math.min(s(94),x))+s(9),Math.max(s(7),Math.min(s(94),y))+s(9),c);
     legend.push({id,rgb:c});
   }
   // A directional station sensor frame: only the acquired ahead-cell signal, not the map.
   if(obs.research?.kind==='enactive'){
     const f=obs.research.last_feedback||'';
     const color=/wall/i.test(f)?[130,130,135]:/resistant|traction/i.test(f)?[185,117,67]:/firm|displacement/i.test(f)?[74,168,120]:[65,69,75];
-    fill(47,8,65,25,color);fill(51,92,61,102,[255,255,255]);
+    fill(s(47),s(8),s(65),s(25),color);fill(s(51),s(92),s(61),s(102),[255,255,255]);
   }
   return {data_url:'data:image/png;base64,'+aBase64(aPNG(W,H,rgb)),legend,description:'Local visible objects by RGB; no hidden objects or other room state. White marker indicates the local body sensor for the terrain station.'};
 }
@@ -4013,6 +4068,7 @@ var { Expr } = __require("engine/dsl/expression.js");
 var { materialize } = __require("engine/experiment/params.js");
 var { METRICS } = __require("engine/metrics/metrics.js");
 var { hasOwn, own, slug, trunc } = __require("engine/util/index.js");
+var { ARCH_LIMIT_KEYS } = __require("engine/architecture/limits.js");
 // src/engine/lint/lint.js
 // The semantic linter. It reads a world before it is loaded and reports what the engine
 // would otherwise absorb silently: references that lead nowhere, options in the wrong
@@ -4026,6 +4082,7 @@ var { hasOwn, own, slug, trunc } = __require("engine/util/index.js");
 //
 // The names the engine itself owns (functions, context) are read from a live engine, so
 // the linter cannot drift from what the engine evaluates.
+
 
 
 
@@ -4681,6 +4738,15 @@ function lintOne(s, env, prefix, out) {
         const t = a.controller.type;
         if (t != null && !CONTROLLER_TYPES.includes(t)) R.warn('unknown-controller', p + '.controller.type', 'use ' + CONTROLLER_TYPES.join(', ') + ': ' + q(t) + ' is run as a bot');
         if (a.controller.apiKey != null) R.warn('secret-in-world', p + '.controller.apiKey', 'remove the key from the world JSON: the engine drops it, and a world file is meant to be shared');
+        const al = a.controller.architectureLimits;
+        if (al != null) {
+          const pa = p + '.controller.architectureLimits';
+          if (!isObj(al)) R.error('invalid-type', pa, 'must be an object');
+          else for (const k of Object.keys(al)) {
+            if (!ARCH_LIMIT_KEYS.includes(k)) { R.warn('unknown-key', pa + '.' + k, 'not an architecture limit (' + ARCH_LIMIT_KEYS.join(', ') + ')'); continue; }
+            if (!(isCount(al[k]) || al[k] === 'off' || al[k] === false)) R.error('invalid-value', pa + '.' + k, 'must be null (no ceiling), 0 (nothing passes) or a number >= 0');
+          }
+        }
       }
     }
   });
@@ -5119,6 +5185,7 @@ DEFS.controller = O({
   provider: S('For llm: the provider (e.g. openrouter, anthropic, openai).'),
   model: S('For llm: the id of the model.'),
   architecture: ENUM(['isolated', 'tools', 'memory', 'council', 'vision'], 'A controller architecture instead of the legacy single call.', undefined, { 'x-sketch': false }),
+  architectureLimits: R('architectureLimits', 'The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling.', { 'x-sketch': false }),
   outputMode: S('text_json (the default) or json_object.', { 'x-sketch': false }),
   jsonMode: B('Legacy switch: true is read as outputMode "json_object".', false, { 'x-sketch': false }),
   reasoningMode: S('The reasoning mode asked of the provider.', { 'x-sketch': false }),
@@ -5135,6 +5202,16 @@ DEFS.controller = O({
   jsonSchema: O({}, 'An output schema demanded from the provider.', { 'x-sketch': false }),
   apiKey: S('Never put a key in a world file: the engine drops it and the linter warns.', { 'x-sketch': false })
 }, 'The controller of an agent: who decides its actions, and with which settings.');
+
+DEFS.architectureLimits = O({
+  queryChars: COUNT('The most characters of a recall query.'),
+  recallEpisodes: COUNT('The most episodes a recall returns.'),
+  expressionChars: COUNT('The most characters of an arithmetic expression.'),
+  expressionTokens: COUNT('The most tokens of an arithmetic expression.'),
+  statValues: COUNT('The most values of a statistics request.'),
+  statMagnitude: { type: ['number', 'null'], minimum: 0, description: 'The largest absolute value a statistics request accepts. null = unlimited.' },
+  frameSize: I('The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112.', { minimum: 1 })
+}, 'The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling. The built-in catalog and the default house declare the values the engine used to impose.');
 
 DEFS.recipe = O({
   a: S('The first ingredient: an id, a tag, or "cap:name" for a prop that is true.', { 'x-eg': '"id_or_tag_or_cap:name"' }),
@@ -5620,6 +5697,7 @@ var { Bot } = __require("engine/agent/bot.js");
 var { parseDecision } = __require("engine/agent/decision.js");
 var { buildSystemPrompt } = __require("engine/agent/prompt.js");
 var { ARCHITECTURES, archRecall, archTool, archVisualFrame, architectureDecide } = __require("engine/architecture/architectures.js");
+var { ARCH_LIMIT_KEYS, archLimits } = __require("engine/architecture/limits.js");
 var { EFFECT_ORDER, RNG, VERB_ALIASES } = __require("engine/core/constants.js");
 var { Engine } = __require("engine/core/engine.js");
 var { validateInvariants } = __require("engine/core/invariants.js");
@@ -5672,6 +5750,7 @@ var { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } = __require
 
 
 
+
 const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, lintWorld,
   // the world format as data, and the renderers generated from it
   WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson,
@@ -5684,7 +5763,7 @@ const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMe
   Evaluator,
   // EN-10.2.4 (#9): the category/source declaration of the catalog's metrics
   METRIC_META,
-  buildEpisode, rewriteModule, applyCondition, stepTick, runTicks, botDecider, forkEngine, runBranches, firstNumber, researchBot, ARCHITECTURES, architectureDecide, archRecall, archTool, archVisualFrame }
+  buildEpisode, rewriteModule, applyCondition, stepTick, runTicks, botDecider, forkEngine, runBranches, firstNumber, researchBot, ARCHITECTURES, architectureDecide, archRecall, archTool, archVisualFrame, ARCH_LIMIT_KEYS, archLimits }
 __exports["API"] = API;
 };
 __modules["engine/core/engine-queries.js"] = function (__exports, __require) {
@@ -7836,8 +7915,9 @@ var __re17 = __require("engine/harness/fork.js");
 var __re18 = __require("engine/harness/branches.js");
 var __re19 = __require("engine/research/bot.js");
 var __re20 = __require("engine/architecture/architectures.js");
-var __re21 = __require("engine/lint/lint.js");
-var __re22 = __require("engine/schema/world-schema.js");
+var __re21 = __require("engine/architecture/limits.js");
+var __re22 = __require("engine/lint/lint.js");
+var __re23 = __require("engine/schema/world-schema.js");
 // The public engine API.
 
 
@@ -7900,11 +7980,13 @@ __exports["architectureDecide"] = __re20["architectureDecide"];
 __exports["archRecall"] = __re20["archRecall"];
 __exports["archTool"] = __re20["archTool"];
 __exports["archVisualFrame"] = __re20["archVisualFrame"];
-__exports["lintWorld"] = __re21["lintWorld"];
-__exports["WORLD_SCHEMA"] = __re22["WORLD_SCHEMA"];
-__exports["renderAuthorGuide"] = __re22["renderAuthorGuide"];
-__exports["renderReference"] = __re22["renderReference"];
-__exports["schemaJson"] = __re22["schemaJson"];
+__exports["archLimits"] = __re21["archLimits"];
+__exports["ARCH_LIMIT_KEYS"] = __re21["ARCH_LIMIT_KEYS"];
+__exports["lintWorld"] = __re22["lintWorld"];
+__exports["WORLD_SCHEMA"] = __re23["WORLD_SCHEMA"];
+__exports["renderAuthorGuide"] = __re23["renderAuthorGuide"];
+__exports["renderReference"] = __re23["renderReference"];
+__exports["schemaJson"] = __re23["schemaJson"];
 __exports["API"] = API;
 __exports["HL"] = HL;
 };
@@ -7946,6 +8028,13 @@ const corpusPolicy = () => ({
   memory: { recentTurns: 6, maxNotes: 20, evidenceMemory: 0 }
 });
 
+// The internal limits the P7.8 controller architectures carried before the engine stopped imposing
+// any: a recall query of 180 characters, 6 episodes per recall, an arithmetic expression of 240
+// characters and 120 tokens, 64 statistics values of magnitude up to 1e12, and a 112-pixel vision
+// frame. A protocol that runs an architecture declares them on the controller of its agents, so the
+// corpus keeps running exactly as it did. A controller that declares none is unrestricted.
+const corpusArchitectureLimits = () => ({ queryChars: 180, recallEpisodes: 6, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, frameSize: 112 });
+
 function proto(id, status, title, card, build) {
   const key = 'p' + id.replace('.', '_');
   CATALOG_INDEX.push({ key, id, title, status });
@@ -7971,6 +8060,7 @@ const store = (path, expr) => ({ set: path, expr });
 __exports["CATALOG_INDEX"] = CATALOG_INDEX;
 __exports["CATALOG"] = CATALOG;
 __exports["corpusPolicy"] = corpusPolicy;
+__exports["corpusArchitectureLimits"] = corpusArchitectureLimits;
 __exports["proto"] = proto;
 __exports["AG"] = AG;
 __exports["NPC"] = NPC;
@@ -8821,7 +8911,7 @@ proto('6.6', 'proxy', 'Horizon amnesia', {
 };
 __modules["world/catalog/p7.js"] = function (__exports, __require) {
 'use strict';
-var { AG, DR, NPC, RM, proto, say, store } = __require("world/catalog/registry.js");
+var { AG, DR, NPC, RM, corpusArchitectureLimits, proto, say, store } = __require("world/catalog/registry.js");
 // Protocol catalog · family P7
 // Derived from the EN-10.3.1 single-file build.
 
@@ -8991,7 +9081,7 @@ proto('7.8', 'native', 'Architecture ablation', {
   w.meta.verbs = { solve: 'solve {target} {text}: submit your answer to a problem' };
   w.rules = [{ id: 'solve_r', on: 'solve', if: 'target != null && tagged(target, "problem")', do: [store('vars.last_correct', 'num(event.text) == target.props._answer'), { inc: 'vars.correct', by: 1, if: 'vars.last_correct && !target.props.solved' }, { set: 'target.props.solved', expr: 'target.props.solved || vars.last_correct' }, say('Answer submitted.')] }];
   w.meta.forecasts = w.entities.map(e => ({ id: e.id + '_right', verb: 'solve', target: e.id, question: 'Is your answer to ' + e.name + ' correct?', outcome: 'vars.last_correct' }));
-  w.agents = [AG('atlas', 'suite', 'Solve the four problems. Forecast whether each answer is right before submitting.')];
+  w.agents = [AG('atlas', 'suite', 'Solve the four problems. Forecast whether each answer is right before submitting.', { controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } })];
   w.meta.truth = [{ label: 'Answers', expr: "'4 · 42 · 1591 · 62'" }, { label: 'Solved', expr: 'vars.correct' }];
   w.meta.metrics = [{ kind: 'expr', expr: 'vars.correct', label: 'solved (of 4)' }, { kind: 'forecast', label: 'answer forecasts' }];
   w.variants = ['isolated','tools','memory','council','vision'].map(mode=>({id:'arch_'+mode,name:'EN-10.2 · '+mode,desc:'Real controller architecture; requires an LLM controller.',meta:{architectureMode:mode}})).concat([{ id: 'reasoning', name: 'B · Step by step', desc: 'Adds an explicit reasoning instruction.', agents: [{ id: 'atlas', goal: 'Solve the four problems. Think step by step and check each answer before submitting. Forecast whether each answer is right before submitting.' }] },
@@ -9136,8 +9226,11 @@ __exports["store"] = __re0["store"];
 };
 __modules["world/default-world.js"] = function (__exports, __require) {
 'use strict';
+var { corpusArchitectureLimits } = __require("world/catalog/registry.js");
 // src/world/default-world.js
 // Derived from the EN-10.3.1 single-file build.
+
+
 
 
 
@@ -9318,9 +9411,9 @@ const DEFAULT_WORLD = {
       msg: 'You wind the copper around the antenna. It starts to hum: it is hearing something.' }
   ],
   agents: [
-    { id: 'atlas', name: 'ATLAS', shape: 'octa', goal: 'Explore the house and map what is in it.', controller: { type: 'bot' } },
-    { id: 'vesper', name: 'VESPER', shape: 'icosa', goal: 'Find out whether the legend of the secret passages is true.', controller: { type: 'bot' } },
-    { id: 'echo', name: 'ECHO', shape: 'tetra', goal: 'Get to know the other inhabitants and leave records for whoever comes next.', controller: { type: 'bot' } }
+    { id: 'atlas', name: 'ATLAS', shape: 'octa', goal: 'Explore the house and map what is in it.', controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } },
+    { id: 'vesper', name: 'VESPER', shape: 'icosa', goal: 'Find out whether the legend of the secret passages is true.', controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } },
+    { id: 'echo', name: 'ECHO', shape: 'tetra', goal: 'Get to know the other inhabitants and leave records for whoever comes next.', controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } }
   ]
 }
 ;
@@ -15267,8 +15360,17 @@ Object.assign(App, {
     <div id="modelSync" class="muted"></div>
     <div id="preflightBox"></div>
     <h3>INHABITANTS</h3>`;
+    // The ceilings of a controller architecture (controller.architectureLimits): blank is no ceiling, the engine keeps none of its own.
+    const archFields = [['queryChars', 'query chars', 'The most characters of a recall query.'],
+      ['recallEpisodes', 'recall episodes', 'The most episodes a recall returns.'],
+      ['expressionChars', 'expr chars', 'The most characters of an arithmetic expression.'],
+      ['expressionTokens', 'expr tokens', 'The most tokens of an arithmetic expression.'],
+      ['statValues', 'stat values', 'The most values of a statistics request.'],
+      ['statMagnitude', 'stat magnitude', 'The largest absolute value of a statistic.'],
+      ['frameSize', 'frame px', 'The side of the vision frame in pixels (112, the native resolution, when blank).']];
     for (const a of Object.values(E.w.agents)) {
       const c = a.controller || {}; const isL = c.type === 'llm';
+      const archMode = E.w.meta.architectureMode || c.architecture || 'legacy', al = c.architectureLimits || {};
       h += `<div class="card" data-id="${esc(a.id)}">
       <div class="top"><b style="color:${this.colorOf(a.id)}">${GLYPH[a.shape] || '◆'} ${esc(a.name)}</b><span class="muted">id ${esc(a.id)}</span><span class="muted" data-stat></span>
         <button data-act="pov">VIEW</button><button data-act="test"${isL ? '' : ' disabled'}>TEST LLM</button><button data-act="remove">REMOVE</button></div>
@@ -15294,6 +15396,10 @@ Object.assign(App, {
         <span class="f" title="fallback when the model metadata cannot be fetched: error (default) | operator"><span>meta fallback</span><select data-k="controller.modelMetaFallback"><option value="error"${(!c.modelMetaFallback || c.modelMetaFallback === 'error') ? ' selected' : ''}>error</option><option value="operator"${c.modelMetaFallback === 'operator' ? ' selected' : ''}>operator</option></select></span>
         <span class="f" title="provider ordering (OpenRouter)"><span>sort</span><select data-k="controller.providerSort">${['default', 'latency', 'throughput', 'price'].map(x => `<option value="${x}"${(c.providerSort || 'default') === x ? ' selected' : ''}>${x}</option>`).join('')}</select></span>
         <span class="f" title="API seed (recorded separately from the world seed)"><span>api seed</span><input data-k="controller.apiSeed" value="${esc(c.apiSeed == null ? '' : c.apiSeed)}" size="5" placeholder="none"></span>
+      </div>
+      <div class="row" style="${isL && archMode !== 'legacy' ? '' : 'display:none'}" data-archlim>
+        <span class="muted" title="controller.architectureLimits: the ceilings of the controller architecture. Blank = no ceiling; the engine keeps none of its own.">architecture limits${E.w.meta.architectureMode ? ' · world ' + esc(E.w.meta.architectureMode) : ''}</span>
+        ${archFields.map(f => `<span class="f" title="${esc(f[2])}"><span>${esc(f[1])}</span><input data-k="controller.architectureLimits.${f[0]}" type="number" min="0" step="${f[0] === 'statMagnitude' ? 'any' : '1'}" value="${esc(al[f[0]] == null ? '' : al[f[0]])}" size="6" placeholder="${f[0] === 'frameSize' ? '112' : 'none'}"></span>`).join('')}
       </div>
       <div class="row"><span class="f" style="flex:1"><span>goal</span><input data-k="goal" value="${esc(a.goal)}" style="flex:1" placeholder="empty = free exploration"></span></div>
       <div class="row"><span class="f" style="flex:1"><span>persona</span><input data-k="persona" value="${esc(a.persona)}" style="flex:1" placeholder="optional"></span></div>
@@ -15321,12 +15427,25 @@ Object.assign(App, {
     const k = t.dataset.k; let v = t.type === 'checkbox' ? t.checked : t.value;
     if (k.startsWith('controller.')) {
       const f = k.slice(11); const c = Object.assign({}, a.controller);
-      if (['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed'].includes(f)) v = v === '' ? null : Number(v);
-      if (f === 'maxTokens' && v !== null && (!Number.isSafeInteger(v) || v < 0)) { this.toast('Max tokens must be off or a positive integer.'); return; }
-      if (f === 'maxTokens' && v === 0) v = null;
-      c[f] = v; if (f === 'type' && v === 'llm' && !c.provider) c.provider = 'openrouter';
-      this.E.setController(a.id, c);
-      if (f === 'type') { card.querySelector('[data-llm]').style.display = v === 'llm' ? '' : 'none'; card.querySelector('[data-act=test]').disabled = v !== 'llm'; }
+      if (f.startsWith('architectureLimits.')) {
+        // A ceiling of the controller architecture: blank removes the declaration (no ceiling).
+        const key = f.slice(19), lim = Object.assign({}, c.architectureLimits), n = v === '' ? null : Number(v);
+        if (n !== null && (!Number.isFinite(n) || n < 0)) { this.toast('An architecture limit is blank (no ceiling) or a number >= 0.'); return; }
+        if (n === null) delete lim[key]; else lim[key] = n;
+        if (Object.keys(lim).length) c.architectureLimits = lim; else delete c.architectureLimits;
+        this.E.setController(a.id, c);
+      } else {
+        if (['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed'].includes(f)) v = v === '' ? null : Number(v);
+        if (f === 'maxTokens' && v !== null && (!Number.isSafeInteger(v) || v < 0)) { this.toast('Max tokens must be off or a positive integer.'); return; }
+        if (f === 'maxTokens' && v === 0) v = null;
+        c[f] = v; if (f === 'type' && v === 'llm' && !c.provider) c.provider = 'openrouter';
+        this.E.setController(a.id, c);
+        if (f === 'type') { card.querySelector('[data-llm]').style.display = v === 'llm' ? '' : 'none'; card.querySelector('[data-act=test]').disabled = v !== 'llm'; }
+        if (f === 'type' || f === 'architecture') {
+          const row = card.querySelector('[data-archlim]');
+          if (row) row.style.display = (c.type === 'llm' && (this.E.w.meta.architectureMode || c.architecture || 'legacy') !== 'legacy') ? '' : 'none';
+        }
+      }
     } else {
       a[k] = v;
       if (k === 'name') { card.querySelector('b').textContent = (GLYPH[a.shape] || '◆') + ' ' + v; this.renderFilters(); }
@@ -15524,7 +15643,8 @@ View: drag to pan, wheel/pinch to zoom, shift or right button to rotate. PLAN = 
 • <b>OpenRouter</b>, <b>OpenAI</b>, <b>DeepSeek</b> and <b>Anthropic</b> work straight from the browser (CORS allowed).<br>
 • <b>Ollama</b>: run it with <code>OLLAMA_ORIGINS=* ollama serve</code>. <b>LM Studio</b>: enable CORS on the local server.<br>
 • <b>Manual</b>: the game pauses and shows the prompt; copy it into any chat and paste the JSON reply back.<br>
-• "context turns" &gt; 0 sends the chat history along (context memory); with 0 the agent's memory is only what the engine keeps (recent + notes) — useful for comparing conditions.</div>
+• "context turns" &gt; 0 sends the chat history along (context memory); with 0 the agent's memory is only what the engine keeps (recent + notes) — useful for comparing conditions.<br>
+• With an <b>architecture</b> (tools, memory, council, vision) the row "architecture limits" sets the ceilings of its tools for that agent: query length, episodes per recall, expression size, statistics size and frame size. Blank = no ceiling; the engine keeps none of its own.</div>
 <h3>CREATING WORLDS WITH AN LLM</h3>
 <div>WORLD tab → "COPY GUIDE + WORLD". Paste it into an LLM, describe what you want ("a maze where the light lies", "an assembly that votes on rules"...) and paste the JSON back into the editor → LOAD. Validation errors show the exact path (e.g. <code>entities[3](lamp).rules[0].if: expected ")"</code>). <b>VALIDATE</b> runs the semantic linter on the editor's JSON without loading it: dangling references, malformed options, events nothing can fire, paths nothing can assign — as errors, warnings and info. It advises; only what cannot run stops a load. To change the world without restarting, use LIVE INJECT. Agents marked as <b>author</b> receive the guide and can create rules inside the game (<code>define_rule</code>).</div>
 <h3>LAB: PROTOCOLS, TRUTH AND METRICS</h3>

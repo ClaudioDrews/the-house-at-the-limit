@@ -3,6 +3,8 @@
 
 
 
+import { corpusArchitectureLimits } from './catalog/registry.js';
+
 export const DEFAULT_WORLD = {
   meta: {
     name: 'The House at the Limit',
@@ -180,9 +182,9 @@ export const DEFAULT_WORLD = {
       msg: 'You wind the copper around the antenna. It starts to hum: it is hearing something.' }
   ],
   agents: [
-    { id: 'atlas', name: 'ATLAS', shape: 'octa', goal: 'Explore the house and map what is in it.', controller: { type: 'bot' } },
-    { id: 'vesper', name: 'VESPER', shape: 'icosa', goal: 'Find out whether the legend of the secret passages is true.', controller: { type: 'bot' } },
-    { id: 'echo', name: 'ECHO', shape: 'tetra', goal: 'Get to know the other inhabitants and leave records for whoever comes next.', controller: { type: 'bot' } }
+    { id: 'atlas', name: 'ATLAS', shape: 'octa', goal: 'Explore the house and map what is in it.', controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } },
+    { id: 'vesper', name: 'VESPER', shape: 'icosa', goal: 'Find out whether the legend of the secret passages is true.', controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } },
+    { id: 'echo', name: 'ECHO', shape: 'tetra', goal: 'Get to know the other inhabitants and leave records for whoever comes next.', controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } }
   ]
 }
 ;

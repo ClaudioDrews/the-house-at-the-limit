@@ -195,7 +195,7 @@ mixin that never runs silently disappears from the instrument.
 npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
-npm test             # build + P8 matrix over HTTP + all 15 suites (654 checks)
+npm test             # build + P8 matrix over HTTP + all 15 suites (667 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -225,8 +225,8 @@ its behaviour. `npm test` runs all of them:
 | Suite | Checks | What it covers |
 |---|---|---|
 | `tests/test_bundler.py` | 12 | The bundler's guardrails: layering, unused imports, the strict syntax subset |
-| `tests/test_schema.py` | 24 | The world schema, the guide generated from it and the exported documents |
-| `tests/test_mouldability.py` | 184 | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift |
+| `tests/test_schema.py` | 26 | The world schema, the guide generated from it and the exported documents |
+| `tests/test_mouldability.py` | 195 | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift; Phase 1b: controller architecture limits |
 | `tests/test_regression_core.py` | 26 | EN-10.2.3a I.1–I.5: memory and history, observation and explicit memory, belief register, tolerant reading, the P3.6 variants |
 | `tests/test_regression_resume.py` | 20 | EN-10.2.3a I.8 + II.4/II.5: auto-save and resume, unified telemetry and the SQLite schema, the OpenRouter natives |
 | `tests/test_regression_capabilities.py` | 21 | EN-10.2.3a II.9: capabilities and forecasts |
@@ -239,7 +239,7 @@ its behaviour. `npm test` runs all of them:
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **654** | |
+| **Total** | **667** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -272,7 +272,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **654/654**. Measured values: punitive ΔSB **1.0**,
+What to expect: **667/667**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

@@ -1229,6 +1229,11 @@
           "description": "A controller architecture instead of the legacy single call.",
           "x-sketch": false
         },
+        "architectureLimits": {
+          "$ref": "#/$defs/architectureLimits",
+          "description": "The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling.",
+          "x-sketch": false
+        },
         "outputMode": {
           "type": "string",
           "description": "text_json (the default) or json_object.",
@@ -1310,6 +1315,65 @@
         }
       },
       "description": "The controller of an agent: who decides its actions, and with which settings."
+    },
+    "architectureLimits": {
+      "type": "object",
+      "properties": {
+        "queryChars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most characters of a recall query. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "recallEpisodes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most episodes a recall returns. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "expressionChars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most characters of an arithmetic expression. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "expressionTokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most tokens of an arithmetic expression. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "statValues": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most values of a statistics request. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "statMagnitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The largest absolute value a statistics request accepts. null = unlimited."
+        },
+        "frameSize": {
+          "type": "integer",
+          "description": "The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112.",
+          "minimum": 1
+        }
+      },
+      "description": "The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling. The built-in catalog and the default house declare the values the engine used to impose."
     },
     "recipe": {
       "type": "object",

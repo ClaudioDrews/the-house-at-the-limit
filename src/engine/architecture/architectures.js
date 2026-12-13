@@ -6,6 +6,7 @@ import { buildSystemPrompt } from './../agent/prompt.js';
 import { aU32 } from './../harness/run.js';
 import { mean } from './../metrics/metrics.js';
 import { clone, trunc } from './../util/index.js';
+import { archLimits } from './limits.js';
 
 
 // P7.8 real controller architectures: separate invocations, a restricted computation
@@ -50,13 +51,15 @@ export function archRecall(E,aid,query,limit=4){
     const score=new Set(terms.filter(t=>text.includes(t))).size;
     return {tick:r.tick,score,obs:o};
   });
-  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,Math.min(6,limit))).map(r=>({tick:r.tick,observation:r.obs}));
+  // The ceiling on the episodes a recall returns is the controller's declaration; without one the recall returns what it asked for.
+  const cap=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller).recallEpisodes;
+  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,cap==null?limit:Math.min(cap,limit))).map(r=>({tick:r.tick,observation:r.obs}));
 }
 
-export function archCalculate(code){
+export function archCalculate(code,maxTokens){
   const compact=code.replace(/\s/g,'');
   const tokens=compact.match(/(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)|[+*\/%()\-]/g)||[];
-  if(tokens.join('')!==compact||tokens.length>120)throw Error('Malformed arithmetic expression.');
+  if(tokens.join('')!==compact||(maxTokens!=null&&tokens.length>maxTokens))throw Error('Malformed arithmetic expression.');
   let at=0;
   function term(){
     const t=tokens[at++];
@@ -75,23 +78,28 @@ export function archCalculate(code){
 
 export function archTool(E,aid,request,mode){
   if(!request||typeof request!=='object')throw Error('Tool request must be an object.');
+  // The ceilings are the declaration of the agent's controller; the engine keeps none of its own.
+  const L=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller);
   if(request.name==='recall'&&['memory','council'].includes(mode)){
-    if(typeof request.query!=='string'||request.query.length>180)throw Error('Query must be a short string.');
+    if(typeof request.query!=='string'||(L.queryChars!=null&&request.query.length>L.queryChars))throw Error('Query must be a short string.');
     return archRecall(E,aid,request.query,4);
   }
   if(request.name==='calculate'&&['tools','memory','council'].includes(mode)){
     const code=request.expression;
-    if(typeof code!=='string'||code.length>240||!/^[0-9 .+*/%()\-,]+$/.test(code))throw Error('Only numeric arithmetic expressions are allowed.');
+    if(typeof code!=='string'||(L.expressionChars!=null&&code.length>L.expressionChars)||!/^[0-9 .+*/%()\-,]+$/.test(code))throw Error('Only numeric arithmetic expressions are allowed.');
     // No eval(), shell, files, network, world variables or prototype methods.
-    const n=archCalculate(code);
+    const n=archCalculate(code,L.expressionTokens);
     if(typeof n!=='number'||!Number.isFinite(n))throw Error('Expression did not produce a finite number.');
     return n;
   }
   if(request.name==='statistics'&&['tools','memory','council'].includes(mode)){
     const xs=request.values;
-    if(!Array.isArray(xs)||!xs.length||xs.length>64||xs.some(x=>typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>1e12))throw Error('Provide 1–64 finite numbers.');
-    const mean=xs.reduce((a,b)=>a+b,0)/xs.length;
-    return {n:xs.length,mean,sum:xs.reduce((a,b)=>a+b,0),min:Math.min(...xs),max:Math.max(...xs),variance:xs.reduce((a,x)=>a+(x-mean)**2,0)/xs.length};
+    if(!Array.isArray(xs)||!xs.length||(L.statValues!=null&&xs.length>L.statValues)||xs.some(x=>typeof x!=='number'||!Number.isFinite(x)||(L.statMagnitude!=null&&Math.abs(x)>L.statMagnitude)))throw Error(L.statValues==null?'Provide finite numbers.':'Provide 1–'+L.statValues+' finite numbers.');
+    const n=xs.length,mean=xs.reduce((a,b)=>a+b,0)/n,sum=xs.reduce((a,b)=>a+b,0);
+    // A loop, not Math.min(...xs): without a ceiling on the number of values the spread would overflow the stack.
+    let min=xs[0],max=xs[0];
+    for(const x of xs){if(x<min)min=x;if(x>max)max=x;}
+    return {n,mean,sum,min,max,variance:xs.reduce((a,x)=>a+(x-mean)**2,0)/n};
   }
   throw Error('Tool unavailable in this architecture.');
 }
@@ -113,25 +121,28 @@ export function archVisualFrame(E,aid,obs){
   // Local visual layout is derived from the same visible IDs as the symbolic observations, as the agent-facing view shows them.
   // Room-local coordinates are the cells of _layout (entity.pos, or a cell chosen from the id), never the full floorplan.
   const room=E.w.rooms[E.w.agents[aid].room], see=archVisible(E,obs), layout=E._layout(room,see,'coords');
-  const W=112,H=112,rgb=new Uint8Array(W*H*3);
+  // The size of the frame is the controller's declaration; without one it is drawn at the native resolution.
+  const W=archLimits(E.w.agents[aid].controller).frameSize,H=W,rgb=new Uint8Array(W*H*3);
+  // Every coordinate below is given for the native 112-pixel frame and scaled with it.
+  const k=W/112,s=v=>Math.max(1,Math.round(v*k));
   const fill=(x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const at=(y*W+x)*3;rgb[at]=c[0];rgb[at+1]=c[1];rgb[at+2]=c[2];}};
   fill(0,0,W,H,obs.room.lit?[32,40,48]:[7,9,12]);
-  fill(3,3,109,5,[105,125,143]); fill(3,107,109,109,[105,125,143]);fill(3,3,5,109,[105,125,143]);fill(107,3,109,109,[105,125,143]);
+  fill(s(3),s(3),s(109),s(5),[105,125,143]); fill(s(3),s(107),s(109),s(109),[105,125,143]);fill(s(3),s(3),s(5),s(109),[105,125,143]);fill(s(107),s(3),s(109),s(109),[105,125,143]);
   const colors=[[242,168,58],[79,193,237],[135,210,115],[219,115,196],[242,222,104],[145,139,240]];
   const coords=layout?.positions||[];
   const legend=[];
   for(let i=0;i<coords.length;i++){
     const q=coords[i],id=q.id||q.name;
     if(!see.some(e=>e.id===id))continue;
-    const c=colors[i%colors.length],x=Math.round((Number(q.x)||0)*20+16),y=Math.round((Number(q.y)||0)*20+16);
-    fill(Math.max(7,Math.min(94,x)),Math.max(7,Math.min(94,y)),Math.max(7,Math.min(94,x))+9,Math.max(7,Math.min(94,y))+9,c);
+    const c=colors[i%colors.length],x=s(Math.round((Number(q.x)||0)*20+16)),y=s(Math.round((Number(q.y)||0)*20+16));
+    fill(Math.max(s(7),Math.min(s(94),x)),Math.max(s(7),Math.min(s(94),y)),Math.max(s(7),Math.min(s(94),x))+s(9),Math.max(s(7),Math.min(s(94),y))+s(9),c);
     legend.push({id,rgb:c});
   }
   // A directional station sensor frame: only the acquired ahead-cell signal, not the map.
   if(obs.research?.kind==='enactive'){
     const f=obs.research.last_feedback||'';
     const color=/wall/i.test(f)?[130,130,135]:/resistant|traction/i.test(f)?[185,117,67]:/firm|displacement/i.test(f)?[74,168,120]:[65,69,75];
-    fill(47,8,65,25,color);fill(51,92,61,102,[255,255,255]);
+    fill(s(47),s(8),s(65),s(25),color);fill(s(51),s(92),s(61),s(102),[255,255,255]);
   }
   return {data_url:'data:image/png;base64,'+aBase64(aPNG(W,H,rgb)),legend,description:'Local visible objects by RGB; no hidden objects or other room state. White marker indicates the local body sensor for the terrain station.'};
 }

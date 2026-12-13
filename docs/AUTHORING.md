@@ -60,6 +60,7 @@ is recorded as a `patch` event.
 | how much of its past an agent is shown | `meta.memory` |
 | which fields of the observation an agent receives | `meta.observationAliases`, `meta.hideObservationFields`, `meta.hideUnusedObservationFields`, `meta.observationClock` |
 | what the agents are told, in which language, with which extra fields | `meta.prompt` |
+| the ceilings of the tools of a controller architecture (recall query, episodes per recall, arithmetic expression, statistics, vision frame) | `agents[].controller.architectureLimits` (the definition of the controller, not policy of the world) |
 
 One consequence is worth knowing: with the default
 `capabilities.allowAgentRules: "all"`, the AUTHOR GUIDE is part of the system
@@ -592,6 +593,7 @@ An inhabitant.
 | `agents[].controller.provider` | string |  | For llm: the provider (e.g. openrouter, anthropic, openai). |
 | `agents[].controller.model` | string |  | For llm: the id of the model. |
 | `agents[].controller.architecture` | "isolated" \\| "tools" \\| "memory" \\| "council" \\| "vision" |  | A controller architecture instead of the legacy single call. |
+| `agents[].controller.architectureLimits` | architectureLimits |  | The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling. |
 | `agents[].controller.outputMode` | string |  | text_json (the default) or json_object. |
 | `agents[].controller.jsonMode` | boolean | false | Legacy switch: true is read as outputMode "json_object". |
 | `agents[].controller.reasoningMode` | string |  | The reasoning mode asked of the provider. |
@@ -607,6 +609,18 @@ An inhabitant.
 | `agents[].controller.timeout` | number |  | Seconds before the call is abandoned (300 by default). |
 | `agents[].controller.jsonSchema` | object |  | An output schema demanded from the provider. |
 | `agents[].controller.apiKey` | string |  | Never put a key in a world file: the engine drops it and the linter warns. |
+
+###### agents[].controller.architectureLimits
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `agents[].controller.architectureLimits.queryChars` | integer \\| null |  | The most characters of a recall query. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.recallEpisodes` | integer \\| null |  | The most episodes a recall returns. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.expressionChars` | integer \\| null |  | The most characters of an arithmetic expression. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.expressionTokens` | integer \\| null |  | The most tokens of an arithmetic expression. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.statValues` | integer \\| null |  | The most values of a statistics request. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.statMagnitude` | number \\| null |  | The largest absolute value a statistics request accepts. null = unlimited. |
+| `agents[].controller.architectureLimits.frameSize` | integer |  | The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112. |
 
 ### rules
 

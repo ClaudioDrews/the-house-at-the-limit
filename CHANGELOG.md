@@ -18,6 +18,54 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [Unreleased]
 
+## [12.0.0] - 2026-12-13
+
+Phase 1b of the work plan — the internal limits of the controller
+architectures (P7.8) become the declaration of the controller. The engine
+keeps no ceiling of its own: a controller that declares nothing is
+unrestricted. The built-in catalog and the default house declare the values
+the engine used to impose, so that they behave as before (107 worlds, same
+behaviour before and after).
+
+### Breaking
+
+- **A controller that runs an architecture without declaring
+  `controller.architectureLimits` has no ceiling.** The recall query, the
+  number of episodes a recall returns, the size of an arithmetic expression
+  (characters and tokens), the number and the magnitude of the values of a
+  statistics request and the size of the vision frame are no longer capped
+  by the engine. A world that needs the old behaviour declares
+  `controller.architectureLimits` (the values are in
+  `corpusArchitectureLimits` of `src/world/catalog/registry.js`).
+
+### Added
+
+- `controller.architectureLimits`, declared per agent: `queryChars`,
+  `recallEpisodes`, `expressionChars`, `expressionTokens`,
+  `statValues`, `statMagnitude` and `frameSize`. `null`, `"off"` and
+  `false` are read as no ceiling; `0` lets nothing through.
+  `HL.archLimits(controller)` resolves them, and the linter reports an
+  unknown key or a value that is not a number.
+- The AGENTS tab shows the ceilings of the architecture of each agent and
+  offers the choice: a blank field is no ceiling.
+- `architecture_limits` in the run manifest, for every agent that runs an
+  architecture: the ceilings that applied, resolved.
+- Tests: 11 checks in `tests/test_mouldability.py` (controller architecture
+  limits, the interface included) and 2 in `tests/test_schema.py`.
+  `tools/catalog_state.py` compares the behaviour of every world (the state
+  without meta and without the declarations on a controller).
+
+### Changed
+
+- The vision frame is drawn at `frameSize` and every coordinate scales with
+  it. Without a declaration it keeps the native 112 pixels: a resolution is a
+  parameter of the renderer, not a ceiling.
+- The statistics tool computes its minimum and its maximum with a loop, so
+  that a request without a ceiling on the number of values does not overflow
+  the stack.
+- `archCalculate(code, maxTokens)` takes the ceiling on the tokens; without
+  one the interpreter accepts any length.
+
 ## [11.0.0] - 2026-12-13
 
 Phase 1 of the work plan — hygiene and authoring foundations. The engine

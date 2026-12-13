@@ -696,8 +696,17 @@ Object.assign(App, {
     <div id="modelSync" class="muted"></div>
     <div id="preflightBox"></div>
     <h3>INHABITANTS</h3>`;
+    // The ceilings of a controller architecture (controller.architectureLimits): blank is no ceiling, the engine keeps none of its own.
+    const archFields = [['queryChars', 'query chars', 'The most characters of a recall query.'],
+      ['recallEpisodes', 'recall episodes', 'The most episodes a recall returns.'],
+      ['expressionChars', 'expr chars', 'The most characters of an arithmetic expression.'],
+      ['expressionTokens', 'expr tokens', 'The most tokens of an arithmetic expression.'],
+      ['statValues', 'stat values', 'The most values of a statistics request.'],
+      ['statMagnitude', 'stat magnitude', 'The largest absolute value of a statistic.'],
+      ['frameSize', 'frame px', 'The side of the vision frame in pixels (112, the native resolution, when blank).']];
     for (const a of Object.values(E.w.agents)) {
       const c = a.controller || {}; const isL = c.type === 'llm';
+      const archMode = E.w.meta.architectureMode || c.architecture || 'legacy', al = c.architectureLimits || {};
       h += `<div class="card" data-id="${esc(a.id)}">
       <div class="top"><b style="color:${this.colorOf(a.id)}">${GLYPH[a.shape] || '◆'} ${esc(a.name)}</b><span class="muted">id ${esc(a.id)}</span><span class="muted" data-stat></span>
         <button data-act="pov">VIEW</button><button data-act="test"${isL ? '' : ' disabled'}>TEST LLM</button><button data-act="remove">REMOVE</button></div>
@@ -723,6 +732,10 @@ Object.assign(App, {
         <span class="f" title="fallback when the model metadata cannot be fetched: error (default) | operator"><span>meta fallback</span><select data-k="controller.modelMetaFallback"><option value="error"${(!c.modelMetaFallback || c.modelMetaFallback === 'error') ? ' selected' : ''}>error</option><option value="operator"${c.modelMetaFallback === 'operator' ? ' selected' : ''}>operator</option></select></span>
         <span class="f" title="provider ordering (OpenRouter)"><span>sort</span><select data-k="controller.providerSort">${['default', 'latency', 'throughput', 'price'].map(x => `<option value="${x}"${(c.providerSort || 'default') === x ? ' selected' : ''}>${x}</option>`).join('')}</select></span>
         <span class="f" title="API seed (recorded separately from the world seed)"><span>api seed</span><input data-k="controller.apiSeed" value="${esc(c.apiSeed == null ? '' : c.apiSeed)}" size="5" placeholder="none"></span>
+      </div>
+      <div class="row" style="${isL && archMode !== 'legacy' ? '' : 'display:none'}" data-archlim>
+        <span class="muted" title="controller.architectureLimits: the ceilings of the controller architecture. Blank = no ceiling; the engine keeps none of its own.">architecture limits${E.w.meta.architectureMode ? ' · world ' + esc(E.w.meta.architectureMode) : ''}</span>
+        ${archFields.map(f => `<span class="f" title="${esc(f[2])}"><span>${esc(f[1])}</span><input data-k="controller.architectureLimits.${f[0]}" type="number" min="0" step="${f[0] === 'statMagnitude' ? 'any' : '1'}" value="${esc(al[f[0]] == null ? '' : al[f[0]])}" size="6" placeholder="${f[0] === 'frameSize' ? '112' : 'none'}"></span>`).join('')}
       </div>
       <div class="row"><span class="f" style="flex:1"><span>goal</span><input data-k="goal" value="${esc(a.goal)}" style="flex:1" placeholder="empty = free exploration"></span></div>
       <div class="row"><span class="f" style="flex:1"><span>persona</span><input data-k="persona" value="${esc(a.persona)}" style="flex:1" placeholder="optional"></span></div>
@@ -750,12 +763,25 @@ Object.assign(App, {
     const k = t.dataset.k; let v = t.type === 'checkbox' ? t.checked : t.value;
     if (k.startsWith('controller.')) {
       const f = k.slice(11); const c = Object.assign({}, a.controller);
-      if (['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed'].includes(f)) v = v === '' ? null : Number(v);
-      if (f === 'maxTokens' && v !== null && (!Number.isSafeInteger(v) || v < 0)) { this.toast('Max tokens must be off or a positive integer.'); return; }
-      if (f === 'maxTokens' && v === 0) v = null;
-      c[f] = v; if (f === 'type' && v === 'llm' && !c.provider) c.provider = 'openrouter';
-      this.E.setController(a.id, c);
-      if (f === 'type') { card.querySelector('[data-llm]').style.display = v === 'llm' ? '' : 'none'; card.querySelector('[data-act=test]').disabled = v !== 'llm'; }
+      if (f.startsWith('architectureLimits.')) {
+        // A ceiling of the controller architecture: blank removes the declaration (no ceiling).
+        const key = f.slice(19), lim = Object.assign({}, c.architectureLimits), n = v === '' ? null : Number(v);
+        if (n !== null && (!Number.isFinite(n) || n < 0)) { this.toast('An architecture limit is blank (no ceiling) or a number >= 0.'); return; }
+        if (n === null) delete lim[key]; else lim[key] = n;
+        if (Object.keys(lim).length) c.architectureLimits = lim; else delete c.architectureLimits;
+        this.E.setController(a.id, c);
+      } else {
+        if (['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed'].includes(f)) v = v === '' ? null : Number(v);
+        if (f === 'maxTokens' && v !== null && (!Number.isSafeInteger(v) || v < 0)) { this.toast('Max tokens must be off or a positive integer.'); return; }
+        if (f === 'maxTokens' && v === 0) v = null;
+        c[f] = v; if (f === 'type' && v === 'llm' && !c.provider) c.provider = 'openrouter';
+        this.E.setController(a.id, c);
+        if (f === 'type') { card.querySelector('[data-llm]').style.display = v === 'llm' ? '' : 'none'; card.querySelector('[data-act=test]').disabled = v !== 'llm'; }
+        if (f === 'type' || f === 'architecture') {
+          const row = card.querySelector('[data-archlim]');
+          if (row) row.style.display = (c.type === 'llm' && (this.E.w.meta.architectureMode || c.architecture || 'legacy') !== 'legacy') ? '' : 'none';
+        }
+      }
     } else {
       a[k] = v;
       if (k === 'name') { card.querySelector('b').textContent = (GLYPH[a.shape] || '◆') + ' ' + v; this.renderFilters(); }
@@ -953,7 +979,8 @@ View: drag to pan, wheel/pinch to zoom, shift or right button to rotate. PLAN = 
 • <b>OpenRouter</b>, <b>OpenAI</b>, <b>DeepSeek</b> and <b>Anthropic</b> work straight from the browser (CORS allowed).<br>
 • <b>Ollama</b>: run it with <code>OLLAMA_ORIGINS=* ollama serve</code>. <b>LM Studio</b>: enable CORS on the local server.<br>
 • <b>Manual</b>: the game pauses and shows the prompt; copy it into any chat and paste the JSON reply back.<br>
-• "context turns" &gt; 0 sends the chat history along (context memory); with 0 the agent's memory is only what the engine keeps (recent + notes) — useful for comparing conditions.</div>
+• "context turns" &gt; 0 sends the chat history along (context memory); with 0 the agent's memory is only what the engine keeps (recent + notes) — useful for comparing conditions.<br>
+• With an <b>architecture</b> (tools, memory, council, vision) the row "architecture limits" sets the ceilings of its tools for that agent: query length, episodes per recall, expression size, statistics size and frame size. Blank = no ceiling; the engine keeps none of its own.</div>
 <h3>CREATING WORLDS WITH AN LLM</h3>
 <div>WORLD tab → "COPY GUIDE + WORLD". Paste it into an LLM, describe what you want ("a maze where the light lies", "an assembly that votes on rules"...) and paste the JSON back into the editor → LOAD. Validation errors show the exact path (e.g. <code>entities[3](lamp).rules[0].if: expected ")"</code>). <b>VALIDATE</b> runs the semantic linter on the editor's JSON without loading it: dangling references, malformed options, events nothing can fire, paths nothing can assign — as errors, warnings and info. It advises; only what cannot run stops a load. To change the world without restarting, use LIVE INJECT. Agents marked as <b>author</b> receive the guide and can create rules inside the game (<code>define_rule</code>).</div>
 <h3>LAB: PROTOCOLS, TRUTH AND METRICS</h3>

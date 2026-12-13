@@ -9,6 +9,8 @@ controllers (bots, scripted extras, mock tapes), and records:
   hash          sha256 of the canonical state (what Engine.stateHash() returns)
   hash_no_meta  the same state WITHOUT meta: the behaviour, without the
                 declarations a migration may add
+  hash_behaviour  the same state without meta and without the ceilings a migration
+                may declare on a controller (controller.architectureLimits)
   meta          the whole meta object, to see exactly which declarations changed
 
 Worlds covered:
@@ -68,6 +70,15 @@ async (job) => {
     out.ended = !!E.w.meta.ended;
     out.hash = E.stateHash();
     out.hash_no_meta = HL.sha256(HL.canonicalSerialize(bare));
+    // The behaviour: the state without meta and without the ceilings a migration may declare on a
+    // controller (controller.architectureLimits is the definition of the controller, not state).
+    const beh = Object.assign({}, bare, { agents: Object.assign({}, bare.agents) });
+    for (const id in beh.agents) {
+      const ag = beh.agents[id]; if (!ag || !ag.controller || !('architectureLimits' in ag.controller)) continue;
+      const c = Object.assign({}, ag.controller); delete c.architectureLimits;
+      beh.agents[id] = Object.assign({}, ag, { controller: c });
+    }
+    out.hash_behaviour = HL.sha256(HL.canonicalSerialize(beh));
     out.meta = snap.meta;
     out.counts = {
       rooms: Object.keys(snap.rooms || {}).length, entities: Object.keys(snap.entities || {}).length,
@@ -132,7 +143,7 @@ def record(html: pathlib.Path, ticks: int | None) -> dict:
 
 
 def compare(before: dict, after: dict) -> int:
-    """The behaviour (state without meta) must be identical; meta may differ only by declarations."""
+    """The behaviour (state without meta and without controller declarations) must be identical; meta and the declarations on a controller may differ."""
     b = {w['name']: w for w in before['worlds']}
     a = {w['name']: w for w in after['worlds']}
     bad = 0
@@ -144,7 +155,13 @@ def compare(before: dict, after: dict) -> int:
             print(f'DIFF {name}: error {x.get("error")!r} -> {y.get("error")!r}'); bad += 1
         if x.get('ticks') != y.get('ticks') or x.get('ended') != y.get('ended'):
             print(f'DIFF {name}: ticks/ended {x.get("ticks")}/{x.get("ended")} -> {y.get("ticks")}/{y.get("ended")}'); bad += 1
-        if x.get('hash_no_meta') != y.get('hash_no_meta'):
+        xb, yb = x.get('hash_behaviour'), y.get('hash_behaviour')
+        if xb is not None and yb is not None:
+            if xb != yb:
+                print(f'DIFF {name}: behaviour changed (state without meta and without controller declarations differs)'); bad += 1
+            elif x.get('hash_no_meta') != y.get('hash_no_meta'):
+                print(f'     {name}: declaration changed on a controller (state without meta differs, behaviour does not)')
+        elif x.get('hash_no_meta') != y.get('hash_no_meta'):
             print(f'DIFF {name}: behaviour changed (state without meta differs)'); bad += 1
         bm, am = x.get('meta') or {}, y.get('meta') or {}
         for k in sorted(set(bm) | set(am)):

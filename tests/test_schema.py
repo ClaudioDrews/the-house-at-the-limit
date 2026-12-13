@@ -442,7 +442,7 @@ COLLECT = """
   const HL = window.HL, HW = window.HL_WORLD, app = window.HAL_APP;
   const E = new HL.Engine({ rooms: [{ id: 'probe' }] });
   const out = { effects: HL.EFFECT_ORDER, fns: Object.keys(E.ctx({}).fns), metrics: Object.keys(HL.METRICS),
-                limits: Object.keys(E.limits()), schema: HL.WORLD_SCHEMA, guide: HW.AUTHOR_GUIDE,
+                limits: Object.keys(E.limits()), archLimits: HL.ARCH_LIMIT_KEYS, schema: HL.WORLD_SCHEMA, guide: HW.AUTHOR_GUIDE,
                 rendered: HL.renderAuthorGuide(HL.WORLD_SCHEMA), worlds: [] };
   const add = (name, spec) => {
     try { out.worlds.push({ name, spec: JSON.parse(JSON.stringify(HL.materialize(spec))), state: new HL.Engine(spec).snapshot(true) }); }
@@ -545,6 +545,12 @@ def main():
           set(lims) == used, 'only in the schema: %s / only in the engine: %s' % (sorted(set(lims) - used), sorted(used - set(lims))))
     bad = [k for k, v in lims.items() if not v.get('description')]
     check('every limit is described', not bad, bad)
+
+    arch = defs['architectureLimits']['properties']
+    check('the schema documents exactly the limits of the controller architectures',
+          set(arch) == set(data['archLimits']), 'only in the schema: %s / only in the engine: %s' % (sorted(set(arch) - set(data['archLimits'])), sorted(set(data['archLimits']) - set(arch))))
+    bad = [k for k, v in arch.items() if not v.get('description')]
+    check('every architecture limit is described', not bad, bad)
 
     # 4. the keys of meta
     declared = set(defs['meta']['properties'])

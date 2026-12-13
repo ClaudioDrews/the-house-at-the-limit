@@ -60,5 +60,6 @@ export { architectureDecide } from './architecture/architectures.js';
 export { archRecall } from './architecture/architectures.js';
 export { archTool } from './architecture/architectures.js';
 export { archVisualFrame } from './architecture/architectures.js';
+export { archLimits, ARCH_LIMIT_KEYS } from './architecture/limits.js';
 export { lintWorld } from './lint/lint.js';
 export { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } from './schema/world-schema.js';

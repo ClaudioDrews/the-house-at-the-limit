@@ -6,6 +6,7 @@ import { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validate
 import { TOL, materialize } from './../experiment/params.js';
 import { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } from './../util/index.js';
 import { INSTRUMENT_VERSION } from '../../version.js';
+import { archLimits } from './../architecture/limits.js';
 
 export class Engine {
   constructor(spec) { this.listeners = new Set(); this.load(spec || { rooms: [{ id: 'void', name: 'Void' }] }); }
@@ -69,9 +70,11 @@ export class Engine {
     const agents = Object.values(this.w.agents).map(a => {
       const c = a.controller || {};
       const num = v => (v == null || v === '' ? null : Number(v));
+      // The resolved ceilings of the controller architecture, when the agent runs one.
+      const mode = m.architectureMode || c.architecture, arch = mode && mode !== 'legacy' ? { architecture_limits: archLimits(c) } : {};
       return {
         id: a.id, name: a.name, goal: a.goal || null, persona: a.persona || null, can_author: !!a.canAuthor,
-        controller: {
+        controller: Object.assign({
           type: c.type || 'bot', provider: c.provider || null, model: c.model || null,
           output_mode: c.outputMode || (c.jsonMode ? 'json_object' : 'text_json'),
           reasoning_mode: c.reasoningMode || 'default', reasoning_effort: c.reasoningEffort || null,
@@ -81,7 +84,7 @@ export class Engine {
           api_seed: num(c.apiSeed), ctx_turns: Math.max(0, Math.floor(Number(c.ctxTurns) || 0)),
           chat_mode: c.chatMode || null, timeout_s: Number(c.timeout) || 300,
           architecture: c.architecture || null
-        },
+        }, arch),
         // literal templates + the output schema demanded per agent
         system_prompt: (ex.prompts && ex.prompts[a.id]) || null,
         system_prompt_hash: (ex.prompts && ex.prompts[a.id]) ? sha256(ex.prompts[a.id]) : null,

@@ -373,6 +373,7 @@ DEFS.controller = O({
   provider: S('For llm: the provider (e.g. openrouter, anthropic, openai).'),
   model: S('For llm: the id of the model.'),
   architecture: ENUM(['isolated', 'tools', 'memory', 'council', 'vision'], 'A controller architecture instead of the legacy single call.', undefined, { 'x-sketch': false }),
+  architectureLimits: R('architectureLimits', 'The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling.', { 'x-sketch': false }),
   outputMode: S('text_json (the default) or json_object.', { 'x-sketch': false }),
   jsonMode: B('Legacy switch: true is read as outputMode "json_object".', false, { 'x-sketch': false }),
   reasoningMode: S('The reasoning mode asked of the provider.', { 'x-sketch': false }),
@@ -389,6 +390,16 @@ DEFS.controller = O({
   jsonSchema: O({}, 'An output schema demanded from the provider.', { 'x-sketch': false }),
   apiKey: S('Never put a key in a world file: the engine drops it and the linter warns.', { 'x-sketch': false })
 }, 'The controller of an agent: who decides its actions, and with which settings.');
+
+DEFS.architectureLimits = O({
+  queryChars: COUNT('The most characters of a recall query.'),
+  recallEpisodes: COUNT('The most episodes a recall returns.'),
+  expressionChars: COUNT('The most characters of an arithmetic expression.'),
+  expressionTokens: COUNT('The most tokens of an arithmetic expression.'),
+  statValues: COUNT('The most values of a statistics request.'),
+  statMagnitude: { type: ['number', 'null'], minimum: 0, description: 'The largest absolute value a statistics request accepts. null = unlimited.' },
+  frameSize: I('The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112.', { minimum: 1 })
+}, 'The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling. The built-in catalog and the default house declare the values the engine used to impose.');
 
 DEFS.recipe = O({
   a: S('The first ingredient: an id, a tag, or "cap:name" for a prop that is true.', { 'x-eg': '"id_or_tag_or_cap:name"' }),

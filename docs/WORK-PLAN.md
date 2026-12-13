@@ -52,7 +52,7 @@ What replaces the rule is the working agreement in Section 3.
 - **Artifact:** the single-file `index.html`, zero runtime dependencies, no minification, English only. Unchanged.
 - **Layering:** `engine/` and `world/` never import `app/`; the bundler enforces it from Phase 1.
 - **No policy in the engine:** the engine and the shipped resources impose no restriction of their own. Every limit, capability, verb, channel, role, trigger and view is configuration of the scenario; the default is unrestricted, and the engine applies whatever a scenario declares. A restriction belongs in the test or world that needs it. The built-in catalog and the default house are tests: they may pin presets and capabilities.
-- **World policy vs controller definition:** what a world restricts is declared by the world (`meta.capabilities`, `meta.memory`, `meta.limits`, `meta.channels`, roles). What a controller is — its tools and the internal limits of the P7.8 architectures — belongs to the controller: a scenario may set it per agent, and the engine never applies it as a restriction on a world.
+- **World policy vs controller definition:** what a world restricts is declared by the world (`meta.capabilities`, `meta.memory`, `meta.limits`, `meta.channels`, roles). What a controller is — its tools and the internal limits of the P7.8 architectures — belongs to the controller: a scenario may set it per agent, and the engine never applies it as a restriction on a world. The internal limits are declared in `controller.architectureLimits` (decision D7).
 - **Behaviour changes:** every intentional change of engine behaviour ships with a version bump, a `CHANGELOG.md` entry, and updated or new regression checks in the same change.
 - **Existing worlds:** a world that does not use a new field behaves exactly as it does in 11.0.0 (decision D4). A default changes only as a breaking change, with a major version bump and an entry in the changelog.
 - **Gate:** `npm run check` and `npm run test:quick` on every push; `npm test` (the full suite) before every merge.
@@ -62,7 +62,7 @@ What replaces the rule is the working agreement in Section 3.
 
 ## 4. Versioning and baselines
 
-- The next release that changes engine behaviour is **11.0.0** (decision D1, 2026-12-13). The version moves from one source (`package.json`), read by the engine, the exports and the tools.
+- The first release that changed engine behaviour is **11.0.0** (decision D1, 2026-12-13); the next one is **12.0.0** (decision D7, 2026-12-13: the default of the controller architectures changes). The version moves from one source (`package.json`), read by the engine, the exports and the tools.
 - `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is no longer a gate (decision D2, 2026-12-13): it was run in Phase 0 to record the starting point and stays available on demand.
 - The regression suites become the gate. A check that encodes an intentionally changed behaviour is updated in the same commit, with the reason in the changelog.
 
@@ -72,13 +72,14 @@ What replaces the rule is the working agreement in Section 3.
 |---|---|---|---|
 | 0 — Baseline and guardrails | 11.0.0 | S | Done (2026-12-13) |
 | 1 — Hygiene and authoring foundations | 11.0.0 | M | Done (2026-12-13), merged into `main` |
-| 2 — Rooms as first-class objects | 11.1.0 | L | Not started |
-| 3 — Object kinds | 11.1.0 | L | Not started |
-| 4 — Triggers and time | 11.2.0 | M | Not started |
-| 5 — Roles | 11.2.0 | L | Not started |
-| 6 — Perception layer | 12.0.0 | L | Not started |
-| 7 — Authoring UX and world library | 12.0.0 | L | Not started |
-| 8 — Headless runner and operations | 12.0.0 | M | Not started |
+| 1b — Configurable controller architectures | 12.0.0 | S | Done (2026-12-13), on `feat-controller-architecture-limits` |
+| 2 — Rooms as first-class objects | 12.1.0 | L | Not started |
+| 3 — Object kinds | 12.1.0 | L | Not started |
+| 4 — Triggers and time | 12.2.0 | M | Not started |
+| 5 — Roles | 12.2.0 | L | Not started |
+| 6 — Perception layer | 13.0.0 | L | Not started |
+| 7 — Authoring UX and world library | 13.0.0 | L | Not started |
+| 8 — Headless runner and operations | 13.0.0 | M | Not started |
 
 Sizes are rough: S is hours, M is days, L is one to two weeks of focused work.
 
@@ -150,6 +151,20 @@ every patch is transactional and logged. The three behaviour changes are in
 modes and in manual play, and spatial truth — the 3D view was moved to the same
 layout as an extension of item 8. D4 was decided the same day (Section 7).
 
+### Phase 1b — Configurable controller architectures
+
+A short phase of its own, before Phase 2 (decision D7): the fixed limits of the P7.8 architectures stop being the engine's.
+
+1. **Declaration.** `controller.architectureLimits` on the controller of an agent: `queryChars`, `recallEpisodes`, `expressionChars`, `expressionTokens`, `statValues`, `statMagnitude`, `frameSize`. Every key is optional; a key that is not declared has no ceiling. `null`, `"off"` and `false` are read as no ceiling, `0` lets nothing through.
+2. **Engine.** `src/engine/architecture/limits.js` resolves the declaration (`HL.archLimits`); the architectures apply it and keep no ceiling of their own. The run manifest records the resolved ceilings of every agent that runs an architecture.
+3. **Built-in worlds.** The catalog (P7.8) and the default house declare on their agents the values the engine used to impose, so that they behave as before.
+4. **Interface.** The AGENTS tab shows the ceilings of the architecture of each agent and offers the choice: a blank field is no ceiling.
+5. **Proof.** Checks for a controller without ceilings, for the old values declared, for other values, for the linter, the schema and the manifest. `tools/catalog_state.py` compares the behaviour of the 107 worlds before and after.
+
+**Acceptance:** a controller that declares nothing is unrestricted; a controller that declares the old values gets exactly what 11.0.0 gave; the catalog and the default house behave as before; the full suite is green; the change of default is in the changelog as breaking (12.0.0).
+
+**Result (2026-12-13):** met on `feat-controller-architecture-limits`. `npm run check` passes and `npm test` is 667/667 (15 suites). `tools/catalog_state.py` reports 107 worlds before, 107 after, 0 behaviour differences: 44 of them (the default house and P7.8) carry the new declaration on the controller of their agents. The interface, the schema, the linter and the run manifest are in the same change. The milestones of Phases 2 to 8 moved to 12.1.0–13.0.0, because the major bump now happens here.
+
 ### Phase 2 — Rooms as first-class objects
 
 1. **Room spec.** Add `services`, `state` with `transitions`, `access`, `capacity` and `schedule`. Every field is optional: a room that declares none is open and uncapped. The exact field names are fixed in the phase's design note.
@@ -185,7 +200,7 @@ layout as an extension of item 8. D4 was decided the same day (Section 7).
 3. **Enforcement.** The engine applies the verbs and channels a role declares, per agent, in `validateIntent`; an agent without a role is unrestricted.
 4. **Role library** shipped with the house as examples a scenario may import or ignore.
 5. **Limits for agent-authored rules.** Allowed scopes and a quota per agent are scenario fields, unlimited by default (decision D5).
-6. **Controller architectures.** The internal limits of the P7.8 architectures (the size of the arithmetic interpreter, the length of a recall query, the number of episodes a recall returns, the size of the vision frame) are the definition of the controller, not policy of the world. A scenario that needs another limit declares it on the controller of the agent; the engine keeps no limit of its own.
+6. **Controller architectures (done in Phase 1b).** The internal limits of the P7.8 architectures (the size of the arithmetic interpreter, the length of a recall query, the number of episodes a recall returns, the size of the vision frame) are the definition of the controller, not policy of the world. A scenario that needs another limit declares it on the controller of the agent (`controller.architectureLimits`); the engine keeps no limit of its own (decision D7).
 
 **Acceptance:** two agents with different roles receive different prompts, verbs and knowledge in the same room; a role can be swapped mid-run and the change is auditable.
 
@@ -234,7 +249,7 @@ layout as an extension of item 8. D4 was decided the same day (Section 7).
 
 ### Decided
 
-Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5. Claudio decided D3 and D4 on 2026-12-13, after Phase 1.
+Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5. Claudio decided D3 and D4 on 2026-12-13, after Phase 1, and D7 the same day.
 
 | ID | Decision | Outcome |
 |---|---|---|
@@ -243,6 +258,7 @@ Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy
 | D5 | Limits for agent-authored rules | No guardrail in the engine: allowed scopes and a quota per agent are scenario fields, unlimited by default. |
 | D3 | Order of Phases 2 to 5 | **Rooms, kinds, triggers, roles**: the order of the plan. |
 | D4 | Guarantee for existing worlds | A world without new fields behaves exactly as it does in 11.0.0. A default changes only as a breaking change, with a major version bump. |
+| D7 | Limits of the controller architectures | **Configurable, and none by default.** A scenario declares the ceilings on the controller of the agent (`controller.architectureLimits`); a controller that declares nothing is unrestricted. The catalog and the default house declare the old values. Breaking (12.0.0), in a short phase of its own before Phase 2. |
 
 ## 8. Signatures
 
@@ -282,3 +298,4 @@ How the signatures are applied:
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio set the design principle "no policy in the engine": the engine and the shipped resources impose no restriction of their own, the default is unrestricted, and the engine applies whatever a scenario declares. The working agreement, the definition of done and D5 follow it, and Phase 1 gains the inventory that moves the restrictions the engine still carries into the scenarios.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 completed on `feat-phase-1-hygiene-authoring`: the bundler enforces layering and unused imports, the policy inventory moved the engine's restrictions into the scenarios, the schema and the linter give the authoring a source of truth, the patch operations are complete, and immersion and spatial truth are consistent across the controllers. Version 11.0.0.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 merged into `main` and pushed. Claudio decided D3 (rooms, kinds, triggers, roles) and D4 (a world without new fields behaves exactly as in 11.0.0; a default changes only as a breaking change, with a major version bump), and that the fixed limits of the controller architectures become configurable (their default and the phase that carries them are still open).
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio decided D7: the limits of the controller architectures become configurable on the controller of the agent (`controller.architectureLimits`), with no ceiling by default; the catalog and the default house declare the old values; the change of default is breaking (12.0.0) and ships in a short phase of its own before Phase 2. The milestones of Phases 2 to 8 move with it (12.1.0 to 13.0.0).

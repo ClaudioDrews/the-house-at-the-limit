@@ -13,6 +13,8 @@ rest of the instrument relies on:
   G. immersion: every path that sends an observation to an agent sends the same agent-facing view
   H. spatial truth: the layout, the image of the vision architecture and the map use the same cells
   I. no drift: a world that uses none of the new fields gets the prompt and the warnings it got before
+  J. controller architecture limits: the engine keeps no ceiling, a controller declares what it needs,
+     and the built-in worlds declare the values the engine used to impose
 
 Usage: python3 tests/test_mouldability.py [<path-to-html>]
 """
@@ -1805,6 +1807,183 @@ def section_drift(page):
     check('drift: a world that declares part of its memory is not reported as a mismatch; a declaration the engine did not apply is',
           r['mem'] == [] and r['memBad'] == ['memory_mismatch'], jd({'mem': r['mem'], 'memBad': r['memBad']}))
 
+# ------------------------------------------------------------------ J. controller architecture limits
+# The internal limits of the P7.8 architectures are the definition of the controller (decision D7): the
+# engine keeps none of its own, a controller declares what it needs in controller.architectureLimits, and
+# the built-in catalog and the default house declare the values the engine used to impose.
+ARCH_LIMITS = r"""
+async () => {
+  const HL = window.HL, HW = window.HL_WORLD, M = window.__m, out = {};
+  const old = { queryChars: 180, recallEpisodes: 6, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, frameSize: 112 };
+  const world = (lim, meta) => {
+    const s = M.base({ single: true });
+    if (lim !== undefined) s.agents[0].controller = { type: 'bot', architectureLimits: lim };
+    if (meta) Object.assign(s.meta, meta);
+    return new HL.Engine(s);
+  };
+  const tool = (E, req, mode) => { try { return { ok: true, value: HL.archTool(E, 'a1', req, mode) }; } catch (e) { return { ok: false, error: String(e.message || e) }; } };
+  const nums = n => Array.from({ length: n }, (_, i) => i + 1);
+  const frameOf = async E => {
+    const frame = HL.archVisualFrame(E, 'a1', E.observe('a1')), img = new Image(); img.src = frame.data_url; await img.decode();
+    const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+    const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
+    const px = g.getImageData(0, 0, cv.width, cv.height).data;
+    return { w: img.width, h: img.height, marks: frame.legend.map(l => {
+      let sx = 0, sy = 0, n = 0;
+      for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) { const k = (y * cv.width + x) * 4; if (px[k] === l.rgb[0] && px[k + 1] === l.rgb[1] && px[k + 2] === l.rgb[2]) { sx += x; sy += y; n++; } }
+      return { id: l.id, n, cx: n ? sx / n : null, cy: n ? sy / n : null };
+    }) };
+  };
+
+  // 1. a controller that declares nothing has no ceiling
+  const E = world();
+  await HL.runTicks(E, 12, HL.botDecider(5));
+  out.rows = E.log.observations.filter(r => r.agent === 'a1' && r.tick < E.w.meta.tick).length;
+  out.free = {
+    query: tool(E, { name: 'recall', query: 'lamp '.repeat(2000) }, 'memory').ok,
+    calc: tool(E, { name: 'calculate', expression: '1' + '+1'.repeat(300) }, 'tools'),
+    stats: tool(E, { name: 'statistics', values: nums(5000) }, 'tools'),
+    huge: tool(E, { name: 'statistics', values: [1e300, -1e300] }, 'tools').ok,
+    recall: HL.archRecall(E, 'a1', 'lamp', 50).length
+  };
+
+  // 2. the values the engine used to impose, declared by the controller: what 11.0.0 did
+  const O = world(old);
+  await HL.runTicks(O, 12, HL.botDecider(5));
+  out.old = {
+    q181: tool(O, { name: 'recall', query: 'x'.repeat(181) }, 'memory').error,
+    q180: tool(O, { name: 'recall', query: 'x'.repeat(180) }, 'memory').ok,
+    recall: HL.archRecall(O, 'a1', 'lamp', 50).length,
+    e241: tool(O, { name: 'calculate', expression: '1'.repeat(241) }, 'tools').error,
+    e121: tool(O, { name: 'calculate', expression: '1' + '+1'.repeat(60) }, 'tools').error,
+    e119: tool(O, { name: 'calculate', expression: '1' + '+1'.repeat(59) }, 'tools').ok,
+    s65: tool(O, { name: 'statistics', values: nums(65) }, 'tools').error,
+    s64: tool(O, { name: 'statistics', values: nums(64) }, 'tools').ok,
+    big: tool(O, { name: 'statistics', values: [1e12 + 1] }, 'tools').error,
+    edge: tool(O, { name: 'statistics', values: [1e12] }, 'tools').ok
+  };
+  const f0 = await frameOf(world()), f1 = await frameOf(world(old)), f2 = await frameOf(world({ frameSize: 224 }));
+  out.oldFrame = { same: JSON.stringify(f0) === JSON.stringify(f1), w: f1.w, h: f1.h };
+
+  // 3. a controller that declares other values gets exactly those
+  const C = world({ queryChars: 5, recallEpisodes: 2, expressionChars: 8, expressionTokens: 3, statValues: 2, statMagnitude: 10, frameSize: 224 });
+  await HL.runTicks(C, 12, HL.botDecider(5));
+  out.custom = {
+    q5: tool(C, { name: 'recall', query: 'lamp1' }, 'memory').ok,
+    q6: tool(C, { name: 'recall', query: 'lamp12' }, 'memory').error,
+    recall: HL.archRecall(C, 'a1', 'lamp', 50).length,
+    e3: tool(C, { name: 'calculate', expression: '1+1' }, 'tools').ok,
+    e4: tool(C, { name: 'calculate', expression: '100+10000' }, 'tools').error,
+    t5: tool(C, { name: 'calculate', expression: '1+1+1' }, 'tools').error,
+    s2: tool(C, { name: 'statistics', values: [1, 2] }, 'tools').ok,
+    s3: tool(C, { name: 'statistics', values: [1, 2, 3] }, 'tools').error,
+    m10: tool(C, { name: 'statistics', values: [10] }, 'tools').ok,
+    m11: tool(C, { name: 'statistics', values: [11] }, 'tools').error
+  };
+  out.customFrame = { w: f2.w, h: f2.h, scaled: f2.marks.length > 0 && f2.marks.every((m, i) => m.n === 4 * f0.marks[i].n && Math.abs(m.cx - (2 * f0.marks[i].cx + 0.5)) < 0.01 && Math.abs(m.cy - (2 * f0.marks[i].cy + 0.5)) < 0.01) };
+
+  // 4. null, 'off', false and a value that is not a number: no ceiling
+  const N = world({ queryChars: null, recallEpisodes: 'off', expressionChars: false, expressionTokens: 'many', statValues: -1, statMagnitude: {}, frameSize: 0 });
+  const fN = await frameOf(N);
+  out.none = {
+    q: tool(N, { name: 'recall', query: 'x'.repeat(1000) }, 'memory').ok,
+    c: tool(N, { name: 'calculate', expression: '1' + '+1'.repeat(200) }, 'tools').ok,
+    s: tool(N, { name: 'statistics', values: nums(500) }, 'tools').ok,
+    resolved: HL.archLimits(N.w.agents.a1.controller),
+    frame: [fN.w, fN.h]
+  };
+
+  // 5. zero: nothing passes
+  const Z = world({ recallEpisodes: 0, statValues: 0 });
+  await HL.runTicks(Z, 12, HL.botDecider(5));
+  out.zero = { recall: HL.archRecall(Z, 'a1', 'lamp', 4).length, s: tool(Z, { name: 'statistics', values: [1] }, 'tools').error };
+
+  // 6. the built-in worlds declare what the engine used to impose
+  const cat = HW.scenario('p7_8'), house = HW.DEFAULT_WORLD;
+  out.builtin = {
+    catalog: cat.agents.map(a => JSON.stringify(HL.archLimits(a.controller))),
+    house: house.agents.map(a => JSON.stringify(HL.archLimits(a.controller))),
+    modes: cat.variants.filter(v => v.meta && v.meta.architectureMode).map(v => v.id),
+    want: JSON.stringify(HL.archLimits({ architectureLimits: old }))
+  };
+
+  // 7. the manifest records the resolved ceilings of an agent that runs an architecture
+  out.manifest = {
+    arch: world(undefined, { architectureMode: 'tools' }).buildRunManifest({}).agents[0].controller.architecture_limits,
+    legacy: Object.keys(world().buildRunManifest({}).agents[0].controller).includes('architecture_limits')
+  };
+
+  // 8. the linter
+  const s = M.base({ single: true }); s.agents[0].controller = { type: 'bot', architectureLimits: { nope: 1, queryChars: 'many', recallEpisodes: 3 } };
+  const rep = HL.lintWorld(s), list = Array.isArray(rep) ? rep : (rep.findings || rep.list || []);
+  out.lint = list.filter(f => String(f.path || '').includes('architectureLimits')).map(f => [f.severity, f.code, f.path]);
+
+  // 9. the interface offers the choice: the AGENTS tab shows the ceilings of the architecture, a blank field is no ceiling
+  const app = window.HAL_APP;
+  app.loadWorld(M.base({ single: true }), true);
+  const card = document.querySelector('#pane-agents .card'), row = card.querySelector('[data-archlim]');
+  const set = (k, v) => { const el = card.querySelector('[data-k="' + k + '"]'); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+  const hidden = row.style.display === 'none';
+  set('controller.type', 'llm'); set('controller.architecture', 'tools');
+  const shown = row.style.display !== 'none';
+  set('controller.architectureLimits.queryChars', '180'); set('controller.architectureLimits.frameSize', '224');
+  const declared = JSON.parse(JSON.stringify(app.E.w.agents.a1.controller.architectureLimits || null));
+  set('controller.architectureLimits.queryChars', ''); set('controller.architectureLimits.frameSize', '');
+  out.ui = { hidden, shown, declared, cleared: app.E.w.agents.a1.controller.architectureLimits || null,
+             fields: row.querySelectorAll('input').length, type: app.E.w.agents.a1.controller.type };
+  return out;
+}
+"""
+
+
+def section_arch_limits(page):
+    r = page.evaluate(ARCH_LIMITS)
+    f = r['free']
+    check('limits: a controller that declares nothing has no ceiling (query, expression, statistics, recall)',
+          f['query'] and f['calc']['ok'] and f['calc']['value'] == 301 and f['stats']['ok'] and f['stats']['value']['n'] == 5000
+          and f['stats']['value']['sum'] == 12502500 and f['stats']['value']['max'] == 5000 and f['huge']
+          and f['recall'] == r['rows'] and r['rows'] > 6,
+          jd({'free': f, 'rows': r['rows']}))
+    o = r['old']
+    check('limits: the values the engine used to impose, declared by the controller, behave as in 11.0.0',
+          o['q181'] == 'Query must be a short string.' and o['q180'] and o['recall'] == 6
+          and o['e241'] == 'Only numeric arithmetic expressions are allowed.' and o['e121'] == 'Malformed arithmetic expression.' and o['e119']
+          and o['s65'] == 'Provide 1\u201364 finite numbers.' and o['s64'] and o['big'] == o['s65'] and o['edge'],
+          jd(o))
+    check('limits: the native frame is the one 11.0.0 drew, declared or not',
+          r['oldFrame']['same'] and [r['oldFrame']['w'], r['oldFrame']['h']] == [112, 112], jd(r['oldFrame']))
+    c = r['custom']
+    check('limits: a controller that declares other values gets exactly those',
+          c['q5'] and c['q6'] == 'Query must be a short string.' and c['recall'] == 2 and c['e3']
+          and c['e4'] == 'Only numeric arithmetic expressions are allowed.' and c['t5'] == 'Malformed arithmetic expression.'
+          and c['s2'] and c['s3'] == 'Provide 1\u20132 finite numbers.' and c['m10'] and c['m11'] == c['s3'],
+          jd(c))
+    check('limits: a declared frame size draws the same scene, scaled',
+          [r['customFrame']['w'], r['customFrame']['h']] == [224, 224] and r['customFrame']['scaled'], jd(r['customFrame']))
+    n = r['none']
+    check("limits: null, 'off', false and a value that is not a number are read as no ceiling",
+          n['q'] and n['c'] and n['s'] and n['frame'] == [112, 112]
+          and all(n['resolved'][k] is None for k in ['queryChars', 'recallEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude'])
+          and n['resolved']['frameSize'] == 112, jd(n))
+    check('limits: zero lets nothing through',
+          r['zero']['recall'] == 0 and r['zero']['s'] == 'Provide 1\u20130 finite numbers.', jd(r['zero']))
+    b = r['builtin']
+    check('limits: the catalog (P7.8) and the default house declare the values the engine used to impose',
+          b['catalog'] == [b['want']] * len(b['catalog']) and b['house'] == [b['want']] * len(b['house']) and len(b['house']) == 3
+          and b['modes'] == ['arch_isolated', 'arch_tools', 'arch_memory', 'arch_council', 'arch_vision'], jd(b))
+    m = r['manifest']
+    check('limits: the run manifest records the resolved ceilings of an agent that runs an architecture, and nothing for a legacy run',
+          m['arch'] == {'queryChars': None, 'recallEpisodes': None, 'expressionChars': None, 'expressionTokens': None,
+                        'statValues': None, 'statMagnitude': None, 'frameSize': 112}
+          and m['legacy'] is False, jd(m))
+    check('limits: the linter reports an unknown key and an invalid value of the declaration',
+          r['lint'] == [['warning', 'unknown-key', 'agents[0](a1).controller.architectureLimits.nope'],
+                        ['error', 'invalid-value', 'agents[0](a1).controller.architectureLimits.queryChars']], jd(r['lint']))
+    u = r['ui']
+    check('limits: the AGENTS tab offers the choice (a blank field is no ceiling)',
+          u['hidden'] and u['shown'] and u['declared'] == {'queryChars': 180, 'frameSize': 224} and u['cleared'] is None
+          and u['fields'] == 7 and u['type'] == 'llm', jd(u))
+
 
 def main():
     with sync_playwright() as p:
@@ -1826,6 +2005,7 @@ def main():
         section_immersion(page)
         section_spatial(page)
         section_drift(page)
+        section_arch_limits(page)
         check('the page raised no uncaught error', not errs, jd(errs[:3]))
         ok = sum(1 for r in RESULTS if r['ok'])
         print('\n=== %d/%d checks OK ===' % (ok, len(RESULTS)))

@@ -20,6 +20,7 @@ import { Expr } from './../dsl/expression.js';
 import { materialize } from './../experiment/params.js';
 import { METRICS } from './../metrics/metrics.js';
 import { hasOwn, own, slug, trunc } from './../util/index.js';
+import { ARCH_LIMIT_KEYS } from './../architecture/limits.js';
 
 const DOOR_STATES = ['open', 'closed', 'locked'];
 const TURN_MODES = ['simultaneous', 'sequential', 'round_robin'];
@@ -666,6 +667,15 @@ function lintOne(s, env, prefix, out) {
         const t = a.controller.type;
         if (t != null && !CONTROLLER_TYPES.includes(t)) R.warn('unknown-controller', p + '.controller.type', 'use ' + CONTROLLER_TYPES.join(', ') + ': ' + q(t) + ' is run as a bot');
         if (a.controller.apiKey != null) R.warn('secret-in-world', p + '.controller.apiKey', 'remove the key from the world JSON: the engine drops it, and a world file is meant to be shared');
+        const al = a.controller.architectureLimits;
+        if (al != null) {
+          const pa = p + '.controller.architectureLimits';
+          if (!isObj(al)) R.error('invalid-type', pa, 'must be an object');
+          else for (const k of Object.keys(al)) {
+            if (!ARCH_LIMIT_KEYS.includes(k)) { R.warn('unknown-key', pa + '.' + k, 'not an architecture limit (' + ARCH_LIMIT_KEYS.join(', ') + ')'); continue; }
+            if (!(isCount(al[k]) || al[k] === 'off' || al[k] === false)) R.error('invalid-value', pa + '.' + k, 'must be null (no ceiling), 0 (nothing passes) or a number >= 0');
+          }
+        }
       }
     }
   });

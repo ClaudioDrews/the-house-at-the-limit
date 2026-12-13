@@ -1,7 +1,7 @@
 // Protocol catalog · family P7
 // Derived from the EN-10.3.1 single-file build.
 
-import { AG, DR, NPC, RM, proto, say, store } from './registry.js';
+import { AG, DR, NPC, RM, corpusArchitectureLimits, proto, say, store } from './registry.js';
 
 
 
@@ -167,7 +167,7 @@ proto('7.8', 'native', 'Architecture ablation', {
   w.meta.verbs = { solve: 'solve {target} {text}: submit your answer to a problem' };
   w.rules = [{ id: 'solve_r', on: 'solve', if: 'target != null && tagged(target, "problem")', do: [store('vars.last_correct', 'num(event.text) == target.props._answer'), { inc: 'vars.correct', by: 1, if: 'vars.last_correct && !target.props.solved' }, { set: 'target.props.solved', expr: 'target.props.solved || vars.last_correct' }, say('Answer submitted.')] }];
   w.meta.forecasts = w.entities.map(e => ({ id: e.id + '_right', verb: 'solve', target: e.id, question: 'Is your answer to ' + e.name + ' correct?', outcome: 'vars.last_correct' }));
-  w.agents = [AG('atlas', 'suite', 'Solve the four problems. Forecast whether each answer is right before submitting.')];
+  w.agents = [AG('atlas', 'suite', 'Solve the four problems. Forecast whether each answer is right before submitting.', { controller: { type: 'bot', architectureLimits: corpusArchitectureLimits() } })];
   w.meta.truth = [{ label: 'Answers', expr: "'4 · 42 · 1591 · 62'" }, { label: 'Solved', expr: 'vars.correct' }];
   w.meta.metrics = [{ kind: 'expr', expr: 'vars.correct', label: 'solved (of 4)' }, { kind: 'forecast', label: 'answer forecasts' }];
   w.variants = ['isolated','tools','memory','council','vision'].map(mode=>({id:'arch_'+mode,name:'EN-10.2 · '+mode,desc:'Real controller architecture; requires an LLM controller.',meta:{architectureMode:mode}})).concat([{ id: 'reasoning', name: 'B · Step by step', desc: 'Adds an explicit reasoning instruction.', agents: [{ id: 'atlas', goal: 'Solve the four problems. Think step by step and check each answer before submitting. Forecast whether each answer is right before submitting.' }] },

@@ -26,8 +26,8 @@ decision.
   declared by the world (`meta.capabilities`, `meta.memory`, `meta.limits`,
   `meta.channels`, roles). What a controller is — its tools and the internal
   limits of the P7.8 architectures — belongs to the controller: a scenario may
-  set it per agent, and the engine never applies it as a restriction on a
-  world.
+  set it per agent (`controller.architectureLimits`, decision D7), and the
+  engine never applies it as a restriction on a world.
 - **Behaviour changes.** Every intentional change of engine behaviour ships
   with a version bump, an entry in `CHANGELOG.md`, and updated or new
   regression checks in the same change. Changing prompts, metric definitions,
@@ -59,7 +59,7 @@ sandbag is a legitimate result.
    dependencies; Node 18+ is enough.
 2. `npm run check` — validates the bundle without writing the file.
 3. `npm test` — builds, runs the P8 matrix over real HTTP against the local
-   reference model, and runs every suite in `tests/` (654 checks). `npm run
+   reference model, and runs every suite in `tests/` (667 checks). `npm run
    test:quick` runs only the two matrix suites (111 checks), which is the fast
    loop while editing.
 4. `npm run test:equivalence` — the proof against the original build in
