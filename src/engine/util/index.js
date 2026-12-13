@@ -10,6 +10,23 @@ export const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringi
 
 export const hasOwn = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 
+// The value of an own property, or undefined. A name that exists only on the prototype chain
+// ("constructor", "toString", "__proto__"...) is not a property of the object and is not found.
+export const own = (o, k) => (hasOwn(o, k) ? o[k] : undefined);
+
+// A dictionary without a prototype, for anything keyed by a name that comes from the world.
+export const dict = () => Object.create(null);
+
+// The maps of the world state. They are keyed by ids that come from the world and from what
+// agents write, so they carry no prototype: a lookup can never reach a member of
+// Object.prototype, whatever the key. bareMaps() is applied wherever the state is built.
+export const STATE_MAPS = ['rooms', 'doors', 'entities', 'agents', 'minds', 'episodes', 'vars'];
+export function bareMaps(w) {
+  if (!w || typeof w !== 'object') return w;
+  for (const k of STATE_MAPS) { const m = w[k]; if (m && typeof m === 'object' && !Array.isArray(m)) Object.setPrototypeOf(m, null); }
+  return w;
+}
+
 export function norm(s) {
   return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9_$ ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -91,8 +108,8 @@ export function applyDeltaTo(base, d) {
     if (!d[key]) continue;
     const arr = s[key] || []; const idx = {}; arr.forEach((x, i) => { if (x && x.id != null) idx[x.id] = i; });
     for (const id in d[key]) {
-      if (d[key][id] === null) { if (id in idx) arr.splice(idx[id], 1); continue; }
-      if (id in idx) arr[idx[id]] = d[key][id]; else arr.push(d[key][id]);
+      if (d[key][id] === null) { if (hasOwn(idx, id)) arr.splice(idx[id], 1); continue; }
+      if (hasOwn(idx, id)) arr[idx[id]] = d[key][id]; else arr.push(d[key][id]);
     }
     s[key] = arr;
   }

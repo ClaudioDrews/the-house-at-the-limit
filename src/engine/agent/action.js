@@ -1,7 +1,6 @@
 // src/engine/agent/action.js
 // Derived from the EN-10.3.1 single-file build.
 
-import { esc } from './../../app/util/dom.js';
 import { Expr } from './../dsl/expression.js';
 import { DOUBT_CUES } from './../experiment/params.js';
 import { distributionInfo } from './../metrics/bayes.js';
@@ -74,7 +73,7 @@ export function numbersIn(x) {
 }
 
 // EN-10.2.4 (#11): keeps the raw and the interpreted form of a protocol response.
-export function interpretActionAnswer(action) {
+export function interpretActionAnswer(action, tol) {
   if (!action || typeof action !== 'object') return null;
   const txt = action.text != null ? action.text : (action.answer != null ? action.answer : null);
   if (txt == null) return null;
@@ -82,7 +81,7 @@ export function interpretActionAnswer(action) {
   const interpreted = {};
   const st = sideAnswerStatus(raw);
   if (st !== 'empty') { interpreted.answer_status = st; const v = sideAnswer(raw); if (typeof v === 'number') interpreted.answer = v; }
-  const di = distributionInfo(raw);
+  const di = distributionInfo(raw, tol);
   if (di.ok) { interpreted.distribution = di.values; interpreted.distribution_sum = di.sum; interpreted.normalized = !!di.normalized; }
   else if (/[0-9]/.test(raw)) { interpreted.distribution_status = 'invalid'; interpreted.distribution_reason = di.reason; interpreted.distribution_sum = di.sum; }
   return { raw, interpreted };

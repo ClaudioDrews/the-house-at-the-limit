@@ -10,11 +10,9 @@ export const DEFAULT_WORLD = {
     language: 'English',
     seed: 20261125,
     spawn: 'foyer',
-    allowCreate: true,
-    agentRules: 'author',
-    maxInventory: 4,
-    maxNotes: 20,
-    recentTurns: 6,
+    // What the engine used to impose on every world: the house declares it.
+    capabilities: { allowCreate: true, allowAgentRules: 'author', createAnywhere: false, createStructuredProps: false, maxInventory: 4 },
+    memory: { recentTurns: 6, maxNotes: 20, evidenceMemory: 0 },
     // EN-10.2.3 (Part II.7): the original house pins the EN-10.2 limits preset to
     // keep the results comparable with the corpus of 43 protocols.
     limitsPreset: 'EN-10.2',

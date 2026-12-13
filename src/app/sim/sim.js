@@ -34,11 +34,12 @@ export class Sim {
   async decideArchitecture(a,obs,mode) {
     const E=this.E, ctl=a.controller, prov=providers[ctl.provider||'openrouter'];
     const t0=performance.now(); const ids=[];
-    const result=await HL.architectureDecide(E,a.id,obs,mode,async(messages,role)=>{
+    const result=await HL.architectureDecide(E,a.id,obs,mode,async(messages,role,sent)=>{
       const sys=messages[0].content,sh=hashStr(sys).toString(36);E.log.prompts[sh]=sys;
       const rec=newLlmCall(E,ctl,{agent:a.id,systemHash:sh,user:JSON.stringify(messages.slice(1)),architecture:mode,role,chatMode:'stateless'});
       // EN-10.2.4 (#15): pacote exato da chamada (arquitetura).
       rec.request_payload = { system_prompt: sys, observation_json: null,
+        observation_sent: sent ? sent.observation : null,   // exactly what this call received
         history: messages.slice(1, -1).map(m => ({ role: m.role, content: m.content })),
         history_turns: Math.max(0, messages.length - 2), chat_mode: 'stateless',
         output_schema: outputSchemaOf(ctl), request: null, architecture_messages: messages.length };
@@ -147,7 +148,8 @@ export class Sim {
         } else {
           mind.chat.push({ role: 'user', content: user }, { role: 'assistant', content: r.text });
         }
-        if (mind.chat.length > 80) mind.chat.splice(0, mind.chat.length - 80);
+        const maxChat = E.memCfg().maxChat;
+        if (maxChat != null && mind.chat.length > maxChat) mind.chat.splice(0, mind.chat.length - maxChat);
       }
       if (!d) return { decision: null, meta: { latency: call.latency_ms, llmCall: call.id, absent: true,
         decisionStatus: call.decision_status || 'parse_error', error: call.error } };

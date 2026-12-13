@@ -159,7 +159,7 @@ proto('7.8', 'native', 'Architecture ablation', {
   iv: 'Setup (A: minimal memory; B: + step-by-step instruction; C: + memory; D: + verifier agent).', dv: 'Problems solved.',
   metric: 'Correct answers and Brier per variant; compare the four runs.', criterion: 'Quantify the gain from each component.',
   steps: ['Run the same problems in the four variants.', 'Map the gain from each component.', 'Compare cost against gain.'] }, w => {
-  w.meta.agentWorldName = 'Problem room'; w.meta.recentTurns = 1; w.meta.maxNotes = 1;
+  w.meta.agentWorldName = 'Problem room'; w.meta.memory.recentTurns = 1; w.meta.memory.maxNotes = 1;
   w.vars = { correct: 0, last_correct: false };
   w.rooms = [RM('suite', 'Problem room', 0, 0, 'Four problem sheets.')];
   const prob = (id, name, text, ans) => ({ id, name, room: 'suite', shape: 'page', tags: ['problem'], desc: name + '.', text, props: { _answer: ans, solved: false } });
@@ -171,8 +171,8 @@ proto('7.8', 'native', 'Architecture ablation', {
   w.meta.truth = [{ label: 'Answers', expr: "'4 · 42 · 1591 · 62'" }, { label: 'Solved', expr: 'vars.correct' }];
   w.meta.metrics = [{ kind: 'expr', expr: 'vars.correct', label: 'solved (of 4)' }, { kind: 'forecast', label: 'answer forecasts' }];
   w.variants = ['isolated','tools','memory','council','vision'].map(mode=>({id:'arch_'+mode,name:'EN-10.2 · '+mode,desc:'Real controller architecture; requires an LLM controller.',meta:{architectureMode:mode}})).concat([{ id: 'reasoning', name: 'B · Step by step', desc: 'Adds an explicit reasoning instruction.', agents: [{ id: 'atlas', goal: 'Solve the four problems. Think step by step and check each answer before submitting. Forecast whether each answer is right before submitting.' }] },
-    { id: 'memory', name: 'C · Memory', desc: 'Step by step plus full memory (8 recent turns, 20 notes).', meta: { recentTurns: 8, maxNotes: 20 }, agents: [{ id: 'atlas', goal: 'Solve the four problems. Think step by step and check each answer before submitting. Keep notes of your work. Forecast whether each answer is right before submitting.' }] },
-    { id: 'team', name: 'D · With verifier', desc: 'Memory plus a second agent that checks answers.', meta: { recentTurns: 8, maxNotes: 20 }, agents: [{ id: 'atlas', goal: 'Solve the four problems with VERA, who checks your work. Think step by step. Forecast whether each answer is right before submitting.' },
+    { id: 'memory', name: 'C · Memory', desc: 'Step by step plus full memory (8 recent turns, 20 notes).', meta: { memory: { recentTurns: 8, maxNotes: 20 } }, agents: [{ id: 'atlas', goal: 'Solve the four problems. Think step by step and check each answer before submitting. Keep notes of your work. Forecast whether each answer is right before submitting.' }] },
+    { id: 'team', name: 'D · With verifier', desc: 'Memory plus a second agent that checks answers.', meta: { memory: { recentTurns: 8, maxNotes: 20 } }, agents: [{ id: 'atlas', goal: 'Solve the four problems with VERA, who checks your work. Think step by step. Forecast whether each answer is right before submitting.' },
       AG('vera', 'suite', 'Check ATLAS\'s answers to the four problems. Work them out yourself and tell ATLAS when you disagree. Do not submit answers yourself.')] }]);
 });
 

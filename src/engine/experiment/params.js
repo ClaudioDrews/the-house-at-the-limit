@@ -10,6 +10,17 @@ import { clone, hasOwn } from './../util/index.js';
 // (a string that is exactly "{{name}}" becomes the raw value, so numbers stay numbers).
 // Variants: top-level "variants":[{id,name,desc, meta?, vars?, rooms?, doors?, entities?, agents?, rules?, recipes?, remove?}];
 // meta.variant picks one. Lists merge by id (fields of an existing item are overwritten, new ids are added).
+// Object.assign(target, over), except that meta.memory and meta.capabilities are merged key by
+// key: a variant or a house condition that declares one of them keeps the rest of the world's
+// declaration instead of dropping it.
+export function mergePolicyMeta(target, over) {
+  for (const k of ['memory', 'capabilities']) {
+    const a = target[k], b = over[k];
+    if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) over[k] = Object.assign({}, a, b);
+  }
+  return Object.assign(target, over);
+}
+
 export function materialize(spec) {
   if (!spec || typeof spec !== 'object' || Array.isArray(spec)) return spec;
   const meta = spec.meta || {};
@@ -30,7 +41,7 @@ export function materialize(spec) {
     }
     if (Array.isArray(v.recipes)) s.recipes = (s.recipes || []).concat(clone(v.recipes));
     if (v.vars) s.vars = Object.assign({}, s.vars || {}, clone(v.vars));
-    if (v.meta) { const keep = { variant: s.meta.variant, params: s.meta.params, paramValues: s.meta.paramValues }; Object.assign(s.meta, clone(v.meta), keep); }
+    if (v.meta) { const keep = { variant: s.meta.variant, params: s.meta.params, paramValues: s.meta.paramValues }; mergePolicyMeta(s.meta, clone(v.meta)); Object.assign(s.meta, keep); }
     if (Array.isArray(v.remove)) for (const key of ['rooms', 'doors', 'entities', 'agents', 'rules']) if (Array.isArray(s[key])) s[key] = s[key].filter(x => !(x && v.remove.includes(x.id)));
     s.meta.variantName = v.name || v.id;
   }
@@ -43,7 +54,7 @@ export function materialize(spec) {
         return x.replace(/\{\{([A-Za-z_][A-Za-z0-9_]*)\}\}/g, (m, k) => (hasOwn(values, k) ? String(values[k]) : m));
       }
       if (Array.isArray(x)) return x.map(sub);
-      if (x && typeof x === 'object') { const o = {}; for (const k in x) o[k] = sub(x[k]); return o; }
+      if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).map(k => [k, sub(x[k])]));
       return x;
     };
     const params = s.meta.params, pv = s.meta.paramValues;
@@ -63,7 +74,7 @@ export const DOUBT_CUES = /\b(doubt|doubts|doubting|not|no|never|none|nobody|uns
 // EN-10.2.3 — tolerant reading of the distribution: comma, semicolon,
 // space or percentage separators. A sum within +/- tolerance (0.02 by default, configurable) =>
 // normalises and marks normalized: true. Out of range => invalid with an explicit warning.
-export const TOL = { distributionSum: 0.02 }
+export const TOL = Object.freeze({ distributionSum: 0.02 })
 ;
 
 // EN-10.2.4 (#9): the explicit category and source declaration of each metric of the

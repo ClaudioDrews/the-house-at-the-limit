@@ -4,7 +4,7 @@
 import { RNG } from './constants.js';
 import { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpec } from './spec.js';
 import { TOL, materialize } from './../experiment/params.js';
-import { canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, sha256 } from './../util/index.js';
+import { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } from './../util/index.js';
 import { INSTRUMENT_VERSION } from '../../version.js';
 
 export class Engine {
@@ -17,22 +17,28 @@ export class Engine {
     const errs = validateSpec(spec);
     if (errs.length) { const e = new Error('Invalid world:\n- ' + errs.join('\n- ')); e.errors = errs; throw e; }
     const s = clone(spec);
+    // The engine materializes no policy: a world that declares no capability, limit or
+    // memory channel is unrestricted (see capabilities(), limits() and memCfg()).
     const meta = Object.assign({
-      name: 'Untitled world', lore: '', language: 'English', seed: 1234, tick: 0, spawn: null,
-      allowCreate: true, agentRules: 'author', maxInventory: 4, maxNotes: 20, recentTurns: 6, verbs: {}, ended: null
+      name: 'Untitled world', lore: '', language: 'English', seed: 1234, tick: 0, spawn: null, verbs: {}, ended: null
     }, s.meta || {});
     meta.seed = (Number(meta.seed) >>> 0) || 1;
-    // EN-10.2.3: tolerancia configuravel da soma da distribuicao (meta.tolerances)
-    if (meta.tolerances && typeof meta.tolerances === 'object' && Number.isFinite(Number(meta.tolerances.distributionSum))) TOL.distributionSum = Number(meta.tolerances.distributionSum);
-    const w = { meta, rooms: {}, doors: {}, entities: {}, agents: {}, rules: [], recipes: [], vars: s.vars || {}, scheduled: s.scheduled || [], minds: {}, episodes: clone(s.episodes) || {} };
+    // the declared verbs are a dictionary: without a prototype, a name such as "constructor" is a verb like any other
+    if (meta.verbs && typeof meta.verbs === 'object' && !Array.isArray(meta.verbs)) meta.verbs = Object.assign(Object.create(null), meta.verbs);
+    // EN-10.2.3: tolerancia configuravel da soma da distribuicao (meta.tolerances).
+    // It belongs to this engine: two worlds loaded at the same time never share it.
+    this.tol = { distributionSum: TOL.distributionSum };
+    if (meta.tolerances && typeof meta.tolerances === 'object' && Number.isFinite(Number(meta.tolerances.distributionSum))) this.tol.distributionSum = Number(meta.tolerances.distributionSum);
+    const w = bareMaps({ meta, rooms: {}, doors: {}, entities: {}, agents: {}, rules: [], recipes: [], vars: s.vars || {}, scheduled: s.scheduled || [], minds: {}, episodes: clone(s.episodes) || {} });
     for (const r of s.rooms) w.rooms[r.id] = normRoom(r);
     if (!meta.spawn || !w.rooms[meta.spawn]) meta.spawn = s.rooms[0].id;
     for (const d of s.doors || []) w.doors[d.id] = normDoor(d);
-    for (const e of s.entities || []) w.entities[e.id] = normEntity(e);
+    // An entity that declares neither a room nor a holder starts in the spawn room.
+    for (const e of s.entities || []) { const ne = normEntity(e); if (!ne.room && !ne.holder) ne.room = meta.spawn; w.entities[e.id] = ne; }
     for (const a of s.agents || []) w.agents[a.id] = normAgent(a, meta, w.rooms);
     w.rules = (s.rules || []).map((r, i) => normRule(r, 'rule' + i));
     w.recipes = (s.recipes || []).map((r, i) => Object.assign({ id: 'recipe' + i }, r));
-    for (const id in w.agents) w.minds[id] = normMind(s.minds && s.minds[id]);
+    for (const id in w.agents) w.minds[id] = normMind(hasOwn(s.minds, id) ? s.minds[id] : undefined);
     this.w = w;
     // EN-10.2.3 (Part II.10): the world's stream is rngStream; rng(domain, ...)
     // exposes the deterministic per-domain sub-PRNGs.
@@ -41,7 +47,7 @@ export class Engine {
     this.seq = 0; this.effectBudget = 0; this.checkpoints = [];
     // EN-10.2.3: the world history. The complete base every N ticks + deltas on the
     // intermediate ticks; the closing copy of each episode lives here exactly once.
-    this.episodeCaptures = {}; this._lastSnap = null;
+    this.episodeCaptures = Object.create(null); this._lastSnap = null;
     this.sealed = new Map(); this.log = { personal: [], forecasts: [], rounds: [], events: [], decisions: [], observations: [], llm: [], prompts: {}, memory: [], knowledge: [], hashes: [], invariants: [],
       // EN-10.2.4 (#2): the causal record — intent -> validation -> execution -> state_deltas -> outcome
       causal: [] };

@@ -1,10 +1,6 @@
 // src/engine/agent/decision.js
 // Derived from the EN-10.3.1 single-file build.
 
-import { esc } from './../../app/util/dom.js';
-
-
-
 // ---------------- tolerant parser for LLM replies ----------------
 export function parseDecision(text) {
   if (text == null) throw new Error('empty response');

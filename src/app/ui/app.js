@@ -89,7 +89,9 @@ Object.assign(App, {
       const lim = E.limits(), mem = E.memCfg();
       const rl = sc.limits || null, rm = sc.memory || null;
       if (rl && JSON.stringify(rl) !== JSON.stringify(E.limits())) push('limits_mismatch', a.id, 'meta.limits differs between arms');
-      if (rm && JSON.stringify(rm) !== JSON.stringify(E.memCfg())) push('memory_mismatch', a.id, 'meta.memory differs between arms');
+      // only what the scenario declares is compared, each key against the value the engine resolved:
+      // a partial declaration matches the defaults, a declaration the engine did not apply does not
+      if (rm && Object.keys(rm).some(k => JSON.stringify(E.memCfg()[k]) !== JSON.stringify(rm[k]))) push('memory_mismatch', a.id, 'meta.memory differs between arms');
     }
     // configuration asymmetry between agents of the same run
     const llms = list.filter(a => (a.controller || {}).type === 'llm');

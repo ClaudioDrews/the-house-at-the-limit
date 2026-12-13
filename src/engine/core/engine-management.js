@@ -1,12 +1,12 @@
 // management
 // Derived from the EN-10.3.1 single-file build.
 
-import { ID_RE, LIMITS_PRESETS } from './constants.js';
+import { ID_RE, LIMITS_PRESETS, RESERVED_IDS } from './constants.js';
 import { Engine } from './engine.js';
 import { validateInvariants } from './invariants.js';
 import { checkEffects, checkRules, controllerLabel, normAgent, normDoor, normEntity, normMind, normRoom } from './spec.js';
 import { Expr } from './../dsl/expression.js';
-import { applyDeltaTo, canonicalSerialize, clone, sha256, slug, trunc } from './../util/index.js';
+import { applyDeltaTo, bareMaps, canonicalSerialize, clone, hasOwn, own, sha256, slug, trunc } from './../util/index.js';
 
 Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
 
@@ -15,6 +15,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
 
   addAgent(spec) {
     if (!spec || !ID_RE.test(spec.id || '')) throw new Error('invalid agent id');
+    if (RESERVED_IDS.has(spec.id)) throw new Error('reserved agent id: ' + spec.id);
     if (this.get(spec.id)) throw new Error('id already exists: ' + spec.id);
     const a = normAgent(spec, this.w.meta, this.w.rooms); a.stats.born = this.w.meta.tick;
     this.w.agents[a.id] = a; this.w.minds[a.id] = normMind();
@@ -25,38 +26,116 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   removeAgent(id) {
     const a = this.w.agents[id]; if (!a) return;
     for (const e of this.inventory(id)) { e.holder = null; e.room = a.room; }
-    delete this.w.agents[id];
+    delete this.w.agents[id]; delete this.w.minds[id];
     this.event({ type: 'quit', actor: id, room: a.room, text: a.name });
   },
   setController(id, cfg) { const a = this.w.agents[id]; if (!a) return; a.controller = Object.assign({}, cfg); delete a.controller.apiKey; a.model = controllerLabel(a.controller); if (this.w.meta.tick === 0) this.resetManifest(); },
+  // A live patch. Each patch is one transaction: when it cannot be applied, the world, the
+  // logs and the random streams are put back exactly as they were and the error is thrown.
+  // A list is applied in order and stops at the first failure (what came before stays).
+  // The operations are documented in src/engine/schema/world-schema.js (x-patch-ops).
+  _patchCheckpoint() {
+    const logs = {}, streams = {};
+    for (const k of Object.keys(this.log)) if (Array.isArray(this.log[k])) logs[k] = this.log[k].length;
+    for (const k of Object.keys(this._rngCache || {})) streams[k] = this._rngCache[k].rng.s;
+    const buf = this.tickBuf;   // the buffer of the running tick, when the patch is applied inside one
+    return { w: clone(this.w), logs, streams, seq: this.seq, rng: this.rngStream.s, mutations: this.stateMutations || 0, budget: this.effectBudget || 0,
+      actors: buf && Array.isArray(buf.actors) ? buf.actors.length : null, rules: buf && Array.isArray(buf.rules) ? buf.rules.length : null };
+  },
+  _patchRollback(b) {
+    this.w = bareMaps(b.w); this.seq = b.seq; this.rngStream.s = b.rng; this.stateMutations = b.mutations; this.effectBudget = b.budget;
+    for (const k of Object.keys(b.logs)) if (Array.isArray(this.log[k])) this.log[k].length = b.logs[k];
+    const buf = this.tickBuf;
+    if (buf) { if (b.actors != null && Array.isArray(buf.actors)) buf.actors.length = b.actors; if (b.rules != null && Array.isArray(buf.rules)) buf.rules.length = b.rules; }
+    const cache = this._rngCache;   // streams created by the failed patch are dropped, not kept
+    if (cache) for (const k of Object.keys(cache)) { if (hasOwn(b.streams, k)) cache[k].rng.s = b.streams[k]; else delete cache[k]; }
+  },
+  _patchOp(p) { return p.op || (p.rule ? 'add_rule' : p.entity ? 'add_entity' : p.room ? 'add_room' : p.door ? 'add_door' : p.recipe ? 'add_recipe' : p.agent ? 'add_agent' : p.changes ? 'modify_entity' : p.do ? 'effects' : null); },
   patch(p) {
-    if (Array.isArray(p)) return p.map(x => this.patch(x));
+    if (Array.isArray(p)) { const out = []; for (const x of p) out.push(this.patch(x)); return out; }
     if (!p || typeof p !== 'object') throw new Error('a patch must be an object or a list');
-    const op = p.op || (p.rule ? 'add_rule' : p.entity ? 'add_entity' : p.room ? 'add_room' : p.door ? 'add_door' : p.recipe ? 'add_recipe' : p.do ? 'effects' : null);
+    p = clone(p);   // the world never shares an object with the caller
+    const before = this._patchCheckpoint();
+    try {
+      const out = this._applyPatch(p), op = this._patchOp(p);
+      const target = typeof out === 'string' ? out : (typeof p.id === 'string' ? p.id : (typeof p.path === 'string' ? p.path : null));
+      // the event carries the operation and what it applies to, never the patch itself (an agent may carry a key)
+      this.event({ type: 'patch', op, target, text: op + (target ? ' ' + target : '') });
+      return out;
+    } catch (e) { this._patchRollback(before); throw e; }
+  },
+  _applyPatch(p) {
+    const w = this.w;
+    const op = this._patchOp(p);
     let out;
     switch (op) {
       case 'add_rule': out = this.addRule(p.rule, p.scope || null, p.author || 'observer'); break;
       case 'add_entity': {
         const e = Object.assign({ room: this.w.meta.spawn }, p.entity);
         const errs = []; if (!ID_RE.test(e.id || '')) e.id = slug(e.name || 'obj');
-        let id = e.id; if (this.get(id)) { let i = 2; while (this.get(id + '_' + i)) i++; id = id + '_' + i; } e.id = id;
+        let id = e.id; if (this.get(id) || RESERVED_IDS.has(id)) { let i = 2; while (this.get(id + '_' + i)) i++; id = id + '_' + i; } e.id = id;
         if (e.room && !this.w.rooms[e.room]) throw new Error('room does not exist: ' + e.room);
         checkRules(e.rules, 'entity.rules', errs); if (errs.length) throw new Error(errs.join('; '));
         this.w.entities[id] = normEntity(e); out = id;
         this.event({ type: 'spawn', target: id, room: this.roomOf(this.w.entities[id]), text: this.w.entities[id].name, by: 'patch' }); break;
       }
+      case 'modify_entity': {
+        const cur = w.entities[p.id]; if (!cur) throw new Error('no object with id ' + p.id);
+        const ch = p.changes; if (!ch || typeof ch !== 'object' || Array.isArray(ch)) throw new Error('modify_entity needs "changes" (an object)');
+        if (hasOwn(ch, 'id')) throw new Error('modify_entity: the id cannot be changed');
+        // the next version is built and checked before anything is touched
+        const next = Object.assign({}, cur, ch, { props: Object.assign({}, cur.props, ch.props || {}) });
+        if (hasOwn(ch, 'holder')) { if (!next.holder && !hasOwn(ch, 'room')) next.room = cur.room || w.meta.spawn; }
+        else if (hasOwn(ch, 'room')) next.holder = null;
+        if (next.holder) next.room = null;
+        if (next.room && !w.rooms[next.room]) throw new Error('room does not exist: ' + next.room);
+        if (next.holder && !w.agents[next.holder]) throw new Error('agent does not exist: ' + next.holder);
+        const errs = []; checkRules(next.rules, 'entity.rules', errs); if (errs.length) throw new Error(errs.join('; '));
+        w.entities[p.id] = normEntity(next); out = p.id; break;
+      }
       case 'add_room': {
         const r = p.room; if (!r || !ID_RE.test(r.id || '') || this.get(r.id)) throw new Error('invalid or duplicate room.id');
+        if (RESERVED_IDS.has(r.id)) throw new Error('reserved room.id: ' + r.id);
         const errs = []; checkRules(r.rules, 'room.rules', errs); if (errs.length) throw new Error(errs.join('; '));
         this.w.rooms[r.id] = normRoom(r); out = r.id; this.event({ type: 'room_added', room: r.id, text: r.name || r.id }); break;
       }
+      case 'remove_room': {
+        const id = p.id; if (!w.rooms[id]) throw new Error('no room with id ' + id);
+        const ids = Object.keys(w.rooms); if (ids.length < 2) throw new Error('the last room cannot be removed');
+        let to = p.moveTo || null;
+        if (to === id) throw new Error('moveTo is the room being removed: ' + id);
+        if (to && !w.rooms[to]) throw new Error('room does not exist: ' + to);
+        if (!to) to = (w.meta.spawn && w.meta.spawn !== id) ? w.meta.spawn : ids.find(r => r !== id);
+        for (const a of Object.values(w.agents)) if (a.room === id) a.room = to;
+        for (const e of Object.values(w.entities)) if (!e.holder && e.room === id) e.room = to;
+        for (const d of Object.values(w.doors)) if (d.a === id || d.b === id) delete w.doors[d.id];
+        delete w.rooms[id];
+        if (w.meta.spawn === id) w.meta.spawn = to;
+        const mt = w.meta.meeting; if (mt && Array.isArray(mt.rooms)) mt.rooms = mt.rooms.filter(r => r !== id);
+        out = id; break;
+      }
       case 'add_door': {
         const d = p.door; if (!d || !ID_RE.test(d.id || '') || this.get(d.id)) throw new Error('invalid or duplicate door.id');
+        if (RESERVED_IDS.has(d.id)) throw new Error('reserved door.id: ' + d.id);
         if (!this.w.rooms[d.a] || !this.w.rooms[d.b]) throw new Error('door: rooms a/b do not exist');
         this.w.doors[d.id] = normDoor(d); out = d.id; this.event({ type: 'door_added', target: d.id, room: d.a }); break;
       }
       case 'add_recipe': { const r = p.recipe; if (!r || !r.a || !r.b || !r.result) throw new Error('a recipe needs a, b and result'); this.w.recipes.push(Object.assign({ id: 'recipe' + this.w.recipes.length }, r)); out = true; break; }
-      case 'set': { const c = this.ctx({}); Expr.assign(p.path, p.value, c); out = true; break; }
+      case 'add_agent': {
+        const a = p.agent; if (!a || typeof a !== 'object' || Array.isArray(a)) throw new Error('add_agent needs "agent"');
+        if (a.room && !w.rooms[a.room]) throw new Error('room does not exist: ' + a.room);
+        out = this.addAgent(a).id; break;
+      }
+      case 'remove_agent': {
+        if (!w.agents[p.id]) throw new Error('no agent with id ' + p.id);
+        this.removeAgent(p.id); out = p.id; break;
+      }
+      case 'set': {
+        if (typeof p.path !== 'string' || !p.path) throw new Error('set needs "path" (e.g. vars.x or self.props.on)');
+        let base = {};
+        if (p.scope) { const x = this.get(p.scope); if (!x) throw new Error('scope does not exist: ' + p.scope); base = { self: x, room: w.rooms[this.roomOf(x)] || null }; }
+        Expr.assign(p.path, p.value, this.ctx(base)); out = true; break;
+      }
       case 'effects': {
         const errs = []; checkEffects(p.do, 'do', errs); if (errs.length) throw new Error(errs.join('; '));
         const actor = p.actor ? this.w.agents[p.actor] : null;
@@ -73,9 +152,8 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
           if (!found) throw new Error('nothing with id ' + id); }
         out = true; break;
       }
-      default: throw new Error('unknown operation: ' + op + ' (use add_rule, add_entity, add_room, add_door, add_recipe, set, effects, message, remove)');
+      default: throw new Error('unknown operation: ' + op + ' (use add_rule, add_entity, modify_entity, remove, add_room, remove_room, add_door, add_recipe, add_agent, remove_agent, set, effects, message)');
     }
-    this.event({ type: 'patch', text: op + (typeof out === 'string' ? ' ' + out : '') });
     return out;
   },
   //   'full'    (default): the complete base every N ticks (50) + deltas on the intermediate ticks.
@@ -100,7 +178,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   // Precedence: meta.limits.<field> (null = unlimited) over the meta.limitsPreset preset.
   limits() {
     const m = this.w.meta || {};
-    const preset = LIMITS_PRESETS[m.limitsPreset] || LIMITS_PRESETS['sandbox'];
+    const preset = own(LIMITS_PRESETS, m.limitsPreset) || LIMITS_PRESETS['sandbox'];
     const out = Object.assign({}, preset);
     const over = (m.limits && typeof m.limits === 'object') ? m.limits : {};
     for (const k of Object.keys(over)) {
@@ -111,10 +189,12 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     }
     return out;
   },
+  // null = no limit at all; 0 = nothing passes.
   lim(name, s) {
     const v = this.limits()[name];
     const str = String(s == null ? '' : s);
-    return (v == null || !Number.isFinite(v)) ? str : trunc(str, v);
+    if (v == null || !Number.isFinite(v)) return str;
+    return v <= 0 ? '' : trunc(str, v);
   },
   // null = the legacy schema (unchanged). An object maps field -> true | false | 'newName'.
   schemaFieldConfig(agentId) {
@@ -165,18 +245,27 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     return out;
   },
   // Precedence: meta.capabilities.<field> when defined; otherwise the legacy key
-  // (meta.allowCreate / meta.agentRules / meta.maxInventory).
+  // (meta.allowCreate / meta.agentRules / meta.maxInventory); otherwise nothing is
+  // restricted. The engine imposes no capability of its own:
+  //   allowCreate            true (anyone) | 'author' (agents with canAuthor) | false (nobody)
+  //   createAnywhere         true: the created object may go to any existing room
+  //   createStructuredProps  true: props may be objects and arrays, not only scalars
+  //   allowAgentRules        'all' | 'author' | 'none' — define_rule and objects created with rules
+  //   maxInventory           null = unlimited; 0 = an agent can hold nothing
   capabilities() {
     const m = this.w.meta || {};
     const c = (m.capabilities && typeof m.capabilities === 'object') ? m.capabilities : {};
-    const rules = c.allowAgentRules != null ? c.allowAgentRules : m.agentRules;
-    const inv = c.maxInventory != null ? Number(c.maxInventory) : Number(m.maxInventory);
+    const pick = k => (c[k] !== undefined ? c[k] : m[k]);
+    const create = pick('allowCreate');
+    const rules = c.allowAgentRules !== undefined ? c.allowAgentRules : m.agentRules;
+    const inv = pick('maxInventory');
+    const invN = (inv == null || inv === false || inv === 'off') ? null : Number(inv);
     return {
-      allowCreate: c.allowCreate != null ? !!c.allowCreate : (m.allowCreate !== false),
-      createAnywhere: !!c.createAnywhere,
-      createStructuredProps: !!c.createStructuredProps,
-      allowAgentRules: rules || 'author',
-      maxInventory: (Number.isFinite(inv) && inv > 0) ? Math.floor(inv) : 4
+      allowCreate: create === undefined ? true : (create === 'author' ? 'author' : !!create),
+      createAnywhere: c.createAnywhere === undefined ? true : !!c.createAnywhere,
+      createStructuredProps: c.createStructuredProps === undefined ? true : !!c.createStructuredProps,
+      allowAgentRules: rules === false ? 'none' : ((typeof rules === 'string' && rules) ? rules : 'all'),
+      maxInventory: (invN != null && Number.isFinite(invN) && invN >= 0) ? Math.floor(invN) : null
     };
   },
   historyEvery() {
@@ -193,7 +282,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     for (const key of ['rooms', 'doors', 'entities', 'agents']) {
       const pm = keyed(prev[key]), cm = keyed(cur[key]); const out = {};
       for (const id in cm) if (!pm[id] || cmp(pm[id], cm[id])) out[id] = cm[id];
-      for (const id in pm) if (!(id in cm)) out[id] = null;
+      for (const id in pm) if (!hasOwn(cm, id)) out[id] = null;
       if (Object.keys(out).length) d[key] = out;
     }
     if (prev.minds || cur.minds) {
@@ -203,7 +292,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     }
     const pv = prev.vars || {}, cv = cur.vars || {}; const vv = {};
     for (const k in cv) if (cmp(pv[k], cv[k])) vv[k] = cv[k];
-    for (const k in pv) if (!(k in cv)) vv[k] = null;
+    for (const k in pv) if (!hasOwn(cv, k)) vv[k] = null;
     if (Object.keys(vv).length) d.vars = vv;
     for (const key of ['rules', 'recipes', 'scheduled', 'episodes']) if (cmp(prev[key], cur[key])) d[key] = cur[key];
     const pmeta = prev.meta || {}, cmeta = cur.meta || {}; const mm = {};
@@ -253,7 +342,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const eps = Object.values(this.w.episodes || {}).map(e => ({ id: e.id, status: e.status, t0: e.t0 == null ? null : e.t0, t1: e.t1 == null ? null : e.t1 }));
     const pv = this._lastVars || {}, cv = this.w.vars || {}; const changed = {};
     for (const k in cv) if (JSON.stringify(pv[k]) !== JSON.stringify(cv[k])) changed[k] = cv[k];
-    for (const k in pv) if (!(k in cv)) changed[k] = null;
+    for (const k in pv) if (!hasOwn(cv, k)) changed[k] = null;
     const summary = {
       tick,
       positions: Object.values(this.w.agents || {}).map(a => ({ id: a.id, room: a.room })),

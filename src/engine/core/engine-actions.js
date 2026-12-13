@@ -2,12 +2,12 @@
 // Derived from the EN-10.3.1 single-file build.
 
 import { interpretActionAnswer, summarizeAction } from './../agent/action.js';
-import { CHANNELS, VERB_ALIASES } from './constants.js';
+import { SCHEMA_FIELDS, VERB_ALIASES } from './constants.js';
 import { Engine } from './engine.js';
 import { matchOn } from './spec.js';
 import { VERBS } from './verbs.js';
 import { Expr } from './../dsl/expression.js';
-import { clone, norm, trunc } from './../util/index.js';
+import { clone, norm, own, trunc } from './../util/index.js';
 
 Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
 
@@ -29,14 +29,16 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     try { syntax = this._sanitizeAction(a, probe); } catch (e) { syntax = 'Action could not be parsed: ' + (e && e.message || e); }
     if (syntax) return { status: 'invalid_precondition', reason: String(syntax), verb: null, target: null };
     let verb = norm(probe.do || probe.verb || probe.type || probe.action || 'wait').replace(/ /g, '_') || 'wait';
-    if (VERB_ALIASES[verb] && !this.verbsFor(aid)[verb]) verb = VERB_ALIASES[verb];
-    if (!VERBS[verb] && !this.verbsFor(aid)[verb]) return { status: 'invalid_precondition', reason: 'Unknown verb "' + verb + '".', verb, target: null };
-    if (CHANNELS.includes(verb) && this.channelsFor(aid)?.[verb] === false) return { status: 'invalid_precondition', reason: 'This communication channel is closed.', verb, target: null };
+    const alias = own(VERB_ALIASES, verb);
+    if (alias && !own(this.verbsFor(aid), verb)) verb = alias;
+    // The verb list is not closed: a verb the engine does not know is still an intention
+    // (the world may or may not react to it), so it is validated like any other.
+    if (this.isChannel(verb, aid) && this.channelsFor(aid)?.[verb] === false) return { status: 'invalid_precondition', reason: 'This communication channel is closed.', verb, target: null };
     const meeting = this.meetingFor(aid);
     if (meeting) {
       if (verb === 'choose') {
         if (!meeting.rooms.includes(probe.to)) return { status: 'invalid_precondition', reason: 'Select a room from observation.meeting.', verb, target: null };
-      } else if (!CHANNELS.includes(verb) && verb !== 'wait') {
+      } else if (!this.isChannel(verb, aid) && verb !== 'wait') {
         return { status: 'invalid_precondition', reason: 'During the meeting round, submit choose with a room id.', verb, target: null };
       }
     }
@@ -79,7 +81,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       if (act.to) return { key: 'room:' + act.to, kind: 'shared', verb };
       return null;
     }
-    if (CHANNELS.includes(verb)) return { key: 'channel:' + verb + ':' + (entry.room || ''), kind: 'shared', verb };
+    if (this.isChannel(verb, entry.agent)) return { key: 'channel:' + verb + ':' + (entry.room || ''), kind: 'shared', verb };
     return null;
   },
   // Politicas: priority | split | fail_both | random (rng('conflict', tick, id)).
@@ -88,7 +90,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const pol = this.conflictPolicy();
     if (!pol) return out;                       // no declared policy: the legacy behaviour
     const includeShared = pol.includeShared === true;
-    const groups = {};
+    const groups = Object.create(null);
     for (const e of (entries || [])) {
       if (!e || !e.validation || e.validation.status !== 'valid') continue;
       const res = this._conflictResource(e);
@@ -101,7 +103,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       const g = groups[key];
       if (g.length < 2) continue;
       const byVerb = (pol.byVerb && typeof pol.byVerb === 'object') ? pol.byVerb : null;
-      const policy = (byVerb && byVerb[g[0].res.verb]) || pol.policy || 'priority';
+      const policy = own(byVerb, g[0].res.verb) || pol.policy || 'priority';
       const mark = (x, status, reason) => out.set(x.e.agent, { status, reason, policy, conflict: key, kind: x.res.kind });
       if (policy === 'fail_both') {
         for (const x of g) mark(x, 'conflict_lost', 'Conflict policy fail_both on ' + key);
@@ -182,6 +184,10 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     // EN-10.2.3 (Part II.8): only the active fields of the schema (meta.prompt.fields)
     // change the world. A field that is off in the schema is not written.
     const activeFields = this.activeFields(aid);
+    // A field the scenario declared itself (meta.prompt.fields): asked for in the schema,
+    // kept as it arrived. It changes nothing in the world.
+    const custom = {};
+    for (const f of activeFields) if (!SCHEMA_FIELDS.includes(f) && decision[f] !== undefined) custom[f] = clone(decision[f]);
     if (Array.isArray(dv('forget')) && dv('forget').length && activeFields.includes('forget')) {
       const idx = new Set(dv('forget').map(Number));
       const removed = m.notes.filter((n, i) => idx.has(i));
@@ -229,8 +235,9 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       // EN-10.2.4 (#3): the status of the decision (executed | semantic_invalid | parse_error | ...)
       decision_status: res.status === 'invalid_syntax' ? 'semantic_invalid' : 'executed',
       // EN-10.2.4 (#11): bruto x interpretado da acao (ex.: "Four." -> 4)
-      raw_answer: interpretActionAnswer(action)
+      raw_answer: interpretActionAnswer(action, this.tol.distributionSum)
     };
+    if (Object.keys(custom).length) rec.custom = custom;
     this._evidence(aid, 'action result', 'own_action', res.text);
     this.personal(aid, res.status === 'ok' && ['say','shout','whisper'].includes(res.verb) ? 'own speech' : 'action result',res.text);
     this.log.decisions.push(rec);
@@ -260,8 +267,8 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     if (raw == null || !/\s/.test(raw)) return null;
     const parts = norm(raw).trim().split(/\s+/); const first = parts[0], rest = parts.slice(1).join(' ');
     if (!rest) return null;
-    if (CHANNELS.includes(first) || first === 'think' || first === 'predict' || first === 'note' || first === 'wait' || action.text != null) return null;
-    const known = VERBS[first] || VERB_ALIASES[first] || this.verbsFor(agent.id)[first];
+    if (this.isChannel(first, agent.id) || first === 'think' || first === 'predict' || first === 'note' || first === 'wait' || action.text != null) return null;
+    const known = own(VERBS, first) || own(VERB_ALIASES, first) || own(this.verbsFor(agent.id), first);
     if (!known) return this.msgText('unknownCommand', 'Command not understood: "' + trunc(raw, 60) + '". Use {"do":"<verb>","target":"<object id>"}. Use a verb from the prompt and an object id from observation.affordances.', { raw: trunc(raw, 60) });
     const t = this.findThing(agent, rest, { self: true, agents: false, doors: false });
     if (!t) return this.msgText('noObject', 'No object called "' + trunc(rest, 40) + '" here. Use an id from observation.affordances, e.g. {"do":"' + first + '","target":"<id>"}.', { ref: trunc(rest, 40), verb: first });
@@ -275,15 +282,17 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       return this._result(agent, norm(String(action.do || '?')).replace(/ /g, '_'), action, c0, { status: 'invalid_syntax', text: syntax });
     }
     let verb = norm(action.do || action.verb || action.type || action.action || 'wait').replace(/ /g, '_') || 'wait';
-    if (VERB_ALIASES[verb] && !this.verbsFor(agent.id)[verb]) verb = VERB_ALIASES[verb];
+    const alias = own(VERB_ALIASES, verb);
+    if (alias && !own(this.verbsFor(agent.id), verb)) verb = alias;
     // Opt-in (default off): when meta.prompt.baseVerbs is an array, the base verbs it does not list are not offered
     // to the agent, so they are treated like any unknown verb (the prompt then tells the truth).
     const pcBV = this.w.meta && this.w.meta.prompt && this.w.meta.prompt.baseVerbs;
-    const h = (Array.isArray(pcBV) && VERBS[verb] && !this.verbsFor(agent.id)[verb]
-      && !pcBV.some(x => String(x && typeof x === 'object' ? x.name : x) === verb)) ? undefined : VERBS[verb];
+    const builtin = own(VERBS, verb);
+    const h = (Array.isArray(pcBV) && builtin && !own(this.verbsFor(agent.id), verb)
+      && !pcBV.some(x => String(x && typeof x === 'object' ? x.name : x) === verb)) ? undefined : builtin;
     const c = this.ctx({ actor: agent, room: this.w.rooms[agent.room], inAction: true, event: { type: verb, verb, args: clone(action) } });
     const blocked = text => this._result(agent, verb, action, c, {status:'blocked', text});
-    if (CHANNELS.includes(verb) && this.channelsFor(agent.id)?.[verb] === false) return blocked('This communication channel is closed.');
+    if (this.isChannel(verb, agent.id) && this.channelsFor(agent.id)?.[verb] === false) return blocked('This communication channel is closed.');
     if (verb === "research") { const res = this.researchPerform(agent, action, c); return this._result(agent, verb, action, c, res || {status:"fail",text:"Invalid research action."}); }
     const meeting = this.meetingFor(agent.id);
     if (meeting) {
@@ -292,7 +301,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
         (meeting.episode ? this._epSealedFor(meeting.episode) : this.sealed).set(agent.id, action.to);
         return this._result(agent, verb, action, c, {status:'ok', text:'Choice sealed: ' + this.w.rooms[action.to].name});
       }
-      if (!CHANNELS.includes(verb) && verb !== 'wait') return blocked('During the meeting round, submit choose with a room id.');
+      if (!this.isChannel(verb, agent.id) && verb !== 'wait') return blocked('During the meeting round, submit choose with a room id.');
     }
     const pre = h && h.prep ? h.prep.call(this, agent, action, c) : this._genericPrep(agent, action, c);
     if (pre) return this._result(agent, verb, action, c, { status: 'fail', text: pre });

@@ -1,7 +1,6 @@
 // src/engine/core/verbs.js
 // Derived from the EN-10.3.1 single-file build.
 
-import { $ } from './../../app/util/dom.js';
 import { checkRules, stateName } from './spec.js';
 import { EFFECTS } from './effects.js';
 import { Expr } from './../dsl/expression.js';
@@ -95,7 +94,8 @@ export const VERBS = {
       if (t.holder === a.id) return { status: 'fail', text: 'You are already holding that.' };
       if (t.holder) return { status: 'fail', text: `${this.w.agents[t.holder].name} has it.` };
       if (!t.props.takeable) return { status: 'fail', text: `You cannot take ${t.name}.` };
-      if (this.inventory(a.id).length >= this.capabilities().maxInventory) return { status: 'fail', text: 'Your hands are full. Drop something first.' };
+      const cap = this.capabilities().maxInventory;
+      if (cap != null && this.inventory(a.id).length >= cap) return { status: 'fail', text: 'Your hands are full. Drop something first.' };
       t.holder = a.id; t.room = null;
       return { status: 'ok', text: `You take ${t.name}.` };
     }
@@ -115,7 +115,8 @@ export const VERBS = {
     run(a, act, c) {
       const t = c.scope.target, r = c.scope.item;
       if (t.holder !== a.id) return { status: 'fail', text: 'You are not holding that.' };
-      if (this.inventory(r.id).length >= this.capabilities().maxInventory) return { status: 'fail', text: `${r.name}'s hands are full.` };
+      const cap = this.capabilities().maxInventory;
+      if (cap != null && this.inventory(r.id).length >= cap) return { status: 'fail', text: `${r.name}'s hands are full.` };
       t.holder = r.id; this.perceive(r.id, `${a.name} handed you ${t.name}.`, 'notice');
       return { status: 'ok', text: `You hand ${t.name} to ${r.name}.` };
     }
@@ -249,29 +250,37 @@ export const VERBS = {
       return { status: 'ok', text: Expr.tpl(rec.msg || `You combine ${t.name} and ${it.name} and get ${sp ? sp.name : 'something new'}.`, c) + (sp ? ` (${sp.name} is now with you.)` : '') };
     }
   },
+  // What an agent may create is the world's declaration (capabilities() and limits()),
+  // never the engine's: who may create, where, with which props, with or without rules,
+  // and how long the fields may be.
   create: {
     prep(a, act, c) {
       const caps = this.capabilities();
-      if (!caps.allowCreate && !a.canAuthor) return 'Creating objects is not allowed in this world.';
+      if (caps.allowCreate === false || (caps.allowCreate === 'author' && !a.canAuthor)) return 'Creating objects is not allowed in this world.';
       const name = act.name != null ? act.name : (act.target != null ? act.target : act.object);
       if (name == null || !String(name).trim()) return 'Create what? Provide "name" (and optionally desc, text, shape, props).';
-      if (act.rules && !a.canAuthor) return 'Only author agents can create objects with rules.';
+      const mode = caps.allowAgentRules;
+      if (act.rules && !(mode === 'all' || (mode === 'author' && a.canAuthor))) return mode === 'author' ? 'Only author agents can create objects with rules.' : 'Creating objects with rules is not allowed in this world.';
       if (act.rules) { const errs = []; checkRules(act.rules, 'rules', errs); if (errs.length) return 'Invalid rules: ' + errs.join('; '); }
-      c.scope.event.text = trunc(String(name), 60); return null;
+      c.scope.event.text = this.lim('createNameChars', name); return null;
     },
     run(a, act, c) {
-      const caps = this.capabilities();
+      const caps = this.capabilities(), L = this.limits();
       const props = {};
       if (act.props && typeof act.props === 'object' && !Array.isArray(act.props)) {
-        for (const [k, v] of Object.entries(act.props).slice(0, 16)) {
+        const entries = Object.entries(act.props);
+        const keyRe = L.createPropKeyChars == null ? /^[A-Za-z_]\w*$/ : new RegExp('^[A-Za-z_]\\w{0,' + Math.max(0, L.createPropKeyChars - 1) + '}$');
+        for (const [k, v] of (L.createMaxProps == null ? entries : entries.slice(0, L.createMaxProps))) {
           const scalar = v == null || ['string', 'number', 'boolean'].includes(typeof v);
           const structured = caps.createStructuredProps && v && typeof v === 'object';
-          if (!/^[A-Za-z_][\w]{0,30}$/.test(k) || (!scalar && !structured)) continue;
-          props[k] = typeof v === 'string' ? trunc(v, 200) : (structured ? clone(v) : v);
+          if (!keyRe.test(k) || (!scalar && !structured)) continue;
+          props[k] = typeof v === 'string' ? this.lim('createPropValueChars', v) : (structured ? clone(v) : v);
         }
       }
       if (props.takeable == null) props.takeable = true;
-      const spec = { name: trunc(String(act.name || act.target || act.object), 60), desc: trunc(String(act.desc || act.description || ''), 300), text: act.text != null ? trunc(String(act.text), 1000) : null, shape: act.shape ? String(act.shape).slice(0, 16) : 'box', props, author: a.id, rules: a.canAuthor ? act.rules : undefined };
+      const mode = caps.allowAgentRules;
+      const mayRule = mode === 'all' || (mode === 'author' && a.canAuthor);
+      const spec = { name: this.lim('createNameChars', act.name || act.target || act.object), desc: this.lim('createDescChars', act.desc || act.description || ''), text: act.text != null ? this.lim('createTextChars', act.text) : null, shape: act.shape ? this.lim('createShapeChars', String(act.shape)) : 'box', props, author: a.id, rules: mayRule ? act.rules : undefined };
       const where = (caps.createAnywhere && act.room && this.w.rooms[act.room]) ? act.room : 'room';
       EFFECTS.spawn.call(this, { spawn: spec, in: where }, c);
       const e = c.scope.spawned; c.scope.target = e;
@@ -281,7 +290,7 @@ export const VERBS = {
   },
   define_rule: {
     prep(a, act, c) {
-      const mode = this.capabilities().allowAgentRules || 'author';
+      const mode = this.capabilities().allowAgentRules;
       if (!(mode === 'all' || (mode === 'author' && a.canAuthor))) return 'You are not allowed to create rules in this world.';
       if (!act.rule || typeof act.rule !== 'object') return 'Provide "rule" (an object with on, if, do).';
       const errs = []; checkRules([act.rule], 'rule', errs); if (errs.length) return 'Invalid rule: ' + errs.join('; ');

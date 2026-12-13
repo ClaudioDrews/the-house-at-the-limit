@@ -1,7 +1,7 @@
 // src/engine/core/effects.js
 // Derived from the EN-10.3.1 single-file build.
 
-import { ID_RE } from './constants.js';
+import { ID_RE, RESERVED_IDS } from './constants.js';
 import { normEntity } from './spec.js';
 import { Expr } from './../dsl/expression.js';
 import { clone, hasOwn, slug, trunc } from './../util/index.js';
@@ -32,9 +32,9 @@ export const EFFECTS = {
     const s = clone(ef.spawn) || {};
     ['name', 'desc', 'text'].forEach(k => { if (typeof s[k] === 'string') s[k] = Expr.tpl(s[k], c); });
     let id = s.id && ID_RE.test(s.id) ? s.id : slug(s.name || 'obj');
-    if (this.get(id)) { if (ef.unique) return; let i = 2; while (this.get(id + '_' + i)) i++; id = id + '_' + i; }
+    if (this.get(id) || RESERVED_IDS.has(id)) { if (ef.unique) return; let i = 2; while (this.get(id + '_' + i)) i++; id = id + '_' + i; }
     s.id = id; s.room = null; s.holder = null;
-    if (ef.to != null) { const a = this._ref(ef.to, c); if (a && this.w.agents[a.id] && this.inventory(a.id).length < this.capabilities().maxInventory) s.holder = a.id; else if (a && this.w.agents[a.id]) { s.room = a.room; if (c.st.inAction && a.id === c.st.actorId) c.st.out.push('(Your hands are full: ' + (s.name || 'the object') + ' falls to the floor.)'); } }
+    if (ef.to != null) { const a = this._ref(ef.to, c), cap = this.capabilities().maxInventory; if (a && this.w.agents[a.id] && (cap == null || this.inventory(a.id).length < cap)) s.holder = a.id; else if (a && this.w.agents[a.id]) { s.room = a.room; if (c.st.inAction && a.id === c.st.actorId) c.st.out.push('(Your hands are full: ' + (s.name || 'the object') + ' falls to the floor.)'); } }
     if (!s.holder && !s.room) {
       let r = ef.in != null ? this._ref(ef.in, c) : null;
       if (!r) r = c.scope.room || (c.scope.self ? this.w.rooms[this.roomOf(c.scope.self)] : null);
@@ -104,7 +104,8 @@ export const EFFECTS = {
       const m = this.mind(a.id); const max = Math.max(1, Number(ef.max) || 1);
       const old = m.notes.filter(n => n.src === src);
       while (old.length >= max) { const n = old.shift(); m.notes.splice(m.notes.indexOf(n), 1); this.log.memory.push({ tick: this.w.meta.tick, agent: a.id, op: 'replace', text: n.text, src }); }
-      this._addNote(a.id, trunc(text, Number(ef.chars) || 300), src);
+      // chars: the cap this effect declares; without it, the world's note limit.
+      this._addNote(a.id, (ef.chars != null && Number(ef.chars) > 0) ? trunc(text, Number(ef.chars)) : this.lim('noteChars', text), src);
     }
   }
 }

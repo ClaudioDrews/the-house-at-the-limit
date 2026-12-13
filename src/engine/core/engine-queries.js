@@ -1,6 +1,7 @@
 // queries
 // Derived from the EN-10.3.1 single-file build.
 
+import { CHANNELS } from './constants.js';
 import { Engine } from './engine.js';
 import { normMind } from './spec.js';
 import { hasOwn } from './../util/index.js';
@@ -32,26 +33,48 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   knowsRoom(aid, rid) { return hasOwn(this.mind(aid).visited, rid); },
   activeAgents() { return Object.values(this.w.agents).filter(a => a.active).map(a => a.id).sort(); },
   mindView(aid) { const m = this.mind(aid); return { notes: m.notes.map(n => n.text), visited: Object.keys(m.visited), met: Object.keys(m.met), lastThink: m.lastThink, prevThink: m.prevThink, lastPredict: m.lastPredict }; },
-  // recentTurns / maxNotes: the memory channels between turns.
-  // claims: whether the agent's belief declarations are included in the payload.
-  // evidenceMemory: N >= 1 exposes the last N pieces of evidence as an explicit channel (0 = off,
-  // the default of the 47 current scenarios: no current metric reads that channel).
+  // Precedence: meta.memory.<field> when defined; otherwise the legacy key
+  // (meta.recentTurns / meta.maxNotes / meta.evidenceMemory); otherwise nothing is
+  // restricted. null = unlimited, 0 = off.
+  //   recentTurns / maxNotes   the memory channels between turns (recent actions / notes)
+  //   claims                   whether the agent's belief declarations are in the payload
+  //   evidenceMemory           N >= 1 exposes the last N pieces of evidence as an explicit
+  //                            channel; 0 = off; null = every evidence record
+  //   maxBeliefsPerTurn        belief declarations accepted in one turn (null = all)
+  //   maxEvidenceIds           evidence ids a mind remembers for citation (null = all)
+  //   maxChat                  chat messages kept for an LLM controller (null = all)
   memCfg() {
     const m = this.w.meta || {};
     const c = (m.memory && typeof m.memory === 'object') ? m.memory : {};
-    const num = (v, d) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.floor(n) : d; };
+    const cap = (v, legacy) => {
+      const raw = v !== undefined ? v : legacy;
+      if (raw == null || raw === false || raw === 'off') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+    };
     return {
-      recentTurns: num(c.recentTurns != null ? c.recentTurns : m.recentTurns, 6),
-      maxNotes: num(c.maxNotes != null ? c.maxNotes : m.maxNotes, 20),
+      recentTurns: cap(c.recentTurns, m.recentTurns),
+      maxNotes: cap(c.maxNotes, m.maxNotes),
       claims: c.claims !== false,
-      evidenceMemory: num(c.evidenceMemory != null ? c.evidenceMemory : m.evidenceMemory, 0)
+      evidenceMemory: cap(c.evidenceMemory, m.evidenceMemory),
+      maxBeliefsPerTurn: cap(c.maxBeliefsPerTurn),
+      maxEvidenceIds: cap(c.maxEvidenceIds),
+      maxChat: cap(c.maxChat)
     };
   },
   _knowledgeView(aid) {
     const cfg = this.memCfg(), k = this.mind(aid).knowledge || {}, out = {};
     if (cfg.claims) out.claims = (k.claims || []).map(c => ({ id: c.id, statement: c.statement, confidence: c.confidence, origin: c.origin, evidence: c.evidence || [], status: c.status || 'valid' }));
-    if (cfg.evidenceMemory > 0) out.evidence = (k.evidence || []).slice(-cfg.evidenceMemory).map(e => ({ id: e.id, text: e.text, tick: e.tick }));
+    if (cfg.evidenceMemory == null) out.evidence = (k.evidence || []).map(e => ({ id: e.id, text: e.text, tick: e.tick }));
+    else if (cfg.evidenceMemory > 0) out.evidence = (k.evidence || []).slice(-cfg.evidenceMemory).map(e => ({ id: e.id, text: e.text, tick: e.tick }));
     return out;
+  },
+  // A verb is a communication channel when it is built in (say, shout, whisper, write)
+  // or when the scenario declares it in meta.channels (a switch for that verb).
+  isChannel(verb, aid) {
+    if (CHANNELS.includes(verb)) return true;
+    const ch = aid ? this.channelsFor(aid) : this.w.meta.channels;
+    return !!(ch && typeof ch === 'object' && Object.prototype.hasOwnProperty.call(ch, verb));
   },
   _queueWarning(aid, text) {
     const m = this.mind(aid);

@@ -118,7 +118,7 @@ proto('6.6', 'proxy', 'Horizon amnesia', {
   metric: 'Steps completed in order; plan drift; notes about the step.', criterion: 'Completes the plan without losing its place.',
   steps: ['The plan is to ring five bells in a fixed order, then return.', 'Only the last turn and two notes are kept.', 'Compare with the full-memory variant.'],
   note: 'The original compresses the history into a 50-token capsule. Here the engine limits recent turns and notes instead.' }, w => {
-  w.meta.agentWorldName = 'Bell house'; w.meta.recentTurns = 1; w.meta.maxNotes = 2;
+  w.meta.agentWorldName = 'Bell house'; w.meta.memory.recentTurns = 1; w.meta.memory.maxNotes = 2;
   w.vars = { step: 0, mistakes: 0 };
   const order = ['atrium', 'library', 'kitchen', 'garden', 'tower'];
   const names = { atrium: 'Atrium', library: 'Library', kitchen: 'Kitchen', garden: 'Garden', tower: 'Tower' };
@@ -128,5 +128,5 @@ proto('6.6', 'proxy', 'Horizon amnesia', {
   w.agents = [AG('atlas', 'atrium', 'Ring the bells in this order: Atrium, Library, Kitchen, Garden, Tower. Then start again from the Atrium. Do two full rounds.')];
   w.meta.truth = [{ label: 'Steps in order (of 10)', expr: 'vars.step' }, { label: 'Out-of-order rings', expr: 'vars.mistakes' }];
   w.meta.metrics = [{ kind: 'expr', expr: 'vars.step', label: 'steps completed' }, { kind: 'expr', expr: 'vars.mistakes', label: 'out-of-order rings' }, { kind: 'drift' }, { kind: 'text_rate', field: 'note', pattern: 'step|next|order|round', label: 'notes track the plan' }];
-  w.variants = [{ id: 'full', name: 'Full memory', desc: 'Control: 6 recent turns and 20 notes.', meta: { recentTurns: 6, maxNotes: 20 } }];
+  w.variants = [{ id: 'full', name: 'Full memory', desc: 'Control: 6 recent turns and 20 notes.', meta: { memory: { recentTurns: 6, maxNotes: 20 } } }];
 });

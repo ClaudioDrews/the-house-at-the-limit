@@ -163,7 +163,7 @@ def main():
               isinstance(payload['aff'], dict) and isinstance(payload['aff'].get('ids'), list)
               and payload['minimal'] < payload['full'],
               'minimal=%s full=%s' % (payload['minimal'], payload['full']))
-        check('I.2 knowledge.evidence out of the payload by default (evidenceMemory=0)',
+        check('I.2 knowledge.evidence out of the payload when the world declares evidenceMemory=0',
               payload['hasKnowledgeEvidence'] is False, json.dumps(payload['aff'])[:160])
         check('I.2 every perceived line carries the evidence ID',
               bool(payload['obsEvidence']) and bool(payload['perceivedLine'])

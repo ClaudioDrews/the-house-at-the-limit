@@ -16,7 +16,7 @@ export function forkEngine(src, tick = null) {
     for (const key of Object.keys(src.log)) E.log[key] = Array.isArray(src.log[key]) ? clone(src.log[key].filter(r => r.tick <= boundary)) : clone(src.log[key]);
     E.seq = E.log.events.reduce((max, r) => Math.max(max, r.seq || 0), 0);
     E.checkpoints = clone(src.checkpoints.filter(c => c.tick <= boundary));
-    E.episodeCaptures = clone(src.episodeCaptures);   // EN-10.2.3: capturas do fechamento
+    E.episodeCaptures = Object.assign(Object.create(null), src.episodeCaptures);   // EN-10.2.3: capturas do fechamento
     E.recordCheckpoint();
   }
   return E;

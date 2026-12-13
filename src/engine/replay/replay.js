@@ -83,7 +83,7 @@ export class ReplayController {
       for (const key of Object.keys(src.log)) child.log[key] = Array.isArray(src.log[key]) ? clone(src.log[key].filter(r => (r.tick == null ? true : r.tick <= boundary))) : clone(src.log[key]);
       child.seq = child.log.events.reduce((max, r) => Math.max(max, r.seq || 0), 0);
       child.checkpoints = clone((src.checkpoints || []).filter(c => (c.tick || 0) <= boundary));
-      child.episodeCaptures = clone(src.episodeCaptures || {});
+      child.episodeCaptures = Object.assign(Object.create(null), src.episodeCaptures || {});
     }
     child.w.meta.fork_tick = t;
     child.w.meta.fork_of = { run_id: (src && src.runId) || null, manifest_hash: this.manifest_hash, tick: t };

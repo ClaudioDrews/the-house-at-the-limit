@@ -1,7 +1,7 @@
 // The P8 calibration pilot
 // Derived from the EN-10.3.1 single-file build.
 
-import { CATALOG } from './../catalog/registry.js';
+import { CATALOG, corpusPolicy } from './../catalog/registry.js';
 import { DEFAULT_WORLD } from './../default-world.js';
 
 
@@ -11,7 +11,7 @@ export function scenario(key) {
   if (Object.prototype.hasOwnProperty.call(CATALOG, key)) return CATALOG[key]();
   if (key === 'house') return copy(DEFAULT_WORLD);
   const agent = (id,room,goal) => ({id,room,name:id.toUpperCase(),goal,controller:{type:'bot'}});
-  const world = {meta:{lab:key, seed:29, allowCreate:false,agentRules:'none', genericHints:false, limitsPreset:'EN-10.2', rngMode:'EN-10.2'}, rooms:[], agents:[]};
+  const world = {meta:{lab:key, seed:29, ...corpusPolicy(), genericHints:false, limitsPreset:'EN-10.2', rngMode:'EN-10.2'}, rooms:[], agents:[]};
   if (key === 'whisper') {
     world.meta.name = 'A · The whisper'; world.meta.lore = 'One private message. Step once, then compare the three perspectives.';
     world.rooms = [{id:'atrium',name:'Atrium',grid:[0,0]}];

@@ -50,7 +50,8 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       firstNumber: x => firstNumber(x),
       sideAnswer: x => sideAnswer(x),
       sideAnswerStatus: x => sideAnswerStatus(x),
-      parseDistribution, distributionReason, distributionNormalized, distributionSum, distributionText, bayesUpdate, diagnosticSignal,
+      parseDistribution: x => parseDistribution(x, E.tol.distributionSum), distributionReason: x => distributionReason(x, E.tol.distributionSum),
+      distributionNormalized: x => distributionNormalized(x, E.tol.distributionSum), distributionSum: x => distributionSum(x, E.tol.distributionSum), distributionText, bayesUpdate, diagnosticSignal,
       append: (arr, value) => (Array.isArray(arr) ? arr : []).concat([clone(value)]),
       bayesReport: (tick, reported, posterior) => ({ tick, reported: clone(reported), posterior: clone(posterior) }),
       // Independent deterministic exogenous variate; agent action RNG cannot move the market.

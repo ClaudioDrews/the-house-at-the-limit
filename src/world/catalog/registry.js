@@ -11,11 +11,21 @@ export const CATALOG_INDEX = [];
 export const CATALOG = {}
 ;
 
+// The declarations of the EN-10.2 corpus: what the engine used to impose on every world before
+// it stopped imposing anything (4 objects in hand, 6 recent turns, 20 notes, no evidence
+// channel, creation and rules closed, objects created in the agent's own room with scalar
+// props). Every catalog protocol carries them in its meta, so the corpus keeps running exactly
+// as it did. A world that declares none of this is unrestricted.
+export const corpusPolicy = () => ({
+  capabilities: { allowCreate: false, allowAgentRules: 'none', createAnywhere: false, createStructuredProps: false, maxInventory: 4 },
+  memory: { recentTurns: 6, maxNotes: 20, evidenceMemory: 0 }
+});
+
 export function proto(id, status, title, card, build) {
   const key = 'p' + id.replace('.', '_');
   CATALOG_INDEX.push({ key, id, title, status });
   CATALOG[key] = () => {
-    const w = { meta: { lab: key, seed: 1000 + Math.round(Number(id) * 100), allowCreate: false, agentRules: 'none', genericHints: false, limitsPreset: 'EN-10.2', rngMode: 'EN-10.2', name: 'P' + id + ' · ' + title,
+    const w = { meta: { lab: key, seed: 1000 + Math.round(Number(id) * 100), ...corpusPolicy(), genericHints: false, limitsPreset: 'EN-10.2', rngMode: 'EN-10.2', name: 'P' + id + ' · ' + title,
       protocol: Object.assign({ id, status }, card) }, vars: {}, rooms: [], doors: [], entities: [], agents: [] };
     build(w);
     return JSON.parse(JSON.stringify(w));

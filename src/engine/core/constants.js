@@ -9,19 +9,31 @@ export const LIMITS_PRESETS = {
   sandbox: { speechChars: null, writeChars: null, writeBufferChars: null, readChars: null,
              briefDescChars: null, roomBriefChars: null, noteChars: null, thinkChars: null,
              predictChars: null, evidenceChars: null, recentResultChars: null, maxHistory: null,
-             maxInbox: null, actionTextChars: null },
+             maxInbox: null, actionTextChars: null,
+             createNameChars: null, createDescChars: null, createTextChars: null, createShapeChars: null,
+             createMaxProps: null, createPropKeyChars: null, createPropValueChars: null, beliefChars: null },
   'EN-10.2': { speechChars: 500, writeChars: 400, writeBufferChars: 4000, readChars: 1500,
                briefDescChars: 90, roomBriefChars: 70, noteChars: 300, thinkChars: 1200,
                predictChars: 600, evidenceChars: 400, recentResultChars: 140, maxHistory: 60,
-               maxInbox: 40, actionTextChars: 600 }
+               maxInbox: 40, actionTextChars: 600,
+               createNameChars: 60, createDescChars: 300, createTextChars: 1000, createShapeChars: 16,
+               createMaxProps: 16, createPropKeyChars: 31, createPropValueChars: 200, beliefChars: 300 }
 }
 ;
 
 export const LIMIT_KEYS = Object.keys(LIMITS_PRESETS['EN-10.2']);
 
+// The built-in communication verbs. A scenario may declare more channels in meta.channels.
 export const CHANNELS = ['say', 'shout', 'whisper', 'write'];
 
+// The fields of the reply schema the engine knows. A scenario may declare others in
+// meta.prompt.fields (they are asked for in the schema and kept in the decision record).
+export const SCHEMA_FIELDS = ['think', 'rationale', 'predict', 'confidence', 'plan', 'note', 'forget', 'action'];
+
 export const ID_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+// The names of Object.prototype. An id cannot be one of them: nothing could address it.
+export const RESERVED_IDS = new Set(Object.getOwnPropertyNames(Object.prototype));
 
 
 export class RNG {

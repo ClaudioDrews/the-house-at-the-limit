@@ -25,7 +25,7 @@ export class View {
     this.cam = { tx: 12, tz: 12, az: 0, pol: 0.0001, tAz: 0, tPol: 0.0001, zoom: 1, h0: 20 };
     this.mode = 'plan'; this.pov = null; this.yaw = 0; this.pitch = -0.1;
     this.showSecrets = false; this.showLabels = true; this.selected = null;
-    this.ents = new Map(); this.agents = new Map(); this.slots = {}; this.slotOf = {}; this.pickStatic = []; this.labels = new Set();
+    this.ents = new Map(); this.agents = new Map(); this.pickStatic = []; this.labels = new Set();
     this.sig = ''; this.t = 0;
     const M = this.m = {
       line: new THREE.LineBasicMaterial({ color: FG }),
@@ -52,7 +52,7 @@ export class View {
     this.E = E;
     for (const o of this.ents.values()) { this.dyn.remove(o.group); disposeObj(o.group); }
     for (const o of this.agents.values()) { this.dyn.remove(o.group); disposeObj(o.group); }
-    this.ents.clear(); this.agents.clear(); this.slots = {}; this.slotOf = {}; this.sig = ''; this.shownCount = null;
+    this.ents.clear(); this.agents.clear(); this.sig = ''; this.shownCount = null;
     if (this.mode === 'pov') this.exitPov();
     this.refresh(true); this.fit();
   }
@@ -187,33 +187,30 @@ export class View {
     this.dyn.add(g);
     return { group: g, body, hit, label, labelShort, glow, fillMat, edgeMat, shape: e.shape, name: e.name, baseY, held: null };
   }
-  entitySlot(e, rid) {
-    const R = this.rect[rid]; if (e.pos && Array.isArray(e.pos)) return { x: R.cx + clamp(+e.pos[0] || 0, -R.w / 2 + 0.5, R.w / 2 - 0.5), z: R.cz + clamp(+e.pos[1] || 0, -R.d / 2 + 0.5, R.d / 2 - 0.5) };
-    if (this.slotOf[e.id] && this.slotOf[e.id].room !== rid) { const old = this.slotOf[e.id]; const arr = this.slots[old.room]; if (arr) arr[old.i] = null; delete this.slotOf[e.id]; }
-    let s = this.slotOf[e.id];
-    if (!s) { const arr = this.slots[rid] || (this.slots[rid] = []); let i = arr.indexOf(null); if (i < 0) { i = arr.length; arr.push(null); } arr[i] = e.id; s = this.slotOf[e.id] = { room: rid, i }; }
-    const n = 10, ring = Math.floor(s.i / n), k = s.i % n;
-    const rad = Math.min(R.w, R.d) * (ring === 0 ? 0.36 : ring === 1 ? 0.22 : 0.44);
-    const ang = (k / n) * Math.PI * 2 + Math.PI / n + ring * 0.3;
-    return { x: R.cx + Math.cos(ang) * rad, z: R.cz + Math.sin(ang) * rad * (R.d / R.w) };
+  // The engine's layout of the room (entity.pos, or a cell chosen from the id): the map draws the
+  // cells the observations report. layout = E.roomLayout(rid); the centre cell (2,2) is the centre of the room.
+  entitySlot(e, rid, layout) {
+    const R = this.rect[rid], p = layout && layout.get(e.id);
+    if (!p) return { x: R.cx, z: R.cz };
+    return { x: R.cx + (p.x - 2) * R.w / 5, z: R.cz + (p.y - 2) * R.d / 5 };
   }
-  freeSlot(id) { const s = this.slotOf[id]; if (s) { const arr = this.slots[s.room]; if (arr) arr[s.i] = null; delete this.slotOf[id]; } }
   syncEntities() {
     const E = this.E; const seen = new Set();
+    const layouts = new Map(), layoutOf = rid => layouts.get(rid) || (layouts.set(rid, E.roomLayout(rid)), layouts.get(rid));
     for (const e of Object.values(E.w.entities)) {
       const rid = E.roomOf(e); if (!rid || !this.rect[rid]) continue;
       seen.add(e.id);
       let o = this.ents.get(e.id);
       if (!o || o.shape !== e.shape || o.name !== e.name) { if (o) { this.dyn.remove(o.group); disposeObj(o.group); } o = this.makeEntity(e); this.ents.set(e.id, o); }
       o.room = rid; o.shown = this.roomShown(rid) && !(e.props && e.props.hidden);
-      if (e.holder) { o.held = e.holder; this.freeSlot(e.id); }
-      else { o.held = null; const p = this.entitySlot(e, rid); o.group.position.set(p.x, 0, p.z); o.group.scale.setScalar(1); }
+      if (e.holder) { o.held = e.holder; }
+      else { o.held = null; const p = this.entitySlot(e, rid, layoutOf(rid)); o.group.position.set(p.x, 0, p.z); o.group.scale.setScalar(1); }
       const glowing = E.emitsLight(e); o.glow.visible = glowing;
       const lit = E.isLit(rid);
       o.edgeMat.color.set(glowing ? '#e8ff9a' : (e.props && e.props.hidden ? AMBER : FG));
       o.edgeMat.opacity = lit || glowing ? 1 : 0.35;
     }
-    for (const [id, o] of this.ents) if (!seen.has(id)) { this.dyn.remove(o.group); disposeObj(o.group); this.ents.delete(id); this.freeSlot(id); }
+    for (const [id, o] of this.ents) if (!seen.has(id)) { this.dyn.remove(o.group); disposeObj(o.group); this.ents.delete(id); }
   }
   // ----- agents -----
   makeAgent(a) {

@@ -8,6 +8,9 @@
  *   3. every verification suite in tests/, in the order of the release notes:
  *
  *      suite                            checks   comes from
+ *      tests/test_bundler.py               12    Phase 1: the bundler's guardrails
+ *      tests/test_schema.py                24    Phase 1: the world schema
+ *      tests/test_mouldability.py         184    Phase 1: patches, linter, fuzz, round trip, permissive defaults, immersion, spatial truth, no drift
  *      tests/test_regression_core.py       26    EN-10.2.3a regression
  *      tests/test_regression_resume.py     20    EN-10.2.3a regression
  *      tests/test_regression_capabilities.py 21  EN-10.2.3a regression
@@ -21,7 +24,7 @@
  *      tests/test_matrix_http.py           83    the matrix over HTTP
  *      tests/test_ui_matrix.py             28    the matrix cycle through the UI
  *                                           ---
- *                                           434
+ *                                           654
  *
  * `--quick` runs only the last two (111 checks): the fast loop while editing.
  *
@@ -97,6 +100,9 @@ if (failed) process.exit(failed);
 // The regression suites first (they are the oldest and the fastest), then the
 // matrix suites, which need the packages produced in step 2.
 const regression = [
+  'tests/test_bundler.py',
+  'tests/test_schema.py',
+  'tests/test_mouldability.py',
   'tests/test_regression_core.py',
   'tests/test_regression_resume.py',
   'tests/test_regression_capabilities.py',

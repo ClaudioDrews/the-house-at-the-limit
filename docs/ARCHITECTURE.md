@@ -27,11 +27,12 @@ app/  ──▶  engine/  ──▶  world/catalog/registry.js
 - `app/` may use `engine/` and `world/`.
 - `engine/` may use `world/catalog/registry.js` (the catalog registry), never
   the app.
+- `world/` reads the world schema of `engine/` (`world/author-guide.js` renders
+  `AUTHOR_GUIDE` from `engine/schema/world-schema.js`) and nothing else of it.
 - `engine/` and `world/` never touch the DOM.
 
-The bundler does not enforce this, but the import graph keeps it: an engine
-module importing from `app/` would be a layering inversion, and the
-`world/` → `engine/` direction does not exist at all.
+The bundler enforces what can be checked mechanically: a module of `engine/` or
+`world/` that imports `app/` fails the build, and so does an unused import.
 
 ## Why the engine is split into mixins
 
@@ -69,6 +70,8 @@ repository. It has **no dependencies** and it is deliberately strict:
 | `export const { a, b } = obj` exports **every** bound name | a destructuring export is easy to get wrong |
 | import cycles are an **error** | a cycle in this codebase is always a mistake |
 | a module that nothing imports is an **error** | a module nobody imports never runs — a mixin that never runs silently disappears from the instrument |
+| `engine/` and `world/` never import `app/` | a layering inversion is a build failure, not something a review has to notice |
+| an unused import is an **error** | a dead import hides a dependency that is no longer used; three of them were imports of `app/` inside `engine/` |
 | the result is checked with `node --check` | a bundle that does not parse is never written |
 
 `build/build.mjs` then assembles the final file:
@@ -85,6 +88,28 @@ points outside the file. The URLs that do appear inside are the provider base
 URLs (configuration the user can change, never fetched on load), the XHTML
 namespace and the three.js documentation links in the vendored licence.
 It works from `file://` and from `localhost` alike.
+
+## The authoring sources of truth
+
+The world format is described once, as data:
+`src/engine/schema/world-schema.js` exports `WORLD_SCHEMA` and three renderers.
+Everything else is generated from it, so the documentation cannot lag the
+engine:
+
+| Generated | From | By |
+|---|---|---|
+| `AUTHOR_GUIDE`, the rules-language guide in the prompt | `renderAuthorGuide` | the engine, when the module loads |
+| `docs/AUTHORING.md` | `renderReference` | `node tools/export_schema.mjs` |
+| `docs/world.schema.json` | `schemaJson` | `node tools/export_schema.mjs` |
+
+`node tools/export_schema.mjs --check` fails when the two documents are out of
+date, and `tests/test_schema.py` checks the schema, the guide and the export.
+
+`HL.lintWorld(world)` (`src/engine/lint/lint.js`) reads a world before it is
+loaded and reports what the engine would otherwise absorb silently: references
+that lead nowhere, events nothing can fire, paths nothing can assign. It reads
+the names the engine owns from a live engine, so it cannot drift from what the
+engine evaluates. It advises; only what `validateSpec` refuses stops a load.
 
 ## The instrument version
 

@@ -196,12 +196,14 @@ def main():
         val = page.evaluate("""() => {
             const s1 = window.__spec3({meta: {turnMode: 'turbo'}});
             const s2 = window.__spec3({meta: {maxConcurrentEpisodes: 0}});
-            return {t: window.HL.validateSpec(s1), m: window.HL.validateSpec(s2)};
+            const lint = s => window.HL.lintWorld(s).map(f => f.severity + ' ' + f.code + ' ' + f.path + ': ' + f.message);
+            let loads = true; try { new window.HL.Engine(s1); } catch (e) { loads = false; }
+            return {t: lint(s1), m: lint(s2), loads};
         }""")
-        check('II.10 validation rejects an unknown turnMode',
-              any('turnMode' in e for e in val['t']), json.dumps(val['t'])[:200])
-        check('II.14 validation rejects an invalid maxConcurrentEpisodes',
-              any('maxConcurrentEpisodes' in e for e in val['m']), json.dumps(val['m'])[:200])
+        check('II.10 lint: an unknown turnMode is reported as an error (the world still loads)',
+              val['loads'] and any('turnMode' in e and e.startswith('error') for e in val['t']), json.dumps(val['t'])[:200])
+        check('II.14 lint: an invalid maxConcurrentEpisodes is reported as an error',
+              any('maxConcurrentEpisodes' in e and e.startswith('error') for e in val['m']), json.dumps(val['m'])[:200])
 
         print('\n--- page errors:', errs[:3])
         ok = sum(1 for r in RESULTS if r['ok'])

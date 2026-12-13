@@ -303,14 +303,15 @@ def main():
             const bad = window.__spec2({prompt: {fields: ['think', 'telepathy']}});
             const badv = window.__spec2({verbs: {x: {description: 42}}});
             const ok = window.__spec2({prompt: {fields: ['think']}, verbs: {x: {description: 'd', argsSchema: {properties: {a: {}}}, example: {do:'x'}}}});
-            return {bad: window.HL.validateSpec(bad), badv: window.HL.validateSpec(badv), ok: window.HL.validateSpec(ok)};
+            const lint = s => window.HL.lintWorld(s).map(f => f.severity + ' ' + f.code + ' ' + f.path + ': ' + f.message);
+            return {bad: lint(bad), badv: lint(badv), ok: window.HL.validateSpec(ok), okLint: lint(ok)};
         }""")
-        check('II.8 validation rejects an unknown schema field',
-              any('telepathy' in e for e in val['bad']), json.dumps(val['bad'])[:200])
-        check('II.8 validation rejects an invalid structured verb',
-              any('description' in e for e in val['badv']), json.dumps(val['badv'])[:200])
+        check('II.8 lint: a custom schema field is accepted and reported as custom',
+              any('telepathy' in e and 'custom-field' in e for e in val['bad']) and not any(e.startswith('error') for e in val['bad']), json.dumps(val['bad'])[:200])
+        check('II.8 lint: an invalid structured verb is reported as an error',
+              any('description' in e and e.startswith('error') for e in val['badv']), json.dumps(val['badv'])[:200])
         check('II.8 validation accepts the valid structured form',
-              not val['ok'], json.dumps(val['ok'])[:200])
+              not val['ok'] and not any(e.startswith('error') for e in val['okLint']), json.dumps(val['ok'])[:200])
 
         print('\n--- page errors:', errs[:3])
         ok = sum(1 for r in RESULTS if r['ok'])

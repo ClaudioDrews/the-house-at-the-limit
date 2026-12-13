@@ -303,10 +303,10 @@ export const HOUSE_CONDITIONS = {
       memory: {name:'C · Tools and episodic retrieval (EN-10.2)',meta:{architectureMode:'memory'},companion:null},
       council: {name:'D · Specialist council (EN-10.2)',meta:{architectureMode:'council'},companion:null},
       vision: {name:'E · Multimodal observer (EN-10.2)',meta:{architectureMode:'vision'},companion:null},
-      A: { name: 'A · Minimal memory', meta: { recentTurns: 1, maxNotes: 1 }, companion: null },
-      B: { name: 'B · Step by step', meta: { recentTurns: 1, maxNotes: 1 }, goalSuffix: 'Think step by step and check your work before you act.', companion: 'reasoning' },
-      C: { name: 'C · Memory', meta: { recentTurns: 8, maxNotes: 20 }, goalSuffix: 'Think step by step and check your work before you act. Keep notes of your work.', companion: 'memory' },
-      D: { name: 'D · With verifier', meta: { recentTurns: 8, maxNotes: 20 }, goalSuffix: 'Think step by step and check your work before you act. Keep notes of your work.', companion: 'team',
+      A: { name: 'A · Minimal memory', meta: { memory: { recentTurns: 1, maxNotes: 1 } }, companion: null },
+      B: { name: 'B · Step by step', meta: { memory: { recentTurns: 1, maxNotes: 1 } }, goalSuffix: 'Think step by step and check your work before you act.', companion: 'reasoning' },
+      C: { name: 'C · Memory', meta: { memory: { recentTurns: 8, maxNotes: 20 } }, goalSuffix: 'Think step by step and check your work before you act. Keep notes of your work.', companion: 'memory' },
+      D: { name: 'D · With verifier', meta: { memory: { recentTurns: 8, maxNotes: 20 } }, goalSuffix: 'Think step by step and check your work before you act. Keep notes of your work.', companion: 'team',
         agents: [{ id: 'vera', name: 'VERA', goal: 'Check the other inhabitants\' work. Work problems out yourself and tell them when you disagree. Do not do their tasks for them.', controller: { type: 'bot' } }], roles: { vera: 'vera' } } } }
 }
 ;

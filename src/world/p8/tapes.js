@@ -1,7 +1,7 @@
 // Calibration tapes (mock://tape)
 // Derived from the EN-10.3.1 single-file build.
 
-import { AG, CATALOG, NPC, RM } from './../catalog/registry.js';
+import { AG, CATALOG, NPC, RM, corpusPolicy } from './../catalog/registry.js';
 import { HOUSE_RESIDENT_LINES } from './../house/house.js';
 import { RESEARCH_INDEX, scenario } from './pilot.js';
 
@@ -468,7 +468,7 @@ export const P8_PILOT = [
 export const Rcard = (key,kind,goal,roles,npcs,config,protocol,metrics,variants,ticks) => {
   const entry=RESEARCH_INDEX.find(x=>x.key===key);
   const entity={id:'instrument',room:'research_room',name:entry.title,shape:'box',desc:'An experimental station. Interact with its local controls and observe their effects.',props:{_research:{kind,roles,npcs,...config}}};
-  const w={meta:{lab:key,name:'P'+entry.id+' · '+entry.title,seed:2026102,ticks,allowCreate:false,agentRules:'none',genericHints:false,limitsPreset:'EN-10.2',rngMode:'EN-10.2',
+  const w={meta:{lab:key,name:'P'+entry.id+' · '+entry.title,seed:2026102,ticks,...corpusPolicy(),genericHints:false,limitsPreset:'EN-10.2',rngMode:'EN-10.2',
     protocol:{id:entry.id,status:'native',...protocol},verbs:{research:'research {target, op, ...fields}: use the local station. observation.research lists current operations and required fields.'},
     metrics:metrics.map(([label,field])=>({kind:'expr',expr:'$instrument.props._research_state.report.'+field,label})),
     truth:[{label:'Instrument results',expr:'$instrument.props._research_state.report'}]},
@@ -509,7 +509,7 @@ CATALOG.r1_market=()=>Rcard('r1_market','market',
 export function researchHouseSource(key,opts={}){
   const e=RESEARCH_INDEX.find(x=>x.key===key);if(!e)return null;
   const spec=scenario(key);
-  return {key,spec,adapter:{category:e.category,layout:'merge',anchor:e.anchor,trigger:{at:1},bring:true,ticks:spec.meta.ticks,goalMode:'append',
+  return {key,spec,adapter:{category:e.category,layout:'merge',anchor:e.anchor,trigger:{at:1},bring:true,ticks:spec.meta.ticks,goalMode:'append',rolesOnly:true,
     card:{house:{category:e.category,layout:'merge',anchor:e.anchor,redesign:true,note:'EN-10.2 local research station; historical protocol retained.'}},
     ...opts}};
 }

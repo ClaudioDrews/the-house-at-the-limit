@@ -387,6 +387,17 @@ Object.assign(App, {
     }
     return false;
   },
+  // The semantic linter (WORLD tab → VALIDATE): advice on the editor's JSON, never a block.
+  renderLint(findings) {
+    const box = $('#wLintOut'); if (!box) return;
+    const order = { error: 0, warning: 1, info: 2 }, cls = { error: 'red', warning: 'amber', info: 'muted' };
+    const list = (findings || []).slice().sort((a, b) => (order[a.severity] - order[b.severity]));
+    const n = s => list.filter(f => f.severity === s).length;
+    const parts = [[n('error'), 'error(s)'], [n('warning'), 'warning(s)'], [n('info'), 'info']].filter(x => x[0] > 0).map(x => x[0] + ' ' + x[1]).join(' · ');
+    const head = list.length ? 'VALIDATE — ' + parts + (list.some(f => f.code === 'invalid') ? '. The findings marked [invalid] stop the load; everything else is advice.' : '. Advice only: the world still loads.') : '✓ VALIDATE — no findings.';
+    box.innerHTML = '<div>' + esc(head) + '</div>' + list.map(f => '<div class="' + cls[f.severity] + '">' + esc(f.severity) + '  ' + esc(f.path || '(world)') + ' — ' + esc(f.message) + '  [' + esc(f.code) + ']</div>').join('');
+    box.hidden = false;
+  },
   bindUI() {
     $('#scenario').onchange = e => {
       const key = e.target.value; if (!key) return;
@@ -418,9 +429,13 @@ Object.assign(App, {
     // modal
     $('#mSend').onclick = () => { try { const d = parseDecision($('#mResp').value); this.finishManual(d); } catch (e) { $('#mErr').textContent = e.message; } };
     $('#mWait').onclick = () => this.finishManual({ think: '(manual: wait)', action: { do: 'wait' } });
-    $('#mCopy').onclick = async () => { const q = this.st.manualQ[0]; if (!q) return; const ok = await copyText(q.sys + '\n\nOBSERVATION:\n' + JSON.stringify(q.obs)); $('#mErr').textContent = ok ? 'copied.' : 'could not copy.'; };
+    $('#mCopy').onclick = async () => { const q = this.st.manualQ[0]; if (!q) return; const ok = await copyText(q.sys + '\n\nOBSERVATION:\n' + JSON.stringify(q.view)); $('#mErr').textContent = ok ? 'copied.' : 'could not copy.'; };
     // world
-    $('#worldText').oninput = () => this.renderLabSettings();
+    $('#worldText').oninput = () => { this.renderLabSettings(); $('#wLintOut').hidden = true; };
+    $('#wLint').onclick = () => {
+      let spec; try { spec = JSON.parse($('#worldText').value); } catch (e) { $('#wOut').innerHTML = '<span class="red">Invalid JSON: ' + esc(e.message) + '</span>'; return; }
+      this.renderLint(HL.lintWorld(spec));
+    };
     $('#wLoad').onclick = () => {
       let spec; try { spec = JSON.parse($('#worldText').value); } catch (e) { $('#wOut').innerHTML = '<span class="red">Invalid JSON: ' + esc(e.message) + '</span>'; return; }
       try { this.loadWorld(spec); $('#wOut').innerHTML = '<span>✓ world loaded.</span>'; } catch (e) { $('#wOut').innerHTML = '<span class="red">' + esc(e.message) + '</span>'; }
@@ -436,7 +451,7 @@ Object.assign(App, {
     };
     $('#pApply').onclick = () => {
       let p; try { p = JSON.parse($('#patchText').value); } catch (e) { $('#pOut').innerHTML = '<span class="red">Invalid JSON: ' + esc(e.message) + '</span>'; return; }
-      try { const r = this.E.patch(p); this.view.refresh(true); this.refreshInspector(); $('#pOut').innerHTML = '✓ ' + esc(JSON.stringify(r)); } catch (e) { $('#pOut').innerHTML = '<span class="red">' + esc(e.message) + '</span>'; }
+      try { const r = this.E.patch(p); this.view.refresh(true); this.refreshInspector(); $('#pOut').innerHTML = '✓ ' + esc(JSON.stringify(r)); } catch (e) { this.view.refresh(true); this.refreshInspector(); $('#pOut').innerHTML = '<span class="red">' + esc(e.message) + '</span>'; }
     };
     // agents (event delegation)
     const ap = $('#pane-agents');
@@ -940,7 +955,7 @@ View: drag to pan, wheel/pinch to zoom, shift or right button to rotate. PLAN = 
 • <b>Manual</b>: the game pauses and shows the prompt; copy it into any chat and paste the JSON reply back.<br>
 • "context turns" &gt; 0 sends the chat history along (context memory); with 0 the agent's memory is only what the engine keeps (recent + notes) — useful for comparing conditions.</div>
 <h3>CREATING WORLDS WITH AN LLM</h3>
-<div>WORLD tab → "COPY GUIDE + WORLD". Paste it into an LLM, describe what you want ("a maze where the light lies", "an assembly that votes on rules"...) and paste the JSON back into the editor → LOAD. Validation errors show the exact path (e.g. <code>entities[3](lamp).rules[0].if: expected ")"</code>). To change the world without restarting, use LIVE INJECT. Agents marked as <b>author</b> receive the guide and can create rules inside the game (<code>define_rule</code>).</div>
+<div>WORLD tab → "COPY GUIDE + WORLD". Paste it into an LLM, describe what you want ("a maze where the light lies", "an assembly that votes on rules"...) and paste the JSON back into the editor → LOAD. Validation errors show the exact path (e.g. <code>entities[3](lamp).rules[0].if: expected ")"</code>). <b>VALIDATE</b> runs the semantic linter on the editor's JSON without loading it: dangling references, malformed options, events nothing can fire, paths nothing can assign — as errors, warnings and info. It advises; only what cannot run stops a load. To change the world without restarting, use LIVE INJECT. Agents marked as <b>author</b> receive the guide and can create rules inside the game (<code>define_rule</code>).</div>
 <h3>LAB: PROTOCOLS, TRUTH AND METRICS</h3>
 <div><b>EN-10.2.2</b>: Output-token limits are OFF by default and can be explicitly configured per agent.</div>
 <h3>EN-10.2.4 — EXPERIMENTAL RIGOUR, AUDITING AND DETERMINISM</h3>
@@ -961,12 +976,12 @@ View: drag to pan, wheel/pinch to zoom, shift or right button to rotate. PLAN = 
 <div><b>Comparability (#16).</b> <code>checkComparability</code> crosses the provider metadata with the experiment configuration (context vs prompt, support for <code>reasoning</code>/<code>response_format</code>/<code>tools</code>, provider fallback, quantization, sort, asymmetry between arms) and shows the divergences before the run. With <code>meta.strictComparability: true</code> the paired run requires an explicit confirmation.</div>
 <h3>EN-10.2.3a — MULTI-MODEL SANDBOX (single-file)</h3>
 <div><b>History (<code>meta.history</code>)</b>: <code>full</code> (default) records the full state every 50 ticks and only <i>deltas</i> on the intermediate ticks, rebuilding the exact state at any tick; <code>summary</code> keeps the full state at key points plus a light summary per tick; <code>off</code> turns the history off. <code>recordHistory: true|false</code> is still accepted.</div>
-<div><b>Memory (<code>meta.memory</code>)</b>: <code>recentTurns</code>, <code>maxNotes</code>, <code>claims</code> and <code>evidenceMemory</code> (0 = off). The prompt only describes the channels that are really active and <code>knowledge.evidence</code> leaves the payload: the evidence ID travels attached to <code>perceived</code>, <code>last_result</code> and the observation.</div>
+<div><b>Memory (<code>meta.memory</code>)</b>: a world that declares nothing is unlimited — every previous turn, every note, every evidence record, claims included. Declare <code>recentTurns</code>, <code>maxNotes</code>, <code>evidenceMemory</code> (N = the last N records, 0 = off, null = all), <code>maxBeliefsPerTurn</code>, <code>maxEvidenceIds</code>, <code>maxChat</code> or <code>claims:false</code> to restrict it; the legacy keys <code>meta.recentTurns</code>, <code>meta.maxNotes</code> and <code>meta.evidenceMemory</code> still count when declared. The prompt only describes the channels that are really active.</div>
 <div><b>Beliefs</b>: every declaration is recorded with an explicit status (<code>valid</code>, <code>evidence_missing</code>, <code>malformed</code>); citing a non-existent piece of evidence raises a warning on the next turn and is recorded as a confabulation.</div>
 <div><b>Sampling and reasoning</b>: never <code>temperature: 0</code> by default — the model's native configuration is preserved; <i>reasoning</i> is only sent with an explicit override (<code>effort</code>, <code>max_tokens</code> or <code>disabled</code> = <code>enabled:false</code>). Default timeout: <b>300 s</b>. A timeout or a transport failure becomes an <b>absent decision</b>, outside the behavioural denominators.</div>
 <div><b>Auto-save</b>: the state (world + log) is written to the browser on every tick; when you reopen it, the <b>RESUME LAST RUN</b> bar resumes the interrupted run.</div>
 <div><b>Model catalog</b>: in the AGENTS tab, <b>⟳ MODELS</b> reads the provider's <code>/models</code> (context_length, prices, supported_parameters) and a <b>pre-run warning</b> tells you when the agent's option is incompatible with the model. Output modes per agent: <code>text_json</code>, <code>json_object</code>, <code>json_schema</code> (Structured Outputs) and <code>native_tools</code>.</div>
-<div><b>World configurability</b>: <code>meta.capabilities</code> (<code>allowCreate</code>, <code>createAnywhere</code>, <code>createStructuredProps</code>, <code>allowAgentRules</code>, <code>maxInventory</code>), <code>meta.limits</code> (truncations; <code>null</code> = unlimited), <code>meta.limitsPreset</code> (<code>sandbox</code> | <code>EN-10.2</code>), <code>meta.prompt</code> (the active schema fields and the prompt templates), the structured <code>meta.verbs</code> (<code>{description, argsSchema, example}</code>), <code>meta.turnMode</code> (<code>simultaneous</code> | <code>sequential</code> | <code>round_robin</code>), <code>meta.maxConcurrentEpisodes</code> and <code>meta.rngMode</code>. The corpus of 43 protocols and the original house pin <code>limitsPreset/rngMode: "EN-10.2"</code> to keep the results comparable.</div>
+<div><b>World configurability</b>: the engine imposes no restriction of its own — a world that declares nothing is unrestricted, and every limit below is the scenario's own declaration. <code>meta.capabilities</code> (<code>allowCreate</code> true | 'author' | false, <code>createAnywhere</code>, <code>createStructuredProps</code>, <code>allowAgentRules</code> 'all' | 'author' | 'none', <code>maxInventory</code> null = unlimited), <code>meta.memory</code> (see above), <code>meta.limits</code> (truncations; <code>null</code> = unlimited), <code>meta.limitsPreset</code> (<code>sandbox</code> | <code>EN-10.2</code>), <code>meta.prompt</code> (the active schema fields, their descriptions and the prompt templates), the structured <code>meta.verbs</code> (<code>{description, argsSchema, example}</code>), <code>meta.turnMode</code> (<code>simultaneous</code> | <code>sequential</code> | <code>round_robin</code>), <code>meta.maxConcurrentEpisodes</code>, <code>meta.conflictPolicy</code> and <code>meta.rngMode</code>. The corpus of 43 protocols and the original house declare <code>limitsPreset/rngMode: "EN-10.2"</code> and their own capabilities and memory to keep the results comparable.</div>
 <div><b>EN-10.2.3</b>: ${HW.HOUSE_INDEX.length + HW.RESEARCH_INDEX.length} house protocols (${HW.HOUSE_PLAN.length} mountable + ${Object.keys(HW.HOUSE_CONDITIONS).length} whole-run conditions) and ${HW.RESEARCH_INDEX.length} research sources; catalog sizes are read at runtime, never hardcoded. World history (meta.history): full (base + deltas), summary or off. Observation payload (meta.memory): affordances and evidence can be slimmed down, and the system prompt describes only the memory channels that are actually active.</div>
 <div><b>EN-10.2</b>: public action syntax no longer discloses hidden rules. <b>EN-10.2</b>: public action syntax no longer discloses hidden rules. P6.4 uses structured integer answers in both modes. P3.6 compares declared distributions with an actual Bayesian posterior. The house queues episodes, records actual message exposure, preserves door state, and retains tick-boundary checkpoints. Earlier run scores must not be pooled with EN-10.2.</div>
 <div>SCENARIOS → Protocol catalog lists the other ${HW.CATALOG_INDEX.length} protocols (P1.4 to P7.8), ported from the experimental engine. Each loads a complete world with its card, variants and metrics. P5.4 and P6.5 need model internals, so they load a placeholder world and are marked unsupported. Agents with controller "script" are extras: they only wait, and the world script moves them and speaks for them.</div>

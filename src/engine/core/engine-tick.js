@@ -56,7 +56,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   // tick verdict; all participants receive it in their own decision record.
   _resolveJointFeedback() {
     const buf = this.tickBuf; if (!buf || !buf.actors.length) return;
-    const groups = {};
+    const groups = Object.create(null);
     for (const a of buf.actors) { const k = a.group || ('_room:' + a.room); (groups[k] = groups[k] || []).push(a); }
     for (const key in groups) {
       // Group only actors whose action was accepted (status ok) with the same verb:

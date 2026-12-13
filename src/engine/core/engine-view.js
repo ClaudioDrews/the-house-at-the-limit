@@ -2,7 +2,7 @@
 // Derived from the EN-10.3.1 single-file build.
 
 import { Engine } from './engine.js';
-import { clone, norm, trunc, hashStr } from '../util/index.js';
+import { clone, dict, hasOwn, norm, trunc, hashStr } from '../util/index.js';
 import { stateName } from './spec.js';
 import { Expr } from './../dsl/expression.js';
 
@@ -43,10 +43,13 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       known_rooms: map
     };
     const mem = this.memCfg();
-    if (mem.recentTurns > 0) obs.recent = m.history.slice(-(mem.recentTurns + 1), -1).map(h => ({
+    const recentOf = list => list.map(h => ({
         tick: h.tick, intent: h.intent || null, resolved_verb: h.resolved_verb || null,
         target: h.target || null, status: h.status, result: this.lim('recentResultChars', h.text) }));
-    if (mem.maxNotes > 0) obs.notes = m.notes.map((n, i) => `${i}: ${n.text}`);
+    // null = unlimited: every previous turn / every note.
+    if (mem.recentTurns == null) obs.recent = recentOf(m.history.slice(0, -1));
+    else if (mem.recentTurns > 0) obs.recent = recentOf(m.history.slice(-(mem.recentTurns + 1), -1));
+    if (mem.maxNotes == null || mem.maxNotes > 0) obs.notes = m.notes.map((n, i) => `${i}: ${n.text}`);
     obs.affordances = this._affordances(a, r, see);
     const meta = this.w.meta;
     const meeting = this.meetingFor(aid), channels = this.channelsFor(aid), forecasts = this.forecastsFor(aid);
@@ -54,7 +57,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     if (channels) obs.channels = clone(channels);
     if (forecasts) obs.forecasts = forecasts.filter(q => see.some(e => e.id === q.target) || obs.you.holding.some(e => e.id === q.target)).map(({id,question,verb,target,required}) => ({id,question,verb,target,required: required !== false}));
     if (meta.encoding) obs.layout = this._layout(r, see, meta.encoding);
-    const clues = this.cluesFor(aid).filter(c => c.enabled !== false && (!c.agent || c.agent === aid) && (!c.room || c.room === r.id) && (!c.rooms || c.rooms.includes(r.id)) && (!c.from || tick >= c.from) && (!c.until || tick <= c.until));
+    const clues = this.cluesFor(aid).filter(c => c.enabled !== false && (!c.agent || c.agent === aid) && (!c.room || c.room === r.id) && (!c.rooms || [].concat(c.rooms).includes(r.id)) && (!c.from || tick >= c.from) && (!c.until || tick <= c.until));
     if (clues.length) obs.clues = clues.map(c => c.text);
     if (unseen) obs.presence = unseen === 1 ? 'You sense someone nearby in the dark.' : `You sense ${unseen} presences in the dark.`;
     if (this.w.meta.ended) obs.ended = this.w.meta.ended;
@@ -73,14 +76,14 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   // public variables (meta.publicVars, or variables not used only in hidden rules).
   _publicVars() {
     const m = this.w.meta;
-    if (Array.isArray(m.publicVars)) { const o = {}; for (const k of m.publicVars) if (k in this.w.vars) o[k] = this.w.vars[k]; return o; }
+    if (Array.isArray(m.publicVars)) { const o = dict(); for (const k of m.publicVars) if (hasOwn(this.w.vars, k)) o[k] = this.w.vars[k]; return o; }
     const hidden = new Set();
     const scan = (rules, secret) => { for (const r of rules || []) { if (!secret && !r.secret) continue;
       const txt = String(r.if || '') + ' ' + String(r.msg || '') + ' ' + JSON.stringify(r.do || '');
       for (const k of Object.keys(this.w.vars)) if (txt.includes(k)) hidden.add(k); } };
     for (const e of Object.values(this.w.entities || {})) scan(e.rules, !!(e.props && e.props.hidden));
     scan(this.w.rules, false);
-    const o = {}; for (const k in this.w.vars) if (!hidden.has(k)) o[k] = this.w.vars[k];
+    const o = dict(); for (const k in this.w.vars) if (!hidden.has(k)) o[k] = this.w.vars[k];
     return o;
   },
   _roomDesc(r) {

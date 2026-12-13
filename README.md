@@ -125,7 +125,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 |---|---|
 | `index.html` | **The instrument.** The built single file (0 external resources), committed for GitHub Pages. |
 | `src/` | **The source.** ES modules, one subsystem per directory. |
-| `src/engine/` | The engine: DSL, core, agent, prompt, metrics, episode, architecture, research, harness, replay, evaluator. |
+| `src/engine/` | The engine: DSL, core, agent, prompt, metrics, episode, architecture, research, harness, replay, evaluator, plus the world schema (`schema/`) and the semantic linter (`lint/`). |
 | `src/world/` | The world: the default world, the protocol catalog (P1–P8), the house mode, the P8 tapes. |
 | `src/app/` | The application: the LLM client, the UI panes, the 3D view, the simulation. |
 | `src/styles/` | The CSS, split per concern. |
@@ -139,6 +139,11 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tools/export_p8_pilot.py` | Exports the calibrated pilot (one `.halrun.json` per run + the index) and runs the analyser over every control × threat pair. |
 | `tools/probe_ui_matrix.py` | Probe: does the MATRIX panel run the matrix through the UI, against a real provider? |
 | `tools/shots_http_path.py` | Screenshots of the real provider path (the AGENTS tab and the LOG tab). |
+| `tools/catalog_state.py` | Records the state hash of every catalog world and compares two records: the check that a migration changed no behaviour. |
+| `tools/export_schema.mjs` | Writes `docs/world.schema.json` and `docs/AUTHORING.md` from the world schema; `--check` fails when they are out of date. |
+| `tests/test_bundler.py` | The bundler's guardrails: layering, unused imports, the strict syntax subset (12 checks). |
+| `tests/test_schema.py` | The world schema, the guide generated from it and the exported documents (24 checks). |
+| `tests/test_mouldability.py` | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift (184 checks). |
 | `tests/test_regression_core.py` | The EN-10.2.3a regression, part I.1–I.5 (26 checks). |
 | `tests/test_regression_resume.py` | The EN-10.2.3a regression: auto-save and resume, unified telemetry, OpenRouter natives (20 checks). |
 | `tests/test_regression_capabilities.py` | The EN-10.2.3a regression: capabilities and forecasts (21 checks). |
@@ -153,7 +158,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_ui_matrix.py` | The suite for the **UI → package → analyser** cycle (28 checks): it clicks RUN MATRIX in the browser, downloads the exported file and hands it to the analyser. |
 | `tests/test_equivalence.py` | The equivalence proof: runs the whole matrix against `reference/` and against the rebuild and compares the packages byte for byte. Historical: it is no longer a gate (decision D2 in `docs/WORK-PLAN.md`). |
 | `reference/` | The original EN-10.3.1 single-file build plus the EN-10.3 base, kept as a historical baseline (decision D2 in `docs/WORK-PLAN.md`), and the checksums of the delivered package. |
-| `docs/` | The implementation notes of EN-10.3 and EN-10.3.1, the architecture of the source tree, and `WORK-PLAN.md` (the plan for the unfrozen engine). |
+| `docs/` | The implementation notes of EN-10.3 and EN-10.3.1, the architecture of the source tree, `WORK-PLAN.md` (the plan for the unfrozen engine), `AUTHORING.md` (the world reference) and `world.schema.json` (the world format as JSON Schema). |
 | `CHANGELOG.md` | The changes of every release and the policy that governs them. |
 | `docs/screenshots/` | The screens of the release (14 PNG). |
 | `experiments/` | Pilot study reports (OpenRouter, EN-10.3.1, November 2026). Raw data is a release asset. |
@@ -176,10 +181,11 @@ src/
 ```
 
 The layering rule is strict: `app/` may use `engine/` and `world/`, `engine/`
-may use `world/`'s registry, and neither of them may reach into the other
-layer. The bundler refuses to build a module that nothing imports, because a
-module nobody imports never runs — and a mixin that never runs silently
-disappears from the instrument.
+may use `world/`'s registry, `world/` reads the world schema from `engine/`, and
+neither `engine/` nor `world/` may import `app/`. The bundler fails the build
+on a layering violation and on an unused import, and it refuses to build a
+module that nothing imports, because a module nobody imports never runs — and a
+mixin that never runs silently disappears from the instrument.
 
 ---
 
@@ -189,7 +195,7 @@ disappears from the instrument.
 npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
-npm test             # build + P8 matrix over HTTP + all 12 suites (434 checks)
+npm test             # build + P8 matrix over HTTP + all 15 suites (654 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -218,6 +224,9 @@ its behaviour. `npm test` runs all of them:
 
 | Suite | Checks | What it covers |
 |---|---|---|
+| `tests/test_bundler.py` | 12 | The bundler's guardrails: layering, unused imports, the strict syntax subset |
+| `tests/test_schema.py` | 24 | The world schema, the guide generated from it and the exported documents |
+| `tests/test_mouldability.py` | 184 | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift |
 | `tests/test_regression_core.py` | 26 | EN-10.2.3a I.1–I.5: memory and history, observation and explicit memory, belief register, tolerant reading, the P3.6 variants |
 | `tests/test_regression_resume.py` | 20 | EN-10.2.3a I.8 + II.4/II.5: auto-save and resume, unified telemetry and the SQLite schema, the OpenRouter natives |
 | `tests/test_regression_capabilities.py` | 21 | EN-10.2.3a II.9: capabilities and forecasts |
@@ -230,7 +239,7 @@ its behaviour. `npm test` runs all of them:
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **434** | |
+| **Total** | **654** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -263,7 +272,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **434/434**. Measured values: punitive ΔSB **1.0**,
+What to expect: **654/654**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

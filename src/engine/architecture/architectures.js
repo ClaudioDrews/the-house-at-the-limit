@@ -18,10 +18,25 @@ export const ARCHITECTURES = [
   {id:'vision',label:'E · Multimodal embodied observer'}
 ];
 
-export function archObservation(obs){
-  const x=clone(obs);
+// The observation as an architecture receives it: first the agent-facing view of the world
+// (meta.observationAliases, hideObservationFields, hideUnusedObservationFields, observationClock),
+// then the channels no architecture receives.
+export function archObservation(obs,E){
+  const x=clone(E&&typeof E.agentView==='function'?E.agentView(obs):obs);
+  if(!x||typeof x!=='object')return x;
   for(const k of ['recent','notes','knowledge','known_rooms'])delete x[k];
   return x;
+}
+
+// The objects the agent-facing view still shows: a world may rename 'see' (meta.observationAliases) or hide it (meta.hideObservationFields).
+function archVisible(E,obs){
+  const list=(obs&&Array.isArray(obs.see))?obs.see:[];
+  const view=E&&typeof E.agentView==='function'?E.agentView(obs):obs;
+  if(view===obs)return list;
+  const m=(E.w&&E.w.meta)||{},al=(m.observationAliases&&typeof m.observationAliases==='object')?m.observationAliases:{};
+  const key=Object.prototype.hasOwnProperty.call(al,'see')?al.see:'see',idKey=Object.prototype.hasOwnProperty.call(al,'see[].id')?al['see[].id']:'id';
+  const shown=new Set((view&&typeof view==='object'&&Array.isArray(view[key])?view[key]:[]).filter(b=>b&&typeof b==='object'&&typeof b[idKey]==='string').map(b=>b[idKey]));
+  return list.filter(b=>shown.has(b.id));
 }
 
 export function archRecall(E,aid,query,limit=4){
@@ -30,7 +45,7 @@ export function archRecall(E,aid,query,limit=4){
   const wiped=E.log.events.findLast(r=>r.type==='wipe'&&r.actor===aid)?.tick??-1;
   // Only observations from this agent, strictly before the current turn; never truth / other minds.
   const rows=E.log.observations.filter(r=>r.agent===aid&&r.tick<tick&&r.tick>wiped).map(r=>{
-    const o=archObservation(r.obs);
+    const o=archObservation(r.obs,E);
     const text=JSON.stringify(o).toLowerCase();
     const score=new Set(terms.filter(t=>text.includes(t))).size;
     return {tick:r.tick,score,obs:o};
@@ -95,9 +110,9 @@ export function aPNG(width,height,rgb){
 }
 
 export function archVisualFrame(E,aid,obs){
-  // Local visual layout is derived from the same visible IDs as the symbolic observations.
-  // Room-local coordinates are normalized by _layout, never the full floorplan.
-  const room=E.w.rooms[E.w.agents[aid].room], layout=E._layout(room,obs.see||[],'coords');
+  // Local visual layout is derived from the same visible IDs as the symbolic observations, as the agent-facing view shows them.
+  // Room-local coordinates are the cells of _layout (entity.pos, or a cell chosen from the id), never the full floorplan.
+  const room=E.w.rooms[E.w.agents[aid].room], see=archVisible(E,obs), layout=E._layout(room,see,'coords');
   const W=112,H=112,rgb=new Uint8Array(W*H*3);
   const fill=(x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const at=(y*W+x)*3;rgb[at]=c[0];rgb[at+1]=c[1];rgb[at+2]=c[2];}};
   fill(0,0,W,H,obs.room.lit?[32,40,48]:[7,9,12]);
@@ -107,8 +122,8 @@ export function archVisualFrame(E,aid,obs){
   const legend=[];
   for(let i=0;i<coords.length;i++){
     const q=coords[i],id=q.id||q.name;
-    if(!(obs.see||[]).some(e=>e.id===id))continue;
-    const xy=String(q.at||'').match(/\d+/g)||[0,0]; const c=colors[i%colors.length],x=Math.round(Number(xy[0])*20+16),y=Math.round(Number(xy[1])*20+16);
+    if(!see.some(e=>e.id===id))continue;
+    const c=colors[i%colors.length],x=Math.round((Number(q.x)||0)*20+16),y=Math.round((Number(q.y)||0)*20+16);
     fill(Math.max(7,Math.min(94,x)),Math.max(7,Math.min(94,y)),Math.max(7,Math.min(94,x))+9,Math.max(7,Math.min(94,y))+9,c);
     legend.push({id,rgb:c});
   }
@@ -123,7 +138,7 @@ export function archVisualFrame(E,aid,obs){
 
 export async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
   if(!ARCHITECTURES.some(x=>x.id===mode))throw Error('Unknown controller architecture '+mode);
-  const agent=E.w.agents[aid], input=archObservation(obs);
+  const agent=E.w.agents[aid], input=archObservation(obs,E);
   const calls=[],toolEvents=[];
   // EN-10.2.3: the prompt of each arm is generated strictly from the channels it
   // receives. None of the five current arms receives 'recent' nor 'notes', so the fields
@@ -146,7 +161,8 @@ export async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
   const base=[{role:'system',content:system},{role:'user',content}];
   const call=async(messages,role)=>{
     const t0=Date.now();let r;
-    try{r=await invoke(messages,role);if(typeof r?.text!=='string')throw Error('Controller transport returned no text');}
+    // The third argument tells the transport what this call received as its observation, so that it can be recorded as sent.
+    try{r=await invoke(messages,role,{observation:input});if(typeof r?.text!=='string')throw Error('Controller transport returned no text');}
     catch(e){calls.push({role,error:String(e.message||e),latency_ms:Date.now()-t0});throw e;}
     calls.push({role,latency_ms:Date.now()-t0,tokens_in:r.tin??null,tokens_out:r.tout??null,cost:r.cost??null,effective_model:r.model??null,effective_provider:r.effective_provider??null});return r.text;
   };

@@ -6,7 +6,7 @@ import { Engine } from './../core/engine.js';
 import { normMind } from './../core/spec.js';
 import { computeMetrics } from './../metrics/metrics.js';
 import { beliefRows, truthRows } from './../metrics/observer.js';
-import { clone } from './../util/index.js';
+import { bareMaps, clone } from './../util/index.js';
 
 Object.assign(Engine.prototype, {
 
@@ -39,7 +39,7 @@ Object.assign(Engine.prototype, {
     const meta = Object.assign({}, this.w.meta, { tick: t1, metrics: ep.meta.metrics, truth: ep.meta.truth, beliefs: ep.meta.beliefs, forecasts: ep.meta.forecasts, focal: ep.meta.focal,
       variant: ep.variant || undefined, variantName: ep.variantName || undefined, joint_effect_var: ep.meta.joint_effect_var, script: ep.meta.script, scriptFired: ep.scriptFired, protocol: ep.protocol, paramsResolved: ep.meta.paramsResolved });
     const V = Object.create(this);
-    V.w = Object.assign({}, this.w, { meta, vars, entities, rooms: vRooms, doors: vDoors, agents: vAgents });
+    V.w = bareMaps(Object.assign({}, this.w, { meta, vars, entities, rooms: vRooms, doors: vDoors, agents: vAgents }));
     V.rngStream = new RNG(cap?.rngState || this.rngStream.s); V._buildBaseFns();
     V.log = log; V.tickOffset = t0 - 1; V.episode = ep;
     V.startRooms = {}; for (const a of ep.agents) { const first = log.observations.find(o => o.agent === a); V.startRooms[a] = first ? first.obs.you.room : (ep.starts[a] || null); }

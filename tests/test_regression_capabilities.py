@@ -78,18 +78,18 @@ def main():
             const s = window.__spec({forecasts: [
               { id: 'f_x', verb: 'use', target: 'lamp', question: 'q?', outcome: 'vars.lit' },
               { id: 'f_x', verb: 'use', target: 'lamp', question: 'q?', outcome: 'vars.lit' }]});
-            return window.HL.validateSpec(s);
+            return window.HL.lintWorld(s).map(f => f.severity + ' ' + f.code + ' ' + f.path + ': ' + f.message);
         }""")
-        check('II.9 validation: duplicate forecast ids are rejected',
-              any('Forecast ids must be unique' in e for e in dup), json.dumps(dup)[:200])
+        check('II.9 lint: duplicate forecast ids are reported as errors (the world still loads)',
+              any('Forecast ids must be unique' in e and e.startswith('error') for e in dup), json.dumps(dup)[:200])
 
         reqbad = page.evaluate("""() => {
             const s = window.__spec({forecasts: [
               { id: 'f_x', verb: 'use', target: 'lamp', question: 'q?', outcome: 'vars.lit', required: 'yes' }]});
-            return window.HL.validateSpec(s);
+            return window.HL.lintWorld(s).map(f => f.severity + ' ' + f.code + ' ' + f.path + ': ' + f.message);
         }""")
-        check('II.9 validation: "required" must be boolean',
-              any('required: must be true or false' in e for e in reqbad), json.dumps(reqbad)[:200])
+        check('II.9 lint: a non-boolean "required" is reported as an error',
+              any('required: must be true or false' in e and e.startswith('error') for e in reqbad), json.dumps(reqbad)[:200])
 
         # =============================================== capabilities
         caps = page.evaluate("""() => {

@@ -1,7 +1,7 @@
 // src/engine/episode/episode.js
 // Derived from the EN-10.3.1 single-file build.
 
-import { ID_RE } from './../core/constants.js';
+import { ID_RE, RESERVED_IDS } from './../core/constants.js';
 import { nameRenamer, rewriteModule, tokenRenamer, varRenamer } from './rewrite.js';
 import { materialize } from './../experiment/params.js';
 import { clone, hasOwn } from './../util/index.js';
@@ -38,7 +38,7 @@ export function buildEpisode(E, src, opts = {}) {
   const w = E.w, n = Object.keys(w.episodes || {}).length;
   let ns = opts.id || ad.id || ('e' + (n + 1));
   while (w.episodes[ns]) ns = ns + 'x';
-  if (!ID_RE.test(ns)) throw new Error('invalid episode id: ' + ns);
+  if (!ID_RE.test(ns) || RESERVED_IDS.has(ns)) throw new Error('invalid episode id: ' + ns);
   // 1. choose the variant and resolve parameters exactly as a lab run would
   const raw = clone(src.spec); raw.meta = raw.meta || {};
   if (ad.variant) raw.meta.variant = ad.variant; else delete raw.meta.variant;
@@ -73,8 +73,8 @@ export function buildEpisode(E, src, opts = {}) {
   // 3. id map: roles, residents, and every protocol id that would collide with the world
   const ids = {};
   for (const a of llm) ids[a.id] = roles[a.id];
-  const taken = id => !!E.get(id) || Object.values(ids).includes(id);
-  for (const a of npcs) { const ex = w.agents[a.id]; if (ex && !(ex.props && ex.props.resident)) { let k = a.id + '_r'; while (taken(k)) k += 'r'; ids[a.id] = k; } }
+  const taken = id => RESERVED_IDS.has(id) || !!E.get(id) || Object.values(ids).includes(id);
+  for (const a of npcs) { const ex = w.agents[a.id]; if (RESERVED_IDS.has(a.id) || (ex && !(ex.props && ex.props.resident))) { let k = a.id + '_r'; while (taken(k)) k += 'r'; ids[a.id] = k; } }
   if (layout === 'merge') ids[s.rooms[0].id] = anchor;
   const fresh = (oid, suffix) => { if (!taken(oid)) return oid; let k = oid + '_' + suffix; let i = 2; while (taken(k)) k = oid + '_' + suffix + (i++); return k; };
   if (layout === 'wing') for (const r of s.rooms) { const k = fresh(r.id, ns); if (k !== r.id) ids[r.id] = k; }
@@ -99,7 +99,10 @@ export function buildEpisode(E, src, opts = {}) {
   const tagRules = (list, prefix) => (list || []).forEach((r, i) => { if (!r.id) r.id = ns + '__' + prefix + i; r.episode = ns; });
   // 6. who may trigger the module's rules
   const actorList = [...llmIds, ...npcIds];
-  const rolesOnly = ad.rolesOnly !== false;
+  // The guard is a declaration of the episode, not a rule of the engine: without rolesOnly: true
+  // every inhabitant may trigger the module's rules. The shipped adapters declare it.
+  const rolesOnly = ad.rolesOnly === true;
+  const guardVerbs = Array.isArray(ad.guardVerbs) ? ad.guardVerbs.map(String) : EP_GUARD_VERBS;
   const guardIf = '(actor == null || actor.id in [' + actorList.map(x => JSON.stringify(x)).join(', ') + '])';
   const guardRule = list => (list || []).forEach(r => { if (!rolesOnly) return; const ons = [].concat(r.on || []); if (ons.length === 1 && ons[0] === 'tick') return; r.if = r.if == null || r.if === '' ? guardIf : guardIf + ' && (' + r.if + ')'; });
   const roomList = s.rooms || [];
@@ -122,7 +125,7 @@ export function buildEpisode(E, src, opts = {}) {
     entities: (s.entities || []).map(e => e.id), doors: (s.doors || []).map(d => d.id), rules: [], recipes: [],
     vars: Object.keys(s.vars || {}),
     meta: {
-      verbs: (s.meta && s.meta.verbs) || null, forecasts: ((s.meta && s.meta.forecasts) || []).map(q => Object.assign({}, q, { agents: llmIds })),
+      verbs: (s.meta && s.meta.verbs) || null, forecasts: (s.meta && Array.isArray(s.meta.forecasts) ? s.meta.forecasts : []).map(q => Object.assign({}, q, { agents: llmIds })),
       clues: [], channels: (s.meta && s.meta.channels) || null,
       meeting: s.meta && s.meta.meeting ? Object.assign({}, s.meta.meeting, { agents: llmIds }) : null,
       focal: s.meta && s.meta.focal ? Object.assign({ agents: llmIds }, s.meta.focal) : null,
@@ -137,7 +140,7 @@ export function buildEpisode(E, src, opts = {}) {
   };
   // clues: protocol clues for the roles; the room description of a merged room becomes a clue
   const clueList = [];
-  for (const c of (s.meta && s.meta.clues) || []) { if (c.enabled === false) continue; const targets = c.agent ? [c.agent] : llmIds; for (const aid of targets) clueList.push({ agent: aid, room: c.room || null, text: c.text, from: c.from || null, until: c.until || null }); }
+  for (const c of (s.meta && Array.isArray(s.meta.clues) ? s.meta.clues : [])) { if (c.enabled === false) continue; const targets = c.agent ? [c.agent] : llmIds; for (const aid of targets) clueList.push({ agent: aid, room: c.room || null, text: c.text, from: c.from || null, until: c.until || null }); }
   if (layout === 'merge' && roomList[0].desc) for (const aid of llmIds) clueList.push({ agent: aid, room: anchor, text: roomList[0].desc, roomDesc: true });
   // the protocol's lore line (system prompt in a lab run) becomes a clue where the protocol happens
   if (s.meta && s.meta.lore && layout !== 'house') for (const aid of llmIds) clueList.push({ agent: aid, room: layout === 'merge' ? anchor : null, rooms: layout === 'wing' ? roomList.map(r => r.id) : null, text: R.names(s.meta.lore), lore: true });
@@ -160,7 +163,7 @@ export function buildEpisode(E, src, opts = {}) {
   for (const d of s.doors || []) { tagRules(d.rules, 'door'); guardRule(d.rules); pieces.doors.push(d); }
   for (const e of s.entities || []) {
     tagRules(e.rules, e.id + '_r'); guardRule(e.rules);
-    if (rolesOnly) (e.rules = e.rules || []).push({ id: ns + '__guard_' + e.id, on: EP_GUARD_VERBS.map(v => 'before:' + v), if: 'actor != null && !(actor.id in [' + actorList.map(x => JSON.stringify(x)).join(', ') + '])', do: [{ cancel: 'It does not respond to you.' }], episode: ns, guard: true });
+    if (rolesOnly) (e.rules = e.rules || []).push({ id: ns + '__guard_' + e.id, on: guardVerbs.map(v => 'before:' + v), if: 'actor != null && !(actor.id in [' + actorList.map(x => JSON.stringify(x)).join(', ') + '])', do: [{ cancel: 'It does not respond to you.' }], episode: ns, guard: true });
     pieces.entities.push(e);
   }
   tagRules(s.rules, 'rule'); guardRule(s.rules); pieces.rules = s.rules || [];

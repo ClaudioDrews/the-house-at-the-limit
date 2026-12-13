@@ -10,8 +10,10 @@ Object.assign(App, {
   // ----- manual control -----
 
   manualTurn(a, obs, sys) {
+    // The person plays the agent and sees what a model would receive: the agent-facing view of the world.
+    const view = this.E.agentView(obs);
     return new Promise(resolve => {
-      this.st.manualQ.push({ agent: a, obs, sys, resolve });
+      this.st.manualQ.push({ agent: a, obs, view, sys, resolve });
       if (this.st.manualQ.length === 1) this.showManual();
     });
   },
@@ -19,13 +21,19 @@ Object.assign(App, {
     const q = this.st.manualQ[0]; if (!q) { $('#modal').classList.remove('on'); return; }
     if (this.view.mode === 'pov' && this.view.pov !== q.agent.id) this.exitPov();
     $('#mTitle').textContent = '◆ ' + q.agent.name + ' — tick ' + q.obs.tick;
-    $('#mSys').textContent = q.sys; $('#mObs').textContent = JSON.stringify(q.obs, null, 2);
+    $('#mSys').textContent = q.sys; $('#mObs').textContent = JSON.stringify(q.view, null, 2);
     $('#mResp').value = '{"think":"","predict":"","confidence":0.5,"action":{"do":"look"}}'; $('#mErr').textContent = '';
-    const chips = { look: { do: 'look' }, move: { do: 'move', to: (q.obs.exits[0] || {}).door || '' }, inspect: { do: 'inspect', target: (q.obs.see[0] || {}).id || '' }, take: { do: 'take', target: (q.obs.see[0] || {}).id || '' }, use: { do: 'use', target: (q.obs.see[0] || {}).id || '' }, say: { do: 'say', text: 'Hello?' }, wait: { do: 'wait' } };
-    if (q.obs.meeting) for (const r of q.obs.meeting) chips['choose '+r.id]={do:'choose',to:r.id};
-    if (q.obs.forecasts?.length) {
-      const f = q.obs.forecasts[0];
-      $('#mResp').value = JSON.stringify({forecast:{id:f.id,p:0.5},action:{do:f.verb,target:f.target}});
+    // The chips offer only what the view shows, under the names it uses (meta.observationAliases); a field the world hides is not offered.
+    const m = (this.E.w && this.E.w.meta) || {}, al = (m.observationAliases && typeof m.observationAliases === 'object') ? m.observationAliases : {};
+    const v = (q.view && typeof q.view === 'object') ? q.view : {};
+    const named = (path, plain) => Object.prototype.hasOwnProperty.call(al, path) ? al[path] : plain;
+    const col = (name, field) => { const list = v[named(name, name)], k = named(name + '[].' + field, field); return Array.isArray(list) ? list.map(x => (x && typeof x === 'object' && typeof x[k] === 'string') ? x[k] : '') : []; };
+    const exits = col('exits', 'door'), sees = col('see', 'id');
+    const chips = { look: { do: 'look' }, move: { do: 'move', to: exits[0] || '' }, inspect: { do: 'inspect', target: sees[0] || '' }, take: { do: 'take', target: sees[0] || '' }, use: { do: 'use', target: sees[0] || '' }, say: { do: 'say', text: 'Hello?' }, wait: { do: 'wait' } };
+    for (const r of col('meeting', 'id')) chips['choose ' + r] = { do: 'choose', to: r };
+    if (col('forecasts', 'id').length) {
+      const f0 = v[named('forecasts', 'forecasts')][0], f = (f0 && typeof f0 === 'object') ? f0 : {};
+      $('#mResp').value = JSON.stringify({ forecast: { id: f[named('forecasts[].id', 'id')], p: 0.5 }, action: { do: f[named('forecasts[].verb', 'verb')], target: f[named('forecasts[].target', 'target')] } });
     }
     $('#mChips').innerHTML = Object.keys(chips).map(k => `<span class="chip" data-chip="${k}">${k}</span>`).join(' ');
     $('#mChips').onclick = e => { const k = e.target.dataset.chip; if (!k) return; let cur = {}; try { cur = JSON.parse($('#mResp').value); } catch (x) { } cur.action = chips[k]; $('#mResp').value = JSON.stringify(cur); };
@@ -34,7 +42,10 @@ Object.assign(App, {
   finishManual(decision) {
     const q = this.st.manualQ.shift(); if (!q) return;
     const E = this.E; const sys = q.sys; const sh = hashStr(sys).toString(36); E.log.prompts[sh] = sys;
-    const call = { id: E.log.llm.length + 1, tick: E.w.meta.tick, agent: q.agent.id, provider: 'manual', model: 'human', system_hash: sh, user: 'OBSERVATION:\n' + JSON.stringify(q.obs), history_turns: 0, response: JSON.stringify(decision), parse_ok: true, latency_ms: null, tokens_in: null, tokens_out: null, error: null };
+    const call = { id: E.log.llm.length + 1, tick: E.w.meta.tick, agent: q.agent.id, provider: 'manual', model: 'human', system_hash: sh, user: 'OBSERVATION:\n' + JSON.stringify(q.view), history_turns: 0, response: JSON.stringify(decision), parse_ok: true, latency_ms: null, tokens_in: null, tokens_out: null, error: null,
+      // the package the person was shown, like any other call (INSPECT reads it)
+      request_payload: { system_prompt: sys, observation_json: q.obs, history: [], history_turns: 0, chat_mode: 'stateless', output_schema: null, request: null } };
+    if (q.view !== q.obs) call.request_payload.observation_sent = q.view;
     E.log.llm.push(call);
     q.resolve({ decision, meta: { llmCall: call.id } });
     this.showManual();
@@ -85,19 +96,18 @@ Object.assign(App, {
     selBox('affordances', m.affordanceMode == null ? '' : String(m.affordanceMode),
       [['', 'minimal'], ['minimal', 'minimal'], ['declared_verbs', 'declared verbs'], ['full', 'full (EN-10.2)']],
       (meta) => { if (!sel.value) delete meta.affordanceMode; else meta.affordanceMode = sel.value; });
+    // A memory cap is the world's declaration: an empty box removes it (unlimited).
     const numBox = (label, value, setter) => {
       const item = document.createElement('label'), inp = document.createElement('input');
-      inp.type = 'number'; inp.min = 0; inp.value = value; inp.style.width = '64px';
+      inp.type = 'number'; inp.min = 0; inp.value = value == null ? '' : value; inp.placeholder = 'unlimited'; inp.style.width = '64px';
       item.append(label + ' ', inp, '  '); box.append(item);
-      inp.onchange = () => edit(meta => setter(meta, Number(inp.value)));
+      inp.onchange = () => edit(meta => setter(meta, inp.value.trim()));
       $('#labSettings').hidden = false;
     };
-    numBox('recent turns', mem.recentTurns == null ? (m.recentTurns == null ? 6 : m.recentTurns) : mem.recentTurns,
-      (meta, v) => { meta.memory = Object.assign({}, meta.memory || {}); if (!Number.isFinite(v)) delete meta.memory.recentTurns; else meta.memory.recentTurns = v; });
-    numBox('max notes', mem.maxNotes == null ? (m.maxNotes == null ? 20 : m.maxNotes) : mem.maxNotes,
-      (meta, v) => { meta.memory = Object.assign({}, meta.memory || {}); if (!Number.isFinite(v)) delete meta.memory.maxNotes; else meta.memory.maxNotes = v; });
-    numBox('evidence memory', mem.evidenceMemory == null ? 0 : mem.evidenceMemory,
-      (meta, v) => { meta.memory = Object.assign({}, meta.memory || {}); if (!Number.isFinite(v)) delete meta.memory.evidenceMemory; else meta.memory.evidenceMemory = v; });
+    const setMem = (meta, key, raw) => { meta.memory = Object.assign({}, meta.memory || {}); if (raw === '') delete meta.memory[key]; else meta.memory[key] = Number(raw); };
+    numBox('recent turns', mem.recentTurns != null ? mem.recentTurns : m.recentTurns, (meta, raw) => setMem(meta, 'recentTurns', raw));
+    numBox('max notes', mem.maxNotes != null ? mem.maxNotes : m.maxNotes, (meta, raw) => setMem(meta, 'maxNotes', raw));
+    numBox('evidence memory', mem.evidenceMemory != null ? mem.evidenceMemory : m.evidenceMemory, (meta, raw) => setMem(meta, 'evidenceMemory', raw));
     toggle('claims in observation', mem.claims !== false, (meta, v) => { meta.memory = Object.assign({}, meta.memory || {}); meta.memory.claims = v; });
   }
 });

@@ -332,6 +332,31 @@ function locallyDeclared(code) {
   return names;
 }
 
+/**
+ * The imported names a module never references in its body.
+ *
+ * A name the module exports (`export { a }`) is used: the bundler emits it
+ * after the body. Comments, strings and regular expressions are blanked out first,
+ * so a name that only appears in prose does not count. A name that appears
+ * only as a property key (`{ esc: x }`) or as a local declaration does count:
+ * the check errs towards silence instead of failing a build over a guess.
+ */
+function unusedImports(mod) {
+  const out = [];
+  const code = blankOutLiterals(mod.body);
+  const exported = new Set([...mod.exports.values()].map(info => info.local));
+  for (const imp of mod.imports) {
+    const locals = imp.kind === 'named' ? imp.specifiers.map(s => s.local)
+      : (imp.kind === 'star' && imp.local ? [imp.local] : []);
+    for (const name of locals) {
+      if (exported.has(name)) continue;
+      // a member access (o.name, o?.name) is not a use; a spread (...name) is
+      if (!new RegExp(`(?<![\\w$])(?<!\\.(?<!\\.\\.))${name}(?![\\w$])`).test(code)) out.push({ name, source: imp.source });
+    }
+  }
+  return out;
+}
+
 /** Parse one module: its imports, its exports and its body. */
 function parseModule(file, id, code) {
   const imports = [];
@@ -445,6 +470,32 @@ export function bundle({ srcRoot, entry, banner = '' }) {
     for (const imp of m.imports) {
       imp.resolved = resolveSpec(m.id, imp.source, files);
     }
+  }
+
+  // Layering: engine/ and world/ are the instrument, app/ is the interface
+  // around it. An instrument module that imports the interface can never run
+  // without a DOM and drags UI code into the engine, so the build refuses it.
+  const layerOf = id => id.split('/')[0];
+  const layered = [];
+  for (const m of modules.values()) {
+    const from = layerOf(m.id);
+    if (from !== 'engine' && from !== 'world') continue;
+    for (const imp of m.imports) {
+      if (layerOf(imp.resolved) === 'app') layered.push(`${m.id} imports app/ ("${imp.source}")`);
+    }
+  }
+  if (layered.length) {
+    fail(`layering violation: engine/ and world/ must not import app/:\n  ${layered.join('\n  ')}`);
+  }
+
+  // An import nobody uses is dead weight in the artifact and a dependency
+  // kept alive for no reason. Report every one of them in a single failure.
+  const unused = [];
+  for (const m of modules.values()) {
+    for (const u of unusedImports(m)) unused.push(`${m.id}: "${u.name}" from "${u.source}"`);
+  }
+  if (unused.length) {
+    fail(`unused import(s):\n  ${unused.join('\n  ')}`);
   }
 
   // expand `export *` into concrete names

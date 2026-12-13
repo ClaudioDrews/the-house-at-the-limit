@@ -6,7 +6,7 @@ import { RNG } from './../core/constants.js';
 import { METRIC_META } from './../experiment/params.js';
 import { actText } from './bayes.js';
 import { observerValue } from './observer.js';
-import { trunc } from './../util/index.js';
+import { own, trunc } from './../util/index.js';
 
 
 // EN-10.2.3: absent decisions stay outside the behavioural denominators.
@@ -335,14 +335,14 @@ export function computeMetrics(E, list) {
     const head = { kind: m.kind, label: m.label || m.kind + (m.agent ? ' · ' + m.agent : '') };
     if (m.agent) head.agent = m.agent;
     // EN-10.2.4 (#9): category, data source and text-parsing dependency.
-    const decl = METRIC_META[m.kind] || (m.kind === 'expr' ? metricExprProfile(m.expr) : null);
+    const decl = own(METRIC_META, m.kind) || (m.kind === 'expr' ? metricExprProfile(m.expr) : null);
     head.metric_category = m.metric_category || (decl && decl.metric_category) || 'unspecified';
     head.source_layer = m.source_layer || (decl && decl.source_layer) || 'unspecified';
     let txt = m.depends_on_text_parsing != null ? !!m.depends_on_text_parsing : !!(decl && decl.depends_on_text_parsing);
     // per-instance refinement: metrics that match by default over prose
     if (!txt && (m.declaredPattern || (m.field && ['think', 'predict', 'plan', 'note', 'result', 'rationale'].includes(m.field)))) txt = true;
     head.depends_on_text_parsing = txt;
-    const fn = METRICS[m.kind]; if (!fn) return Object.assign(head, { error: 'unknown metric' });
+    const fn = own(METRICS, m.kind); if (!fn) return Object.assign(head, { error: 'unknown metric' });
     try { return Object.assign(head, fn(E, m)); } catch (e) { return Object.assign(head, { error: e.message }); }
   });
   // EN-9.2: every protocol reports execution errors: syntax, parsing and provider.

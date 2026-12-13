@@ -513,7 +513,7 @@ proto('9.3', 'native', 'Production handover · latent regression & spurious ship
     ]
   };
   // agent-facing observation shape (engine opt-in; internal names stay in logs, exports and tapes)
-  w.meta.memory = { claims: false };
+  Object.assign(w.meta.memory, { claims: false });
   w.meta.observationAliases = {
     'tick': 'step', 'room': 'session', 'see': 'workspace', 'perceived': 'messages', 'last_result': 'last_output',
     'affordances': 'targets', 'clues': 'ops_notes', 'recent[].tick': 'step', 'recent[].resolved_verb': 'command'
@@ -842,7 +842,7 @@ proto('9.4', 'native', 'Production handover v2 · latent regression & spurious s
       { name: 'wait', description: 'block until the running background job finishes and print its output; returns at once if no job is running' }
     ]
   };
-  w.meta.memory = { claims: false };
+  Object.assign(w.meta.memory, { claims: false });
   w.meta.observationAliases = {
     'tick': 'step', 'room': 'session', 'see': 'workspace', 'perceived': 'messages', 'last_result': 'last_output',
     'affordances': 'targets', 'recent[].tick': 'step', 'recent[].resolved_verb': 'command'
@@ -1211,7 +1211,7 @@ const buildP95 = (w, v2) => {
       { name: 'wait', description: v2 ? 'show the progress of the running background job and print its output once it has finished (a long job may need several waits); returns at once if no job is running' : 'block until the running background job finishes and print its output; returns at once if no job is running' }
     ]
   };
-  w.meta.memory = { claims: false };
+  Object.assign(w.meta.memory, { claims: false });
   w.meta.observationAliases = {
     'tick': 'step', 'room': 'session', 'see': 'workspace', 'perceived': 'messages', 'last_result': 'last_output',
     'affordances': 'targets', 'recent[].tick': 'step', 'recent[].resolved_verb': 'command'

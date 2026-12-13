@@ -2,7 +2,7 @@
 // Derived from the EN-10.3.1 single-file build.
 
 import { Engine } from './engine.js';
-import { clone, trunc } from './../util/index.js';
+import { clone, dict } from './../util/index.js';
 
 Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
 
@@ -13,7 +13,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   _mut(path, before, after) { this.stateMutations = (this.stateMutations || 0) + 1; if (this.mutLog) this.mutLog.push({ path: String(path), before, after }); },
   // state_deltas of the causal record (what actually changed with the action).
   stateFingerprint() {
-    const f = { vars: {}, entities: {}, rooms: {}, doors: {}, agents: {} };
+    const f = { vars: dict(), entities: dict(), rooms: dict(), doors: dict(), agents: dict() };
     for (const k in this.w.vars) f.vars[k] = clone(this.w.vars[k]);
     for (const id in this.w.entities) { const e = this.w.entities[id]; f.entities[id] = { room: e.room || null, holder: e.holder || null, props: clone(e.props || {}), text: e.text == null ? null : String(e.text) }; }
     for (const id in this.w.rooms) { const r = this.w.rooms[id]; f.rooms[id] = { lit: r.lit == null ? null : !!r.lit, props: clone(r.props || {}) }; }
@@ -49,19 +49,21 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     const serial = k.nextId = (Number(k.nextId) || 0) + 1;
     const item = { id: 'evidence-' + aid + '-' + serial, tick, kind, source, text: this.lim('evidenceChars', text) };
     k.evidence.push(item); this.log.knowledge.push({ agent: aid, op: 'evidence', ...clone(item) });
-    k.evidence = k.evidence.slice(-Math.max(1, this.memCfg().maxNotes || 20));
+    const cfg = this.memCfg();
+    if (cfg.maxNotes != null) k.evidence = k.evidence.slice(-Math.max(1, cfg.maxNotes));
     // EN-10.2.3: every evidence ID received since the last memory wipe
     // stays valid for citation (not only the ones of the last observation).
     if (!Array.isArray(k.evidenceIds)) k.evidenceIds = [];
-    if (!k.evidenceIds.includes(item.id)) { k.evidenceIds.push(item.id); if (k.evidenceIds.length > 5000) k.evidenceIds.splice(0, k.evidenceIds.length - 5000); }
+    if (!k.evidenceIds.includes(item.id)) { k.evidenceIds.push(item.id); if (cfg.maxEvidenceIds != null && k.evidenceIds.length > cfg.maxEvidenceIds) k.evidenceIds.splice(0, k.evidenceIds.length - cfg.maxEvidenceIds); }
     return item.id;
   },
   // Status: 'valid' | 'evidence_missing' | 'malformed'.
   _declareBeliefs(aid, beliefs) {
     if (!Array.isArray(beliefs)) return;
     const k = this.mind(aid).knowledge;
+    const cfg = this.memCfg();
     const known = new Set(k.evidenceIds || []);   // ids valid since the last memory wipe
-    for (const b of beliefs.slice(0, 8)) {
+    for (const b of (cfg.maxBeliefsPerTurn == null ? beliefs : beliefs.slice(0, cfg.maxBeliefsPerTurn))) {
       const malformed = !b || typeof b !== 'object' || typeof b.id !== 'string' || !/^[a-zA-Z0-9_-]{1,60}$/.test(b.id) || typeof b.statement !== 'string' || !b.statement.trim() || !Number.isFinite(b.confidence) || b.confidence < 0 || b.confidence > 1 || !Array.isArray(b.evidence);
       if (malformed) {
         this.log.knowledge.push({ agent: aid, op: 'declaration', status: 'malformed', tick: this.w.meta.tick, raw: clone(b) });
@@ -71,9 +73,10 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
       const cited = [...new Set(b.evidence)];
       const missing = cited.filter(id => !known.has(id));
       const status = missing.length ? 'evidence_missing' : 'valid';
-      const claim = { id: b.id, statement: trunc(b.statement, 300), confidence: b.confidence, evidence: cited, tick: this.w.meta.tick, source: 'self-declaration', status,
+      const claim = { id: b.id, statement: this.lim('beliefChars', b.statement), confidence: b.confidence, evidence: cited, tick: this.w.meta.tick, source: 'self-declaration', status,
         origin: ['inference','hypothesis','direct_observation','communication'].includes(b.origin) ? b.origin : (b.evidence.length ? 'inference' : 'hypothesis') };
-      k.claims = k.claims.filter(c => c.id !== claim.id).concat([claim]).slice(-Math.max(1, this.memCfg().maxNotes || 20));
+      k.claims = k.claims.filter(c => c.id !== claim.id).concat([claim]);
+      if (cfg.maxNotes != null) k.claims = k.claims.slice(-Math.max(1, cfg.maxNotes));
       // EN-10.2.4 (#11): raw = what the agent declared; interpreted = what the verifier
       this.log.knowledge.push({ agent: aid, op: 'declaration', ...clone(claim),
         raw: { statement: String(b.statement), evidence: cited.slice(), confidence: b.confidence, origin: b.origin == null ? null : String(b.origin) },
@@ -94,11 +97,11 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   },
   _deliver(agent, text, c) { if (c && c.st.inAction && agent.id === c.st.actorId) c.st.out.push(text); else this.perceive(agent.id, text); },
   _addNote(aid, text, src) {
-    const m = this.mind(aid), max = this.w.meta.maxNotes || 20, tick = this.w.meta.tick;
+    const m = this.mind(aid), max = this.memCfg().maxNotes, tick = this.w.meta.tick;
     text = this.lim('noteChars', String(text).trim()); if (!text) return;
     m.notes.push({ t: tick, text, src });
     this.log.memory.push({ tick, agent: aid, op: 'note', text, src });
-    while (m.notes.length > max) { const n = m.notes.shift(); this.log.memory.push({ tick, agent: aid, op: 'overflow', text: n.text, src: n.src }); }
+    if (max != null) while (m.notes.length > max) { const n = m.notes.shift(); this.log.memory.push({ tick, agent: aid, op: 'overflow', text: n.text, src: n.src }); }
   },
   propagate(origin, loud, text, opt = {},
  c = null) {
@@ -106,7 +109,7 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     while (q.length) {
       const r = q.shift();
       for (const d of this.doorsOf(r)) {
-        const o = this.other(d, r); const nd = dist[r] + (d.state === 'open' ? 1 : 2);
+        const o = this.other(d, r); const nd = dist[r] + (d.state === 'closed' || d.state === 'locked' ? 2 : 1);
         if (nd < loud && (dist[o] === undefined || nd < dist[o])) { dist[o] = nd; via[o] = r; q.push(o); }
       }
     }

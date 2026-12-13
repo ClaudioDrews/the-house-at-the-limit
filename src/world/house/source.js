@@ -16,7 +16,7 @@ export function houseSource(key, opts) {
     const spec = p.redesign ? HOUSE_REDESIGN[key]() : scenario(key);
     const ticks = p.ticks || Math.max(40, maxScriptAt(spec) + 12);
     const residents = (spec.agents || []).filter(a => a.controller && a.controller.type === 'script').map(a => a.id);
-    const adapter = { category: p.category, layout: p.layout, anchor: p.anchor || null, roles: p.roles || null, subjects: p.subjects || null, ticks,
+    const adapter = { category: p.category, layout: p.layout, anchor: p.anchor || null, roles: p.roles || null, subjects: p.subjects || null, ticks, rolesOnly: true,
       trigger: p.trigger || null, bring: p.bring, goalMode: p.goalMode || 'append', gate: p.gate, ruleOverrides: p.ruleOverrides || null, metricsOverride: p.metricsOverride || null,
       metricsExtra: p.metricsExtra || null, varsExtra: p.varsExtra || null, paramValues: p.paramValues || null, residentProps: residentProps(residents),
       card: { house: { category: p.category, layout: p.layout, anchor: p.anchor || null, redesign: !!p.redesign, note: p.note || null } } };
@@ -27,7 +27,7 @@ export function houseSource(key, opts) {
   if (c) {
     const arm = c.arms[opts.arm] || c.arms[Object.keys(c.arms)[0]];
     const spec = scenario(key);
-    const adapter = { category: 'condition', layout: 'merge', anchor: c.anchor, ticks: Math.max(40, maxScriptAt(spec) + 12), variant: arm.companion || null,
+    const adapter = { category: 'condition', layout: 'merge', anchor: c.anchor, ticks: Math.max(40, maxScriptAt(spec) + 12), variant: arm.companion || null, rolesOnly: true,
       trigger: { at: 1 }, bring: true, globalVars: c.globalVars || null, roles: arm.roles || null,
       card: { house: { category: 'condition', layout: (spec.rooms || []).length > 1 ? 'wing' : 'merge', anchor: c.anchor, note: c.note, arm: opts.arm || Object.keys(c.arms)[0] } } };
     if ((spec.rooms || []).length > 1) adapter.layout = 'wing';
