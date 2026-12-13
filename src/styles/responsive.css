@@ -1,0 +1,113 @@
+/* phones and desktops (Phase 1e): one bar on phones, touch targets, side by side */
+
+/* the safe areas of a phone screen (viewport-fit=cover) */
+#app{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* the view and the panels */
+#main{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;min-width:0}
+#tabs button[data-tab="view"]{display:none}
+
+/* the view modes over the view (phones): bottom left, next to the camera pad */
+#viewModes{position:absolute;left:8px;bottom:8px;display:none;gap:4px}
+#viewModes button{background:rgba(0,10,3,.85)}
+#inspector .ih>span:first-child{flex:1 1 auto;min-width:0}
+#inspector .ih>span:last-child{flex:0 0 auto;display:flex;gap:6px}
+
+/* SETTINGS */
+.set{display:flex;align-items:center;gap:10px;padding:3px 0;max-width:680px;cursor:pointer}
+.set>span{flex:1 1 auto;min-width:0;white-space:normal}
+.set b{font-weight:normal;color:var(--fg2);margin-right:8px}
+.set .muted{display:block;font-size:11px}
+body.compact .set-layout{display:none}
+
+/* anything wider than its panel shrinks, or scrolls inside its own box */
+fieldset{min-width:0;max-width:100%}
+.pane select,.pane input,.pane textarea{max-width:100%}
+.f{min-width:0;max-width:100%}
+#labOptions label{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%}
+/* a tablet or a narrow window: the header in two rows, without the name of the world */
+@media (max-width:1100px){#scenario{max-width:200px}#bar .brand small{display:none}}
+/* a touch screen wider than that (a tablet held sideways): two rows as well */
+@media (max-width:1300px) and (pointer:coarse){#scenario{max-width:200px}#bar .brand small{display:none}}
+@media (max-width:900px){
+  .pane table.t{display:block;overflow-x:auto;max-width:100%}
+  .pane .row>div{flex:1 1 100%;min-width:0}
+}
+body.compact .f{flex-wrap:wrap}
+body.compact .f>select,body.compact .f>input{flex:1 1 auto;min-width:0}
+body.compact .ln code{word-break:break-all}
+
+/* side by side: the view on the left, the panels on the right */
+body.side:not(.compact) #main{flex-direction:row}
+body.side:not(.compact) #top{flex:0 0 var(--split-x,60%);min-width:220px;min-height:0}
+body.side:not(.compact) #bottom{flex:1 1 auto;min-width:220px;min-height:0}
+body.side:not(.compact) #splitter{flex:0 0 7px;cursor:col-resize;border-top:none;border-bottom:none;border-left:1px solid var(--dimmer);border-right:1px solid var(--dim)}
+body.side:not(.compact) #splitter::after{width:2px;height:46px}
+
+/* phones: the view and the panels are tabs of one bar, one at a time */
+body.compact #main{flex-direction:column}
+body.compact #splitter{display:none}
+body.compact #top{flex:1 1 auto;min-height:0}
+body.compact #bottom{flex:0 0 auto;min-height:0}
+body.compact:not([data-tab="view"]) #top{display:none}
+body.compact:not([data-tab="view"]) #bottom{flex:1 1 auto}
+body.compact #tabs{order:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;border-bottom:none;border-top:1px solid var(--dimmer)}
+body.compact #tabs button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;border-right:1px solid var(--dimmer);border-bottom:1px solid var(--dimmer);font-size:11px;letter-spacing:0;overflow:hidden}
+body.compact #tabs button[data-tab="view"]{display:flex}
+
+/* the toolbar: the tick and the status across the top, then the run controls (a phone leaves the name to the page title) */
+body.compact #bar{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:6px;padding:5px 8px}
+body.compact #bar #runGrp{display:contents}
+body.compact #bar .sp,body.compact #bar #viewGrp,body.compact #bar .brand,body.compact #selSpeed{display:none}
+body.compact #tickLbl{grid-column:1;grid-row:1}
+body.compact #status{grid-column:2 / span 3;grid-row:1;min-width:0;max-width:none}
+body.compact #btnPlay{grid-column:1;grid-row:2}
+body.compact #btnStep{grid-column:2;grid-row:2}
+body.compact #btnRestart{grid-column:3;grid-row:2}
+body.compact #scenario{grid-column:4;grid-row:2;min-width:0;width:100%;max-width:100%}
+
+body.compact #viewModes{display:grid;grid-template-columns:repeat(2,44px)}
+body.compact #hud{top:8px;max-width:calc(100% - 16px)}
+/* the inspector sits above the camera pad and the participant bar, which stay usable */
+body.compact #inspector{left:8px;right:8px;top:auto;bottom:152px;width:auto;max-height:calc(100% - 212px);z-index:3}
+body.compact #povBar{max-width:calc(100% - 160px)}
+
+/* a phone held sideways: one row for the bar, one row for the camera pad */
+@media (orientation:landscape) and (max-height:480px){
+  body.compact #tabs{grid-template-columns:repeat(10,minmax(0,1fr))}
+  body.compact #bar{grid-template-columns:auto auto auto minmax(0,1fr) auto auto}
+  body.compact #btnPlay{grid-column:1;grid-row:1}
+  body.compact #btnStep{grid-column:2;grid-row:1}
+  body.compact #btnRestart{grid-column:3;grid-row:1}
+  body.compact #scenario{grid-column:4;grid-row:1}
+  body.compact #tickLbl{grid-column:5;grid-row:1;justify-self:end}
+  body.compact #status{grid-column:6;grid-row:1;justify-self:end;max-width:160px}
+  body.compact #viewModes{grid-template-columns:repeat(4,44px)}
+  body.compact #povBar{max-width:calc(100% - 348px)}
+  body.compact #camPad{grid-template-columns:repeat(7,44px)}
+  body.compact #camPad button.wide{grid-column:auto;width:44px;height:44px}
+  body.compact #inspector{bottom:8px;max-height:calc(100% - 16px)}
+}
+
+/* touch: every control is at least 44 x 44 px */
+@media (pointer:coarse){
+  #hint{display:none}
+  button,select,input,textarea{min-height:44px}
+  button,select{min-width:44px}
+  input,textarea,select{font-size:16px}
+  input[type=checkbox],input[type=radio]{width:22px;height:22px;min-width:22px;min-height:22px;flex:0 0 auto}
+  label{display:inline-flex;align-items:center;gap:2px;min-height:44px;max-width:100%}
+  .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+  details>summary{min-height:44px;display:flex;align-items:center}
+  #tabs button{min-height:44px}
+  #camPad{grid-template-columns:repeat(3,44px)}
+  #camPad button{width:44px;height:44px}
+  #camPad button.wide{height:44px}
+  #splitter{flex-basis:44px}
+  body.side:not(.compact) #splitter{flex-basis:44px}
+  #inspector{max-height:calc(100% - 172px)}
+  tr[data-insp] td{padding:15px 8px}
+  .pane{padding:8px}
+  #pane-log.on{padding:0}
+  .logbar{padding:6px 8px}
+}

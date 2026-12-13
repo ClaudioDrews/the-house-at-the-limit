@@ -6,7 +6,7 @@ import { App } from './../app.js';
 import { buildSQL, diffLines } from './../data/sql.js';
 import { callLLM } from './../llm/client.js';
 import { providers, isRememberKeys, saveProviders, setRememberKeys } from './../llm/providers.js';
-import { $, $$, LS, clamp, esc } from './../util/dom.js';
+import { $, $$, clamp, esc } from './../util/dom.js';
 import { confirmRemove, copyText, download } from './../util/io.js';
 import { GLYPH } from './../viz/palette.js';
 import { mean } from './../../engine/metrics/metrics.js';
@@ -401,20 +401,20 @@ Object.assign(App, {
   bindUI() {
     $('#scenario').onchange = e => {
       const key = e.target.value; if (!key) return;
-      this.loadWorld(HW.scenario(key)); this.showTab('log'); e.target.value='';
+      this.loadWorld(HW.scenario(key)); this.showTab(this.isCompact() ? 'view' : 'log'); e.target.value='';
     };
     $('#btnPlay').onclick = () => this.toggleRun();
     $('#btnStep').onclick = () => this.stepOnce();
-    $('#selSpeed').onchange = e => { this.sim.delay = Number(e.target.value); };
+    $('#selSpeed').onchange = e => this.setSpeed(e.target.value);
     this.sim.delay = Number($('#selSpeed').value);
     $('#btnRestart').onclick = () => { try { this.loadWorld(this.restartSpec()); } catch (e) { this.toast('Restart failed: ' + e.message); } };
-    $('#vPlan').onclick = () => { this.exitPov(); this.view.setView('plan'); this.onViewMode('plan'); };
-    $('#v3d').onclick = () => { this.exitPov(); this.view.setView('iso'); this.onViewMode('iso'); };
-    $('#vPov').onclick = () => this.personView('pov');
-    $('#vThird').onclick = () => this.personView('third');
-    $('#vSecrets').onclick = e => { this.view.showSecrets = !this.view.showSecrets; e.target.classList.toggle('on', this.view.showSecrets); this.view.refresh(true); };
-    $('#vLabels').onclick = e => { this.view.showLabels = !this.view.showLabels; e.target.classList.toggle('on', this.view.showLabels); this.view.applyVisibility(); };
-    $('#vCrt').onclick = e => { const off = $('#crt').classList.toggle('off'); e.target.classList.toggle('on', !off); LS.set('crt', !off); };
+    $('#vPlan').onclick = () => this.setViewMode('plan');
+    $('#v3d').onclick = () => this.setViewMode('iso');
+    $('#vPov').onclick = () => this.setViewMode('pov');
+    $('#vThird').onclick = () => this.setViewMode('third');
+    $('#vSecrets').onclick = () => this.setSecrets(!this.view.showSecrets);
+    $('#vLabels').onclick = () => this.setLabels(!this.view.showLabels);
+    $('#vCrt').onclick = () => this.setCrt($('#crt').classList.contains('off'));
     const bResume = $('#btnResume'), bDiscard = $('#btnResumeDiscard');
     if (bResume) bResume.onclick = () => this.resume();
     if (bDiscard) bDiscard.onclick = () => this.discardResume();
@@ -429,9 +429,9 @@ Object.assign(App, {
     $('#iPov').onclick = () => { const s = this.st.selected; if (s && s.kind === 'agent') this.enterPov(s.id); };
     $$('#tabs button').forEach(b => b.onclick = () => this.showTab(b.dataset.tab));
     $('#logFilters').onclick = e => { const f = e.target.dataset.f; if (!f) return; if (this.st.hide.has(f)) this.st.hide.delete(f); else this.st.hide.add(f); this.renderFilters(); this.applyFilters(); };
-    $('#optPrompts').onchange = e => { this.st.showPrompts = e.target.checked; };
-    $('#optRules').onchange = e => { this.st.showRules = e.target.checked; };
-    $('#optAuto').onchange = e => { this.st.auto = e.target.checked; };
+    $('#optPrompts').onchange = e => this.setLogOpt('showPrompts', e.target.checked);
+    $('#optRules').onchange = e => this.setLogOpt('showRules', e.target.checked);
+    $('#optAuto').onchange = e => this.setLogOpt('auto', e.target.checked);
     $('#btnClearView').onclick = () => { $('#log').innerHTML = ''; this.st.lastTick = -1; };
     // modal
     $('#mSend').onclick = () => { try { const d = parseDecision($('#mResp').value); this.finishManual(d); } catch (e) { $('#mErr').textContent = e.message; } };
@@ -509,11 +509,8 @@ Object.assign(App, {
       };
       rd.readAsText(f);
     });
-    // splitter
-    const spl = $('#splitter'); let drag = false;
-    spl.addEventListener('pointerdown', e => { drag = true; spl.setPointerCapture(e.pointerId); });
-    spl.addEventListener('pointermove', e => { if (!drag) return; const r = $('#app').getBoundingClientRect(); const top = $('#top').getBoundingClientRect().top; const pct = clamp((e.clientY - top) / (r.bottom - top) * 100, 15, 88); document.documentElement.style.setProperty('--split', pct.toFixed(1) + '%'); });
-    spl.addEventListener('pointerup', () => { if (drag) { drag = false; LS.set('split', getComputedStyle(document.documentElement).getPropertyValue('--split').trim()); } });
+    // layout: the view modes on phones, side by side, SETTINGS, the splitter
+    this.bindLayout();
     // keyboard
     document.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
@@ -534,14 +531,20 @@ Object.assign(App, {
     });
   },
   showTab(t) {
+    // on a phone the view is a tab like the panels; on a larger window it is always shown
+    if (t === 'view' && !this.isCompact()) t = this.st.lastPane || 'log';
+    if (t !== 'view') this.st.lastPane = t;
     this.st.tab = t;
+    document.body.dataset.tab = t;
     $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
+    if (t === 'view') this.refitView();
     if (t === 'data') this.renderData();
     if (t === 'lab') this.renderLab();
     if (t === 'inspect') this.renderInspect();
     if (t === 'replay') this.renderReplay();
     if (t === 'agents') this.updateAgentStats();
+    if (t === 'settings') this.renderSettings();
   },
   // EN-10.2.4 (#7): the REPLAY tab — navigates the timeline of a run without repeating
   // chamadas LLM: reconstroi o estado pelos snapshots + deltas, mostra o registro
@@ -995,6 +998,9 @@ Object.assign(App, {
 <h3>CONTROLS</h3>
 <div>▶ runs the ticks · ⏭ advances one · ↺ restarts the world with the agents as currently configured · space = run/pause, N = step, 1–9 = person view of agent n, [ and ] = previous/next participant, Esc = leave the person view.<br>
 View: drag to pan, wheel/pinch to zoom, shift or right button to rotate, arrows rotate and tilt, + and − zoom, 0 resets. PLAN and ISO are presets of the same free camera (the button frames the world again); the pad in the corner of the view does the same with the fingers. 1ST = first person (the eyes of a participant: only what it perceives is shown; in the dark, almost nothing), 3RD = third person (the participant in the world, the camera behind it). Click an agent to follow it; the bar at the bottom of the view shows who is followed, switches between first and third person and steps through the participants. Click objects, rooms and doors to inspect their true state. SECRETS shows hidden passages (to you only).</div>
+<div><b>SETTINGS</b> lists the options of the interface in one place: speed, labels, secret passages, CRT, the options of the log and the layout. The shortcuts in the toolbar and in the log bar do the same and stay in sync; the choices are kept in the browser.<br>
+<b>Phones.</b> On a phone (700 px of width or less, or 480 px of height or less) the view and the panels are tabs of one bar at the bottom of the screen: VIEW, LOG, AGENTS, WORLD, DATA, LAB, INSPECT, REPLAY, HELP, SETTINGS — one at a time. The toolbar keeps RUN, STEP, restart and the scenarios, with the tick and the status above them; the view modes (PLAN, ISO, 1ST, 3RD) are at the bottom left of the view, next to the camera pad.<br>
+<b>Desktop.</b> ◫ SIDE (or SETTINGS → Layout) puts the view on the left and the panels on the right; drag the bar between them to resize. Press it again to stack the view above the panels.</div>
 <h3>CONNECTING LLMs</h3>
 <div>AGENTS tab: choose the "LLM" controller, the provider and the model id, and fill in the provider's key. Agents start as <b>bots</b> (local heuristic, free) so the world works at no cost; nothing calls an API until you switch.<br>
 • <b>OpenRouter</b>, <b>OpenAI</b>, <b>DeepSeek</b> and <b>Anthropic</b> work straight from the browser (CORS allowed).<br>

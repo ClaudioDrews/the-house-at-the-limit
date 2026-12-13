@@ -3,7 +3,7 @@
   <div id="resumeBar" hidden><span id="resumeMsg"></span> <button id="btnResume" title="restore the interrupted run (state + log)">RESUME LAST RUN</button> <button id="btnResumeDiscard" title="discard the interrupted run">DISCARD</button></div>
   <header id="bar">
     <div class="brand">▙ THE HOUSE AT THE LIMIT<small id="worldName"></small></div>
-    <div class="grp">
+    <div class="grp" id="runGrp">
       <button id="btnPlay" title="run / pause (space)">▶ RUN</button>
       <button id="btnStep" title="advance one tick">⏭ STEP</button>
       <select id="selSpeed" title="minimum interval between ticks">
@@ -13,7 +13,7 @@
       <button id="btnRestart" title="restart the world with the agents as configured">↺</button>
       <span id="tickLbl">T 0000</span>
     </div>
-    <div class="grp">
+    <div class="grp" id="viewGrp">
       <button id="vPlan" class="on" title="floor plan">PLAN</button>
       <button id="v3d" title="free isometric view: drag, arrows, two fingers">ISO</button>
       <button id="vPov" title="first person: the eyes of a participant">1ST</button>
@@ -21,13 +21,16 @@
       <button id="vSecrets" title="show hidden passages (only the observer sees them)">SECRETS</button>
       <button id="vLabels" class="on" title="object labels">LABELS</button>
       <button id="vCrt" class="on" title="CRT effect">CRT</button>
+      <button id="vSide" title="side by side: the view on the left, the panels on the right">◫ SIDE</button>
     </div>
     <span class="sp"></span>
     <span id="status"></span>
   </header>
 
+  <div id="main">
   <section id="top">
     <canvas id="gl" tabindex="0"></canvas>
+    <div id="viewModes" aria-label="View mode"><button data-view="plan" class="on" title="floor plan">PLAN</button><button data-view="iso" title="free isometric view: drag, arrows, two fingers">ISO</button><button data-view="pov" title="first person: the eyes of a participant">1ST</button><button data-view="third" title="third person: a participant in the world, seen from behind">3RD</button></div>
     <div id="hud"></div>
     <div id="inspector"><div class="ih"><span id="iTitle"></span><span><button id="iPov">SEE FROM HERE</button> <button id="iClose">×</button></span></div><pre id="iBody"></pre></div>
     <div id="hint">drag: pan · wheel/pinch: zoom · shift/right button + drag: rotate · arrows: rotate and tilt · click an agent: follow it</div>
@@ -38,6 +41,7 @@
 
   <section id="bottom">
     <nav id="tabs">
+      <button data-tab="view" title="the house">VIEW</button>
       <button data-tab="log" class="on">LOG</button>
       <button data-tab="agents">AGENTS</button>
       <button data-tab="world">WORLD</button>
@@ -46,6 +50,7 @@
       <button data-tab="inspect">INSPECT</button>
       <button data-tab="replay">REPLAY</button>
       <button data-tab="help">HELP</button>
+      <button data-tab="settings">SETTINGS</button>
     </nav>
     <div id="pane-log" class="pane on">
       <div class="logbar">
@@ -83,7 +88,9 @@
     <div id="pane-inspect" class="pane"></div>
     <div id="pane-replay" class="pane"></div>
     <div id="pane-help" class="pane"></div>
+    <div id="pane-settings" class="pane"></div>
   </section>
+  </div>
 </div>
 
 <div id="modal"><div class="box">

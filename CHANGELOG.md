@@ -20,7 +20,7 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [12.0.0] - 2026-12-13
 
-Phases 1b, 1c and 1d of the work plan. The internal limits of the controller
+Phases 1b, 1c, 1d and 1e of the work plan. The internal limits of the controller
 architectures (P7.8) become the declaration of the controller: the engine
 keeps no ceiling of its own, and a controller that declares nothing is
 unrestricted. The size of the vision frame is the exception: it must be
@@ -29,7 +29,8 @@ user specifies it. The built-in catalog and the default house declare the
 values the engine used to impose, so that they behave as before (107 worlds,
 same behaviour before and after). Phase 1d is the first interface block: the
 isometric view becomes a free camera, and a participant can be watched in
-first and in third person.
+first and in third person. Phase 1e is the second: an interface for phones
+and for desktops, with clear controls and settings.
 
 ### Breaking
 
@@ -104,6 +105,26 @@ first and in third person.
 - Tests: `tests/test_views.py`, 43 checks in a real browser — the structure,
   the free camera with the mouse, the keyboard, the pad and two fingers, first
   person, third person, the inspector and no page error.
+- **One bar on phones (Phase 1e).** With 700 px of width or less, or 480 px
+  of height or less, VIEW and the panels (LOG, AGENTS, WORLD, DATA, LAB,
+  INSPECT, REPLAY, HELP, SETTINGS) are tabs of one bar at the bottom of the
+  screen and only one is shown at a time. The view modes are an overlay at
+  the bottom left of the view, next to the camera pad, and are hidden while
+  a person view is shown. The header keeps the tick, the status and the run
+  controls. Loading a scenario or entering a person view shows the VIEW tab.
+- **SETTINGS (Phase 1e).** One tab lists the settings of the interface,
+  grouped and described: speed, labels, secret passages, CRT, the log
+  options (expand prompts, rules, autoscroll) and the layout. The shortcuts
+  in the toolbar and in the log bar stay in sync with it, and every choice
+  is kept in the browser.
+- **Side by side (Phase 1e).** `SIDE` in the toolbar (and the LAYOUT section
+  of SETTINGS) puts the view on the left and the panels on the right. The
+  layout is stacked by default, the splitter resizes the view in both, and
+  the choice and both sizes are kept in the browser.
+- Tests: `tests/test_layout.py`, 98 checks in a real browser — the single
+  bar, the toolbar and the view controls on a phone, the house framed clear
+  of the controls, the touch targets, the panels that fit, SETTINGS, the
+  desktop layouts, the phone boundary and no page error.
 
 ### Changed
 
@@ -126,6 +147,21 @@ first and in third person.
   click on the agent already followed opens its record.
 - Keyboard shortcuts with Ctrl, Alt or Cmd are left to the browser, and keys
   typed in a field of the interface never move the camera.
+- **Touch (Phase 1e).** With a coarse pointer every control has a hit area of
+  at least 44 × 44 px, the splitter included, and fields use a 16 px font so
+  that a phone does not zoom the page when a field takes the focus.
+- **Panels on a phone (Phase 1e).** A table wider than its panel scrolls
+  inside its own box, and selects, fields and fieldsets shrink to the panel:
+  no panel scrolls sideways as a whole.
+- **The house is framed clear of the controls (Phase 1e).** The free view
+  frames the world in the largest part of the view that the camera pad and
+  the view modes leave free, in the orientation the camera is going to: the
+  pad covers no room, and the isometric view of a portrait phone shows the
+  whole house.
+- **The header on small screens (Phase 1e).** On a phone the header carries
+  the tick, the status and the run controls, and the name of the instrument
+  is left to the page title; with 1100 px of width or less, and on a touch
+  screen up to 1300 px, the name of the world is dropped from the header.
 
 ## [11.0.0] - 2026-12-13
 

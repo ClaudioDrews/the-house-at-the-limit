@@ -20,12 +20,13 @@
  *      tests/test_openrouter.py            48    EN-10.2.4 regression
  *      tests/test_invariance.py            13    invariance
  *      tests/test_views.py                 43    Phase 1d: the free camera (mouse, keyboard, pad, two fingers), first person and third person
+ *      tests/test_layout.py                98    Phase 1e: phones and desktops (one bar, touch targets, SETTINGS, side by side)
  *      tests/test_features.py              43    EN-10.2.4 features
  *      tests/test_p8.py                    94    the P8 suite and P9
  *      tests/test_matrix_http.py           83    the matrix over HTTP
  *      tests/test_ui_matrix.py             28    the matrix cycle through the UI
  *                                           ---
- *                                           724
+ *                                           822
  *
  * `--quick` runs only the last two (111 checks): the fast loop while editing.
  *
@@ -113,6 +114,7 @@ const regression = [
   'tests/test_openrouter.py',
   'tests/test_invariance.py',
   'tests/test_views.py',
+  'tests/test_layout.py',
   'tests/test_features.py',
   'tests/test_p8.py',
 ];

@@ -11,7 +11,7 @@ export const App = {
   E: null,
  sim: null,
  view: null,
-  st: { hide: new Set(), showPrompts: false, showRules: false, auto: true, lastTick: -1, actBuf: null, colors: {}, selected: null, tab: 'log', manualQ: [], lastLine: null, personMode: 'pov', lastPerson: null, autosave: true, autosavePending: null, modelCatalog: null, preflight: [] },
+  st: { hide: new Set(), showPrompts: false, showRules: false, auto: true, lastTick: -1, actBuf: null, colors: {}, selected: null, tab: 'log', manualQ: [], lastLine: null, personMode: 'pov', lastPerson: null, layout: 'stack', lastPane: 'log', autosave: true, autosavePending: null, modelCatalog: null, preflight: [] },
   init() {
     this.view = new View($('#gl'), this);
     this.sim = new Sim(this);
@@ -22,8 +22,7 @@ export const App = {
     if (!ok) this.loadWorld(clone(DEFAULT_WORLD), true);
     this.renderHelp();
     this.checkResume();
-    const sp = LS.get('split', null); if (sp) document.documentElement.style.setProperty('--split', sp);
-    if (LS.get('crt', true) === false) { $('#crt').classList.add('off'); $('#vCrt').classList.remove('on'); }
+    this.initLayout();
     setInterval(() => this.updateStatus(), 250);
   },
   colorOf(id) { if (!this.st.colors[id]) { const a = this.E && this.E.w.agents[id]; this.st.colors[id] = (a && a.color) || PALETTE[Object.keys(this.st.colors).length % PALETTE.length]; } return this.st.colors[id]; },

@@ -317,8 +317,38 @@ export class View {
     if (!this.E) return; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (const r of Object.values(this.E.w.rooms)) { if (!this.roomShown(r.id)) continue; const R = this.rect[r.id]; x0 = Math.min(x0, R.cx - R.w / 2); x1 = Math.max(x1, R.cx + R.w / 2); z0 = Math.min(z0, R.cz - R.d / 2); z1 = Math.max(z1, R.cz + R.d / 2); }
     if (x0 > x1) { x0 = -6; x1 = 6; z0 = -6; z1 = 6; }
-    this.cam.tx = (x0 + x1) / 2; this.cam.tz = (z0 + z1) / 2;
-    this.cam.h0 = Math.max((z1 - z0) / 2, (x1 - x0) / 2 / (this.aspect || 1)) * 1.08 + 1; this.cam.zoom = 1; this._orthoFrustum();
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, a = this.aspect || 1;
+    // The box of the rooms as the orientation the camera is going to sees it: half its width, half its
+    // height on the floor, and the walls, which rise above the floor by WALL_H * sin(pol).
+    const az = this.cam.tAz, sa = Math.sin(az), ca = Math.cos(az), sp = Math.sin(this.cam.tPol), cp = Math.cos(this.cam.tPol);
+    const hx = (x1 - x0) / 2, hz = (z1 - z0) / 2;
+    const X = hx * Math.abs(ca) + hz * Math.abs(sa), Yf = (hx * Math.abs(sa) + hz * Math.abs(ca)) * cp;
+    const Y = Yf + WALL_H * sp / 2, up = WALL_H * sp / 2;
+    const el = this.canvas.parentElement, W = el.clientWidth, H = el.clientHeight, shown = W > 0 && H > 0;
+    // Framing the box in a rectangle [l, W - r] x [t, H - b] of the view (CSS px).
+    const frame = (l, t, r, b) => {
+      const h0 = Math.max(Y * H / Math.max(1, H - t - b), X * W / (a * Math.max(1, W - l - r))) * 1.08 + 1;
+      return { h0, ppu: H / (2 * h0), cx: (l + W - r) / 2, cy: (t + H - b) / 2 };
+    };
+    let best = shown ? frame(0, 0, 0, 0) : { h0: Math.max(Y, X / a) * 1.08 + 1, ppu: 1, cx: 0, cy: 0 };
+    // The controls drawn over the view (the camera pad, the view modes of a phone): the box is framed in
+    // the largest part of the view that they leave free, so that none of them covers a room.
+    const over = shown && this.app.viewOverlays ? this.app.viewOverlays() : [];
+    if (over.length) {
+      const hit = (f, o) => Math.abs(f.cx - (o.x + o.w / 2)) < X * f.ppu + o.w / 2 - 0.5 && Math.abs(f.cy - (o.y + o.h / 2)) < Y * f.ppu + o.h / 2 - 0.5;
+      let cands = [[0, 0, 0, 0]];
+      for (const o of over) {
+        const v = o.bottom ? [0, 0, H - o.y, 0] : [o.y + o.h, 0, 0, 0], h = o.right ? [0, W - o.x, 0, 0] : [0, 0, 0, o.x + o.w];
+        cands = cands.flatMap(q => [q, q.map((n, i) => Math.max(n, v[i])), q.map((n, i) => Math.max(n, h[i]))]);
+      }
+      let h0 = Infinity;
+      for (const [t, r, b, l] of cands) { const f = frame(l, t, r, b); if (f.h0 < h0 - 1e-9 && over.every(o => !hit(f, o))) { best = f; h0 = f.h0; } }
+    }
+    // The centre of the floor goes under the centre of the box, which is `up` above it.
+    const wpp = 1 / best.ppu, ox = shown ? best.cx - W / 2 : 0, oy = shown ? best.cy - H / 2 + up * best.ppu : 0, k = 1 / Math.max(cp, 0.35);
+    this.cam.tx = cx - ca * ox * wpp - sa * oy * wpp * k;
+    this.cam.tz = cz + sa * ox * wpp - ca * oy * wpp * k;
+    this.cam.h0 = best.h0; this.cam.zoom = 1; this._orthoFrustum();
   }
   personMode() { return this.mode === 'pov' || this.mode === 'third'; }
   setView(kind) { if (this.personMode()) this.exitPov(); if (kind === 'plan') { this.cam.tPol = 0.0001; this.cam.tAz = 0; } else { this.cam.tPol = 0.95; this.cam.tAz = 0.55; } this.fit(); this.mode = kind; }

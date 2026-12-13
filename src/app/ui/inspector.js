@@ -31,14 +31,14 @@ Object.assign(App, {
   // First person: the private perception of the participant (the journal replaces the log).
   enterPov(id) {
     if (!this.view.agents.has(id)) return;
-    this.closeInspector(); this.view.enterPov(id); this.showTab('log');
+    this.closeInspector(); this.view.enterPov(id); this.showTab(this.isCompact() ? 'view' : 'log');
     document.body.classList.add('private-view'); this.renderJournal(); $('#hint').style.display = 'none';
     this.onViewMode('pov'); this.renderPersonBar(); this.updateHud();
   },
   // Third person: the participant in the world, seen from behind and above; the log stays.
   enterThird(id) {
     if (!this.view.agents.has(id)) return;
-    this.closeInspector(); this.view.enterThird(id);
+    this.closeInspector(); this.view.enterThird(id); if (this.isCompact()) this.showTab('view');
     document.body.classList.remove('private-view'); $('#hint').style.display = 'none';
     this.onViewMode('third'); this.renderPersonBar(); this.updateHud();
   },

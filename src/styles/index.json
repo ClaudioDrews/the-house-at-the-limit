@@ -5,6 +5,7 @@
     "terminal.css",
     "panels.css",
     "overlay.css",
-    "journal.css"
+    "journal.css",
+    "responsive.css"
   ]
 }

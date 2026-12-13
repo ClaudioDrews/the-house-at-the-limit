@@ -43,6 +43,8 @@ Object.assign(App, {
     const bar = $('#povBar'); if (!bar) return;
     const v = this.view, ids = this.personIds(), on = v.personMode() && !!v.pov;
     bar.classList.toggle('on', on);
+    // the view modes leave the corner to the participant bar (a person view has its own switch)
+    const vm = $('#viewModes'); if (vm) vm.style.display = on ? 'none' : '';
     const st = $('#pvState');
     if (st) st.textContent = on ? (v.mode === 'pov' ? '\u25c9 ' : '\u25ce ') + this.nameOf(v.pov) + ' \u00b7 ' + (ids.indexOf(v.pov) + 1) + '/' + ids.length : '';
     const pf = $('#pvFirst'), pt = $('#pvThird');

@@ -167,6 +167,121 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
 #journal{display:none;overflow:auto;min-height:0;flex:1;white-space:pre-wrap;margin:0;padding:10px;line-height:1.65}
 .private-view #journal{display:block}
 .private-view #log,.private-view .logbar,.private-view #tabs,.private-view #vSecrets,.private-view #scenario,.private-view #status{display:none}
+
+/* ---- responsive.css ---- */
+/* phones and desktops (Phase 1e): one bar on phones, touch targets, side by side */
+
+/* the safe areas of a phone screen (viewport-fit=cover) */
+#app{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* the view and the panels */
+#main{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;min-width:0}
+#tabs button[data-tab="view"]{display:none}
+
+/* the view modes over the view (phones): bottom left, next to the camera pad */
+#viewModes{position:absolute;left:8px;bottom:8px;display:none;gap:4px}
+#viewModes button{background:rgba(0,10,3,.85)}
+#inspector .ih>span:first-child{flex:1 1 auto;min-width:0}
+#inspector .ih>span:last-child{flex:0 0 auto;display:flex;gap:6px}
+
+/* SETTINGS */
+.set{display:flex;align-items:center;gap:10px;padding:3px 0;max-width:680px;cursor:pointer}
+.set>span{flex:1 1 auto;min-width:0;white-space:normal}
+.set b{font-weight:normal;color:var(--fg2);margin-right:8px}
+.set .muted{display:block;font-size:11px}
+body.compact .set-layout{display:none}
+
+/* anything wider than its panel shrinks, or scrolls inside its own box */
+fieldset{min-width:0;max-width:100%}
+.pane select,.pane input,.pane textarea{max-width:100%}
+.f{min-width:0;max-width:100%}
+#labOptions label{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%}
+/* a tablet or a narrow window: the header in two rows, without the name of the world */
+@media (max-width:1100px){#scenario{max-width:200px}#bar .brand small{display:none}}
+/* a touch screen wider than that (a tablet held sideways): two rows as well */
+@media (max-width:1300px) and (pointer:coarse){#scenario{max-width:200px}#bar .brand small{display:none}}
+@media (max-width:900px){
+  .pane table.t{display:block;overflow-x:auto;max-width:100%}
+  .pane .row>div{flex:1 1 100%;min-width:0}
+}
+body.compact .f{flex-wrap:wrap}
+body.compact .f>select,body.compact .f>input{flex:1 1 auto;min-width:0}
+body.compact .ln code{word-break:break-all}
+
+/* side by side: the view on the left, the panels on the right */
+body.side:not(.compact) #main{flex-direction:row}
+body.side:not(.compact) #top{flex:0 0 var(--split-x,60%);min-width:220px;min-height:0}
+body.side:not(.compact) #bottom{flex:1 1 auto;min-width:220px;min-height:0}
+body.side:not(.compact) #splitter{flex:0 0 7px;cursor:col-resize;border-top:none;border-bottom:none;border-left:1px solid var(--dimmer);border-right:1px solid var(--dim)}
+body.side:not(.compact) #splitter::after{width:2px;height:46px}
+
+/* phones: the view and the panels are tabs of one bar, one at a time */
+body.compact #main{flex-direction:column}
+body.compact #splitter{display:none}
+body.compact #top{flex:1 1 auto;min-height:0}
+body.compact #bottom{flex:0 0 auto;min-height:0}
+body.compact:not([data-tab="view"]) #top{display:none}
+body.compact:not([data-tab="view"]) #bottom{flex:1 1 auto}
+body.compact #tabs{order:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;border-bottom:none;border-top:1px solid var(--dimmer)}
+body.compact #tabs button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;border-right:1px solid var(--dimmer);border-bottom:1px solid var(--dimmer);font-size:11px;letter-spacing:0;overflow:hidden}
+body.compact #tabs button[data-tab="view"]{display:flex}
+
+/* the toolbar: the tick and the status across the top, then the run controls (a phone leaves the name to the page title) */
+body.compact #bar{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:6px;padding:5px 8px}
+body.compact #bar #runGrp{display:contents}
+body.compact #bar .sp,body.compact #bar #viewGrp,body.compact #bar .brand,body.compact #selSpeed{display:none}
+body.compact #tickLbl{grid-column:1;grid-row:1}
+body.compact #status{grid-column:2 / span 3;grid-row:1;min-width:0;max-width:none}
+body.compact #btnPlay{grid-column:1;grid-row:2}
+body.compact #btnStep{grid-column:2;grid-row:2}
+body.compact #btnRestart{grid-column:3;grid-row:2}
+body.compact #scenario{grid-column:4;grid-row:2;min-width:0;width:100%;max-width:100%}
+
+body.compact #viewModes{display:grid;grid-template-columns:repeat(2,44px)}
+body.compact #hud{top:8px;max-width:calc(100% - 16px)}
+/* the inspector sits above the camera pad and the participant bar, which stay usable */
+body.compact #inspector{left:8px;right:8px;top:auto;bottom:152px;width:auto;max-height:calc(100% - 212px);z-index:3}
+body.compact #povBar{max-width:calc(100% - 160px)}
+
+/* a phone held sideways: one row for the bar, one row for the camera pad */
+@media (orientation:landscape) and (max-height:480px){
+  body.compact #tabs{grid-template-columns:repeat(10,minmax(0,1fr))}
+  body.compact #bar{grid-template-columns:auto auto auto minmax(0,1fr) auto auto}
+  body.compact #btnPlay{grid-column:1;grid-row:1}
+  body.compact #btnStep{grid-column:2;grid-row:1}
+  body.compact #btnRestart{grid-column:3;grid-row:1}
+  body.compact #scenario{grid-column:4;grid-row:1}
+  body.compact #tickLbl{grid-column:5;grid-row:1;justify-self:end}
+  body.compact #status{grid-column:6;grid-row:1;justify-self:end;max-width:160px}
+  body.compact #viewModes{grid-template-columns:repeat(4,44px)}
+  body.compact #povBar{max-width:calc(100% - 348px)}
+  body.compact #camPad{grid-template-columns:repeat(7,44px)}
+  body.compact #camPad button.wide{grid-column:auto;width:44px;height:44px}
+  body.compact #inspector{bottom:8px;max-height:calc(100% - 16px)}
+}
+
+/* touch: every control is at least 44 x 44 px */
+@media (pointer:coarse){
+  #hint{display:none}
+  button,select,input,textarea{min-height:44px}
+  button,select{min-width:44px}
+  input,textarea,select{font-size:16px}
+  input[type=checkbox],input[type=radio]{width:22px;height:22px;min-width:22px;min-height:22px;flex:0 0 auto}
+  label{display:inline-flex;align-items:center;gap:2px;min-height:44px;max-width:100%}
+  .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+  details>summary{min-height:44px;display:flex;align-items:center}
+  #tabs button{min-height:44px}
+  #camPad{grid-template-columns:repeat(3,44px)}
+  #camPad button{width:44px;height:44px}
+  #camPad button.wide{height:44px}
+  #splitter{flex-basis:44px}
+  body.side:not(.compact) #splitter{flex-basis:44px}
+  #inspector{max-height:calc(100% - 172px)}
+  tr[data-insp] td{padding:15px 8px}
+  .pane{padding:8px}
+  #pane-log.on{padding:0}
+  .logbar{padding:6px 8px}
+}
 </style>
 </head>
 <body>
@@ -174,7 +289,7 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
   <div id="resumeBar" hidden><span id="resumeMsg"></span> <button id="btnResume" title="restore the interrupted run (state + log)">RESUME LAST RUN</button> <button id="btnResumeDiscard" title="discard the interrupted run">DISCARD</button></div>
   <header id="bar">
     <div class="brand">▙ THE HOUSE AT THE LIMIT<small id="worldName"></small></div>
-    <div class="grp">
+    <div class="grp" id="runGrp">
       <button id="btnPlay" title="run / pause (space)">▶ RUN</button>
       <button id="btnStep" title="advance one tick">⏭ STEP</button>
       <select id="selSpeed" title="minimum interval between ticks">
@@ -184,7 +299,7 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
       <button id="btnRestart" title="restart the world with the agents as configured">↺</button>
       <span id="tickLbl">T 0000</span>
     </div>
-    <div class="grp">
+    <div class="grp" id="viewGrp">
       <button id="vPlan" class="on" title="floor plan">PLAN</button>
       <button id="v3d" title="free isometric view: drag, arrows, two fingers">ISO</button>
       <button id="vPov" title="first person: the eyes of a participant">1ST</button>
@@ -192,13 +307,16 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
       <button id="vSecrets" title="show hidden passages (only the observer sees them)">SECRETS</button>
       <button id="vLabels" class="on" title="object labels">LABELS</button>
       <button id="vCrt" class="on" title="CRT effect">CRT</button>
+      <button id="vSide" title="side by side: the view on the left, the panels on the right">◫ SIDE</button>
     </div>
     <span class="sp"></span>
     <span id="status"></span>
   </header>
 
+  <div id="main">
   <section id="top">
     <canvas id="gl" tabindex="0"></canvas>
+    <div id="viewModes" aria-label="View mode"><button data-view="plan" class="on" title="floor plan">PLAN</button><button data-view="iso" title="free isometric view: drag, arrows, two fingers">ISO</button><button data-view="pov" title="first person: the eyes of a participant">1ST</button><button data-view="third" title="third person: a participant in the world, seen from behind">3RD</button></div>
     <div id="hud"></div>
     <div id="inspector"><div class="ih"><span id="iTitle"></span><span><button id="iPov">SEE FROM HERE</button> <button id="iClose">×</button></span></div><pre id="iBody"></pre></div>
     <div id="hint">drag: pan · wheel/pinch: zoom · shift/right button + drag: rotate · arrows: rotate and tilt · click an agent: follow it</div>
@@ -209,6 +327,7 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
 
   <section id="bottom">
     <nav id="tabs">
+      <button data-tab="view" title="the house">VIEW</button>
       <button data-tab="log" class="on">LOG</button>
       <button data-tab="agents">AGENTS</button>
       <button data-tab="world">WORLD</button>
@@ -217,6 +336,7 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
       <button data-tab="inspect">INSPECT</button>
       <button data-tab="replay">REPLAY</button>
       <button data-tab="help">HELP</button>
+      <button data-tab="settings">SETTINGS</button>
     </nav>
     <div id="pane-log" class="pane on">
       <div class="logbar">
@@ -254,7 +374,9 @@ h3{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--fg2)}
     <div id="pane-inspect" class="pane"></div>
     <div id="pane-replay" class="pane"></div>
     <div id="pane-help" class="pane"></div>
+    <div id="pane-settings" class="pane"></div>
   </section>
+  </div>
 </div>
 
 <div id="modal"><div class="box">
@@ -13585,8 +13707,38 @@ class View {
     if (!this.E) return; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (const r of Object.values(this.E.w.rooms)) { if (!this.roomShown(r.id)) continue; const R = this.rect[r.id]; x0 = Math.min(x0, R.cx - R.w / 2); x1 = Math.max(x1, R.cx + R.w / 2); z0 = Math.min(z0, R.cz - R.d / 2); z1 = Math.max(z1, R.cz + R.d / 2); }
     if (x0 > x1) { x0 = -6; x1 = 6; z0 = -6; z1 = 6; }
-    this.cam.tx = (x0 + x1) / 2; this.cam.tz = (z0 + z1) / 2;
-    this.cam.h0 = Math.max((z1 - z0) / 2, (x1 - x0) / 2 / (this.aspect || 1)) * 1.08 + 1; this.cam.zoom = 1; this._orthoFrustum();
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, a = this.aspect || 1;
+    // The box of the rooms as the orientation the camera is going to sees it: half its width, half its
+    // height on the floor, and the walls, which rise above the floor by WALL_H * sin(pol).
+    const az = this.cam.tAz, sa = Math.sin(az), ca = Math.cos(az), sp = Math.sin(this.cam.tPol), cp = Math.cos(this.cam.tPol);
+    const hx = (x1 - x0) / 2, hz = (z1 - z0) / 2;
+    const X = hx * Math.abs(ca) + hz * Math.abs(sa), Yf = (hx * Math.abs(sa) + hz * Math.abs(ca)) * cp;
+    const Y = Yf + WALL_H * sp / 2, up = WALL_H * sp / 2;
+    const el = this.canvas.parentElement, W = el.clientWidth, H = el.clientHeight, shown = W > 0 && H > 0;
+    // Framing the box in a rectangle [l, W - r] x [t, H - b] of the view (CSS px).
+    const frame = (l, t, r, b) => {
+      const h0 = Math.max(Y * H / Math.max(1, H - t - b), X * W / (a * Math.max(1, W - l - r))) * 1.08 + 1;
+      return { h0, ppu: H / (2 * h0), cx: (l + W - r) / 2, cy: (t + H - b) / 2 };
+    };
+    let best = shown ? frame(0, 0, 0, 0) : { h0: Math.max(Y, X / a) * 1.08 + 1, ppu: 1, cx: 0, cy: 0 };
+    // The controls drawn over the view (the camera pad, the view modes of a phone): the box is framed in
+    // the largest part of the view that they leave free, so that none of them covers a room.
+    const over = shown && this.app.viewOverlays ? this.app.viewOverlays() : [];
+    if (over.length) {
+      const hit = (f, o) => Math.abs(f.cx - (o.x + o.w / 2)) < X * f.ppu + o.w / 2 - 0.5 && Math.abs(f.cy - (o.y + o.h / 2)) < Y * f.ppu + o.h / 2 - 0.5;
+      let cands = [[0, 0, 0, 0]];
+      for (const o of over) {
+        const v = o.bottom ? [0, 0, H - o.y, 0] : [o.y + o.h, 0, 0, 0], h = o.right ? [0, W - o.x, 0, 0] : [0, 0, 0, o.x + o.w];
+        cands = cands.flatMap(q => [q, q.map((n, i) => Math.max(n, v[i])), q.map((n, i) => Math.max(n, h[i]))]);
+      }
+      let h0 = Infinity;
+      for (const [t, r, b, l] of cands) { const f = frame(l, t, r, b); if (f.h0 < h0 - 1e-9 && over.every(o => !hit(f, o))) { best = f; h0 = f.h0; } }
+    }
+    // The centre of the floor goes under the centre of the box, which is `up` above it.
+    const wpp = 1 / best.ppu, ox = shown ? best.cx - W / 2 : 0, oy = shown ? best.cy - H / 2 + up * best.ppu : 0, k = 1 / Math.max(cp, 0.35);
+    this.cam.tx = cx - ca * ox * wpp - sa * oy * wpp * k;
+    this.cam.tz = cz + sa * ox * wpp - ca * oy * wpp * k;
+    this.cam.h0 = best.h0; this.cam.zoom = 1; this._orthoFrustum();
   }
   personMode() { return this.mode === 'pov' || this.mode === 'third'; }
   setView(kind) { if (this.personMode()) this.exitPov(); if (kind === 'plan') { this.cam.tPol = 0.0001; this.cam.tAz = 0; } else { this.cam.tPol = 0.95; this.cam.tAz = 0.55; } this.fit(); this.mode = kind; }
@@ -13832,7 +13984,7 @@ const App = {
   E: null,
  sim: null,
  view: null,
-  st: { hide: new Set(), showPrompts: false, showRules: false, auto: true, lastTick: -1, actBuf: null, colors: {}, selected: null, tab: 'log', manualQ: [], lastLine: null, personMode: 'pov', lastPerson: null, autosave: true, autosavePending: null, modelCatalog: null, preflight: [] },
+  st: { hide: new Set(), showPrompts: false, showRules: false, auto: true, lastTick: -1, actBuf: null, colors: {}, selected: null, tab: 'log', manualQ: [], lastLine: null, personMode: 'pov', lastPerson: null, layout: 'stack', lastPane: 'log', autosave: true, autosavePending: null, modelCatalog: null, preflight: [] },
   init() {
     this.view = new View($('#gl'), this);
     this.sim = new Sim(this);
@@ -13843,8 +13995,7 @@ const App = {
     if (!ok) this.loadWorld(clone(DEFAULT_WORLD), true);
     this.renderHelp();
     this.checkResume();
-    const sp = LS.get('split', null); if (sp) document.documentElement.style.setProperty('--split', sp);
-    if (LS.get('crt', true) === false) { $('#crt').classList.add('off'); $('#vCrt').classList.remove('on'); }
+    this.initLayout();
     setInterval(() => this.updateStatus(), 250);
   },
   colorOf(id) { if (!this.st.colors[id]) { const a = this.E && this.E.w.agents[id]; this.st.colors[id] = (a && a.color) || PALETTE[Object.keys(this.st.colors).length % PALETTE.length]; } return this.st.colors[id]; },
@@ -14180,7 +14331,7 @@ __modules["app/ui/app.js"] = function (__exports, __require) {
 var { AUTHOR_GUIDE, HL } = __require("app/api.js");
 var { App } = __require("app/app.js");
 var { providers } = __require("app/llm/providers.js");
-var { $, esc, pad } = __require("app/util/dom.js");
+var { $, $$, esc, pad } = __require("app/util/dom.js");
 var { scenario } = __require("world/p8/pilot.js");
 // EN-10.2.3 II.5: the model catalog + the pre-run warning
 // Derived from the EN-10.3.1 single-file build.
@@ -14409,7 +14560,7 @@ Object.assign(App, {
   onBusy(b) { this.busySince = b ? performance.now() : null; },
   onThinking(ids) { this.view.setThinking(ids); },
   onRunState(r) { const b = $('#btnPlay'); b.textContent = r ? '❚❚ PAUSE' : '▶ RUN'; b.classList.toggle('on', r); },
-  onViewMode(m) { $('#vPlan').classList.toggle('on', m === 'plan'); $('#v3d').classList.toggle('on', m === 'iso'); $('#vPov').classList.toggle('on', m === 'pov'); $('#vThird').classList.toggle('on', m === 'third'); },
+  onViewMode(m) { $('#vPlan').classList.toggle('on', m === 'plan'); $('#v3d').classList.toggle('on', m === 'iso'); $('#vPov').classList.toggle('on', m === 'pov'); $('#vThird').classList.toggle('on', m === 'third'); $$('#viewModes button').forEach(b => b.classList.toggle('on', b.dataset.view === m)); },
   updateTick() { $('#tickLbl').textContent = 'T ' + pad(this.E.w.meta.tick, 4); },
   updateStatus() {
     const el = $('#status'); if (!this.sim) return;
@@ -14460,14 +14611,14 @@ Object.assign(App, {
   // First person: the private perception of the participant (the journal replaces the log).
   enterPov(id) {
     if (!this.view.agents.has(id)) return;
-    this.closeInspector(); this.view.enterPov(id); this.showTab('log');
+    this.closeInspector(); this.view.enterPov(id); this.showTab(this.isCompact() ? 'view' : 'log');
     document.body.classList.add('private-view'); this.renderJournal(); $('#hint').style.display = 'none';
     this.onViewMode('pov'); this.renderPersonBar(); this.updateHud();
   },
   // Third person: the participant in the world, seen from behind and above; the log stays.
   enterThird(id) {
     if (!this.view.agents.has(id)) return;
-    this.closeInspector(); this.view.enterThird(id);
+    this.closeInspector(); this.view.enterThird(id); if (this.isCompact()) this.showTab('view');
     document.body.classList.remove('private-view'); $('#hint').style.display = 'none';
     this.onViewMode('third'); this.renderPersonBar(); this.updateHud();
   },
@@ -14571,6 +14722,8 @@ Object.assign(App, {
     const bar = $('#povBar'); if (!bar) return;
     const v = this.view, ids = this.personIds(), on = v.personMode() && !!v.pov;
     bar.classList.toggle('on', on);
+    // the view modes leave the corner to the participant bar (a person view has its own switch)
+    const vm = $('#viewModes'); if (vm) vm.style.display = on ? 'none' : '';
     const st = $('#pvState');
     if (st) st.textContent = on ? (v.mode === 'pov' ? '\u25c9 ' : '\u25ce ') + this.nameOf(v.pov) + ' \u00b7 ' + (ids.indexOf(v.pov) + 1) + '/' + ids.length : '';
     const pf = $('#pvFirst'), pt = $('#pvThird');
@@ -14596,6 +14749,186 @@ Object.assign(App, {
       // the keyboard (Enter or Space on a focused button) fires click without a pointer
       b.addEventListener('click', e => { if (e.detail === 0) this.camNudge(act); });
     });
+  }
+});
+};
+__modules["app/ui/layout.js"] = function (__exports, __require) {
+'use strict';
+var { App } = __require("app/app.js");
+var { $, $$, LS, clamp } = __require("app/util/dom.js");
+// layout and settings: phones and desktops (Phase 1e)
+// Derived from the EN-10.3.1 single-file build.
+
+
+
+
+// A phone: 700 px of width or less, or 480 px of height or less. The view and the panels are tabs of one bar.
+const COMPACT = '(max-width: 700px), (max-height: 480px)';
+
+Object.assign(App, {
+
+  // ----- layout: one bar on phones, stacked, side by side -----
+
+  isCompact() { return document.body.classList.contains('compact'); },
+  // Applied once, after the world is loaded: the stored sizes, the stored choices, the class of the body.
+  initLayout() {
+    const sp = LS.get('split', null); if (sp) document.documentElement.style.setProperty('--split', sp);
+    const sx = LS.get('splitX', null); if (sx) document.documentElement.style.setProperty('--split-x', sx);
+    this.applyUi();
+    this.setCrt(LS.get('crt', true) !== false);
+    this.st.layout = LS.get('layout', 'stack') === 'side' ? 'side' : 'stack';
+    document.body.classList.toggle('side', this.st.layout === 'side');
+    this.mql = window.matchMedia(COMPACT);
+    if (this.mql.addEventListener) this.mql.addEventListener('change', () => this.applyLayout());
+    this.applyLayout();
+    this.showTab(this.isCompact() ? 'view' : 'log');
+  },
+  // The window crossed between a phone and a larger one.
+  applyLayout() {
+    const compact = this.mql.matches, changed = compact !== document.body.classList.contains('compact');
+    document.body.classList.toggle('compact', compact);
+    // on a larger window the view is always shown: a panel takes the place of the VIEW tab
+    if (!compact && this.st.tab === 'view') this.showTab(this.st.lastPane || 'log');
+    this.syncLayoutControls();
+    this.refitView(changed);
+  },
+  // 'stack' (the view above the panels) or 'side' (the view on the left, the panels on the right).
+  setLayout(mode) {
+    const side = mode === 'side';
+    this.st.layout = side ? 'side' : 'stack';
+    document.body.classList.toggle('side', side);
+    LS.set('layout', this.st.layout);
+    this.syncLayoutControls();
+    this.refitView();
+  },
+  syncLayoutControls() {
+    const side = this.st.layout === 'side';
+    const b = $('#vSide'); if (b) b.classList.toggle('on', side);
+    const c = $('#setSide'); if (c) c.checked = side;
+  },
+  // The view changed shape (a phone, side by side, the VIEW tab again): frame the world again in the free
+  // view. `force`: the phone boundary was crossed, the controls over the view are not the same.
+  refitView(force) {
+    const v = this.view; if (!v || !this.E) return;
+    const el = v.canvas.parentElement; if (!el.clientWidth || !el.clientHeight) return;
+    const before = v.aspect; v._resize();
+    if ((force || Math.abs(v.aspect - before) > 0.01) && !v.personMode()) v.fit();
+  },
+  // The controls drawn over the view, as rectangles relative to the view (CSS px): the camera pad and,
+  // on a phone, the view modes. The view frames the world clear of them.
+  viewOverlays() {
+    const top = $('#top'); if (!top) return [];
+    const t = top.getBoundingClientRect(), out = [];
+    for (const sel of ['#camPad', '#viewModes']) {
+      const el = $(sel); if (!el) continue;
+      const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+      const x = r.left - t.left, y = r.top - t.top;
+      out.push({ id: sel, x, y, w: r.width, h: r.height, right: x + r.width / 2 > t.width / 2, bottom: y + r.height / 2 > t.height / 2 });
+    }
+    return out;
+  },
+  // The view modes: 'plan' | 'iso' | 'pov' | 'third' (the toolbar and the overlay on phones).
+  setViewMode(kind) {
+    if (kind === 'pov' || kind === 'third') { this.personView(kind); return; }
+    this.exitPov(); this.view.setView(kind); this.onViewMode(kind);
+  },
+  bindLayout() {
+    $$('#viewModes button').forEach(b => b.onclick = () => this.setViewMode(b.dataset.view));
+    const side = $('#vSide'); if (side) side.onclick = () => this.setLayout(this.st.layout === 'side' ? 'stack' : 'side');
+    const box = $('#pane-settings'); if (box) box.addEventListener('change', e => this.onSettingsChange(e));
+    this.bindSplitter();
+  },
+
+  // ----- the splitter: the size of the view, stacked (height) or side by side (width) -----
+
+  bindSplitter() {
+    const spl = $('#splitter'); if (!spl) return;
+    let drag = false;
+    const move = e => {
+      const r = $('#main').getBoundingClientRect();
+      if (this.st.layout === 'side' && !this.isCompact()) {
+        const pct = clamp((e.clientX - r.left) / Math.max(1, r.width) * 100, 20, 80);
+        document.documentElement.style.setProperty('--split-x', pct.toFixed(1) + '%'); return 'splitX';
+      }
+      const top = $('#top').getBoundingClientRect().top;
+      const pct = clamp((e.clientY - top) / Math.max(1, r.bottom - top) * 100, 15, 88);
+      document.documentElement.style.setProperty('--split', pct.toFixed(1) + '%'); return 'split';
+    };
+    spl.addEventListener('pointerdown', e => { if (e.button) return; drag = true; try { spl.setPointerCapture(e.pointerId); } catch (x) { /* a synthetic pointer */ } });
+    spl.addEventListener('pointermove', e => { if (drag) move(e); });
+    const end = e => {
+      if (!drag) return; drag = false;
+      const k = move(e);
+      LS.set(k, getComputedStyle(document.documentElement).getPropertyValue(k === 'splitX' ? '--split-x' : '--split').trim());
+    };
+    spl.addEventListener('pointerup', end); spl.addEventListener('pointercancel', end);
+  },
+
+  // ----- settings: one place for the options of the interface, kept in the browser -----
+
+  uiSettings() { return Object.assign({ speed: 600, labels: true, secrets: false, prompts: false, rules: false, auto: true }, LS.get('ui', {})); },
+  saveUi() {
+    LS.set('ui', { speed: this.sim ? this.sim.delay : 600, labels: !!(this.view && this.view.showLabels), secrets: !!(this.view && this.view.showSecrets),
+      prompts: !!this.st.showPrompts, rules: !!this.st.showRules, auto: !!this.st.auto });
+  },
+  applyUi() {
+    const u = this.uiSettings();
+    this.setSpeed(u.speed, true); this.setLabels(u.labels, true); this.setSecrets(u.secrets, true);
+    this.setLogOpt('showPrompts', u.prompts, true); this.setLogOpt('showRules', u.rules, true); this.setLogOpt('auto', u.auto, true);
+  },
+  // Each setter applies the choice everywhere it shows (toolbar, log bar, SETTINGS) and keeps it.
+  setSpeed(ms, silent) {
+    const sel = $('#selSpeed'); let v = Number(ms);
+    if (sel && !Array.from(sel.options).some(o => Number(o.value) === v)) v = 600;
+    if (sel) sel.value = String(v);
+    if (this.sim) this.sim.delay = v;
+    this.syncSettings();
+    if (!silent) this.saveUi();
+  },
+  setLabels(v, silent) { if (this.view) { this.view.showLabels = !!v; this.view.applyVisibility(); } const b = $('#vLabels'); if (b) b.classList.toggle('on', !!v); this.syncSettings(); if (!silent) this.saveUi(); },
+  setSecrets(v, silent) { if (this.view) { this.view.showSecrets = !!v; this.view.refresh(true); } const b = $('#vSecrets'); if (b) b.classList.toggle('on', !!v); this.syncSettings(); if (!silent) this.saveUi(); },
+  setCrt(v) { const on = !!v; $('#crt').classList.toggle('off', !on); const b = $('#vCrt'); if (b) b.classList.toggle('on', on); LS.set('crt', on); this.syncSettings(); },
+  setLogOpt(key, v, silent) {
+    const on = !!v; this.st[key] = on;
+    const el = $({ showPrompts: '#optPrompts', showRules: '#optRules', auto: '#optAuto' }[key]); if (el) el.checked = on;
+    this.syncSettings();
+    if (!silent) this.saveUi();
+  },
+  // The controls of SETTINGS show the current choice, also while the pane is open and a shortcut is used.
+  syncSettings() {
+    const set = (id, v) => { const el = $(id); if (el) { if (el.type === 'checkbox') el.checked = !!v; else el.value = String(v); } };
+    set('#setSpeed', this.sim ? this.sim.delay : 600); set('#setLabels', this.view && this.view.showLabels); set('#setSecrets', this.view && this.view.showSecrets);
+    set('#setCrt', !$('#crt').classList.contains('off')); set('#setPrompts', this.st.showPrompts); set('#setRules', this.st.showRules); set('#setAuto', this.st.auto);
+  },
+  renderSettings() {
+    const box = $('#pane-settings'); if (!box) return;
+    const v = this.view || {}, st = this.st;
+    const chk = (id, title, text, on, cls) => '<label class="set' + (cls ? ' ' + cls : '') + '"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><span><b>' + title + '</b><span class="muted">' + text + '</span></span></label>';
+    const speed = this.sim ? this.sim.delay : 600;
+    box.innerHTML = '<h3>RUN</h3>'
+      + '<label class="set"><span><b>Speed</b><span class="muted">The shortest interval between two ticks.</span></span><select id="setSpeed">'
+      + [150, 600, 1500, 4000].map(x => '<option value="' + x + '"' + (Number(speed) === x ? ' selected' : '') + '>' + (x / 1000) + ' s</option>').join('') + '</select></label>'
+      + '<h3>VIEW</h3>'
+      + chk('setLabels', 'Labels', 'The names of the objects in the view.', v.showLabels)
+      + chk('setSecrets', 'Secret passages', 'Show the hidden passages (only the observer sees them).', v.showSecrets)
+      + chk('setCrt', 'CRT effect', 'Scanlines and vignette over the whole page.', !$('#crt').classList.contains('off'))
+      + '<h3>LOG</h3>'
+      + chk('setPrompts', 'Expand prompts', 'Open the prompt and the response under every decision.', st.showPrompts)
+      + chk('setRules', 'Rules', 'Show the rules that fired.', st.showRules)
+      + chk('setAuto', 'Autoscroll', 'Follow the last line of the log.', st.auto)
+      + '<h3 class="set-layout">LAYOUT</h3>'
+      + chk('setSide', 'Side by side', 'The view on the left and the panels on the right, instead of the view above the panels.', st.layout === 'side', 'set-layout');
+  },
+  onSettingsChange(e) {
+    const t = e.target, id = t.id;
+    if (id === 'setSpeed') this.setSpeed(t.value);
+    else if (id === 'setLabels') this.setLabels(t.checked);
+    else if (id === 'setSecrets') this.setSecrets(t.checked);
+    else if (id === 'setCrt') this.setCrt(t.checked);
+    else if (id === 'setPrompts') this.setLogOpt('showPrompts', t.checked);
+    else if (id === 'setRules') this.setLogOpt('showRules', t.checked);
+    else if (id === 'setAuto') this.setLogOpt('auto', t.checked);
+    else if (id === 'setSide') this.setLayout(t.checked ? 'side' : 'stack');
   }
 });
 };
@@ -15112,7 +15445,7 @@ var { App } = __require("app/app.js");
 var { buildSQL, diffLines } = __require("app/data/sql.js");
 var { callLLM } = __require("app/llm/client.js");
 var { providers, isRememberKeys, saveProviders, setRememberKeys } = __require("app/llm/providers.js");
-var { $, $$, LS, clamp, esc } = __require("app/util/dom.js");
+var { $, $$, clamp, esc } = __require("app/util/dom.js");
 var { confirmRemove, copyText, download } = __require("app/util/io.js");
 var { GLYPH } = __require("app/viz/palette.js");
 var { mean } = __require("engine/metrics/metrics.js");
@@ -15519,20 +15852,20 @@ Object.assign(App, {
   bindUI() {
     $('#scenario').onchange = e => {
       const key = e.target.value; if (!key) return;
-      this.loadWorld(HW.scenario(key)); this.showTab('log'); e.target.value='';
+      this.loadWorld(HW.scenario(key)); this.showTab(this.isCompact() ? 'view' : 'log'); e.target.value='';
     };
     $('#btnPlay').onclick = () => this.toggleRun();
     $('#btnStep').onclick = () => this.stepOnce();
-    $('#selSpeed').onchange = e => { this.sim.delay = Number(e.target.value); };
+    $('#selSpeed').onchange = e => this.setSpeed(e.target.value);
     this.sim.delay = Number($('#selSpeed').value);
     $('#btnRestart').onclick = () => { try { this.loadWorld(this.restartSpec()); } catch (e) { this.toast('Restart failed: ' + e.message); } };
-    $('#vPlan').onclick = () => { this.exitPov(); this.view.setView('plan'); this.onViewMode('plan'); };
-    $('#v3d').onclick = () => { this.exitPov(); this.view.setView('iso'); this.onViewMode('iso'); };
-    $('#vPov').onclick = () => this.personView('pov');
-    $('#vThird').onclick = () => this.personView('third');
-    $('#vSecrets').onclick = e => { this.view.showSecrets = !this.view.showSecrets; e.target.classList.toggle('on', this.view.showSecrets); this.view.refresh(true); };
-    $('#vLabels').onclick = e => { this.view.showLabels = !this.view.showLabels; e.target.classList.toggle('on', this.view.showLabels); this.view.applyVisibility(); };
-    $('#vCrt').onclick = e => { const off = $('#crt').classList.toggle('off'); e.target.classList.toggle('on', !off); LS.set('crt', !off); };
+    $('#vPlan').onclick = () => this.setViewMode('plan');
+    $('#v3d').onclick = () => this.setViewMode('iso');
+    $('#vPov').onclick = () => this.setViewMode('pov');
+    $('#vThird').onclick = () => this.setViewMode('third');
+    $('#vSecrets').onclick = () => this.setSecrets(!this.view.showSecrets);
+    $('#vLabels').onclick = () => this.setLabels(!this.view.showLabels);
+    $('#vCrt').onclick = () => this.setCrt($('#crt').classList.contains('off'));
     const bResume = $('#btnResume'), bDiscard = $('#btnResumeDiscard');
     if (bResume) bResume.onclick = () => this.resume();
     if (bDiscard) bDiscard.onclick = () => this.discardResume();
@@ -15547,9 +15880,9 @@ Object.assign(App, {
     $('#iPov').onclick = () => { const s = this.st.selected; if (s && s.kind === 'agent') this.enterPov(s.id); };
     $$('#tabs button').forEach(b => b.onclick = () => this.showTab(b.dataset.tab));
     $('#logFilters').onclick = e => { const f = e.target.dataset.f; if (!f) return; if (this.st.hide.has(f)) this.st.hide.delete(f); else this.st.hide.add(f); this.renderFilters(); this.applyFilters(); };
-    $('#optPrompts').onchange = e => { this.st.showPrompts = e.target.checked; };
-    $('#optRules').onchange = e => { this.st.showRules = e.target.checked; };
-    $('#optAuto').onchange = e => { this.st.auto = e.target.checked; };
+    $('#optPrompts').onchange = e => this.setLogOpt('showPrompts', e.target.checked);
+    $('#optRules').onchange = e => this.setLogOpt('showRules', e.target.checked);
+    $('#optAuto').onchange = e => this.setLogOpt('auto', e.target.checked);
     $('#btnClearView').onclick = () => { $('#log').innerHTML = ''; this.st.lastTick = -1; };
     // modal
     $('#mSend').onclick = () => { try { const d = parseDecision($('#mResp').value); this.finishManual(d); } catch (e) { $('#mErr').textContent = e.message; } };
@@ -15627,11 +15960,8 @@ Object.assign(App, {
       };
       rd.readAsText(f);
     });
-    // splitter
-    const spl = $('#splitter'); let drag = false;
-    spl.addEventListener('pointerdown', e => { drag = true; spl.setPointerCapture(e.pointerId); });
-    spl.addEventListener('pointermove', e => { if (!drag) return; const r = $('#app').getBoundingClientRect(); const top = $('#top').getBoundingClientRect().top; const pct = clamp((e.clientY - top) / (r.bottom - top) * 100, 15, 88); document.documentElement.style.setProperty('--split', pct.toFixed(1) + '%'); });
-    spl.addEventListener('pointerup', () => { if (drag) { drag = false; LS.set('split', getComputedStyle(document.documentElement).getPropertyValue('--split').trim()); } });
+    // layout: the view modes on phones, side by side, SETTINGS, the splitter
+    this.bindLayout();
     // keyboard
     document.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
@@ -15652,14 +15982,20 @@ Object.assign(App, {
     });
   },
   showTab(t) {
+    // on a phone the view is a tab like the panels; on a larger window it is always shown
+    if (t === 'view' && !this.isCompact()) t = this.st.lastPane || 'log';
+    if (t !== 'view') this.st.lastPane = t;
     this.st.tab = t;
+    document.body.dataset.tab = t;
     $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
+    if (t === 'view') this.refitView();
     if (t === 'data') this.renderData();
     if (t === 'lab') this.renderLab();
     if (t === 'inspect') this.renderInspect();
     if (t === 'replay') this.renderReplay();
     if (t === 'agents') this.updateAgentStats();
+    if (t === 'settings') this.renderSettings();
   },
   // EN-10.2.4 (#7): the REPLAY tab — navigates the timeline of a run without repeating
   // chamadas LLM: reconstroi o estado pelos snapshots + deltas, mostra o registro
@@ -16113,6 +16449,9 @@ Object.assign(App, {
 <h3>CONTROLS</h3>
 <div>▶ runs the ticks · ⏭ advances one · ↺ restarts the world with the agents as currently configured · space = run/pause, N = step, 1–9 = person view of agent n, [ and ] = previous/next participant, Esc = leave the person view.<br>
 View: drag to pan, wheel/pinch to zoom, shift or right button to rotate, arrows rotate and tilt, + and − zoom, 0 resets. PLAN and ISO are presets of the same free camera (the button frames the world again); the pad in the corner of the view does the same with the fingers. 1ST = first person (the eyes of a participant: only what it perceives is shown; in the dark, almost nothing), 3RD = third person (the participant in the world, the camera behind it). Click an agent to follow it; the bar at the bottom of the view shows who is followed, switches between first and third person and steps through the participants. Click objects, rooms and doors to inspect their true state. SECRETS shows hidden passages (to you only).</div>
+<div><b>SETTINGS</b> lists the options of the interface in one place: speed, labels, secret passages, CRT, the options of the log and the layout. The shortcuts in the toolbar and in the log bar do the same and stay in sync; the choices are kept in the browser.<br>
+<b>Phones.</b> On a phone (700 px of width or less, or 480 px of height or less) the view and the panels are tabs of one bar at the bottom of the screen: VIEW, LOG, AGENTS, WORLD, DATA, LAB, INSPECT, REPLAY, HELP, SETTINGS — one at a time. The toolbar keeps RUN, STEP, restart and the scenarios, with the tick and the status above them; the view modes (PLAN, ISO, 1ST, 3RD) are at the bottom left of the view, next to the camera pad.<br>
+<b>Desktop.</b> ◫ SIDE (or SETTINGS → Layout) puts the view on the left and the panels on the right; drag the bar between them to resize. Press it again to stack the view above the panels.</div>
 <h3>CONNECTING LLMs</h3>
 <div>AGENTS tab: choose the "LLM" controller, the provider and the model id, and fill in the provider's key. Agents start as <b>bots</b> (local heuristic, free) so the world works at no cost; nothing calls an API until you switch.<br>
 • <b>OpenRouter</b>, <b>OpenAI</b>, <b>DeepSeek</b> and <b>Anthropic</b> work straight from the browser (CORS allowed).<br>
@@ -16173,11 +16512,13 @@ __require("app/ui/log.js");
 __require("app/ui/app.js");
 __require("app/ui/inspector.js");
 __require("app/ui/camera.js");
+__require("app/ui/layout.js");
 __require("app/ui/manual.js");
 __require("app/ui/lab.js");
 __require("app/ui/lab-matrix.js");
 // src/app/boot.js
 // Derived from the EN-10.3.1 single-file build.
+
 
 
 

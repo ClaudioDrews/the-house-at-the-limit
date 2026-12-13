@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b, 1c and 1d done and merged locally, not published; D1 to D12 decided; the interface of this version: Phase 1d done, Phases 1e to 1g not started |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b, 1c, 1d and 1e done and merged locally, not published; D1 to D12 decided; the interface of this version: Phases 1d and 1e done, Phases 1f and 1g not started |
 | Date | 2026-12-13 |
 | Current instrument version | 12.0.0 (local, not published) |
 | First milestone | 11.0.0 |
@@ -79,7 +79,7 @@ What replaces the rule is the working agreement in Section 3.
 | 1b — Configurable controller architectures | 12.0.0 | S | Done (2026-12-13), on `feat-controller-architecture-limits` |
 | 1c — Behaviour hash, declared vision frame, last ceilings | 12.0.0 | S | Done (2026-12-13), on `feat-engine-hash-frame-ceilings` |
 | 1d — Camera and views | 12.0.0 | M | Done (2026-12-13), on `feat-camera-views` |
-| 1e — Phones and desktops | 12.0.0 | M | Not started |
+| 1e — Phones and desktops | 12.0.0 | M | Done (2026-12-13), on `feat-phones-desktops` |
 | 1f — Experiment and observation | 12.0.0 | L | Not started |
 | 1g — Control by the harness, with the house open | 12.0.0 | M | Not started |
 | 2 — Rooms as first-class objects | 12.1.0 | L | Not started |
@@ -215,6 +215,23 @@ The first interface block of this version: what Claudio asked for — more freed
 **Acceptance:** the isometric view can be rotated, tilted, zoomed and panned with the mouse, the keyboard, the pad and two fingers, and reset; the interior of a room stays visible from any angle; a participant can be watched in first and in third person, changed with the bar and the keys, and left with Esc; the existing suites stay green; no page error.
 
 **Result (2026-12-13):** met on `feat-camera-views`. `npm run check` passes and `npm test` is 724/724 (16 suites), 43 of them new in `tests/test_views.py`. The free camera (mouse, keyboard, pad, two fingers), the walls filled only on the room side, first person and third person are in the same change as the toolbar, the participant bar, the camera pad and the HELP text. Two defects were found and fixed while the suite was being written: the pinch lost the movement of the first finger (the reference is now taken when the second finger lands), and the labels of the third-person view were larger at the edges of the screen (they are scaled by the depth along the line of sight).
+
+### Phase 1e — Phones and desktops
+
+The second interface block of this version: what Claudio asked for — an interface that works well on phones and on desktops, with clear controls and settings.
+
+Decisions of 2026-12-13, taken after the survey of the interface at 360×640, 390×844, 844×390, 820×1180, 1280×720 and 1440×900 (touch emulated on the first four): on a phone the view and the panels are tabs of one bar, one at a time; the interface settings live in a SETTINGS tab; on the desktop the layout stays stacked by default and a control switches to side by side. The survey found every control under 44 px on touch, a header of 151 px on a 390 px phone with the scenario selector running off the screen, 111 to 196 px left for the panels, panels overflowing sideways, and an inspector whose close button was cut off.
+
+1. **One bar on phones.** With 700 px of width or less, or 480 px of height or less, VIEW and the panels (LOG, AGENTS, WORLD, DATA, LAB, INSPECT, REPLAY, HELP, SETTINGS) are tabs of a single bar at the bottom of the screen and only one is shown at a time. The header keeps the run controls (RUN, STEP, restart, scenarios), the tick and the status; the view modes move to an overlay at the bottom left of the view, next to the camera pad. The view keeps its pad, the participant bar and the inspector, which becomes a sheet inside the view, above the pad and the participant bar. The house is framed in the largest part of the view that the pad and the view modes leave free. In landscape the bar is a single row.
+2. **Touch targets.** With a coarse pointer every control has a hit area of at least 44 × 44 CSS px, and fields use a 16 px font so that a phone does not zoom the page when a field takes the focus.
+3. **Panels that fit a phone.** No panel scrolls sideways as a whole: a table wider than the panel scrolls inside its own box, and selects, fields and fieldsets shrink to the panel.
+4. **SETTINGS.** One tab lists the interface settings, grouped and described: speed, labels, secret passages, CRT, the log options (expand prompts, rules, autoscroll) and the layout. The shortcuts in the header and in the log bar stay, and stay in sync with it. The choices are kept in the browser.
+5. **Desktop.** Stacked by default. A control switches to side by side, the view on the left and the panels on the right. The splitter resizes in both layouts and each keeps its size. The choice is kept in the browser.
+6. **Proof.** `tests/test_layout.py`, a new suite.
+
+**Acceptance:** on a phone viewport (360×640, 390×844 and 844×390, with touch) the view and every panel are reachable from the single bar, one at a time, with every tab visible without scrolling; nothing overflows the viewport; every control has a hit area of at least 44 × 44 px; no panel scrolls sideways as a whole; SETTINGS shows the interface settings, stays in sync with the shortcuts and survives a reload; on the desktop (1280×720 and 1440×900) the layout is stacked by default, switches to side by side and back, and the splitter resizes in both; the existing suites stay green; no page error.
+
+**Result (2026-12-13):** met on `feat-phones-desktops`. `npm run check` passes and `npm test` is 822/822 (17 suites), 98 of them new in `tests/test_layout.py`. The single bar, the SETTINGS tab, the side-by-side layout, the touch targets and the panels that fit are in the same change as the framing of the house clear of the camera pad and the view modes. What the survey found is fixed as follows: the header of a phone is two rows of controls (75 px) instead of 151 px, and the status line has the width of the screen; with a coarse pointer every control is at least 44 × 44 px, the splitter included; the inspector is a sheet inside the view with a reachable close button; the house is framed in the free part of the view, so the pad covers no room and the isometric view of a portrait phone shows the whole house. On a phone the name of the instrument is left to the page title.
 
 ### Phase 2 — Rooms as first-class objects
 

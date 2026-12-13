@@ -4,7 +4,7 @@
 import { AUTHOR_GUIDE, HL } from './../api.js';
 import { App } from './../app.js';
 import { providers } from './../llm/providers.js';
-import { $, esc, pad } from './../util/dom.js';
+import { $, $$, esc, pad } from './../util/dom.js';
 import { scenario } from './../../world/p8/pilot.js';
 
 Object.assign(App, {
@@ -225,7 +225,7 @@ Object.assign(App, {
   onBusy(b) { this.busySince = b ? performance.now() : null; },
   onThinking(ids) { this.view.setThinking(ids); },
   onRunState(r) { const b = $('#btnPlay'); b.textContent = r ? '❚❚ PAUSE' : '▶ RUN'; b.classList.toggle('on', r); },
-  onViewMode(m) { $('#vPlan').classList.toggle('on', m === 'plan'); $('#v3d').classList.toggle('on', m === 'iso'); $('#vPov').classList.toggle('on', m === 'pov'); $('#vThird').classList.toggle('on', m === 'third'); },
+  onViewMode(m) { $('#vPlan').classList.toggle('on', m === 'plan'); $('#v3d').classList.toggle('on', m === 'iso'); $('#vPov').classList.toggle('on', m === 'pov'); $('#vThird').classList.toggle('on', m === 'third'); $$('#viewModes button').forEach(b => b.classList.toggle('on', b.dataset.view === m)); },
   updateTick() { $('#tickLbl').textContent = 'T ' + pad(this.E.w.meta.tick, 4); },
   updateStatus() {
     const el = $('#status'); if (!this.sim) return;
