@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved by Claudio on 2026-12-13; Phase 0 done; Phase 1 done on its branch, not merged; D1 and D2 decided |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; D1, D2, D3 and D4 decided |
 | Date | 2026-12-13 |
-| Current instrument version | 11.0.0 on the Phase 1 branch (`main` is at 10.4.0 until the merge) |
+| Current instrument version | 11.0.0 |
 | First milestone | 11.0.0 |
 | Design principle | No policy in the engine: restrictions live in the scenarios (Claudio, 2026-12-13) |
 | Author | Claudio Drews |
@@ -54,7 +54,7 @@ What replaces the rule is the working agreement in Section 3.
 - **No policy in the engine:** the engine and the shipped resources impose no restriction of their own. Every limit, capability, verb, channel, role, trigger and view is configuration of the scenario; the default is unrestricted, and the engine applies whatever a scenario declares. A restriction belongs in the test or world that needs it. The built-in catalog and the default house are tests: they may pin presets and capabilities.
 - **World policy vs controller definition:** what a world restricts is declared by the world (`meta.capabilities`, `meta.memory`, `meta.limits`, `meta.channels`, roles). What a controller is — its tools and the internal limits of the P7.8 architectures — belongs to the controller: a scenario may set it per agent, and the engine never applies it as a restriction on a world.
 - **Behaviour changes:** every intentional change of engine behaviour ships with a version bump, a `CHANGELOG.md` entry, and updated or new regression checks in the same change.
-- **Existing worlds:** a world that does not use a new field keeps loading and running as before. Where a default must change, the change is listed as breaking in the changelog.
+- **Existing worlds:** a world that does not use a new field behaves exactly as it does in 11.0.0 (decision D4). A default changes only as a breaking change, with a major version bump and an entry in the changelog.
 - **Gate:** `npm run check` and `npm run test:quick` on every push; `npm test` (the full suite) before every merge.
 - **Branches:** one phase per branch and pull request, named `<type>-<topic>` as in the existing history.
 - **Cost:** no paid API call in tests or CI; the local reference model is the only provider used. Paid runs need Claudio's explicit approval.
@@ -71,7 +71,7 @@ What replaces the rule is the working agreement in Section 3.
 | Phase | Milestone | Size | Status |
 |---|---|---|---|
 | 0 — Baseline and guardrails | 11.0.0 | S | Done (2026-12-13) |
-| 1 — Hygiene and authoring foundations | 11.0.0 | M | Done on `feat-phase-1-hygiene-authoring` (2026-12-13), not merged |
+| 1 — Hygiene and authoring foundations | 11.0.0 | M | Done (2026-12-13), merged into `main` |
 | 2 — Rooms as first-class objects | 11.1.0 | L | Not started |
 | 3 — Object kinds | 11.1.0 | L | Not started |
 | 4 — Triggers and time | 11.2.0 | M | Not started |
@@ -135,7 +135,7 @@ The first milestone. Three items change behaviour and are documented as such.
 
 **Acceptance:** the full suite is green with the new checks; the three behaviour changes are in the changelog; a world can be validated before it is loaded; a world that declares nothing is unrestricted.
 
-**Result (2026-12-13):** met on `feat-phase-1-hygiene-authoring`, not merged.
+**Result (2026-12-13):** met on `feat-phase-1-hygiene-authoring`, merged into `main` and pushed the same day.
 `npm run check` passes and `npm test` is 654/654 (15 suites). The bundler fails
 on a layering violation and on an unused import, and the three dead imports are
 gone. A world that declares nothing is unrestricted; the catalog and the default
@@ -148,9 +148,7 @@ WORLD tab without ever blocking a load. The patch operations `modify_entity`,
 every patch is transactional and logged. The three behaviour changes are in
 `CHANGELOG.md` under 11.0.0: permissive defaults, immersion in the architecture
 modes and in manual play, and spatial truth — the 3D view was moved to the same
-layout as an extension of item 8. D4 stays open: the recommendation was applied
-(a world without new fields behaves as before, except for the changes listed as
-breaking) and the decision is Claudio's.
+layout as an extension of item 8. D4 was decided the same day (Section 7).
 
 ### Phase 2 — Rooms as first-class objects
 
@@ -232,21 +230,19 @@ breaking) and the decision is Claudio's.
 
 | ID | Decision | Recommendation | Needed by |
 |---|---|---|---|
-| D3 | Order of Phases 2 to 5 | rooms, kinds, triggers, roles; move roles earlier if role-based experiments are the priority | Phase 2 |
-| D4 | Guarantee for existing worlds | a world without new fields behaves as before, except the three changes listed in Phase 1 | Phase 1 |
 | D6 | Full suite on every pull request | decide after the Phase 0 timing | Phase 8 |
-
-D4 was needed by Phase 1: its recommendation was applied — a world without new fields behaves as before, except for the changes listed as breaking in `CHANGELOG.md` — and the decision stays with Claudio.
 
 ### Decided
 
-Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5.
+Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5. Claudio decided D3 and D4 on 2026-12-13, after Phase 1.
 
 | ID | Decision | Outcome |
 |---|---|---|
 | D1 | Version of the first milestone | **11.0.0**. The version is bumped in the change that alters the engine's behaviour (Phase 1); Phase 0 keeps 10.4.0. |
 | D2 | Fate of `reference/` and the equivalence suite | `reference/` stays as a historical baseline. The suite stays in the repository and can be run on demand, but it is no longer a gate; the regression suites are. |
 | D5 | Limits for agent-authored rules | No guardrail in the engine: allowed scopes and a quota per agent are scenario fields, unlimited by default. |
+| D3 | Order of Phases 2 to 5 | **Rooms, kinds, triggers, roles**: the order of the plan. |
+| D4 | Guarantee for existing worlds | A world without new fields behaves exactly as it does in 11.0.0. A default changes only as a breaking change, with a major version bump. |
 
 ## 8. Signatures
 
@@ -284,4 +280,5 @@ How the signatures are applied:
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio approved the start of Phase 0 with the defaults of this plan and deferred D1 and D2 until Phase 0 was done. Phase 0 completed: baseline recorded, `CONTRIBUTING.md` rewritten, `CHANGELOG.md` created, version single-sourced.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): after Phase 0, Claudio decided D1 (the first milestone is 11.0.0, bumped with the first change of engine behaviour, in Phase 1) and D2 (`reference/` stays as a historical baseline; the equivalence suite is no longer a gate). Phase 0 moved to `main`.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio set the design principle "no policy in the engine": the engine and the shipped resources impose no restriction of their own, the default is unrestricted, and the engine applies whatever a scenario declares. The working agreement, the definition of done and D5 follow it, and Phase 1 gains the inventory that moves the restrictions the engine still carries into the scenarios.
-- 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 completed on `feat-phase-1-hygiene-authoring` (not merged): the bundler enforces layering and unused imports, the policy inventory moved the engine's restrictions into the scenarios, the schema and the linter give the authoring a source of truth, the patch operations are complete, and immersion and spatial truth are consistent across the controllers. Version 11.0.0.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 completed on `feat-phase-1-hygiene-authoring`: the bundler enforces layering and unused imports, the policy inventory moved the engine's restrictions into the scenarios, the schema and the linter give the authoring a source of truth, the patch operations are complete, and immersion and spatial truth are consistent across the controllers. Version 11.0.0.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 merged into `main` and pushed. Claudio decided D3 (rooms, kinds, triggers, roles) and D4 (a world without new fields behaves exactly as in 11.0.0; a default changes only as a breaking change, with a major version bump), and that the fixed limits of the controller architectures become configurable (their default and the phase that carries them are still open).

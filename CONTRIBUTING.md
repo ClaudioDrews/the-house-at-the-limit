@@ -32,9 +32,9 @@ decision.
   with a version bump, an entry in `CHANGELOG.md`, and updated or new
   regression checks in the same change. Changing prompts, metric definitions,
   verdict rules or seeds is a behaviour change: say so in the pull request.
-- **Existing worlds.** A world that does not use a new field keeps loading and
-  running as before. Where a default must change, the change is listed as
-  breaking in the changelog.
+- **Existing worlds.** A world that does not use a new field behaves exactly
+  as it does in 11.0.0. A default changes only as a breaking change, with a
+  major version bump and an entry in the changelog (decision D4).
 - **Gate.** `npm run check` and `npm run test:quick` on every push; `npm test`
   (the full suite) before every merge.
 - **Branches.** One phase per branch and pull request, named `<type>-<topic>`
