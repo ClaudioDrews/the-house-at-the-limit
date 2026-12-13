@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b, 1c, 1d and 1e done and merged locally, not published; D1 to D12 decided; the interface of this version: Phases 1d and 1e done, Phases 1f and 1g not started |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b, 1c, 1d and 1e done and merged locally, not published; D1 to D12 decided; the interface of this version: Phases 1d and 1e done, Phase 1f in progress on `feat-experiment-observation`, Phase 1g not started |
 | Date | 2026-12-13 |
 | Current instrument version | 12.0.0 (local, not published) |
 | First milestone | 11.0.0 |
@@ -80,7 +80,7 @@ What replaces the rule is the working agreement in Section 3.
 | 1c — Behaviour hash, declared vision frame, last ceilings | 12.0.0 | S | Done (2026-12-13), on `feat-engine-hash-frame-ceilings` |
 | 1d — Camera and views | 12.0.0 | M | Done (2026-12-13), on `feat-camera-views` |
 | 1e — Phones and desktops | 12.0.0 | M | Done (2026-12-13), on `feat-phones-desktops` |
-| 1f — Experiment and observation | 12.0.0 | L | Not started |
+| 1f — Experiment and observation | 12.0.0 | L | In progress, on `feat-experiment-observation` |
 | 1g — Control by the harness, with the house open | 12.0.0 | M | Not started |
 | 2 — Rooms as first-class objects | 12.1.0 | L | Not started |
 | 3 — Object kinds | 12.1.0 | L | Not started |
@@ -232,6 +232,21 @@ Decisions of 2026-12-13, taken after the survey of the interface at 360×640, 39
 **Acceptance:** on a phone viewport (360×640, 390×844 and 844×390, with touch) the view and every panel are reachable from the single bar, one at a time, with every tab visible without scrolling; nothing overflows the viewport; every control has a hit area of at least 44 × 44 px; no panel scrolls sideways as a whole; SETTINGS shows the interface settings, stays in sync with the shortcuts and survives a reload; on the desktop (1280×720 and 1440×900) the layout is stacked by default, switches to side by side and back, and the splitter resizes in both; the existing suites stay green; no page error.
 
 **Result (2026-12-13):** met on `feat-phones-desktops`. `npm run check` passes and `npm test` is 822/822 (17 suites), 98 of them new in `tests/test_layout.py`. The single bar, the SETTINGS tab, the side-by-side layout, the touch targets and the panels that fit are in the same change as the framing of the house clear of the camera pad and the view modes. What the survey found is fixed as follows: the header of a phone is two rows of controls (75 px) instead of 151 px, and the status line has the width of the screen; with a coarse pointer every control is at least 44 × 44 px, the splitter included; the inspector is a sheet inside the view with a reachable close button; the house is framed in the free part of the view, so the pad covers no room and the isometric view of a portrait phone shows the whole house. On a phone the name of the instrument is left to the page title.
+
+### Phase 1f — Experiment and observation
+
+The third interface block of this version: what Claudio asked for — the user chooses a provider and a model, describes the experiment and what is to be measured, and the chosen model configures the experiment in the house; the user watches it while it happens: the prompts, the models' responses and the movement in the graphic interface.
+
+Decisions of 2026-12-13 (Claudio, after the survey of the interface): the configuration and the observation live in a tab of their own, EXPERIMENT; the model returns a complete world, either new or as an edit of the current one, the base being chosen at each run; who calls an LLM during the experiment is configurable — the chosen model may design and be the subject, or only design, or another provider and model may be the subjects — and a real person may control one of the inhabitants and/or the world and its events; on a phone the feed stays in the tab and the movement is seen in the VIEW tab, one thing at a time, as in Phase 1e. The tests of the same day (the evaluation analysis in `~/Claudio/the-house-at-the-limit-eval-analysis.md`, on this tree) set four requirements: the provider routing can be pinned, the output ceiling and the output mode are declared and recorded, the private reasoning trace is shown next to the declared `think`, and an operational failure is told apart from behaviour.
+
+1. **Configure.** Provider and model; the base (a new world, or the current world as the starting point); the role of the chosen model (designs only; designs and is the subject; designs, and another provider and model are the subjects); the description of the experiment; what is to be measured; the declared settings of the call (output mode, output ceiling — off unless declared —, temperature, reasoning, timeout, pinned provider). One call. The answer is parsed, validated (`validateSpec`) and linted (`lintWorld`) before anything is loaded, and shown as a summary — rooms, objects, inhabitants and who controls them, measures, truth, warnings — with LOAD, EDIT IN WORLD and ASK THE MODEL TO FIX IT (one more call, with the validation error). Nothing is loaded without the user's click. The fields are kept in the browser; a key is not.
+2. **Provenance.** The description, the measures and the designer's configuration are written into `meta.experiment` of the world, so that they travel with the state and with the package.
+3. **Participants.** After the load, one row per inhabitant with its controller: bot, scripted extra, LLM (provider and model) or a person (the `manual` controller: the tick waits, the person sees the prompt and the observation and replies with the JSON). The role chosen at configuration time decides the default; every inhabitant can be changed.
+4. **World control by a person.** While the experiment runs: a message to everyone or to one inhabitant, a variable set, or any patch the engine accepts (the operations of LIVE INJECT). A change asked for while a tick is in progress waits for the tick to end. The engine records each one as a `patch` event with `by: 'human'` and the patch itself.
+5. **Observe.** A live feed of the calls, newest first: tick, inhabitant, model and effective provider, status (`executed`, `parse_error`, `empty_response`, `timeout`, `transport_error`, `absent`, or waiting), latency, tokens and cost. Each row opens on the system prompt, the observation as sent, the history, the raw response, the private reasoning trace, the declared decision (`think`, `rationale`, `predict`, `confidence`, action) and the result. A FOLLOW control puts the view in third person on that inhabitant. The measures of the world (`meta.metrics`) and its truth (`meta.truth`) are listed with their current values, and each measure says whether it reads prose.
+6. **Proof.** `tests/test_experiment.py`, a new suite, with the reference model and intercepted routes only.
+
+**Acceptance:** a world can be configured from a description and from the measures with one call to the chosen provider and model, and is not loaded until the user loads it; an invalid answer shows the validation error and can be sent back to the model for a fix; the role chosen decides which inhabitants are LLMs in the generated world, and after the load any inhabitant can be given to a person or to another provider and model; a person can answer for an inhabitant and can change the world while the experiment runs, and both are in the record; the feed shows the prompts and the responses as they happen, with the private trace apart from the declared `think` and the operational failures apart from the behaviour, and the view shows the movement; on a phone the tab is reached with the other ten, every control meets the touch minimum and the feed does not overflow; the existing suites stay green; no page error.
 
 ### Phase 2 — Rooms as first-class objects
 
