@@ -291,6 +291,14 @@ function lintMeta(meta, R, env) {
   checkEnum(R, meta.limitsPreset, 'meta.limitsPreset', Object.keys(LIMITS_PRESETS), 'an unknown preset is read as sandbox (unlimited)');
   if (meta.history != null) checkEnum(R, isObj(meta.history) ? (meta.history.mode != null ? meta.history.mode : meta.history.type) : meta.history, 'meta.history', HISTORY_MODES);
   if (meta.maxConcurrentEpisodes != null && !(isNum(meta.maxConcurrentEpisodes) && Number.isInteger(meta.maxConcurrentEpisodes) && meta.maxConcurrentEpisodes >= 1)) R.error('invalid-value', 'meta.maxConcurrentEpisodes', 'must be an integer >= 1');
+  if (meta.behaviourHash != null && meta.behaviourHash !== true) {
+    if (!isObj(meta.behaviourHash)) R.error('invalid-type', 'meta.behaviourHash', 'must be an object ({enabled, ignore})');
+    else {
+      if (meta.behaviourHash.enabled != null && !isBool(meta.behaviourHash.enabled)) R.error('invalid-value', 'meta.behaviourHash.enabled', 'must be true or false');
+      const ig = meta.behaviourHash.ignore;
+      if (ig != null && !(Array.isArray(ig) && ig.every(isStr))) R.error('invalid-value', 'meta.behaviourHash.ignore', 'must be a list of paths (strings)');
+    }
+  }
   if (meta.conflictPolicy != null) {
     if (isObj(meta.conflictPolicy)) { if (meta.conflictPolicy.policy == null) R.info('default-policy', 'meta.conflictPolicy', 'no policy declared: "priority" is applied'); else checkEnum(R, meta.conflictPolicy.policy, 'meta.conflictPolicy.policy', CONFLICT_POLICIES); }
     else checkEnum(R, meta.conflictPolicy, 'meta.conflictPolicy', CONFLICT_POLICIES);
@@ -673,9 +681,13 @@ function lintOne(s, env, prefix, out) {
           if (!isObj(al)) R.error('invalid-type', pa, 'must be an object');
           else for (const k of Object.keys(al)) {
             if (!ARCH_LIMIT_KEYS.includes(k)) { R.warn('unknown-key', pa + '.' + k, 'not an architecture limit (' + ARCH_LIMIT_KEYS.join(', ') + ')'); continue; }
-            if (!(isCount(al[k]) || al[k] === 'off' || al[k] === false)) R.error('invalid-value', pa + '.' + k, 'must be null (no ceiling), 0 (nothing passes) or a number >= 0');
+            if (k === 'frameSize' ? !(isNum(al[k]) && al[k] >= 1) : !(isCount(al[k]) || al[k] === 'off' || al[k] === false)) R.error('invalid-value', pa + '.' + k, k === 'frameSize' ? 'must be a number >= 1 (the engine refuses to run a vision controller without it)' : 'must be null (no ceiling), 0 (nothing passes) or a number >= 0');
           }
         }
+        // The vision architecture needs a declared frame size: without it the engine refuses to run the controller.
+        const amode = isObj(meta) ? (meta.architectureMode || a.controller.architecture) : a.controller.architecture;
+        if (a.controller.type === 'llm' && amode === 'vision' && !(isObj(al) && isNum(al.frameSize) && al.frameSize >= 1))
+          R.warn('missing-declaration', p + '.controller.architectureLimits.frameSize', 'the vision architecture needs a declared frame size: the engine refuses to run this controller without it');
       }
     }
   });

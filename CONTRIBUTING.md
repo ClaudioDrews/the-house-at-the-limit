@@ -27,7 +27,11 @@ decision.
   `meta.channels`, roles). What a controller is — its tools and the internal
   limits of the P7.8 architectures — belongs to the controller: a scenario may
   set it per agent (`controller.architectureLimits`, decision D7), and the
-  engine never applies it as a restriction on a world.
+  engine never applies it as a restriction on a world. The engine keeps no
+  ceiling of its own: a controller that declares none runs without one; the
+  engine warns before a run proceeds with undeclared ceilings and lets the user
+  proceed (decision D11). The size of the vision frame must be declared:
+  without it the engine refuses to run that controller (decision D10).
 - **Behaviour changes.** Every intentional change of engine behaviour ships
   with a version bump, an entry in `CHANGELOG.md`, and updated or new
   regression checks in the same change. Changing prompts, metric definitions,
@@ -36,7 +40,20 @@ decision.
   as it does in 11.0.0. A default changes only as a breaking change, with a
   major version bump and an entry in the changelog (decision D4).
 - **Gate.** `npm run check` and `npm run test:quick` on every push; `npm test`
-  (the full suite) before every merge.
+  (the full suite) on every pull request and before every merge (decision D6).
+- **Behaviour hash.** The hash of the behaviour lives in the engine, is switched
+  on or off by the test or experiment that needs it and is configured by it
+  (decision D9).
+- **Evidence.** How the evidence a test collects is treated belongs to the design
+  of the test, is declared with it and may vary; evidence is never final and
+  never limits the design of a test until the test is adequate for what it sets
+  out to do. Older tests and the packages they produced are historical records:
+  informative about what worked, what did not, and what to watch for before and
+  during a test (what is really being tested, the design and the feasibility of
+  the test). The suite is being extended with new tests and experiments
+  (decision D8).
+- **Publication.** Nothing is pushed or published without Claudio's explicit
+  request; for now the development is local only (decision D12).
 - **Branches.** One phase per branch and pull request, named `<type>-<topic>`
   as in the existing history.
 - **Cost.** No paid API call in tests or CI: the local reference model
@@ -59,7 +76,7 @@ sandbag is a legitimate result.
    dependencies; Node 18+ is enough.
 2. `npm run check` — validates the bundle without writing the file.
 3. `npm test` — builds, runs the P8 matrix over real HTTP against the local
-   reference model, and runs every suite in `tests/` (667 checks). `npm run
+   reference model, and runs every suite in `tests/` (681 checks). `npm run
    test:quick` runs only the two matrix suites (111 checks), which is the fast
    loop while editing.
 4. `npm run test:equivalence` — the proof against the original build in

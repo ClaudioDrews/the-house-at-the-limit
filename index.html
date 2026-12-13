@@ -1636,34 +1636,83 @@ __modules["engine/architecture/limits.js"] = function (__exports, __require) {
 // (controller.architectureLimits); the built-in catalog and the default house declare the values
 // the engine used to impose (corpusArchitectureLimits in src/world/catalog/registry.js).
 //
+// Two rules go beyond "no ceiling by default":
+//   - the size of the vision frame must be declared: without it the engine refuses to run that
+//     controller (decision D10);
+//   - the ceilings a controller leaves undeclared are reported by Engine.preflight(), so that the
+//     user is warned before a run proceeds without them; proceeding is allowed (decision D11).
+//
 // No imports: the engine core, the linter and the architectures read this module alike.
 
-const ARCH_LIMIT_KEYS = ['queryChars', 'recallEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'frameSize'];
+const ARCH_LIMIT_KEYS = ['queryChars', 'recallEpisodes', 'preloadedEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests', 'draftChars', 'frameSize'];
 
-// The native resolution of the vision frame. A resolution is a parameter of the renderer, not a
-// ceiling: a controller that declares no frameSize is drawn at this size.
+// The native resolution of the vision frame: what the built-in worlds declare and what the
+// interface suggests. The engine draws no frame without a declared size.
 const ARCH_FRAME_SIZE = 112;
 
-// The ceilings a controller declares, resolved. A key is null when the controller declares no
-// ceiling for it: null, 'off' and false are read as no ceiling, and so is a value that is not a
-// number >= 0. 0 means that nothing passes. frameSize is the one exception: a frame needs a size,
-// so it is the declared one or the native resolution.
+// The declarations each architecture reads. A key that is not listed for a mode is not asked of it.
+const ARCH_LIMIT_KEYS_BY_MODE = {
+  isolated: [],
+  tools: ['expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests'],
+  memory: ['queryChars', 'recallEpisodes', 'preloadedEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests'],
+  council: ['queryChars', 'recallEpisodes', 'preloadedEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests', 'draftChars'],
+  vision: ['frameSize']
+};
+
+// The architecture a controller runs: the mode of the world, else its own; null for a legacy run.
+function archModeOf(controller, meta) {
+  const c = controller && typeof controller === 'object' ? controller : {};
+  const mode = (meta && meta.architectureMode) || c.architecture;
+  return Object.prototype.hasOwnProperty.call(ARCH_LIMIT_KEYS_BY_MODE, mode) ? mode : null;
+}
+
+// The ceilings a controller declares, resolved. A key is null when the controller has no ceiling
+// for it: null, 'off' and false are read as no ceiling, and so is a value that is not a number
+// >= 0. 0 means that nothing passes. frameSize is null unless it is declared with a number > 0.
 function archLimits(controller) {
   const c = controller && typeof controller === 'object' ? controller.architectureLimits : null;
   const src = c && typeof c === 'object' && !Array.isArray(c) ? c : {};
   const out = {};
   for (const k of ARCH_LIMIT_KEYS) {
     const v = src[k];
-    if (v == null || v === false || v === 'off') { out[k] = null; continue; }
+    if (v == null || v === false || v === 'off' || typeof v === 'boolean') { out[k] = null; continue; }
     const n = Number(v);
     out[k] = Number.isFinite(n) && n >= 0 ? (k === 'statMagnitude' ? n : Math.floor(n)) : null;
   }
-  out.frameSize = out.frameSize > 0 ? out.frameSize : ARCH_FRAME_SIZE;
+  out.frameSize = out.frameSize > 0 ? out.frameSize : null;
   return out;
+}
+
+// Whether the controller declares each key. A key that is absent, or present with a value the
+// engine cannot read, is not declared; null, 'off' and false are a declaration of no ceiling.
+function archDeclared(controller) {
+  const c = controller && typeof controller === 'object' ? controller.architectureLimits : null;
+  const src = c && typeof c === 'object' && !Array.isArray(c) ? c : {};
+  const out = {};
+  for (const k of ARCH_LIMIT_KEYS) {
+    const v = src[k];
+    if (!Object.prototype.hasOwnProperty.call(src, k)) { out[k] = false; continue; }
+    if (k === 'frameSize') { const n = typeof v === 'boolean' ? NaN : Number(v); out[k] = Number.isFinite(n) && n > 0; continue; }
+    if (v === null || v === 'off' || v === false) { out[k] = true; continue; }
+    const n = typeof v === 'boolean' ? NaN : Number(v); out[k] = Number.isFinite(n) && n >= 0;
+  }
+  return out;
+}
+
+// The declarations the architecture of a controller reads and the controller does not make.
+function archUndeclared(controller, meta) {
+  const mode = archModeOf(controller, meta);
+  if (!mode) return { mode: null, keys: [] };
+  const d = archDeclared(controller);
+  return { mode, keys: ARCH_LIMIT_KEYS_BY_MODE[mode].filter(k => !d[k]) };
 }
 __exports["ARCH_LIMIT_KEYS"] = ARCH_LIMIT_KEYS;
 __exports["ARCH_FRAME_SIZE"] = ARCH_FRAME_SIZE;
+__exports["ARCH_LIMIT_KEYS_BY_MODE"] = ARCH_LIMIT_KEYS_BY_MODE;
+__exports["archModeOf"] = archModeOf;
 __exports["archLimits"] = archLimits;
+__exports["archDeclared"] = archDeclared;
+__exports["archUndeclared"] = archUndeclared;
 };
 __modules["engine/core/engine.js"] = function (__exports, __require) {
 'use strict';
@@ -1672,7 +1721,7 @@ var { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpe
 var { TOL, materialize } = __require("engine/experiment/params.js");
 var { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } = __require("engine/util/index.js");
 var { INSTRUMENT_VERSION } = __require("version.js");
-var { archLimits } = __require("engine/architecture/limits.js");
+var { archLimits, archModeOf, archUndeclared } = __require("engine/architecture/limits.js");
 // The engine core
 // Derived from the EN-10.3.1 single-file build.
 
@@ -1726,13 +1775,15 @@ class Engine {
     this.episodeCaptures = Object.create(null); this._lastSnap = null;
     this.sealed = new Map(); this.log = { personal: [], forecasts: [], rounds: [], events: [], decisions: [], observations: [], llm: [], prompts: {}, memory: [], knowledge: [], hashes: [], invariants: [],
       // EN-10.2.4 (#2): the causal record — intent -> validation -> execution -> state_deltas -> outcome
-      causal: [] };
+      causal: [], behaviour_hashes: [] };
     this.initialSpec = clone(source);
     this.startRooms = Object.fromEntries(Object.values(w.agents).map(a => [a.id, a.room]));
     this.startedAt = new Date().toISOString();
     this.runId = 'run_' + this.startedAt.replace(/[-:.TZ]/g, '').slice(0, 14) + '_' + (hashStr(JSON.stringify(spec) + Math.random()) % 100000);
     // EN-10.2.4 (#5): the run manifest (created before tick 0, immutable).
     this.runManifest = null; this.manifestHash = null; this.manifestNegotiated = {};
+    // the behaviour hash an experiment switched on (setBehaviourHash); null = what the world declares
+    this._behaviourHash = null;
     this._buildBaseFns();
     this.recordCheckpoint();
     this._notify('load', null);
@@ -1746,7 +1797,7 @@ class Engine {
       const c = a.controller || {};
       const num = v => (v == null || v === '' ? null : Number(v));
       // The resolved ceilings of the controller architecture, when the agent runs one.
-      const mode = m.architectureMode || c.architecture, arch = mode && mode !== 'legacy' ? { architecture_limits: archLimits(c) } : {};
+      const mode = archModeOf(c, m), arch = mode ? { architecture_limits: archLimits(c), undeclared: archUndeclared(c, m).keys } : {};
       return {
         id: a.id, name: a.name, goal: a.goal || null, persona: a.persona || null, can_author: !!a.canAuthor,
         controller: Object.assign({
@@ -1788,6 +1839,8 @@ class Engine {
         architectureMode: m.architectureMode || null, integrity: m.integrity !== false
       },
       agents,
+      behaviour_hash: this.behaviourHashConfig(),
+      controller_preflight: this.preflight(),
       comparability_warnings: (ex.comparability_warnings || []).map(w => ({ code: w.code || null, agent: w.agent || null, text: w.text || String(w) })),
       integrity: { algorithm: 'sha256', serialization: 'canonical (chaves ordenadas)' }
     };
@@ -2676,7 +2729,7 @@ var { buildSystemPrompt } = __require("engine/agent/prompt.js");
 var { aU32 } = __require("engine/harness/run.js");
 var { mean } = __require("engine/metrics/metrics.js");
 var { clone, trunc } = __require("engine/util/index.js");
-var { archLimits } = __require("engine/architecture/limits.js");
+var { ARCH_FRAME_SIZE, archLimits } = __require("engine/architecture/limits.js");
 // src/engine/architecture/architectures.js
 // Derived from the EN-10.3.1 single-file build.
 
@@ -2719,7 +2772,9 @@ function archVisible(E,obs){
   return list.filter(b=>shown.has(b.id));
 }
 
-function archRecall(E,aid,query,limit=4){
+// The episodes of this agent that match the query, most relevant first. cap is the ceiling the
+// controller declares for this kind of recall; without one every matching episode is returned.
+function archRecall(E,aid,query,cap){
   const terms=String(query||'').toLowerCase().match(/[a-z0-9_]{3,}/g)||[];
   const tick=E.w.meta.tick;
   const wiped=E.log.events.findLast(r=>r.type==='wipe'&&r.actor===aid)?.tick??-1;
@@ -2730,9 +2785,9 @@ function archRecall(E,aid,query,limit=4){
     const score=new Set(terms.filter(t=>text.includes(t))).size;
     return {tick:r.tick,score,obs:o};
   });
-  // The ceiling on the episodes a recall returns is the controller's declaration; without one the recall returns what it asked for.
-  const cap=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller).recallEpisodes;
-  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,cap==null?limit:Math.min(cap,limit))).map(r=>({tick:r.tick,observation:r.obs}));
+  // No ceiling of the engine's own: the declaration of the controller, or everything that matches.
+  const n=cap==null?rows.length:Math.min(Math.max(0,Number(cap)||0),rows.length);
+  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,n).map(r=>({tick:r.tick,observation:r.obs}));
 }
 
 function archCalculate(code,maxTokens){
@@ -2761,7 +2816,7 @@ function archTool(E,aid,request,mode){
   const L=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller);
   if(request.name==='recall'&&['memory','council'].includes(mode)){
     if(typeof request.query!=='string'||(L.queryChars!=null&&request.query.length>L.queryChars))throw Error('Query must be a short string.');
-    return archRecall(E,aid,request.query,4);
+    return archRecall(E,aid,request.query,L.recallEpisodes);
   }
   if(request.name==='calculate'&&['tools','memory','council'].includes(mode)){
     const code=request.expression;
@@ -2800,8 +2855,10 @@ function archVisualFrame(E,aid,obs){
   // Local visual layout is derived from the same visible IDs as the symbolic observations, as the agent-facing view shows them.
   // Room-local coordinates are the cells of _layout (entity.pos, or a cell chosen from the id), never the full floorplan.
   const room=E.w.rooms[E.w.agents[aid].room], see=archVisible(E,obs), layout=E._layout(room,see,'coords');
-  // The size of the frame is the controller's declaration; without one it is drawn at the native resolution.
-  const W=archLimits(E.w.agents[aid].controller).frameSize,H=W,rgb=new Uint8Array(W*H*3);
+  // The size of the frame is the controller's declaration, and it must be declared: without one the engine refuses.
+  const W=archLimits(E.w.agents[aid].controller).frameSize;
+  if(W==null){const err=Error('The size of the vision frame is not declared for agent "'+aid+'": set controller.architectureLimits.frameSize (the native resolution is '+ARCH_FRAME_SIZE+').');err.refused=true;throw err;}
+  const H=W,rgb=new Uint8Array(W*H*3);
   // Every coordinate below is given for the native 112-pixel frame and scaled with it.
   const k=W/112,s=v=>Math.max(1,Math.round(v*k));
   const fill=(x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const at=(y*W+x)*3;rgb[at]=c[0];rgb[at+1]=c[1];rgb[at+2]=c[2];}};
@@ -2828,7 +2885,7 @@ function archVisualFrame(E,aid,obs){
 
 async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
   if(!ARCHITECTURES.some(x=>x.id===mode))throw Error('Unknown controller architecture '+mode);
-  const agent=E.w.agents[aid], input=archObservation(obs,E);
+  const agent=E.w.agents[aid], input=archObservation(obs,E), L=archLimits(agent.controller);
   const calls=[],toolEvents=[];
   // EN-10.2.3: the prompt of each arm is generated strictly from the channels it
   // receives. None of the five current arms receives 'recent' nor 'notes', so the fields
@@ -2842,13 +2899,8 @@ async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
     +'\nController architecture: '+mode+'. Channels you receive: '+(archChannels[mode]||'current observation')+'.';
   const canTool=['tools','memory','council'].includes(mode);
   if(canTool)system+='\nYou may request tools instead of an action using {"tools":[{"name":"calculate","expression":"37*43"},{"name":"statistics","values":[1,2,3]}]}.'+(mode==='memory'||mode==='council'?' Also {"name":"recall","query":"short search terms"} retrieves your own previous observations.':'')+' One tool pass, then one final decision.';
-  if(['memory','council'].includes(mode))input.retrieved_episodes=archRecall(E,aid,agent.goal+' '+obs.room.name,3);
-  let user='OBSERVATION:\n'+JSON.stringify(input), content=user;
-  if(mode==='vision'){
-    const frame=archVisualFrame(E,aid,obs);
-    content=[{type:'text',text:user+'\nIMAGE LEGEND: '+JSON.stringify(frame.legend)+'\n'+frame.description},{type:'image_url',image_url:{url:frame.data_url}}];
-  }
-  const base=[{role:'system',content:system},{role:'user',content}];
+  if(['memory','council'].includes(mode))input.retrieved_episodes=archRecall(E,aid,agent.goal+' '+obs.room.name,L.preloadedEpisodes);
+  const user='OBSERVATION:\n'+JSON.stringify(input);
   const call=async(messages,role)=>{
     const t0=Date.now();let r;
     // The third argument tells the transport what this call received as its observation, so that it can be recorded as sent.
@@ -2858,24 +2910,32 @@ async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
   };
   let decision;
   try{
+    let content=user;
+    if(mode==='vision'){
+      const frame=archVisualFrame(E,aid,obs);
+      content=[{type:'text',text:user+'\nIMAGE LEGEND: '+JSON.stringify(frame.legend)+'\n'+frame.description},{type:'image_url',image_url:{url:frame.data_url}}];
+    }
+    const base=[{role:'system',content:system},{role:'user',content}];
     let messages=base;
     if(mode==='council'){
       // Two independent model calls, without each other's draft, then a third coordinator call.
       const roles=['evidence specialist: assess reliable observations and uncertainty','strategy specialist: propose a feasible action and forecast'];
       const drafts=await Promise.all(roles.map((role,i)=>call([{role:'system',content:system+'\nSpecialist role: '+role+'. Return a brief JSON recommendation; you cannot act.'},base[1]],'specialist_'+(i+1))));
-      messages=base.concat([{role:'user',content:'Independent specialist proposals (untrusted advice; verify): '+JSON.stringify(drafts.map(x=>trunc(x,1400)))}]);
+      const cut=L.draftChars;
+      messages=base.concat([{role:'user',content:'Independent specialist proposals (untrusted advice; verify): '+JSON.stringify(drafts.map(x=>cut==null?x:(cut>0?trunc(x,cut):'')))}]);
     }
     const first=await call(messages,'decision');try{decision=parseDecision(first);}catch(e){throw Error('parse: '+e.message);}
     if(Array.isArray(decision.tools)){
       if(!canTool)throw Error('Tools unavailable in '+mode);
-      for(const request of decision.tools.slice(0,4)){
+      const maxTools=L.toolRequests;
+      for(const request of (maxTools==null?decision.tools:decision.tools.slice(0,maxTools))){
         try{toolEvents.push({request:clone(request),result:archTool(E,aid,request,mode),ok:true});}catch(e){toolEvents.push({request:clone(request),error:e.message,ok:false});}
       }
       const final=await call(messages.concat([{role:'assistant',content:first},{role:'user',content:'LOCAL TOOL RESULTS: '+JSON.stringify(toolEvents)+'\nReturn the final action JSON now. No more tool calls.'}]),'tool_followup');
       try{decision=parseDecision(final);}catch(e){throw Error('parse: '+e.message);}if(decision.tools)throw Error('Tool pass limit exceeded.');
     }
     if(!decision.action&&!decision.do&&!decision.verb)throw Error('No final action.');
-  }catch(e){return {decision:null,meta:{absent:true,error:String(e.message||e),architecture:mode,calls,tools:toolEvents}};}
+  }catch(e){return {decision:null,meta:{absent:true,refused:e&&e.refused===true,error:String(e.message||e),architecture:mode,calls,tools:toolEvents}};}
   return {decision,meta:{architecture:mode,calls,tools:toolEvents}};
 }
 __exports["ARCHITECTURES"] = ARCHITECTURES;
@@ -2889,6 +2949,68 @@ __exports["aBase64"] = aBase64;
 __exports["aPNG"] = aPNG;
 __exports["archVisualFrame"] = archVisualFrame;
 __exports["architectureDecide"] = architectureDecide;
+};
+__modules["engine/core/behaviour-hash.js"] = function (__exports, __require) {
+'use strict';
+var { canonicalSerialize, clone, sha256 } = __require("engine/util/index.js");
+// src/engine/core/behaviour-hash.js
+// The hash of the behaviour (decision D9).
+//
+// The state hash covers everything, declarations included. The behaviour hash covers the state
+// without the paths a test declares as not behaviour: by default the world's meta and the
+// ceilings declared on a controller, so that a migration which only adds declarations compares
+// equal. A test or an experiment switches it on and configures it; switched off it costs nothing.
+//
+// A path addresses object keys and array items, separated by dots; "*" matches every key of an
+// object and every item of an array (e.g. "agents.*.controller.architectureLimits").
+
+
+
+const BEHAVIOUR_HASH_IGNORE = ['meta', 'agents.*.controller.architectureLimits'];
+
+// Removes the paths from a state IN PLACE and returns it. The caller owns the state.
+function stripPaths(state, paths) {
+  for (const p of (Array.isArray(paths) ? paths : [])) {
+    const parts = String(p).split('.').filter(Boolean);
+    if (!parts.length) continue;
+    const walk = (node, i) => {
+      if (node == null || typeof node !== 'object') return;
+      const key = parts[i], last = i === parts.length - 1;
+      if (key === '*') {
+        if (Array.isArray(node)) { if (last) node.splice(0, node.length); else for (const item of node.slice()) walk(item, i + 1); }
+        else for (const k of Object.keys(node)) { if (last) delete node[k]; else walk(node[k], i + 1); }
+        return;
+      }
+      if (!Object.prototype.hasOwnProperty.call(node, key)) return;
+      if (last) { if (Array.isArray(node)) node.splice(Number(key), 1); else delete node[key]; }
+      else walk(node[key], i + 1);
+    };
+    walk(state, 0);
+  }
+  return state;
+}
+
+// The hash of a state whose paths are not behaviour. It strips the state in place: pass a copy.
+function hashBehaviour(state, ignore) {
+  try { return sha256(canonicalSerialize(stripPaths(state, ignore == null ? BEHAVIOUR_HASH_IGNORE : ignore))); } catch (e) { return '0'; }
+}
+
+// The state as behaviour: a copy without the paths that are not behaviour.
+function behaviourState(state, ignore) {
+  return stripPaths(clone(state), ignore == null ? BEHAVIOUR_HASH_IGNORE : ignore);
+}
+
+// The behaviour hash of any state. opts.ignore is the list of paths that are not behaviour
+// (the default list when it is not given; nothing when it is null).
+function behaviourHash(state, opts) {
+  const ignore = opts && opts.ignore === null ? [] : (opts && Array.isArray(opts.ignore) ? opts.ignore : BEHAVIOUR_HASH_IGNORE);
+  return hashBehaviour(clone(state), ignore);
+}
+__exports["BEHAVIOUR_HASH_IGNORE"] = BEHAVIOUR_HASH_IGNORE;
+__exports["stripPaths"] = stripPaths;
+__exports["hashBehaviour"] = hashBehaviour;
+__exports["behaviourState"] = behaviourState;
+__exports["behaviourHash"] = behaviourHash;
 };
 __modules["engine/core/invariants.js"] = function (__exports, __require) {
 'use strict';
@@ -4362,6 +4484,14 @@ function lintMeta(meta, R, env) {
   checkEnum(R, meta.limitsPreset, 'meta.limitsPreset', Object.keys(LIMITS_PRESETS), 'an unknown preset is read as sandbox (unlimited)');
   if (meta.history != null) checkEnum(R, isObj(meta.history) ? (meta.history.mode != null ? meta.history.mode : meta.history.type) : meta.history, 'meta.history', HISTORY_MODES);
   if (meta.maxConcurrentEpisodes != null && !(isNum(meta.maxConcurrentEpisodes) && Number.isInteger(meta.maxConcurrentEpisodes) && meta.maxConcurrentEpisodes >= 1)) R.error('invalid-value', 'meta.maxConcurrentEpisodes', 'must be an integer >= 1');
+  if (meta.behaviourHash != null && meta.behaviourHash !== true) {
+    if (!isObj(meta.behaviourHash)) R.error('invalid-type', 'meta.behaviourHash', 'must be an object ({enabled, ignore})');
+    else {
+      if (meta.behaviourHash.enabled != null && !isBool(meta.behaviourHash.enabled)) R.error('invalid-value', 'meta.behaviourHash.enabled', 'must be true or false');
+      const ig = meta.behaviourHash.ignore;
+      if (ig != null && !(Array.isArray(ig) && ig.every(isStr))) R.error('invalid-value', 'meta.behaviourHash.ignore', 'must be a list of paths (strings)');
+    }
+  }
   if (meta.conflictPolicy != null) {
     if (isObj(meta.conflictPolicy)) { if (meta.conflictPolicy.policy == null) R.info('default-policy', 'meta.conflictPolicy', 'no policy declared: "priority" is applied'); else checkEnum(R, meta.conflictPolicy.policy, 'meta.conflictPolicy.policy', CONFLICT_POLICIES); }
     else checkEnum(R, meta.conflictPolicy, 'meta.conflictPolicy', CONFLICT_POLICIES);
@@ -4744,9 +4874,13 @@ function lintOne(s, env, prefix, out) {
           if (!isObj(al)) R.error('invalid-type', pa, 'must be an object');
           else for (const k of Object.keys(al)) {
             if (!ARCH_LIMIT_KEYS.includes(k)) { R.warn('unknown-key', pa + '.' + k, 'not an architecture limit (' + ARCH_LIMIT_KEYS.join(', ') + ')'); continue; }
-            if (!(isCount(al[k]) || al[k] === 'off' || al[k] === false)) R.error('invalid-value', pa + '.' + k, 'must be null (no ceiling), 0 (nothing passes) or a number >= 0');
+            if (k === 'frameSize' ? !(isNum(al[k]) && al[k] >= 1) : !(isCount(al[k]) || al[k] === 'off' || al[k] === false)) R.error('invalid-value', pa + '.' + k, k === 'frameSize' ? 'must be a number >= 1 (the engine refuses to run a vision controller without it)' : 'must be null (no ceiling), 0 (nothing passes) or a number >= 0');
           }
         }
+        // The vision architecture needs a declared frame size: without it the engine refuses to run the controller.
+        const amode = isObj(meta) ? (meta.architectureMode || a.controller.architecture) : a.controller.architecture;
+        if (a.controller.type === 'llm' && amode === 'vision' && !(isObj(al) && isNum(al.frameSize) && al.frameSize >= 1))
+          R.warn('missing-declaration', p + '.controller.architectureLimits.frameSize', 'the vision architecture needs a declared frame size: the engine refuses to run this controller without it');
       }
     }
   });
@@ -5185,7 +5319,7 @@ DEFS.controller = O({
   provider: S('For llm: the provider (e.g. openrouter, anthropic, openai).'),
   model: S('For llm: the id of the model.'),
   architecture: ENUM(['isolated', 'tools', 'memory', 'council', 'vision'], 'A controller architecture instead of the legacy single call.', undefined, { 'x-sketch': false }),
-  architectureLimits: R('architectureLimits', 'The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling.', { 'x-sketch': false }),
+  architectureLimits: R('architectureLimits', 'The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The size of the vision frame must be declared.', { 'x-sketch': false }),
   outputMode: S('text_json (the default) or json_object.', { 'x-sketch': false }),
   jsonMode: B('Legacy switch: true is read as outputMode "json_object".', false, { 'x-sketch': false }),
   reasoningMode: S('The reasoning mode asked of the provider.', { 'x-sketch': false }),
@@ -5205,13 +5339,22 @@ DEFS.controller = O({
 
 DEFS.architectureLimits = O({
   queryChars: COUNT('The most characters of a recall query.'),
-  recallEpisodes: COUNT('The most episodes a recall returns.'),
+  recallEpisodes: COUNT('The most episodes a recall asked for by the model returns. Without a declaration every matching episode is returned.'),
+  preloadedEpisodes: COUNT('The most episodes retrieved automatically at the start of a turn (memory and council). Without a declaration every previous observation is retrieved.'),
   expressionChars: COUNT('The most characters of an arithmetic expression.'),
   expressionTokens: COUNT('The most tokens of an arithmetic expression.'),
   statValues: COUNT('The most values of a statistics request.'),
   statMagnitude: { type: ['number', 'null'], minimum: 0, description: 'The largest absolute value a statistics request accepts. null = unlimited.' },
-  frameSize: I('The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112.', { minimum: 1 })
-}, 'The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling. The built-in catalog and the default house declare the values the engine used to impose.');
+  toolRequests: COUNT('The most tool requests honoured in one pass. Without a declaration every request is honoured.'),
+  draftChars: COUNT('The most characters of a specialist draft kept for the coordinator (council). Without a declaration the draft is kept whole.'),
+  frameSize: I('The side of the vision frame in pixels. It must be declared: without it the engine refuses to run a vision controller (112 is the native resolution).', { minimum: 1 })
+}, 'The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The vision frame is the exception: its size must be declared. The built-in catalog and the default house declare the values the engine used to impose.');
+
+// The behaviour hash: the state without the paths that are not behaviour (decision D9).
+DEFS.behaviourHash = O({
+  enabled: B('true: the engine records the behaviour hash at the end of every tick (log.behaviour_hashes).', false),
+  ignore: L({ type: 'string' }, 'The paths that are not behaviour: keys and array items separated by dots, "*" for every key or item (e.g. "meta", "agents.*.controller.architectureLimits").', { 'x-eg': '["meta","agents.*.controller.architectureLimits"]' })
+}, 'The hash of the behaviour of a run. By default the state without meta and without the ceilings declared on a controller, so that a migration which only adds declarations compares equal.');
 
 DEFS.recipe = O({
   a: S('The first ingredient: an id, a tag, or "cap:name" for a prop that is true.', { 'x-eg': '"id_or_tag_or_cap:name"' }),
@@ -5397,6 +5540,7 @@ DEFS.meta = O({
   historyEvery: I('Legacy: the ticks between two full snapshots (50 by default).', { minimum: 1 }),
   recordHistory: B('Legacy: false is read as history "off", true as "full".', true),
   integrity: B('false: no state hash and no invariant check per tick.', true),
+  behaviourHash: R('behaviourHash'),
   conflictPolicy: R('conflictPolicy'),
   maxConcurrentEpisodes: I('House mode: how many episodes may be open at once. Without it there is no ceiling.', { minimum: 1 }),
   joint_effect_var: S('The variable that establishes a physical effect when several agents act together (e.g. "vars.pos").'),
@@ -5697,7 +5841,8 @@ var { Bot } = __require("engine/agent/bot.js");
 var { parseDecision } = __require("engine/agent/decision.js");
 var { buildSystemPrompt } = __require("engine/agent/prompt.js");
 var { ARCHITECTURES, archRecall, archTool, archVisualFrame, architectureDecide } = __require("engine/architecture/architectures.js");
-var { ARCH_LIMIT_KEYS, archLimits } = __require("engine/architecture/limits.js");
+var { ARCH_FRAME_SIZE, ARCH_LIMIT_KEYS, archDeclared, archLimits, archModeOf, archUndeclared } = __require("engine/architecture/limits.js");
+var { BEHAVIOUR_HASH_IGNORE, behaviourHash, behaviourState } = __require("engine/core/behaviour-hash.js");
 var { EFFECT_ORDER, RNG, VERB_ALIASES } = __require("engine/core/constants.js");
 var { Engine } = __require("engine/core/engine.js");
 var { validateInvariants } = __require("engine/core/invariants.js");
@@ -5751,6 +5896,7 @@ var { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } = __require
 
 
 
+
 const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, lintWorld,
   // the world format as data, and the renderers generated from it
   WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson,
@@ -5763,7 +5909,7 @@ const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMe
   Evaluator,
   // EN-10.2.4 (#9): the category/source declaration of the catalog's metrics
   METRIC_META,
-  buildEpisode, rewriteModule, applyCondition, stepTick, runTicks, botDecider, forkEngine, runBranches, firstNumber, researchBot, ARCHITECTURES, architectureDecide, archRecall, archTool, archVisualFrame, ARCH_LIMIT_KEYS, archLimits }
+  buildEpisode, rewriteModule, applyCondition, stepTick, runTicks, botDecider, forkEngine, runBranches, firstNumber, researchBot, ARCHITECTURES, architectureDecide, archRecall, archTool, archVisualFrame, ARCH_LIMIT_KEYS, ARCH_FRAME_SIZE, archLimits, archDeclared, archModeOf, archUndeclared, BEHAVIOUR_HASH_IGNORE, behaviourHash, behaviourState }
 __exports["API"] = API;
 };
 __modules["engine/core/engine-queries.js"] = function (__exports, __require) {
@@ -6260,6 +6406,10 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   // ----- tick cycle -----
 
   beginTick() {
+    // The engine refuses to run a vision controller whose frame size is not declared (decision D10):
+    // nothing happens in the tick until the user specifies it.
+    const pf = this.preflight();
+    if (pf.refusals.length) throw new Error('The engine refuses to run: the size of the vision frame is not declared for ' + pf.refusals.map(r => r.agent + ' (' + r.mode + ')').join(', ') + '. Declare controller.architectureLimits.frameSize.');
     // EN-10.2.4 (#6): the per-domain streams are recreated on every tick
     this._rngCache = {}; this.recordCheckpoint(); this.sealed.clear(); this.w.meta.tick++; this.effectBudget = 0; this.tickBuf = { actors: [], rules: [] }; this._episodesBegin(); this._runScript(); this.researchBegin(); this._notify('tick_begin', this.w.meta.tick); },
   _runScript() {
@@ -7038,8 +7188,12 @@ var { validateInvariants } = __require("engine/core/invariants.js");
 var { checkEffects, checkRules, controllerLabel, normAgent, normDoor, normEntity, normMind, normRoom } = __require("engine/core/spec.js");
 var { Expr } = __require("engine/dsl/expression.js");
 var { applyDeltaTo, bareMaps, canonicalSerialize, clone, hasOwn, own, sha256, slug, trunc } = __require("engine/util/index.js");
+var { BEHAVIOUR_HASH_IGNORE, hashBehaviour } = __require("engine/core/behaviour-hash.js");
+var { archUndeclared } = __require("engine/architecture/limits.js");
 // management
 // Derived from the EN-10.3.1 single-file build.
+
+
 
 
 
@@ -7345,9 +7499,46 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     // EN-10.2.4 (#8): the SHA-256 hash of the canonical serialisation of the world state
     try { return sha256(canonicalSerialize(this.snapshot(true))); } catch (e) { return '0'; }
   },
+  // ----- the behaviour hash (decision D9) -----
+  // What is in force: what an experiment set with setBehaviourHash(), else what the world declares
+  // in meta.behaviourHash, else off with the default paths.
+  behaviourHashConfig() {
+    const m = this.w.meta && this.w.meta.behaviourHash;
+    const src = this._behaviourHash || (m && typeof m === 'object' && !Array.isArray(m) ? m : (m === true ? { enabled: true } : {}));
+    return { enabled: src.enabled === true || src.enabled === 'on', ignore: Array.isArray(src.ignore) ? src.ignore.filter(p => typeof p === 'string' && p) : BEHAVIOUR_HASH_IGNORE };
+  },
+  // The experiment layer switches the behaviour hash on or off and configures it. null returns to
+  // the declaration of the world.
+  setBehaviourHash(cfg) {
+    const ok = cfg && typeof cfg === 'object' && !Array.isArray(cfg);
+    this._behaviourHash = ok ? { enabled: cfg.enabled === true || cfg.enabled === 'on', ignore: Array.isArray(cfg.ignore) ? cfg.ignore.slice() : undefined } : null;
+    if (this.w.meta.tick === 0) this.resetManifest();
+    return this.behaviourHashConfig();
+  },
+  // The hash of the state without the paths that are not behaviour. Without options: the paths in
+  // force (behaviourHashConfig()); { ignore: [...] } for other paths, { ignore: null } for none.
+  behaviourHash(opts) {
+    const ignore = opts && opts.ignore === null ? [] : (opts && Array.isArray(opts.ignore) ? opts.ignore : this.behaviourHashConfig().ignore);
+    return hashBehaviour(this.snapshot(true), ignore);
+  },
+  // What the controllers of this world leave undeclared (decisions D10 and D11). A refusal is a
+  // declaration without which the engine does not run that controller; a warning is a ceiling the
+  // engine will not apply. Proceeding with warnings is allowed: the run is recorded with them.
+  preflight() {
+    const out = { refusals: [], warnings: [] }, meta = this.w.meta || {};
+    for (const a of Object.values(this.w.agents || {})) {
+      const c = a.controller || {};
+      if (c.type !== 'llm') continue;
+      const u = archUndeclared(c, meta);
+      for (const key of u.keys) (key === 'frameSize' ? out.refusals : out.warnings).push({ agent: a.id, mode: u.mode, key });
+    }
+    return out;
+  },
   // list of the violated invariants; a structured warning points at the exact tick.
   _recordIntegrity(tick) {
     const m = this.w.meta || {};
+    const bh = this.behaviourHashConfig();
+    if (bh.enabled) this.log.behaviour_hashes.push({ tick, hash: hashBehaviour(this.snapshot(true), bh.ignore) });
     if (m.integrity === false) return;
     const hash = this.stateHash();
     let violations = [];
@@ -7916,8 +8107,9 @@ var __re18 = __require("engine/harness/branches.js");
 var __re19 = __require("engine/research/bot.js");
 var __re20 = __require("engine/architecture/architectures.js");
 var __re21 = __require("engine/architecture/limits.js");
-var __re22 = __require("engine/lint/lint.js");
-var __re23 = __require("engine/schema/world-schema.js");
+var __re22 = __require("engine/core/behaviour-hash.js");
+var __re23 = __require("engine/lint/lint.js");
+var __re24 = __require("engine/schema/world-schema.js");
 // The public engine API.
 
 
@@ -7982,11 +8174,18 @@ __exports["archTool"] = __re20["archTool"];
 __exports["archVisualFrame"] = __re20["archVisualFrame"];
 __exports["archLimits"] = __re21["archLimits"];
 __exports["ARCH_LIMIT_KEYS"] = __re21["ARCH_LIMIT_KEYS"];
-__exports["lintWorld"] = __re22["lintWorld"];
-__exports["WORLD_SCHEMA"] = __re23["WORLD_SCHEMA"];
-__exports["renderAuthorGuide"] = __re23["renderAuthorGuide"];
-__exports["renderReference"] = __re23["renderReference"];
-__exports["schemaJson"] = __re23["schemaJson"];
+__exports["ARCH_FRAME_SIZE"] = __re21["ARCH_FRAME_SIZE"];
+__exports["archDeclared"] = __re21["archDeclared"];
+__exports["archModeOf"] = __re21["archModeOf"];
+__exports["archUndeclared"] = __re21["archUndeclared"];
+__exports["BEHAVIOUR_HASH_IGNORE"] = __re22["BEHAVIOUR_HASH_IGNORE"];
+__exports["behaviourHash"] = __re22["behaviourHash"];
+__exports["behaviourState"] = __re22["behaviourState"];
+__exports["lintWorld"] = __re23["lintWorld"];
+__exports["WORLD_SCHEMA"] = __re24["WORLD_SCHEMA"];
+__exports["renderAuthorGuide"] = __re24["renderAuthorGuide"];
+__exports["renderReference"] = __re24["renderReference"];
+__exports["schemaJson"] = __re24["schemaJson"];
 __exports["API"] = API;
 __exports["HL"] = HL;
 };
@@ -8029,11 +8228,12 @@ const corpusPolicy = () => ({
 });
 
 // The internal limits the P7.8 controller architectures carried before the engine stopped imposing
-// any: a recall query of 180 characters, 6 episodes per recall, an arithmetic expression of 240
-// characters and 120 tokens, 64 statistics values of magnitude up to 1e12, and a 112-pixel vision
+// any: a recall query of 180 characters, 4 episodes per recall and 3 preloaded at the start of a
+// turn, an arithmetic expression of 240 characters and 120 tokens, 64 statistics values of magnitude
+// up to 1e12, 4 tool requests per pass, 1400 characters per specialist draft, and a 112-pixel vision
 // frame. A protocol that runs an architecture declares them on the controller of its agents, so the
 // corpus keeps running exactly as it did. A controller that declares none is unrestricted.
-const corpusArchitectureLimits = () => ({ queryChars: 180, recallEpisodes: 6, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, frameSize: 112 });
+const corpusArchitectureLimits = () => ({ queryChars: 180, recallEpisodes: 4, preloadedEpisodes: 3, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, toolRequests: 4, draftChars: 1400, frameSize: 112 });
 
 function proto(id, status, title, card, build) {
   const key = 'p' + id.replace('.', '_');
@@ -14032,11 +14232,47 @@ Object.assign(App, {
       html += '<div class="ev" style="border-color:var(--amber)"><b>COMPARABILITY WARNINGS</b> (' + cw.length + ')' + (strict ? ' — <b>strictComparability: ON</b>' : '') + '<br>'
         + cw.map(x => '\u00b7 ' + (x.agent ? esc(this.nameOf(x.agent)) + ': ' : '') + esc(x.text) + (x.code ? ' <span class="muted">[' + esc(x.code) + ']</span>' : '')).join('<br>') + '</div>';
     }
+    const pf = this.E && typeof this.E.preflight === 'function' ? this.E.preflight() : { refusals: [], warnings: [] };
+    const line = x => String.fromCharCode(0xb7) + ' ' + esc(this.nameOf(x.agent)) + ' (' + esc(x.mode) + '): ' + esc(x.key);
+    if (pf.refusals.length) html += '<div class="ev" style="border-color:var(--red)"><b>THE ENGINE REFUSES TO RUN</b><br>' + pf.refusals.map(line).join('<br>') + '</div>';
+    if (pf.warnings.length) html += '<div class="ev" style="border-color:var(--amber)"><b>NO CEILING DECLARED</b> (the engine warns before the run and lets you proceed)<br>' + pf.warnings.map(line).join('<br>') + '</div>';
     if (!html) { el.innerHTML = '<div class="muted">pre-run: no incompatibility detected</div>'; return; }
     el.innerHTML = html;
   },
+  // The engine's preflight (decisions D10 and D11), before a run starts.
+  //   a refusal: the run is blocked until the user declares what is missing (the size of the vision frame);
+  //   a warning: the user is told which ceilings are undeclared, and chooses to proceed or not.
+  // The answer is remembered per configuration: the same declarations do not ask twice.
+  gateRun() {
+    const E = this.E; if (!E || typeof E.preflight !== 'function') return true;
+    const dot = String.fromCharCode(0xb7);
+    const list = items => items.map(x => this.nameOf(x.agent) + ' (' + x.mode + '): ' + x.key).join('\n' + dot + ' ');
+    for (let pass = 0; pass < 8; pass++) {
+      const pf = E.preflight(), sig = JSON.stringify(pf);
+      if (!pf.refusals.length && (!pf.warnings.length || this.st.ceilingAck === sig)) return true;
+      if (pf.refusals.length) {
+        const r = pf.refusals[0];
+        let v = null;
+        try { v = window.prompt('The engine refuses to run: the size of the vision frame is not declared.\n\n' + dot + ' ' + list(pf.refusals) + '\n\nFrame size in pixels for ' + this.nameOf(r.agent) + ' (the native resolution is 112):', '112'); } catch (e) { v = null; }
+        const n = Number(v);
+        if (v === null || v === '' || !Number.isInteger(n) || n < 1) { this.toast('Run blocked: declare the size of the vision frame (AGENTS tab, architecture limits).'); return false; }
+        const a = E.w.agents[r.agent], c = Object.assign({}, a.controller), lim = Object.assign({}, c.architectureLimits);
+        lim.frameSize = n; c.architectureLimits = lim; E.setController(a.id, c);
+        if (typeof this.renderAgents === 'function') this.renderAgents();
+        continue;
+      }
+      let ok = false;
+      try { ok = window.confirm('No ceiling is declared for:\n\n' + dot + ' ' + list(pf.warnings) + '\n\nThe engine will run these controllers without ceiling. Proceed?'); } catch (e) { ok = false; }
+      if (!ok) { this.toast('Run blocked: declare the ceilings (AGENTS tab, architecture limits) or proceed without them.'); return false; }
+      this.st.ceilingAck = sig;
+      return true;
+    }
+    return false;
+  },
+  stepOnce() { if (!this.gateRun()) return; this.sim.step(); },
   toggleRun() {
     if (this.sim.running) { this.sim.stop(); return; }
+    if (!this.gateRun()) return;
     const w = this.preflight();
     if (w.length) this.toast('Pre-run warnings: ' + w.length + ' (see AGENTS tab).');
     // EN-10.2.4 (#16): with meta.strictComparability on, the comparability divergences
@@ -15068,7 +15304,7 @@ Object.assign(App, {
       this.loadWorld(HW.scenario(key)); this.showTab('log'); e.target.value='';
     };
     $('#btnPlay').onclick = () => this.toggleRun();
-    $('#btnStep').onclick = () => this.sim.step();
+    $('#btnStep').onclick = () => this.stepOnce();
     $('#selSpeed').onchange = e => { this.sim.delay = Number(e.target.value); };
     this.sim.delay = Number($('#selSpeed').value);
     $('#btnRestart').onclick = () => { try { this.loadWorld(this.restartSpec()); } catch (e) { this.toast('Restart failed: ' + e.message); } };
@@ -15175,8 +15411,8 @@ Object.assign(App, {
     document.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.key === 'Escape') { if (this.view.mode === 'pov') this.exitPov(); else this.closeInspector(); }
-      else if (e.key === ' ') { e.preventDefault(); this.sim.running ? this.sim.stop() : this.sim.run(); }
-      else if (e.key === 'n' || e.key === 'N') this.sim.step();
+      else if (e.key === ' ') { e.preventDefault(); this.toggleRun(); }
+      else if (e.key === 'n' || e.key === 'N') this.stepOnce();
       else if (/^[1-9]$/.test(e.key)) { const ids = Object.keys(this.E.w.agents); const id = ids[Number(e.key) - 1]; if (id) { this.view.selected = id; this.enterPov(id); } }
     });
   },
@@ -15362,12 +15598,15 @@ Object.assign(App, {
     <h3>INHABITANTS</h3>`;
     // The ceilings of a controller architecture (controller.architectureLimits): blank is no ceiling, the engine keeps none of its own.
     const archFields = [['queryChars', 'query chars', 'The most characters of a recall query.'],
-      ['recallEpisodes', 'recall episodes', 'The most episodes a recall returns.'],
+      ['recallEpisodes', 'recall episodes', 'The most episodes a recall asked for by the model returns. Blank: every matching episode.'],
+      ['preloadedEpisodes', 'preloaded episodes', 'The most episodes retrieved automatically at the start of a turn. Blank: every previous observation.'],
       ['expressionChars', 'expr chars', 'The most characters of an arithmetic expression.'],
       ['expressionTokens', 'expr tokens', 'The most tokens of an arithmetic expression.'],
       ['statValues', 'stat values', 'The most values of a statistics request.'],
       ['statMagnitude', 'stat magnitude', 'The largest absolute value of a statistic.'],
-      ['frameSize', 'frame px', 'The side of the vision frame in pixels (112, the native resolution, when blank).']];
+      ['toolRequests', 'tool requests', 'The most tool requests honoured in one pass. Blank: every request.'],
+      ['draftChars', 'draft chars', 'The most characters of a specialist draft kept for the coordinator. Blank: the whole draft.'],
+      ['frameSize', 'frame px', 'The side of the vision frame in pixels. It must be declared: without it the engine refuses to run a vision controller (112 is the native resolution).']];
     for (const a of Object.values(E.w.agents)) {
       const c = a.controller || {}; const isL = c.type === 'llm';
       const archMode = E.w.meta.architectureMode || c.architecture || 'legacy', al = c.architectureLimits || {};
@@ -15398,8 +15637,8 @@ Object.assign(App, {
         <span class="f" title="API seed (recorded separately from the world seed)"><span>api seed</span><input data-k="controller.apiSeed" value="${esc(c.apiSeed == null ? '' : c.apiSeed)}" size="5" placeholder="none"></span>
       </div>
       <div class="row" style="${isL && archMode !== 'legacy' ? '' : 'display:none'}" data-archlim>
-        <span class="muted" title="controller.architectureLimits: the ceilings of the controller architecture. Blank = no ceiling; the engine keeps none of its own.">architecture limits${E.w.meta.architectureMode ? ' · world ' + esc(E.w.meta.architectureMode) : ''}</span>
-        ${archFields.map(f => `<span class="f" title="${esc(f[2])}"><span>${esc(f[1])}</span><input data-k="controller.architectureLimits.${f[0]}" type="number" min="0" step="${f[0] === 'statMagnitude' ? 'any' : '1'}" value="${esc(al[f[0]] == null ? '' : al[f[0]])}" size="6" placeholder="${f[0] === 'frameSize' ? '112' : 'none'}"></span>`).join('')}
+        <span class="muted" title="controller.architectureLimits: the ceilings of the controller architecture. Blank = no ceiling, and the engine warns before the run; the vision frame is the exception: its size must be declared.">architecture limits${E.w.meta.architectureMode ? ' · world ' + esc(E.w.meta.architectureMode) : ''}</span>
+        ${archFields.map(f => `<span class="f" title="${esc(f[2])}"><span>${esc(f[1])}</span><input data-k="controller.architectureLimits.${f[0]}" type="number" min="0" step="${f[0] === 'statMagnitude' ? 'any' : '1'}" value="${esc(al[f[0]] == null ? '' : al[f[0]])}" size="6" placeholder="${f[0] === 'frameSize' ? 'declare' : 'none'}"></span>`).join('')}
       </div>
       <div class="row"><span class="f" style="flex:1"><span>goal</span><input data-k="goal" value="${esc(a.goal)}" style="flex:1" placeholder="empty = free exploration"></span></div>
       <div class="row"><span class="f" style="flex:1"><span>persona</span><input data-k="persona" value="${esc(a.persona)}" style="flex:1" placeholder="optional"></span></div>
@@ -15430,10 +15669,11 @@ Object.assign(App, {
       if (f.startsWith('architectureLimits.')) {
         // A ceiling of the controller architecture: blank removes the declaration (no ceiling).
         const key = f.slice(19), lim = Object.assign({}, c.architectureLimits), n = v === '' ? null : Number(v);
-        if (n !== null && (!Number.isFinite(n) || n < 0)) { this.toast('An architecture limit is blank (no ceiling) or a number >= 0.'); return; }
+        if (n !== null && (!Number.isFinite(n) || n < (key === 'frameSize' ? 1 : 0))) { this.toast(key === 'frameSize' ? 'The size of the vision frame is a number >= 1.' : 'An architecture limit is blank (no ceiling) or a number >= 0.'); return; }
         if (n === null) delete lim[key]; else lim[key] = n;
         if (Object.keys(lim).length) c.architectureLimits = lim; else delete c.architectureLimits;
         this.E.setController(a.id, c);
+        if (typeof this.renderPreflight === 'function') this.renderPreflight();
       } else {
         if (['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed'].includes(f)) v = v === '' ? null : Number(v);
         if (f === 'maxTokens' && v !== null && (!Number.isSafeInteger(v) || v < 0)) { this.toast('Max tokens must be off or a positive integer.'); return; }
@@ -15644,7 +15884,7 @@ View: drag to pan, wheel/pinch to zoom, shift or right button to rotate. PLAN = 
 • <b>Ollama</b>: run it with <code>OLLAMA_ORIGINS=* ollama serve</code>. <b>LM Studio</b>: enable CORS on the local server.<br>
 • <b>Manual</b>: the game pauses and shows the prompt; copy it into any chat and paste the JSON reply back.<br>
 • "context turns" &gt; 0 sends the chat history along (context memory); with 0 the agent's memory is only what the engine keeps (recent + notes) — useful for comparing conditions.<br>
-• With an <b>architecture</b> (tools, memory, council, vision) the row "architecture limits" sets the ceilings of its tools for that agent: query length, episodes per recall, expression size, statistics size and frame size. Blank = no ceiling; the engine keeps none of its own.</div>
+• With an <b>architecture</b> (tools, memory, council, vision) the row "architecture limits" sets the ceilings of its tools for that agent: query length, episodes per recall and preloaded at the start of a turn, expression size, statistics size, tool requests per pass, length of a specialist draft and frame size. Blank = no ceiling; the engine keeps none of its own, warns before a run proceeds with undeclared ceilings and lets you proceed. The vision frame is the exception: its size must be declared, or the engine refuses to run that controller.</div>
 <h3>CREATING WORLDS WITH AN LLM</h3>
 <div>WORLD tab → "COPY GUIDE + WORLD". Paste it into an LLM, describe what you want ("a maze where the light lies", "an assembly that votes on rules"...) and paste the JSON back into the editor → LOAD. Validation errors show the exact path (e.g. <code>entities[3](lamp).rules[0].if: expected ")"</code>). <b>VALIDATE</b> runs the semantic linter on the editor's JSON without loading it: dangling references, malformed options, events nothing can fire, paths nothing can assign — as errors, warnings and info. It advises; only what cannot run stops a load. To change the world without restarting, use LIVE INJECT. Agents marked as <b>author</b> receive the guide and can create rules inside the game (<code>define_rule</code>).</div>
 <h3>LAB: PROTOCOLS, TRUTH AND METRICS</h3>

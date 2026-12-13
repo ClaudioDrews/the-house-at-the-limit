@@ -6,7 +6,8 @@ import { Bot } from './agent/bot.js';
 import { parseDecision } from './agent/decision.js';
 import { buildSystemPrompt } from './agent/prompt.js';
 import { ARCHITECTURES, archRecall, archTool, archVisualFrame, architectureDecide } from './architecture/architectures.js';
-import { ARCH_LIMIT_KEYS, archLimits } from './architecture/limits.js';
+import { ARCH_FRAME_SIZE, ARCH_LIMIT_KEYS, archDeclared, archLimits, archModeOf, archUndeclared } from './architecture/limits.js';
+import { BEHAVIOUR_HASH_IGNORE, behaviourHash, behaviourState } from './core/behaviour-hash.js';
 import { EFFECT_ORDER, RNG, VERB_ALIASES } from './core/constants.js';
 import { Engine } from './core/engine.js';
 import { validateInvariants } from './core/invariants.js';
@@ -42,4 +43,4 @@ export const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, co
   Evaluator,
   // EN-10.2.4 (#9): the category/source declaration of the catalog's metrics
   METRIC_META,
-  buildEpisode, rewriteModule, applyCondition, stepTick, runTicks, botDecider, forkEngine, runBranches, firstNumber, researchBot, ARCHITECTURES, architectureDecide, archRecall, archTool, archVisualFrame, ARCH_LIMIT_KEYS, archLimits }
+  buildEpisode, rewriteModule, applyCondition, stepTick, runTicks, botDecider, forkEngine, runBranches, firstNumber, researchBot, ARCHITECTURES, architectureDecide, archRecall, archTool, archVisualFrame, ARCH_LIMIT_KEYS, ARCH_FRAME_SIZE, archLimits, archDeclared, archModeOf, archUndeclared, BEHAVIOUR_HASH_IGNORE, behaviourHash, behaviourState }

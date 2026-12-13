@@ -66,6 +66,6 @@ jobs:
         run: npm run test:quick
 
       - name: the full test suite
-        # every suite in tests/ (434 checks): the scheduled run and the manual one
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        # every suite in tests/: every pull request (decision D6), the scheduled run and the manual one
+        if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: npm test

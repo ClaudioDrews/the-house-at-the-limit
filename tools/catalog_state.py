@@ -7,10 +7,10 @@ Loads each world in the instrument (headless Chromium), runs it with its own
 controllers (bots, scripted extras, mock tapes), and records:
 
   hash          sha256 of the canonical state (what Engine.stateHash() returns)
-  hash_no_meta  the same state WITHOUT meta: the behaviour, without the
-                declarations a migration may add
-  hash_behaviour  the same state without meta and without the ceilings a migration
-                may declare on a controller (controller.architectureLimits)
+  hash_no_meta  HL.behaviourHash of the state without meta: the behaviour, without
+                the declarations a migration may add
+  hash_behaviour  HL.behaviourHash of the state: without meta and without the ceilings
+                a migration may declare on a controller (controller.architectureLimits)
   meta          the whole meta object, to see exactly which declarations changed
 
 Worlds covered:
@@ -65,20 +65,26 @@ async (job) => {
     if (!n) n = Math.min(60, Math.max(20, Number(E.w.meta.ticks) || 30));
     for (let t = 0; t < n; t++) { if (E.w.meta.ended) break; await app.sim.step(); }
     const snap = E.snapshot(true);
-    const bare = Object.assign({}, snap); delete bare.meta;
     out.ticks = E.w.meta.tick;
     out.ended = !!E.w.meta.ended;
     out.hash = E.stateHash();
-    out.hash_no_meta = HL.sha256(HL.canonicalSerialize(bare));
-    // The behaviour: the state without meta and without the ceilings a migration may declare on a
-    // controller (controller.architectureLimits is the definition of the controller, not state).
-    const beh = Object.assign({}, bare, { agents: Object.assign({}, bare.agents) });
-    for (const id in beh.agents) {
-      const ag = beh.agents[id]; if (!ag || !ag.controller || !('architectureLimits' in ag.controller)) continue;
-      const c = Object.assign({}, ag.controller); delete c.architectureLimits;
-      beh.agents[id] = Object.assign({}, ag, { controller: c });
+    // The behaviour hashes come from the engine (HL.behaviourHash, decision D9). An artifact that
+    // predates it falls back to the same computation here.
+    if (typeof HL.behaviourHash === 'function') {
+      out.hash_no_meta = HL.behaviourHash(snap, { ignore: ['meta'] });
+      out.hash_behaviour = HL.behaviourHash(snap);
+    } else {
+      const bare = Object.assign({}, snap); delete bare.meta;
+      out.hash_no_meta = HL.sha256(HL.canonicalSerialize(bare));
+      // The same value as HL.behaviourHash(snap): the agents stay the list the snapshot holds
+      // (an object with numeric keys serialises differently and would never compare equal).
+      const beh = Object.assign({}, bare, { agents: (bare.agents || []).map(ag => {
+        if (!ag || !ag.controller || !Object.prototype.hasOwnProperty.call(ag.controller, 'architectureLimits')) return ag;
+        const c = Object.assign({}, ag.controller); delete c.architectureLimits;
+        return Object.assign({}, ag, { controller: c });
+      }) });
+      out.hash_behaviour = HL.sha256(HL.canonicalSerialize(beh));
     }
-    out.hash_behaviour = HL.sha256(HL.canonicalSerialize(beh));
     out.meta = snap.meta;
     out.counts = {
       rooms: Object.keys(snap.rooms || {}).length, entities: Object.keys(snap.entities || {}).length,

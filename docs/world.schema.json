@@ -1231,7 +1231,7 @@
         },
         "architectureLimits": {
           "$ref": "#/$defs/architectureLimits",
-          "description": "The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling.",
+          "description": "The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The size of the vision frame must be declared.",
           "x-sketch": false
         },
         "outputMode": {
@@ -1333,7 +1333,15 @@
             "null"
           ],
           "minimum": 0,
-          "description": "The most episodes a recall returns. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+          "description": "The most episodes a recall asked for by the model returns. Without a declaration every matching episode is returned. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "preloadedEpisodes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most episodes retrieved automatically at the start of a turn (memory and council). Without a declaration every previous observation is retrieved. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
         },
         "expressionChars": {
           "type": [
@@ -1367,13 +1375,48 @@
           "minimum": 0,
           "description": "The largest absolute value a statistics request accepts. null = unlimited."
         },
+        "toolRequests": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most tool requests honoured in one pass. Without a declaration every request is honoured. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
+        "draftChars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The most characters of a specialist draft kept for the coordinator (council). Without a declaration the draft is kept whole. null = unlimited; 0 = nothing passes (\"off\" and false are read as unlimited too)."
+        },
         "frameSize": {
           "type": "integer",
-          "description": "The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112.",
+          "description": "The side of the vision frame in pixels. It must be declared: without it the engine refuses to run a vision controller (112 is the native resolution).",
           "minimum": 1
         }
       },
-      "description": "The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling. The built-in catalog and the default house declare the values the engine used to impose."
+      "description": "The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The vision frame is the exception: its size must be declared. The built-in catalog and the default house declare the values the engine used to impose."
+    },
+    "behaviourHash": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "true: the engine records the behaviour hash at the end of every tick (log.behaviour_hashes)."
+        },
+        "ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The paths that are not behaviour: keys and array items separated by dots, \"*\" for every key or item (e.g. \"meta\", \"agents.*.controller.architectureLimits\").",
+          "x-eg": "[\"meta\",\"agents.*.controller.architectureLimits\"]"
+        }
+      },
+      "description": "The hash of the behaviour of a run. By default the state without meta and without the ceilings declared on a controller, so that a migration which only adds declarations compares equal."
     },
     "recipe": {
       "type": "object",
@@ -2572,6 +2615,9 @@
           "type": "boolean",
           "default": true,
           "description": "false: no state hash and no invariant check per tick."
+        },
+        "behaviourHash": {
+          "$ref": "#/$defs/behaviourHash"
         },
         "conflictPolicy": {
           "$ref": "#/$defs/conflictPolicy"

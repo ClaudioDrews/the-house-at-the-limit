@@ -20,46 +20,77 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [12.0.0] - 2026-12-13
 
-Phase 1b of the work plan — the internal limits of the controller
-architectures (P7.8) become the declaration of the controller. The engine
-keeps no ceiling of its own: a controller that declares nothing is
-unrestricted. The built-in catalog and the default house declare the values
-the engine used to impose, so that they behave as before (107 worlds, same
-behaviour before and after).
+Phases 1b and 1c of the work plan. The internal limits of the controller
+architectures (P7.8) become the declaration of the controller: the engine
+keeps no ceiling of its own, and a controller that declares nothing is
+unrestricted. The size of the vision frame is the exception: it must be
+declared, and without it the engine refuses to run that controller until the
+user specifies it. The built-in catalog and the default house declare the
+values the engine used to impose, so that they behave as before (107 worlds,
+same behaviour before and after).
 
 ### Breaking
 
 - **A controller that runs an architecture without declaring
   `controller.architectureLimits` has no ceiling.** The recall query, the
-  number of episodes a recall returns, the size of an arithmetic expression
-  (characters and tokens), the number and the magnitude of the values of a
-  statistics request and the size of the vision frame are no longer capped
-  by the engine. A world that needs the old behaviour declares
-  `controller.architectureLimits` (the values are in
+  number of episodes a recall returns, the number of episodes retrieved at the
+  start of a turn, the size of an arithmetic expression (characters and
+  tokens), the number and the magnitude of the values of a statistics request,
+  the number of tool requests honoured in one pass and the length of a
+  specialist draft are no longer capped by the engine. A world that needs the
+  old behaviour declares `controller.architectureLimits` (the values are in
   `corpusArchitectureLimits` of `src/world/catalog/registry.js`).
+  `Engine.preflight()` reports the ceilings a controller leaves undeclared;
+  the interface warns before the run and lets the user proceed.
+- **A vision controller without a declared `frameSize` is refused.**
+  `Engine.preflight()` reports the refusal, `beginTick()` throws, and the
+  architecture returns no decision and makes no call. In the interface the run
+  is blocked until the user gives the size.
 
 ### Added
 
 - `controller.architectureLimits`, declared per agent: `queryChars`,
-  `recallEpisodes`, `expressionChars`, `expressionTokens`,
-  `statValues`, `statMagnitude` and `frameSize`. `null`, `"off"` and
-  `false` are read as no ceiling; `0` lets nothing through.
-  `HL.archLimits(controller)` resolves them, and the linter reports an
-  unknown key or a value that is not a number.
+  `recallEpisodes`, `preloadedEpisodes`, `expressionChars`,
+  `expressionTokens`, `statValues`, `statMagnitude`, `toolRequests`,
+  `draftChars` and `frameSize`. `null`, `"off"` and `false` are read as no
+  ceiling; `0` lets nothing through. `HL.archLimits(controller)` resolves
+  them, `HL.archDeclared(controller)` tells a declaration from a value the
+  engine cannot read, and the linter reports an unknown key or a value that
+  is not a number.
+- **The behaviour hash** (decision D9): `HL.behaviourHash(state, opts)` hashes
+  the state without the paths a test declares as not behaviour (by default
+  `meta` and `agents.*.controller.architectureLimits`; `{ ignore: null }` for
+  none). A world declares it in `meta.behaviourHash` (`enabled`, `ignore`),
+  the experiment layer switches it with `Engine.setBehaviourHash(cfg)` (null
+  returns to the declaration of the world), and the engine records it at the
+  end of every tick in `log.behaviour_hashes` when it is on. It is off by
+  default.
+- `Engine.preflight()`: per agent, what the engine refuses (the vision frame)
+  and what it warns about (the ceilings a controller leaves undeclared).
 - The AGENTS tab shows the ceilings of the architecture of each agent and
-  offers the choice: a blank field is no ceiling.
-- `architecture_limits` in the run manifest, for every agent that runs an
-  architecture: the ceilings that applied, resolved.
-- Tests: 11 checks in `tests/test_mouldability.py` (controller architecture
-  limits, the interface included) and 2 in `tests/test_schema.py`.
-  `tools/catalog_state.py` compares the behaviour of every world (the state
-  without meta and without the declarations on a controller).
+  offers the choice: a blank field is no ceiling. Before a run the interface
+  asks for the size of a missing vision frame (STEP, PLAY, N and SPACE go
+  through the same gate) and asks once whether to proceed with undeclared
+  ceilings.
+- `architecture_limits` and `undeclared` in the run manifest, for every agent
+  that runs an architecture, with `behaviour_hash` and `controller_preflight`
+  at the top.
+- Tests: 24 checks in `tests/test_mouldability.py` (11 for the controller
+  architecture limits, 13 for the declarations the engine needs or warns
+  about, the ceilings that used to be the engine's and the behaviour hash) and
+  3 in `tests/test_schema.py`. `tools/catalog_state.py` compares the behaviour
+  of every world with `HL.behaviourHash`.
 
 ### Changed
 
 - The vision frame is drawn at `frameSize` and every coordinate scales with
-  it. Without a declaration it keeps the native 112 pixels: a resolution is a
-  parameter of the renderer, not a ceiling.
+  it. It is not drawn at a size nobody declared: 112, the native resolution,
+  is what the built-in worlds declare and what the interface suggests.
+- `archRecall(E, aid, query, cap)` takes the ceiling the controller declares
+  for that kind of recall (the one the model asks for, or the one retrieved at
+  the start of a turn); without a declaration it returns every matching
+  episode.
+- CI runs the full suite on every pull request (decision D6).
 - The statistics tool computes its minimum and its maximum with a loop, so
   that a request without a ceiling on the number of values does not overflow
   the stack.

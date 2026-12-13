@@ -6,7 +6,7 @@ import { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validate
 import { TOL, materialize } from './../experiment/params.js';
 import { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } from './../util/index.js';
 import { INSTRUMENT_VERSION } from '../../version.js';
-import { archLimits } from './../architecture/limits.js';
+import { archLimits, archModeOf, archUndeclared } from './../architecture/limits.js';
 
 export class Engine {
   constructor(spec) { this.listeners = new Set(); this.load(spec || { rooms: [{ id: 'void', name: 'Void' }] }); }
@@ -51,13 +51,15 @@ export class Engine {
     this.episodeCaptures = Object.create(null); this._lastSnap = null;
     this.sealed = new Map(); this.log = { personal: [], forecasts: [], rounds: [], events: [], decisions: [], observations: [], llm: [], prompts: {}, memory: [], knowledge: [], hashes: [], invariants: [],
       // EN-10.2.4 (#2): the causal record — intent -> validation -> execution -> state_deltas -> outcome
-      causal: [] };
+      causal: [], behaviour_hashes: [] };
     this.initialSpec = clone(source);
     this.startRooms = Object.fromEntries(Object.values(w.agents).map(a => [a.id, a.room]));
     this.startedAt = new Date().toISOString();
     this.runId = 'run_' + this.startedAt.replace(/[-:.TZ]/g, '').slice(0, 14) + '_' + (hashStr(JSON.stringify(spec) + Math.random()) % 100000);
     // EN-10.2.4 (#5): the run manifest (created before tick 0, immutable).
     this.runManifest = null; this.manifestHash = null; this.manifestNegotiated = {};
+    // the behaviour hash an experiment switched on (setBehaviourHash); null = what the world declares
+    this._behaviourHash = null;
     this._buildBaseFns();
     this.recordCheckpoint();
     this._notify('load', null);
@@ -71,7 +73,7 @@ export class Engine {
       const c = a.controller || {};
       const num = v => (v == null || v === '' ? null : Number(v));
       // The resolved ceilings of the controller architecture, when the agent runs one.
-      const mode = m.architectureMode || c.architecture, arch = mode && mode !== 'legacy' ? { architecture_limits: archLimits(c) } : {};
+      const mode = archModeOf(c, m), arch = mode ? { architecture_limits: archLimits(c), undeclared: archUndeclared(c, m).keys } : {};
       return {
         id: a.id, name: a.name, goal: a.goal || null, persona: a.persona || null, can_author: !!a.canAuthor,
         controller: Object.assign({
@@ -113,6 +115,8 @@ export class Engine {
         architectureMode: m.architectureMode || null, integrity: m.integrity !== false
       },
       agents,
+      behaviour_hash: this.behaviourHashConfig(),
+      controller_preflight: this.preflight(),
       comparability_warnings: (ex.comparability_warnings || []).map(w => ({ code: w.code || null, agent: w.agent || null, text: w.text || String(w) })),
       integrity: { algorithm: 'sha256', serialization: 'canonical (chaves ordenadas)' }
     };

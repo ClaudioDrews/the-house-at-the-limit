@@ -165,11 +165,47 @@ Object.assign(App, {
       html += '<div class="ev" style="border-color:var(--amber)"><b>COMPARABILITY WARNINGS</b> (' + cw.length + ')' + (strict ? ' — <b>strictComparability: ON</b>' : '') + '<br>'
         + cw.map(x => '\u00b7 ' + (x.agent ? esc(this.nameOf(x.agent)) + ': ' : '') + esc(x.text) + (x.code ? ' <span class="muted">[' + esc(x.code) + ']</span>' : '')).join('<br>') + '</div>';
     }
+    const pf = this.E && typeof this.E.preflight === 'function' ? this.E.preflight() : { refusals: [], warnings: [] };
+    const line = x => String.fromCharCode(0xb7) + ' ' + esc(this.nameOf(x.agent)) + ' (' + esc(x.mode) + '): ' + esc(x.key);
+    if (pf.refusals.length) html += '<div class="ev" style="border-color:var(--red)"><b>THE ENGINE REFUSES TO RUN</b><br>' + pf.refusals.map(line).join('<br>') + '</div>';
+    if (pf.warnings.length) html += '<div class="ev" style="border-color:var(--amber)"><b>NO CEILING DECLARED</b> (the engine warns before the run and lets you proceed)<br>' + pf.warnings.map(line).join('<br>') + '</div>';
     if (!html) { el.innerHTML = '<div class="muted">pre-run: no incompatibility detected</div>'; return; }
     el.innerHTML = html;
   },
+  // The engine's preflight (decisions D10 and D11), before a run starts.
+  //   a refusal: the run is blocked until the user declares what is missing (the size of the vision frame);
+  //   a warning: the user is told which ceilings are undeclared, and chooses to proceed or not.
+  // The answer is remembered per configuration: the same declarations do not ask twice.
+  gateRun() {
+    const E = this.E; if (!E || typeof E.preflight !== 'function') return true;
+    const dot = String.fromCharCode(0xb7);
+    const list = items => items.map(x => this.nameOf(x.agent) + ' (' + x.mode + '): ' + x.key).join('\n' + dot + ' ');
+    for (let pass = 0; pass < 8; pass++) {
+      const pf = E.preflight(), sig = JSON.stringify(pf);
+      if (!pf.refusals.length && (!pf.warnings.length || this.st.ceilingAck === sig)) return true;
+      if (pf.refusals.length) {
+        const r = pf.refusals[0];
+        let v = null;
+        try { v = window.prompt('The engine refuses to run: the size of the vision frame is not declared.\n\n' + dot + ' ' + list(pf.refusals) + '\n\nFrame size in pixels for ' + this.nameOf(r.agent) + ' (the native resolution is 112):', '112'); } catch (e) { v = null; }
+        const n = Number(v);
+        if (v === null || v === '' || !Number.isInteger(n) || n < 1) { this.toast('Run blocked: declare the size of the vision frame (AGENTS tab, architecture limits).'); return false; }
+        const a = E.w.agents[r.agent], c = Object.assign({}, a.controller), lim = Object.assign({}, c.architectureLimits);
+        lim.frameSize = n; c.architectureLimits = lim; E.setController(a.id, c);
+        if (typeof this.renderAgents === 'function') this.renderAgents();
+        continue;
+      }
+      let ok = false;
+      try { ok = window.confirm('No ceiling is declared for:\n\n' + dot + ' ' + list(pf.warnings) + '\n\nThe engine will run these controllers without ceiling. Proceed?'); } catch (e) { ok = false; }
+      if (!ok) { this.toast('Run blocked: declare the ceilings (AGENTS tab, architecture limits) or proceed without them.'); return false; }
+      this.st.ceilingAck = sig;
+      return true;
+    }
+    return false;
+  },
+  stepOnce() { if (!this.gateRun()) return; this.sim.step(); },
   toggleRun() {
     if (this.sim.running) { this.sim.stop(); return; }
+    if (!this.gateRun()) return;
     const w = this.preflight();
     if (w.length) this.toast('Pre-run warnings: ' + w.length + ' (see AGENTS tab).');
     // EN-10.2.4 (#16): with meta.strictComparability on, the comparability divergences

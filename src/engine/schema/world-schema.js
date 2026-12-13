@@ -373,7 +373,7 @@ DEFS.controller = O({
   provider: S('For llm: the provider (e.g. openrouter, anthropic, openai).'),
   model: S('For llm: the id of the model.'),
   architecture: ENUM(['isolated', 'tools', 'memory', 'council', 'vision'], 'A controller architecture instead of the legacy single call.', undefined, { 'x-sketch': false }),
-  architectureLimits: R('architectureLimits', 'The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling.', { 'x-sketch': false }),
+  architectureLimits: R('architectureLimits', 'The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The size of the vision frame must be declared.', { 'x-sketch': false }),
   outputMode: S('text_json (the default) or json_object.', { 'x-sketch': false }),
   jsonMode: B('Legacy switch: true is read as outputMode "json_object".', false, { 'x-sketch': false }),
   reasoningMode: S('The reasoning mode asked of the provider.', { 'x-sketch': false }),
@@ -393,13 +393,22 @@ DEFS.controller = O({
 
 DEFS.architectureLimits = O({
   queryChars: COUNT('The most characters of a recall query.'),
-  recallEpisodes: COUNT('The most episodes a recall returns.'),
+  recallEpisodes: COUNT('The most episodes a recall asked for by the model returns. Without a declaration every matching episode is returned.'),
+  preloadedEpisodes: COUNT('The most episodes retrieved automatically at the start of a turn (memory and council). Without a declaration every previous observation is retrieved.'),
   expressionChars: COUNT('The most characters of an arithmetic expression.'),
   expressionTokens: COUNT('The most tokens of an arithmetic expression.'),
   statValues: COUNT('The most values of a statistics request.'),
   statMagnitude: { type: ['number', 'null'], minimum: 0, description: 'The largest absolute value a statistics request accepts. null = unlimited.' },
-  frameSize: I('The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112.', { minimum: 1 })
-}, 'The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling. The built-in catalog and the default house declare the values the engine used to impose.');
+  toolRequests: COUNT('The most tool requests honoured in one pass. Without a declaration every request is honoured.'),
+  draftChars: COUNT('The most characters of a specialist draft kept for the coordinator (council). Without a declaration the draft is kept whole.'),
+  frameSize: I('The side of the vision frame in pixels. It must be declared: without it the engine refuses to run a vision controller (112 is the native resolution).', { minimum: 1 })
+}, 'The internal limits of a controller architecture: the definition of the controller, not policy of the world. The engine keeps none of its own; a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The vision frame is the exception: its size must be declared. The built-in catalog and the default house declare the values the engine used to impose.');
+
+// The behaviour hash: the state without the paths that are not behaviour (decision D9).
+DEFS.behaviourHash = O({
+  enabled: B('true: the engine records the behaviour hash at the end of every tick (log.behaviour_hashes).', false),
+  ignore: L({ type: 'string' }, 'The paths that are not behaviour: keys and array items separated by dots, "*" for every key or item (e.g. "meta", "agents.*.controller.architectureLimits").', { 'x-eg': '["meta","agents.*.controller.architectureLimits"]' })
+}, 'The hash of the behaviour of a run. By default the state without meta and without the ceilings declared on a controller, so that a migration which only adds declarations compares equal.');
 
 DEFS.recipe = O({
   a: S('The first ingredient: an id, a tag, or "cap:name" for a prop that is true.', { 'x-eg': '"id_or_tag_or_cap:name"' }),
@@ -585,6 +594,7 @@ DEFS.meta = O({
   historyEvery: I('Legacy: the ticks between two full snapshots (50 by default).', { minimum: 1 }),
   recordHistory: B('Legacy: false is read as history "off", true as "full".', true),
   integrity: B('false: no state hash and no invariant check per tick.', true),
+  behaviourHash: R('behaviourHash'),
   conflictPolicy: R('conflictPolicy'),
   maxConcurrentEpisodes: I('House mode: how many episodes may be open at once. Without it there is no ceiling.', { minimum: 1 }),
   joint_effect_var: S('The variable that establishes a physical effect when several agents act together (e.g. "vars.pos").'),

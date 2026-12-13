@@ -255,7 +255,8 @@ def main():
             spec.meta.variant = 'arch_vision';
             spec.variants = spec.variants.filter(v => v.id === 'arch_vision');
             const a = spec.agents.find(x => (x.controller||{}).type !== 'script');
-            a.controller = {type: 'llm', provider: 'openrouter', model: 'google/gemini-2.5-flash'};
+            // the size of the vision frame must be declared: without it the engine refuses to run the controller (decision D10)
+            a.controller = {type: 'llm', provider: 'openrouter', model: 'google/gemini-2.5-flash', architectureLimits: {frameSize: 112}};
             window.HAL_APP.loadWorld(spec, true);
         }""")
         page.wait_for_timeout(300)

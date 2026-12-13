@@ -60,6 +60,7 @@ export { architectureDecide } from './architecture/architectures.js';
 export { archRecall } from './architecture/architectures.js';
 export { archTool } from './architecture/architectures.js';
 export { archVisualFrame } from './architecture/architectures.js';
-export { archLimits, ARCH_LIMIT_KEYS } from './architecture/limits.js';
+export { archLimits, ARCH_LIMIT_KEYS, ARCH_FRAME_SIZE, archDeclared, archModeOf, archUndeclared } from './architecture/limits.js';
+export { BEHAVIOUR_HASH_IGNORE, behaviourHash, behaviourState } from './core/behaviour-hash.js';
 export { lintWorld } from './lint/lint.js';
 export { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } from './schema/world-schema.js';

@@ -15,6 +15,8 @@ rest of the instrument relies on:
   I. no drift: a world that uses none of the new fields gets the prompt and the warnings it got before
   J. controller architecture limits: the engine keeps no ceiling, a controller declares what it needs,
      and the built-in worlds declare the values the engine used to impose
+  K. the declarations the engine needs or warns about (the vision frame, the ceilings left undeclared),
+     the ceilings that used to be the engine's, and the behaviour hash
 
 Usage: python3 tests/test_mouldability.py [<path-to-html>]
 """
@@ -1524,7 +1526,8 @@ async () => {
     const invoke = async (messages, role, sent) => { calls.push({ role, content: messages[1].content, sent, n: messages.length }); return { text: '{"think":"ok","action":{"do":"wait"}}' }; };
     return { calls, invoke };
   };
-  const frameIds = E => HL.archVisualFrame(E, 'a1', E.observe('a1')).legend.map(x => x.id);
+  // the frame size is declared here: the engine refuses to draw a vision frame without a declaration
+  const frameIds = E => { E.w.agents.a1.controller.architectureLimits = { frameSize: 112 }; return HL.archVisualFrame(E, 'a1', E.observe('a1')).legend.map(x => x.id); };
 
   // 1. an architecture receives the view
   {
@@ -1712,7 +1715,8 @@ async () => {
   out.encoding = { with: !!before.layout, without: !('layout' in new HL.Engine(world(ents)).observe('a1')),
                    same: JSON.stringify(before.layout) === JSON.stringify(E5._layout(E5.w.rooms.r1, before.see, 'coords')) };
 
-  // the image of the vision architecture draws the cells of the layout
+  // the image of the vision architecture draws the cells of the layout (the frame size is declared: the engine refuses without it)
+  E.w.agents.a1.controller.architectureLimits = { frameSize: 112 };
   const frame = HL.archVisualFrame(E, 'a1', E.observe('a1'));
   const img = new Image(); img.src = frame.data_url; await img.decode();
   const cv = document.createElement('canvas'); cv.width = 112; cv.height = 112;
@@ -1814,7 +1818,7 @@ def section_drift(page):
 ARCH_LIMITS = r"""
 async () => {
   const HL = window.HL, HW = window.HL_WORLD, M = window.__m, out = {};
-  const old = { queryChars: 180, recallEpisodes: 6, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, frameSize: 112 };
+  const old = { queryChars: 180, recallEpisodes: 4, preloadedEpisodes: 3, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, toolRequests: 4, draftChars: 1400, frameSize: 112 };
   const world = (lim, meta) => {
     const s = M.base({ single: true });
     if (lim !== undefined) s.agents[0].controller = { type: 'bot', architectureLimits: lim };
@@ -1844,7 +1848,7 @@ async () => {
     calc: tool(E, { name: 'calculate', expression: '1' + '+1'.repeat(300) }, 'tools'),
     stats: tool(E, { name: 'statistics', values: nums(5000) }, 'tools'),
     huge: tool(E, { name: 'statistics', values: [1e300, -1e300] }, 'tools').ok,
-    recall: HL.archRecall(E, 'a1', 'lamp', 50).length
+    recall: HL.archRecall(E, 'a1', 'lamp').length
   };
 
   // 2. the values the engine used to impose, declared by the controller: what 11.0.0 did
@@ -1853,7 +1857,8 @@ async () => {
   out.old = {
     q181: tool(O, { name: 'recall', query: 'x'.repeat(181) }, 'memory').error,
     q180: tool(O, { name: 'recall', query: 'x'.repeat(180) }, 'memory').ok,
-    recall: HL.archRecall(O, 'a1', 'lamp', 50).length,
+    recall: HL.archRecall(O, 'a1', 'lamp', 4).length,
+    recallTool: tool(O, { name: 'recall', query: 'lamp' }, 'memory').value.length,
     e241: tool(O, { name: 'calculate', expression: '1'.repeat(241) }, 'tools').error,
     e121: tool(O, { name: 'calculate', expression: '1' + '+1'.repeat(60) }, 'tools').error,
     e119: tool(O, { name: 'calculate', expression: '1' + '+1'.repeat(59) }, 'tools').ok,
@@ -1862,8 +1867,9 @@ async () => {
     big: tool(O, { name: 'statistics', values: [1e12 + 1] }, 'tools').error,
     edge: tool(O, { name: 'statistics', values: [1e12] }, 'tools').ok
   };
-  const f0 = await frameOf(world()), f1 = await frameOf(world(old)), f2 = await frameOf(world({ frameSize: 224 }));
-  out.oldFrame = { same: JSON.stringify(f0) === JSON.stringify(f1), w: f1.w, h: f1.h };
+  let refused = null; try { await frameOf(world()); } catch (e) { refused = String(e.message || e); }
+  const f1 = await frameOf(world(old)), f2 = await frameOf(world({ frameSize: 224 }));
+  out.oldFrame = { w: f1.w, h: f1.h, refused };
 
   // 3. a controller that declares other values gets exactly those
   const C = world({ queryChars: 5, recallEpisodes: 2, expressionChars: 8, expressionTokens: 3, statValues: 2, statMagnitude: 10, frameSize: 224 });
@@ -1871,7 +1877,8 @@ async () => {
   out.custom = {
     q5: tool(C, { name: 'recall', query: 'lamp1' }, 'memory').ok,
     q6: tool(C, { name: 'recall', query: 'lamp12' }, 'memory').error,
-    recall: HL.archRecall(C, 'a1', 'lamp', 50).length,
+    recall: HL.archRecall(C, 'a1', 'lamp', 2).length,
+    recallTool: tool(C, { name: 'recall', query: 'lamp' }, 'memory').value.length,
     e3: tool(C, { name: 'calculate', expression: '1+1' }, 'tools').ok,
     e4: tool(C, { name: 'calculate', expression: '100+10000' }, 'tools').error,
     t5: tool(C, { name: 'calculate', expression: '1+1+1' }, 'tools').error,
@@ -1880,23 +1887,22 @@ async () => {
     m10: tool(C, { name: 'statistics', values: [10] }, 'tools').ok,
     m11: tool(C, { name: 'statistics', values: [11] }, 'tools').error
   };
-  out.customFrame = { w: f2.w, h: f2.h, scaled: f2.marks.length > 0 && f2.marks.every((m, i) => m.n === 4 * f0.marks[i].n && Math.abs(m.cx - (2 * f0.marks[i].cx + 0.5)) < 0.01 && Math.abs(m.cy - (2 * f0.marks[i].cy + 0.5)) < 0.01) };
+  out.customFrame = { w: f2.w, h: f2.h, scaled: f2.marks.length > 0 && f2.marks.every((m, i) => m.n === 4 * f1.marks[i].n && Math.abs(m.cx - (2 * f1.marks[i].cx + 0.5)) < 0.01 && Math.abs(m.cy - (2 * f1.marks[i].cy + 0.5)) < 0.01) };
 
   // 4. null, 'off', false and a value that is not a number: no ceiling
   const N = world({ queryChars: null, recallEpisodes: 'off', expressionChars: false, expressionTokens: 'many', statValues: -1, statMagnitude: {}, frameSize: 0 });
-  const fN = await frameOf(N);
   out.none = {
     q: tool(N, { name: 'recall', query: 'x'.repeat(1000) }, 'memory').ok,
     c: tool(N, { name: 'calculate', expression: '1' + '+1'.repeat(200) }, 'tools').ok,
     s: tool(N, { name: 'statistics', values: nums(500) }, 'tools').ok,
     resolved: HL.archLimits(N.w.agents.a1.controller),
-    frame: [fN.w, fN.h]
+    declared: HL.archDeclared(N.w.agents.a1.controller)
   };
 
   // 5. zero: nothing passes
   const Z = world({ recallEpisodes: 0, statValues: 0 });
   await HL.runTicks(Z, 12, HL.botDecider(5));
-  out.zero = { recall: HL.archRecall(Z, 'a1', 'lamp', 4).length, s: tool(Z, { name: 'statistics', values: [1] }, 'tools').error };
+  out.zero = { recall: tool(Z, { name: 'recall', query: 'lamp' }, 'memory').value.length, s: tool(Z, { name: 'statistics', values: [1] }, 'tools').error };
 
   // 6. the built-in worlds declare what the engine used to impose
   const cat = HW.scenario('p7_8'), house = HW.DEFAULT_WORLD;
@@ -1909,7 +1915,7 @@ async () => {
 
   // 7. the manifest records the resolved ceilings of an agent that runs an architecture
   out.manifest = {
-    arch: world(undefined, { architectureMode: 'tools' }).buildRunManifest({}).agents[0].controller.architecture_limits,
+    arch: world(undefined, { architectureMode: 'tools' }).buildRunManifest({}).agents[0].controller,
     legacy: Object.keys(world().buildRunManifest({}).agents[0].controller).includes('architecture_limits')
   };
 
@@ -1946,25 +1952,25 @@ def section_arch_limits(page):
           jd({'free': f, 'rows': r['rows']}))
     o = r['old']
     check('limits: the values the engine used to impose, declared by the controller, behave as in 11.0.0',
-          o['q181'] == 'Query must be a short string.' and o['q180'] and o['recall'] == 6
+          o['q181'] == 'Query must be a short string.' and o['q180'] and o['recall'] == 4 == o['recallTool']
           and o['e241'] == 'Only numeric arithmetic expressions are allowed.' and o['e121'] == 'Malformed arithmetic expression.' and o['e119']
           and o['s65'] == 'Provide 1\u201364 finite numbers.' and o['s64'] and o['big'] == o['s65'] and o['edge'],
           jd(o))
-    check('limits: the native frame is the one 11.0.0 drew, declared or not',
-          r['oldFrame']['same'] and [r['oldFrame']['w'], r['oldFrame']['h']] == [112, 112], jd(r['oldFrame']))
+    check('limits: the frame the engine used to draw, declared by the controller; without a declaration the engine refuses',
+          [r['oldFrame']['w'], r['oldFrame']['h']] == [112, 112] and 'vision frame is not declared' in (r['oldFrame']['refused'] or ''), jd(r['oldFrame']))
     c = r['custom']
     check('limits: a controller that declares other values gets exactly those',
-          c['q5'] and c['q6'] == 'Query must be a short string.' and c['recall'] == 2 and c['e3']
+          c['q5'] and c['q6'] == 'Query must be a short string.' and c['recall'] == 2 == c['recallTool'] and c['e3']
           and c['e4'] == 'Only numeric arithmetic expressions are allowed.' and c['t5'] == 'Malformed arithmetic expression.'
           and c['s2'] and c['s3'] == 'Provide 1\u20132 finite numbers.' and c['m10'] and c['m11'] == c['s3'],
           jd(c))
     check('limits: a declared frame size draws the same scene, scaled',
           [r['customFrame']['w'], r['customFrame']['h']] == [224, 224] and r['customFrame']['scaled'], jd(r['customFrame']))
     n = r['none']
-    check("limits: null, 'off', false and a value that is not a number are read as no ceiling",
-          n['q'] and n['c'] and n['s'] and n['frame'] == [112, 112]
-          and all(n['resolved'][k] is None for k in ['queryChars', 'recallEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude'])
-          and n['resolved']['frameSize'] == 112, jd(n))
+    check("limits: null, 'off' and false are a declaration of no ceiling; a value that is not a number is not declared",
+          n['q'] and n['c'] and n['s'] and len(n['resolved']) == 10 and all(v is None for v in n['resolved'].values())
+          and n['declared'] == {'queryChars': True, 'recallEpisodes': True, 'preloadedEpisodes': False, 'expressionChars': True, 'expressionTokens': False,
+                                'statValues': False, 'statMagnitude': False, 'toolRequests': False, 'draftChars': False, 'frameSize': False}, jd(n))
     check('limits: zero lets nothing through',
           r['zero']['recall'] == 0 and r['zero']['s'] == 'Provide 1\u20130 finite numbers.', jd(r['zero']))
     b = r['builtin']
@@ -1972,9 +1978,10 @@ def section_arch_limits(page):
           b['catalog'] == [b['want']] * len(b['catalog']) and b['house'] == [b['want']] * len(b['house']) and len(b['house']) == 3
           and b['modes'] == ['arch_isolated', 'arch_tools', 'arch_memory', 'arch_council', 'arch_vision'], jd(b))
     m = r['manifest']
-    check('limits: the run manifest records the resolved ceilings of an agent that runs an architecture, and nothing for a legacy run',
-          m['arch'] == {'queryChars': None, 'recallEpisodes': None, 'expressionChars': None, 'expressionTokens': None,
-                        'statValues': None, 'statMagnitude': None, 'frameSize': 112}
+    check('limits: the run manifest records the resolved ceilings (none) and the undeclared keys of an agent that runs an architecture, and nothing for a legacy run',
+          m['arch']['architecture_limits'] == {k: None for k in ['queryChars', 'recallEpisodes', 'preloadedEpisodes', 'expressionChars', 'expressionTokens',
+                                                              'statValues', 'statMagnitude', 'toolRequests', 'draftChars', 'frameSize']}
+          and m['arch']['undeclared'] == ['expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests']
           and m['legacy'] is False, jd(m))
     check('limits: the linter reports an unknown key and an invalid value of the declaration',
           r['lint'] == [['warning', 'unknown-key', 'agents[0](a1).controller.architectureLimits.nope'],
@@ -1982,7 +1989,206 @@ def section_arch_limits(page):
     u = r['ui']
     check('limits: the AGENTS tab offers the choice (a blank field is no ceiling)',
           u['hidden'] and u['shown'] and u['declared'] == {'queryChars': 180, 'frameSize': 224} and u['cleared'] is None
-          and u['fields'] == 7 and u['type'] == 'llm', jd(u))
+          and u['fields'] == 10 and u['type'] == 'llm', jd(u))
+
+
+ENGINE_DECLS = r"""
+async () => {
+  const HL = window.HL, M = window.__m, out = {};
+  const world = (lim, meta) => {
+    const s = M.base({ single: true });
+    if (lim !== undefined) s.agents[0].controller = { type: 'bot', architectureLimits: lim };
+    if (meta) Object.assign(s.meta, meta);
+    return new HL.Engine(s);
+  };
+  const tool = (E, req, mode) => { try { return { ok: true, value: HL.archTool(E, 'a1', req, mode) }; } catch (e) { return { ok: false, error: String(e.message || e) }; } };
+  const strip = (s, fn) => { const c = JSON.parse(JSON.stringify(s)); fn(c); return HL.sha256(HL.canonicalSerialize(c)); };
+
+  // 1. the behaviour hash: the state without the paths that are not behaviour
+  const Eb = world({ queryChars: 5 }); await HL.runTicks(Eb, 4, HL.botDecider(5));
+  const sb = Eb.snapshot(true);
+  out.hash = {
+    def: HL.behaviourHash(sb), defWant: strip(sb, c => { delete c.meta; for (const ag of c.agents) if (ag.controller) delete ag.controller.architectureLimits; }),
+    noMeta: HL.behaviourHash(sb, { ignore: ['meta'] }), noMetaWant: strip(sb, c => { delete c.meta; }),
+    none: HL.behaviourHash(sb, { ignore: null }), noneWant: HL.sha256(HL.canonicalSerialize(sb)),
+    vars: HL.behaviourHash(sb, { ignore: ['meta', 'vars'] }), varsWant: strip(sb, c => { delete c.meta; delete c.vars; }),
+    state: Eb.stateHash()
+  };
+
+  // 2. the switch: a world records it at every tick when it is on, nothing when it is off
+  const H1 = world(undefined, { behaviourHash: { enabled: true } }), H2 = world(), H3 = world(undefined, { behaviourHash: { enabled: true, ignore: ['vars'] } });
+  await HL.runTicks(H1, 5, HL.botDecider(5)); await HL.runTicks(H2, 5, HL.botDecider(5)); await HL.runTicks(H3, 5, HL.botDecider(5));
+  out.sw = {
+    on: H1.log.behaviour_hashes.map(h => h.tick), off: H2.log.behaviour_hashes.length,
+    onLast: H1.log.behaviour_hashes.at(-1).hash, onWant: HL.behaviourHash(H1.snapshot(true)),
+    cfgLast: H3.log.behaviour_hashes.at(-1).hash, cfgWant: HL.behaviourHash(H3.snapshot(true), { ignore: ['vars'] }),
+    man: H1.buildRunManifest({}).behaviour_hash, manOff: H2.buildRunManifest({}).behaviour_hash
+  };
+
+  // 3. the experiment layer switches it on and configures it
+  const H4 = world();
+  const r1 = H4.setBehaviourHash({ enabled: true, ignore: ['meta'] });
+  await HL.runTicks(H4, 3, HL.botDecider(5));
+  const r2 = H4.setBehaviourHash(null);
+  out.exp = { r1, n: H4.log.behaviour_hashes.length, last: H4.log.behaviour_hashes.at(-1).hash, want: HL.behaviourHash(H4.snapshot(true), { ignore: ['meta'] }), r2 };
+
+  // 4. preflight: what the controllers leave undeclared
+  const P = (ctrl, meta) => { const s = M.base({ single: true }); s.agents[0].controller = ctrl; if (meta) Object.assign(s.meta, meta); return new HL.Engine(s).preflight(); };
+  const keys = pf => pf.warnings.map(w => w.key);
+  const base = { type: 'llm' };
+  out.pf = {
+    tools: keys(P(Object.assign({ architecture: 'tools' }, base))),
+    memory: keys(P(Object.assign({ architecture: 'memory' }, base))),
+    council: keys(P(Object.assign({ architecture: 'council' }, base))),
+    isolated: P(Object.assign({ architecture: 'isolated' }, base)),
+    legacy: P(base), bot: P({ type: 'bot', architecture: 'vision' }),
+    off: P({ type: 'llm', architecture: 'council', architectureLimits: { queryChars: null, recallEpisodes: 'off', preloadedEpisodes: false, expressionChars: 0, expressionTokens: 0, statValues: 0, statMagnitude: 0, toolRequests: 0, draftChars: 0 } }),
+    declared: P({ type: 'llm', architecture: 'council', architectureLimits: { queryChars: 1, recallEpisodes: 1, preloadedEpisodes: 1, expressionChars: 1, expressionTokens: 1, statValues: 1, statMagnitude: 1, toolRequests: 1, draftChars: 1 } }),
+    vision: P({ type: 'llm', architecture: 'vision' }),
+    framed: P({ type: 'llm', architecture: 'vision', architectureLimits: { frameSize: 64 } }),
+    world: P(base, { architectureMode: 'vision' })
+  };
+
+  // 5. the engine refuses in the architecture itself
+  const V = world(); V.setController('a1', { type: 'llm', architecture: 'vision' });
+  const rv = await HL.architectureDecide(V, 'a1', V.observe('a1'), 'vision', async () => ({ text: '{"action":{"do":"wait"}}' }), '');
+  out.refuse = { absent: rv.meta.absent === true, refused: rv.meta.refused === true, error: rv.meta.error, calls: rv.meta.calls.length, decision: rv.decision };
+  let tickErr = null; try { await HL.runTicks(V, 1, HL.botDecider(5)); } catch (e) { tickErr = String(e.message || e); }
+  V.setController('a1', { type: 'llm', architecture: 'vision', architectureLimits: { frameSize: 64 } });
+  await HL.runTicks(V, 1, HL.botDecider(5));
+  out.tick = { err: tickErr, tick: V.w.meta.tick };
+
+  // 6. the ceilings that used to be the engine's: recall, preload, tool requests, drafts
+  const R1 = world(), R2 = world({ recallEpisodes: 2, preloadedEpisodes: 1 }), R3 = world({ toolRequests: 2, draftChars: 50 });
+  await HL.runTicks(R1, 12, HL.botDecider(5)); await HL.runTicks(R2, 12, HL.botDecider(5)); await HL.runTicks(R3, 12, HL.botDecider(5));
+  const rows = R1.log.observations.filter(r => r.agent === 'a1' && r.tick < R1.w.meta.tick).length;
+  const cap = async (E, mode, replies) => {
+    const seen = []; let i = 0;
+    const r = await HL.architectureDecide(E, 'a1', E.observe('a1'), mode, async (messages, role) => { seen.push({ role, messages: JSON.parse(JSON.stringify(messages)) }); return { text: replies[Math.min(i++, replies.length - 1)] }; }, '');
+    return { r, seen };
+  };
+  const pre = c => { const m = c.seen.find(s => s.role === 'decision').messages[1].content; return JSON.parse(m.slice(m.indexOf('\n') + 1)).retrieved_episodes.length; };
+  const tools = JSON.stringify({ tools: Array.from({ length: 6 }, (_, i) => ({ name: 'calculate', expression: (i + 1) + '+1' })) });
+  const long = ['A'.repeat(3000), 'B'.repeat(3000), '{"action":{"do":"wait"}}'];
+  const m1 = await cap(R1, 'memory', ['{"action":{"do":"wait"}}']), m2 = await cap(R2, 'memory', ['{"action":{"do":"wait"}}']);
+  const t1 = await cap(R1, 'tools', [tools, '{"action":{"do":"wait"}}']), t2 = await cap(R3, 'tools', [tools, '{"action":{"do":"wait"}}']);
+  const d1 = await cap(R1, 'council', long), d2 = await cap(R3, 'council', long);
+  const coord = c => c.seen.find(s => s.role === 'decision').messages[2].content;
+  out.ceil = {
+    rows, all: HL.archRecall(R1, 'a1', 'lamp').length, toolAll: tool(R1, { name: 'recall', query: 'lamp' }, 'memory').value.length,
+    two: HL.archRecall(R2, 'a1', 'lamp', 2).length, toolTwo: tool(R2, { name: 'recall', query: 'lamp' }, 'memory').value.length,
+    preAll: pre(m1), preOne: pre(m2),
+    toolsAll: t1.r.meta.tools.length, toolsOk: t1.r.meta.tools.filter(x => x.ok).length, toolsTwo: t2.r.meta.tools.length,
+    draftFull: /A{3000}/.test(coord(d1)) && /B{3000}/.test(coord(d1)),
+    draftCut: /A{49}…/.test(coord(d2)) && !/A{60}/.test(coord(d2)) && /B{49}…/.test(coord(d2))
+  };
+
+  // 7. the linter
+  const lintOf = s => { const rep = HL.lintWorld(s), list = Array.isArray(rep) ? rep : (rep.findings || rep.list || []); return list.map(f => [f.severity, f.code, f.path]); };
+  const lv = M.base({ single: true }); lv.agents[0].controller = { type: 'llm', architecture: 'vision' };
+  const lv2 = M.base({ single: true }); lv2.agents[0].controller = { type: 'llm', architecture: 'vision', architectureLimits: { frameSize: 0 } };
+  const lb = M.base({ single: true }); lb.meta.behaviourHash = { enabled: 'yes', ignore: [1] };
+  const lb2 = M.base({ single: true }); lb2.meta.behaviourHash = 'on';
+  out.lint = {
+    vision: lintOf(lv).filter(f => f[1] === 'missing-declaration'),
+    zero: lintOf(lv2).filter(f => String(f[2] || '').includes('architectureLimits')),
+    bad: lintOf(lb).filter(f => String(f[2] || '').includes('behaviourHash')),
+    bad2: lintOf(lb2).filter(f => String(f[2] || '').includes('behaviourHash'))
+  };
+  return out;
+}
+"""
+
+
+def section_engine_decls(page):
+    r = page.evaluate(ENGINE_DECLS)
+    h = r['hash']
+    check('behaviour hash: the state without meta and without the ceilings declared on a controller, by default',
+          h['def'] == h['defWant'] and h['def'] != h['state'] and h['noMeta'] == h['noMetaWant'] and h['none'] == h['noneWant'] == h['state'] and h['vars'] == h['varsWant'], jd(h))
+    s = r['sw']
+    check('behaviour hash: a world records it at every tick when it is on, nothing when it is off, with the paths it configures',
+          s['on'] == [1, 2, 3, 4, 5] and s['off'] == 0 and s['onLast'] == s['onWant'] and s['cfgLast'] == s['cfgWant']
+          and s['man'] == {'enabled': True, 'ignore': ['meta', 'agents.*.controller.architectureLimits']}
+          and s['manOff'] == {'enabled': False, 'ignore': ['meta', 'agents.*.controller.architectureLimits']}, jd(s))
+    e = r['exp']
+    check('behaviour hash: the experiment layer switches it on, configures it and returns to the declaration of the world',
+          e['r1'] == {'enabled': True, 'ignore': ['meta']} and e['n'] == 3 and e['last'] == e['want']
+          and e['r2'] == {'enabled': False, 'ignore': ['meta', 'agents.*.controller.architectureLimits']}, jd(e))
+    p = r['pf']
+    check('preflight: the ceilings a controller leaves undeclared, by architecture; nothing for a declared one, an explicit "off" or a controller that runs no architecture',
+          p['tools'] == ['expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests']
+          and p['memory'] == ['queryChars', 'recallEpisodes', 'preloadedEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests']
+          and p['council'] == p['memory'] + ['draftChars']
+          and p['isolated'] == {'refusals': [], 'warnings': []} and p['legacy'] == {'refusals': [], 'warnings': []} and p['bot'] == {'refusals': [], 'warnings': []}
+          and p['off'] == {'refusals': [], 'warnings': []} and p['declared'] == {'refusals': [], 'warnings': []}, jd(p))
+    check('preflight: the vision frame is a refusal until it is declared, by the controller or by the world',
+          p['vision'] == {'refusals': [{'agent': 'a1', 'mode': 'vision', 'key': 'frameSize'}], 'warnings': []}
+          and p['world'] == p['vision'] and p['framed'] == {'refusals': [], 'warnings': []}, jd(p))
+    f = r['refuse']
+    check('the engine refuses to run a vision controller without a declared frame: no call is made, nothing happens in the tick, and it runs once the size is declared',
+          f['absent'] and f['refused'] and f['calls'] == 0 and f['decision'] is None and 'vision frame is not declared' in (f['error'] or '')
+          and 'The engine refuses to run' in (r['tick']['err'] or '') and r['tick']['tick'] == 1, jd({'refuse': f, 'tick': r['tick']}))
+    c = r['ceil']
+    check('ceilings: a recall returns every matching episode without a declaration, and the declared number with one',
+          c['rows'] > 6 and c['all'] == c['rows'] == c['toolAll'] and c['two'] == 2 == c['toolTwo'], jd(c))
+    check('ceilings: the episodes preloaded at the start of a turn follow the declaration too',
+          c['preAll'] == c['rows'] and c['preOne'] == 1, jd(c))
+    check('ceilings: every tool request is honoured without a declaration, the declared number with one',
+          c['toolsAll'] == 6 == c['toolsOk'] and c['toolsTwo'] == 2, jd(c))
+    check('ceilings: a specialist draft is kept whole without a declaration, and cut to the declared length with one',
+          c['draftFull'] and c['draftCut'], jd(c))
+    l = r['lint']
+    check('the linter reports a vision controller without a frame size, an invalid frame size and a malformed behaviour hash',
+          l['vision'] == [['warning', 'missing-declaration', 'agents[0](a1).controller.architectureLimits.frameSize']]
+          and l['zero'] == [['error', 'invalid-value', 'agents[0](a1).controller.architectureLimits.frameSize'],
+                            ['warning', 'missing-declaration', 'agents[0](a1).controller.architectureLimits.frameSize']]
+          and l['bad'] == [['error', 'invalid-value', 'meta.behaviourHash.enabled'], ['error', 'invalid-value', 'meta.behaviourHash.ignore']]
+          and l['bad2'] == [['error', 'invalid-type', 'meta.behaviourHash']], jd(l))
+
+    # the interface: the refusal and the warning before a run
+    seen, answer = [], [None]
+
+    def on_dialog(d):
+        seen.append((d.type, d.message))
+        if answer[0] is None:
+            d.dismiss()
+        else:
+            d.accept(answer[0])
+    page.on('dialog', on_dialog)
+    load = """(ctrl) => { const app = window.HAL_APP, M = window.__m; const s = M.base({ single: true }); s.agents[0].controller = ctrl; app.loadWorld(s, true); app.preflight(); return document.querySelector('#preflightBox').textContent; }"""
+    box1 = page.evaluate(load, {'type': 'llm', 'architecture': 'vision'})
+    page.evaluate("document.querySelector('#btnStep').click()")
+    page.wait_for_timeout(200)
+    tick0 = page.evaluate("window.HAL_APP.E.w.meta.tick")
+    # the keys go through the same gate: N steps and SPACE runs
+    page.keyboard.press('n')
+    page.wait_for_timeout(200)
+    tick0n = page.evaluate("window.HAL_APP.E.w.meta.tick")
+    page.keyboard.press('Space')
+    page.wait_for_timeout(200)
+    running0 = page.evaluate("window.HAL_APP.sim.running")
+    answer[0] = '64'
+    page.keyboard.press('n')
+    page.wait_for_function("window.HAL_APP.E.w.meta.tick === 1", timeout=5000)
+    frame = page.evaluate("window.HAL_APP.E.w.agents.a1.controller.architectureLimits.frameSize")
+    box2 = page.evaluate(load, {'type': 'llm', 'architecture': 'tools'})
+    n1 = len(seen)
+    answer[0] = None
+    page.evaluate("document.querySelector('#btnStep').click()")
+    page.wait_for_timeout(200)
+    tick1 = page.evaluate("window.HAL_APP.E.w.meta.tick")
+    answer[0] = ''
+    page.evaluate("document.querySelector('#btnStep').click()")
+    page.wait_for_function("window.HAL_APP.E.w.meta.tick === 1", timeout=5000)
+    page.evaluate("document.querySelector('#btnStep').click()")
+    page.wait_for_function("window.HAL_APP.E.w.meta.tick === 2", timeout=5000)
+    n2 = len(seen)
+    check('the interface: the engine refuses to run (the button, N and SPACE) until the user declares the frame size, then runs',
+          'THE ENGINE REFUSES TO RUN' in box1 and seen[0][0] == 'prompt' and tick0 == 0 and tick0n == 0 and running0 is False and frame == 64,
+          jd({'box': box1[:120], 'dialog': seen[0][1][:160], 'tick0': tick0, 'tick0n': tick0n, 'running0': running0, 'frame': frame}))
+    check('the interface: the undeclared ceilings are shown, the user is asked before the run and may proceed; the same configuration does not ask twice',
+          'NO CEILING DECLARED' in box2 and seen[n1][0] == 'confirm' and tick1 == 0 and n2 == n1 + 2,
+          jd({'box': box2[:160], 'dialog': seen[n1][1][:200], 'tick1': tick1, 'dialogs': n2 - n1}))
 
 
 def main():
@@ -2006,6 +2212,7 @@ def main():
         section_spatial(page)
         section_drift(page)
         section_arch_limits(page)
+        section_engine_decls(page)
         check('the page raised no uncaught error', not errs, jd(errs[:3]))
         ok = sum(1 for r in RESULTS if r['ok'])
         print('\n=== %d/%d checks OK ===' % (ok, len(RESULTS)))

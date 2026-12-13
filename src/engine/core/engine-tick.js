@@ -12,6 +12,10 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
   // ----- tick cycle -----
 
   beginTick() {
+    // The engine refuses to run a vision controller whose frame size is not declared (decision D10):
+    // nothing happens in the tick until the user specifies it.
+    const pf = this.preflight();
+    if (pf.refusals.length) throw new Error('The engine refuses to run: the size of the vision frame is not declared for ' + pf.refusals.map(r => r.agent + ' (' + r.mode + ')').join(', ') + '. Declare controller.architectureLimits.frameSize.');
     // EN-10.2.4 (#6): the per-domain streams are recreated on every tick
     this._rngCache = {}; this.recordCheckpoint(); this.sealed.clear(); this.w.meta.tick++; this.effectBudget = 0; this.tickBuf = { actors: [], rules: [] }; this._episodesBegin(); this._runScript(); this.researchBegin(); this._notify('tick_begin', this.w.meta.tick); },
   _runScript() {

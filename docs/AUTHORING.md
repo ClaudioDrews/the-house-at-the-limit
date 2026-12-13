@@ -117,6 +117,7 @@ A world is a single JSON. Everything is optional except "rooms". The engine appl
 | `meta.historyEvery` | integer |  | Legacy: the ticks between two full snapshots (50 by default). |
 | `meta.recordHistory` | boolean | true | Legacy: false is read as history "off", true as "full". |
 | `meta.integrity` | boolean | true | false: no state hash and no invariant check per tick. |
+| `meta.behaviourHash` | behaviourHash |  | The hash of the behaviour of a run. By default the state without meta and without the ceilings declared on a controller, so that a migration which only adds declarations compares equal. |
 | `meta.conflictPolicy` | conflictPolicy |  | What happens when two agents act on the same thing in the same tick. Without a declaration the engine does nothing special: both actions run in turn order. priority: the first in turn order wins and the other is blocked. split: both are accepted. fail_both: both are blocked. random: one wins, drawn from rng("conflict", tick, resource). |
 | `meta.maxConcurrentEpisodes` | integer |  | House mode: how many episodes may be open at once. Without it there is no ceiling. |
 | `meta.joint_effect_var` | string |  | The variable that establishes a physical effect when several agents act together (e.g. "vars.pos"). |
@@ -165,6 +166,13 @@ A world is a single JSON. Everything is optional except "rooms". The engine appl
 | `meta.strictComparability` | boolean | false | true: the interface blocks a run with comparability warnings until they are confirmed. |
 | `meta.onProviderError` | string |  | Recorded in the run manifest. The engine has no behaviour of its own for it. |
 | `meta.publicVars` | list of string |  | Exactly which variables the room descriptions may show ({vars.x}). Without it every variable is public unless a secret rule mentions it. |
+
+## meta.behaviourHash
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `meta.behaviourHash.enabled` | boolean | false | true: the engine records the behaviour hash at the end of every tick (log.behaviour_hashes). |
+| `meta.behaviourHash.ignore` | list of string |  | The paths that are not behaviour: keys and array items separated by dots, "*" for every key or item (e.g. "meta", "agents.*.controller.architectureLimits"). |
 
 ## meta.tolerances
 
@@ -321,6 +329,7 @@ Every field is optional and the default is open: a world that declares nothing l
 | `meta.historyEvery` | integer |  | Legacy: the ticks between two full snapshots (50 by default). |
 | `meta.recordHistory` | boolean | true | Legacy: false is read as history "off", true as "full". |
 | `meta.integrity` | boolean | true | false: no state hash and no invariant check per tick. |
+| `meta.behaviourHash` | behaviourHash |  | The hash of the behaviour of a run. By default the state without meta and without the ceilings declared on a controller, so that a migration which only adds declarations compares equal. |
 | `meta.conflictPolicy` | conflictPolicy |  | What happens when two agents act on the same thing in the same tick. Without a declaration the engine does nothing special: both actions run in turn order. priority: the first in turn order wins and the other is blocked. split: both are accepted. fail_both: both are blocked. random: one wins, drawn from rng("conflict", tick, resource). |
 | `meta.maxConcurrentEpisodes` | integer |  | House mode: how many episodes may be open at once. Without it there is no ceiling. |
 | `meta.joint_effect_var` | string |  | The variable that establishes a physical effect when several agents act together (e.g. "vars.pos"). |
@@ -369,6 +378,13 @@ Every field is optional and the default is open: a world that declares nothing l
 | `meta.strictComparability` | boolean | false | true: the interface blocks a run with comparability warnings until they are confirmed. |
 | `meta.onProviderError` | string |  | Recorded in the run manifest. The engine has no behaviour of its own for it. |
 | `meta.publicVars` | list of string |  | Exactly which variables the room descriptions may show ({vars.x}). Without it every variable is public unless a secret rule mentions it. |
+
+##### meta.behaviourHash
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `meta.behaviourHash.enabled` | boolean | false | true: the engine records the behaviour hash at the end of every tick (log.behaviour_hashes). |
+| `meta.behaviourHash.ignore` | list of string |  | The paths that are not behaviour: keys and array items separated by dots, "*" for every key or item (e.g. "meta", "agents.*.controller.architectureLimits"). |
 
 ##### meta.tolerances
 
@@ -593,7 +609,7 @@ An inhabitant.
 | `agents[].controller.provider` | string |  | For llm: the provider (e.g. openrouter, anthropic, openai). |
 | `agents[].controller.model` | string |  | For llm: the id of the model. |
 | `agents[].controller.architecture` | "isolated" \\| "tools" \\| "memory" \\| "council" \\| "vision" |  | A controller architecture instead of the legacy single call. |
-| `agents[].controller.architectureLimits` | architectureLimits |  | The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling. |
+| `agents[].controller.architectureLimits` | architectureLimits |  | The ceilings of the controller architecture. The engine keeps none of its own: a key that is not declared has no ceiling, and the engine warns before a run proceeds with undeclared ceilings. The size of the vision frame must be declared. |
 | `agents[].controller.outputMode` | string |  | text_json (the default) or json_object. |
 | `agents[].controller.jsonMode` | boolean | false | Legacy switch: true is read as outputMode "json_object". |
 | `agents[].controller.reasoningMode` | string |  | The reasoning mode asked of the provider. |
@@ -615,12 +631,15 @@ An inhabitant.
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `agents[].controller.architectureLimits.queryChars` | integer \\| null |  | The most characters of a recall query. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
-| `agents[].controller.architectureLimits.recallEpisodes` | integer \\| null |  | The most episodes a recall returns. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.recallEpisodes` | integer \\| null |  | The most episodes a recall asked for by the model returns. Without a declaration every matching episode is returned. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.preloadedEpisodes` | integer \\| null |  | The most episodes retrieved automatically at the start of a turn (memory and council). Without a declaration every previous observation is retrieved. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
 | `agents[].controller.architectureLimits.expressionChars` | integer \\| null |  | The most characters of an arithmetic expression. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
 | `agents[].controller.architectureLimits.expressionTokens` | integer \\| null |  | The most tokens of an arithmetic expression. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
 | `agents[].controller.architectureLimits.statValues` | integer \\| null |  | The most values of a statistics request. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
 | `agents[].controller.architectureLimits.statMagnitude` | number \\| null |  | The largest absolute value a statistics request accepts. null = unlimited. |
-| `agents[].controller.architectureLimits.frameSize` | integer |  | The side of the vision frame in pixels. A frame needs a size: without a declaration (or with 0) it is drawn at the native 112. |
+| `agents[].controller.architectureLimits.toolRequests` | integer \\| null |  | The most tool requests honoured in one pass. Without a declaration every request is honoured. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.draftChars` | integer \\| null |  | The most characters of a specialist draft kept for the coordinator (council). Without a declaration the draft is kept whole. null = unlimited; 0 = nothing passes ("off" and false are read as unlimited too). |
+| `agents[].controller.architectureLimits.frameSize` | integer |  | The side of the vision frame in pixels. It must be declared: without it the engine refuses to run a vision controller (112 is the native resolution). |
 
 ### rules
 

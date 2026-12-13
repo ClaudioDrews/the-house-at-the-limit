@@ -442,7 +442,7 @@ COLLECT = """
   const HL = window.HL, HW = window.HL_WORLD, app = window.HAL_APP;
   const E = new HL.Engine({ rooms: [{ id: 'probe' }] });
   const out = { effects: HL.EFFECT_ORDER, fns: Object.keys(E.ctx({}).fns), metrics: Object.keys(HL.METRICS),
-                limits: Object.keys(E.limits()), archLimits: HL.ARCH_LIMIT_KEYS, schema: HL.WORLD_SCHEMA, guide: HW.AUTHOR_GUIDE,
+                limits: Object.keys(E.limits()), archLimits: HL.ARCH_LIMIT_KEYS, behaviourIgnore: HL.BEHAVIOUR_HASH_IGNORE, schema: HL.WORLD_SCHEMA, guide: HW.AUTHOR_GUIDE,
                 rendered: HL.renderAuthorGuide(HL.WORLD_SCHEMA), worlds: [] };
   const add = (name, spec) => {
     try { out.worlds.push({ name, spec: JSON.parse(JSON.stringify(HL.materialize(spec))), state: new HL.Engine(spec).snapshot(true) }); }
@@ -551,6 +551,12 @@ def main():
           set(arch) == set(data['archLimits']), 'only in the schema: %s / only in the engine: %s' % (sorted(set(arch) - set(data['archLimits'])), sorted(set(data['archLimits']) - set(arch))))
     bad = [k for k, v in arch.items() if not v.get('description')]
     check('every architecture limit is described', not bad, bad)
+    bh = defs.get('behaviourHash', {}).get('properties', {})
+    check('the schema declares meta.behaviourHash: the switch and the paths that are not behaviour',
+          defs['meta']['properties'].get('behaviourHash', {}).get('$ref') == '#/$defs/behaviourHash'
+          and set(bh) == {'enabled', 'ignore'} and bh.get('enabled', {}).get('type') == 'boolean' and bh.get('ignore', {}).get('items', {}).get('type') == 'string'
+          and data['behaviourIgnore'] == ['meta', 'agents.*.controller.architectureLimits']
+          and all(p in bh.get('ignore', {}).get('description', '') for p in data['behaviourIgnore']), bh)
 
     # 4. the keys of meta
     declared = set(defs['meta']['properties'])

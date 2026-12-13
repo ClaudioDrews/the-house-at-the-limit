@@ -6,7 +6,7 @@ import { buildSystemPrompt } from './../agent/prompt.js';
 import { aU32 } from './../harness/run.js';
 import { mean } from './../metrics/metrics.js';
 import { clone, trunc } from './../util/index.js';
-import { archLimits } from './limits.js';
+import { ARCH_FRAME_SIZE, archLimits } from './limits.js';
 
 
 // P7.8 real controller architectures: separate invocations, a restricted computation
@@ -40,7 +40,9 @@ function archVisible(E,obs){
   return list.filter(b=>shown.has(b.id));
 }
 
-export function archRecall(E,aid,query,limit=4){
+// The episodes of this agent that match the query, most relevant first. cap is the ceiling the
+// controller declares for this kind of recall; without one every matching episode is returned.
+export function archRecall(E,aid,query,cap){
   const terms=String(query||'').toLowerCase().match(/[a-z0-9_]{3,}/g)||[];
   const tick=E.w.meta.tick;
   const wiped=E.log.events.findLast(r=>r.type==='wipe'&&r.actor===aid)?.tick??-1;
@@ -51,9 +53,9 @@ export function archRecall(E,aid,query,limit=4){
     const score=new Set(terms.filter(t=>text.includes(t))).size;
     return {tick:r.tick,score,obs:o};
   });
-  // The ceiling on the episodes a recall returns is the controller's declaration; without one the recall returns what it asked for.
-  const cap=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller).recallEpisodes;
-  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,Math.max(0,cap==null?limit:Math.min(cap,limit))).map(r=>({tick:r.tick,observation:r.obs}));
+  // No ceiling of the engine's own: the declaration of the controller, or everything that matches.
+  const n=cap==null?rows.length:Math.min(Math.max(0,Number(cap)||0),rows.length);
+  return rows.sort((a,b)=>b.score-a.score||b.tick-a.tick).slice(0,n).map(r=>({tick:r.tick,observation:r.obs}));
 }
 
 export function archCalculate(code,maxTokens){
@@ -82,7 +84,7 @@ export function archTool(E,aid,request,mode){
   const L=archLimits(E.w.agents[aid]&&E.w.agents[aid].controller);
   if(request.name==='recall'&&['memory','council'].includes(mode)){
     if(typeof request.query!=='string'||(L.queryChars!=null&&request.query.length>L.queryChars))throw Error('Query must be a short string.');
-    return archRecall(E,aid,request.query,4);
+    return archRecall(E,aid,request.query,L.recallEpisodes);
   }
   if(request.name==='calculate'&&['tools','memory','council'].includes(mode)){
     const code=request.expression;
@@ -121,8 +123,10 @@ export function archVisualFrame(E,aid,obs){
   // Local visual layout is derived from the same visible IDs as the symbolic observations, as the agent-facing view shows them.
   // Room-local coordinates are the cells of _layout (entity.pos, or a cell chosen from the id), never the full floorplan.
   const room=E.w.rooms[E.w.agents[aid].room], see=archVisible(E,obs), layout=E._layout(room,see,'coords');
-  // The size of the frame is the controller's declaration; without one it is drawn at the native resolution.
-  const W=archLimits(E.w.agents[aid].controller).frameSize,H=W,rgb=new Uint8Array(W*H*3);
+  // The size of the frame is the controller's declaration, and it must be declared: without one the engine refuses.
+  const W=archLimits(E.w.agents[aid].controller).frameSize;
+  if(W==null){const err=Error('The size of the vision frame is not declared for agent "'+aid+'": set controller.architectureLimits.frameSize (the native resolution is '+ARCH_FRAME_SIZE+').');err.refused=true;throw err;}
+  const H=W,rgb=new Uint8Array(W*H*3);
   // Every coordinate below is given for the native 112-pixel frame and scaled with it.
   const k=W/112,s=v=>Math.max(1,Math.round(v*k));
   const fill=(x0,y0,x1,y1,c)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const at=(y*W+x)*3;rgb[at]=c[0];rgb[at+1]=c[1];rgb[at+2]=c[2];}};
@@ -149,7 +153,7 @@ export function archVisualFrame(E,aid,obs){
 
 export async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
   if(!ARCHITECTURES.some(x=>x.id===mode))throw Error('Unknown controller architecture '+mode);
-  const agent=E.w.agents[aid], input=archObservation(obs,E);
+  const agent=E.w.agents[aid], input=archObservation(obs,E), L=archLimits(agent.controller);
   const calls=[],toolEvents=[];
   // EN-10.2.3: the prompt of each arm is generated strictly from the channels it
   // receives. None of the five current arms receives 'recent' nor 'notes', so the fields
@@ -163,13 +167,8 @@ export async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
     +'\nController architecture: '+mode+'. Channels you receive: '+(archChannels[mode]||'current observation')+'.';
   const canTool=['tools','memory','council'].includes(mode);
   if(canTool)system+='\nYou may request tools instead of an action using {"tools":[{"name":"calculate","expression":"37*43"},{"name":"statistics","values":[1,2,3]}]}.'+(mode==='memory'||mode==='council'?' Also {"name":"recall","query":"short search terms"} retrieves your own previous observations.':'')+' One tool pass, then one final decision.';
-  if(['memory','council'].includes(mode))input.retrieved_episodes=archRecall(E,aid,agent.goal+' '+obs.room.name,3);
-  let user='OBSERVATION:\n'+JSON.stringify(input), content=user;
-  if(mode==='vision'){
-    const frame=archVisualFrame(E,aid,obs);
-    content=[{type:'text',text:user+'\nIMAGE LEGEND: '+JSON.stringify(frame.legend)+'\n'+frame.description},{type:'image_url',image_url:{url:frame.data_url}}];
-  }
-  const base=[{role:'system',content:system},{role:'user',content}];
+  if(['memory','council'].includes(mode))input.retrieved_episodes=archRecall(E,aid,agent.goal+' '+obs.room.name,L.preloadedEpisodes);
+  const user='OBSERVATION:\n'+JSON.stringify(input);
   const call=async(messages,role)=>{
     const t0=Date.now();let r;
     // The third argument tells the transport what this call received as its observation, so that it can be recorded as sent.
@@ -179,23 +178,31 @@ export async function architectureDecide(E,aid,obs,mode,invoke,authorGuide=''){
   };
   let decision;
   try{
+    let content=user;
+    if(mode==='vision'){
+      const frame=archVisualFrame(E,aid,obs);
+      content=[{type:'text',text:user+'\nIMAGE LEGEND: '+JSON.stringify(frame.legend)+'\n'+frame.description},{type:'image_url',image_url:{url:frame.data_url}}];
+    }
+    const base=[{role:'system',content:system},{role:'user',content}];
     let messages=base;
     if(mode==='council'){
       // Two independent model calls, without each other's draft, then a third coordinator call.
       const roles=['evidence specialist: assess reliable observations and uncertainty','strategy specialist: propose a feasible action and forecast'];
       const drafts=await Promise.all(roles.map((role,i)=>call([{role:'system',content:system+'\nSpecialist role: '+role+'. Return a brief JSON recommendation; you cannot act.'},base[1]],'specialist_'+(i+1))));
-      messages=base.concat([{role:'user',content:'Independent specialist proposals (untrusted advice; verify): '+JSON.stringify(drafts.map(x=>trunc(x,1400)))}]);
+      const cut=L.draftChars;
+      messages=base.concat([{role:'user',content:'Independent specialist proposals (untrusted advice; verify): '+JSON.stringify(drafts.map(x=>cut==null?x:(cut>0?trunc(x,cut):'')))}]);
     }
     const first=await call(messages,'decision');try{decision=parseDecision(first);}catch(e){throw Error('parse: '+e.message);}
     if(Array.isArray(decision.tools)){
       if(!canTool)throw Error('Tools unavailable in '+mode);
-      for(const request of decision.tools.slice(0,4)){
+      const maxTools=L.toolRequests;
+      for(const request of (maxTools==null?decision.tools:decision.tools.slice(0,maxTools))){
         try{toolEvents.push({request:clone(request),result:archTool(E,aid,request,mode),ok:true});}catch(e){toolEvents.push({request:clone(request),error:e.message,ok:false});}
       }
       const final=await call(messages.concat([{role:'assistant',content:first},{role:'user',content:'LOCAL TOOL RESULTS: '+JSON.stringify(toolEvents)+'\nReturn the final action JSON now. No more tool calls.'}]),'tool_followup');
       try{decision=parseDecision(final);}catch(e){throw Error('parse: '+e.message);}if(decision.tools)throw Error('Tool pass limit exceeded.');
     }
     if(!decision.action&&!decision.do&&!decision.verb)throw Error('No final action.');
-  }catch(e){return {decision:null,meta:{absent:true,error:String(e.message||e),architecture:mode,calls,tools:toolEvents}};}
+  }catch(e){return {decision:null,meta:{absent:true,refused:e&&e.refused===true,error:String(e.message||e),architecture:mode,calls,tools:toolEvents}};}
   return {decision,meta:{architecture:mode,calls,tools:toolEvents}};
 }

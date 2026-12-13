@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; D1, D2, D3 and D4 decided |
+| Status | Approved by Claudio on 2026-12-13; Phase 0 and Phase 1 done and merged; Phases 1b and 1c done and merged locally, not published; D1 to D12 decided; the interface of this version (Phases 1d to 1g) not started |
 | Date | 2026-12-13 |
-| Current instrument version | 11.0.0 |
+| Current instrument version | 12.0.0 (local, not published) |
 | First milestone | 11.0.0 |
 | Design principle | No policy in the engine: restrictions live in the scenarios (Claudio, 2026-12-13) |
 | Author | Claudio Drews |
@@ -51,11 +51,14 @@ What replaces the rule is the working agreement in Section 3.
 
 - **Artifact:** the single-file `index.html`, zero runtime dependencies, no minification, English only. Unchanged.
 - **Layering:** `engine/` and `world/` never import `app/`; the bundler enforces it from Phase 1.
-- **No policy in the engine:** the engine and the shipped resources impose no restriction of their own. Every limit, capability, verb, channel, role, trigger and view is configuration of the scenario; the default is unrestricted, and the engine applies whatever a scenario declares. A restriction belongs in the test or world that needs it. The built-in catalog and the default house are tests: they may pin presets and capabilities.
-- **World policy vs controller definition:** what a world restricts is declared by the world (`meta.capabilities`, `meta.memory`, `meta.limits`, `meta.channels`, roles). What a controller is — its tools and the internal limits of the P7.8 architectures — belongs to the controller: a scenario may set it per agent, and the engine never applies it as a restriction on a world. The internal limits are declared in `controller.architectureLimits` (decision D7).
+- **No policy in the engine:** the engine and the shipped resources impose no restriction of their own. Every limit, capability, verb, channel, role, trigger and view is configuration of the scenario; the default is unrestricted, and the engine applies whatever a scenario declares. A restriction belongs in the test or world that needs it. The built-in catalog and the default house are tests: they may pin presets and capabilities. A ceiling the engine used to impose is removed and becomes a declaration (decisions D7 and D11).
+- **World policy vs controller definition:** what a world restricts is declared by the world (`meta.capabilities`, `meta.memory`, `meta.limits`, `meta.channels`, roles). What a controller is — its tools and the internal limits of the P7.8 architectures — belongs to the controller: a scenario may set it per agent, and the engine never applies it as a restriction on a world. The internal limits are declared in `controller.architectureLimits` (decision D7). The engine keeps no ceiling of its own: a controller that declares none runs without one, and the engine warns before a run proceeds with undeclared ceilings and lets the user proceed (decision D11). The size of the vision frame is the one value that must be declared: without it the engine refuses to run that controller (decision D10).
 - **Behaviour changes:** every intentional change of engine behaviour ships with a version bump, a `CHANGELOG.md` entry, and updated or new regression checks in the same change.
 - **Existing worlds:** a world that does not use a new field behaves exactly as it does in 11.0.0 (decision D4). A default changes only as a breaking change, with a major version bump and an entry in the changelog.
-- **Gate:** `npm run check` and `npm run test:quick` on every push; `npm test` (the full suite) before every merge.
+- **Gate:** `npm run check` and `npm run test:quick` on every push; `npm test` (the full suite) on every pull request and before every merge (decision D6).
+- **Behaviour hash:** The hash of the behaviour lives in the engine, is switched on or off by the test or experiment that needs it, and is configured by it (decision D9).
+- **Evidence:** How the evidence a test collects is treated belongs to the design of the test, is declared with it and may vary. Evidence is never final and never limits the design of a test until the test is adequate for what it sets out to do. Older tests and the packages they produced are historical records: informative about what worked, what did not, and what to watch for before and during a test (what is really being tested, the design of the test, its feasibility). The suite is being extended with new tests and experiments (decision D8).
+- **Publication:** Nothing is pushed or published without Claudio's explicit request; for now the development is local only (decision D12).
 - **Branches:** one phase per branch and pull request, named `<type>-<topic>` as in the existing history.
 - **Cost:** no paid API call in tests or CI; the local reference model is the only provider used. Paid runs need Claudio's explicit approval.
 - **Commits:** every commit in this repository is authored and SSH-signed by Claudio Drews with a plain `git commit`; the co-author is credited with the trailer in Section 8.
@@ -65,6 +68,7 @@ What replaces the rule is the working agreement in Section 3.
 - The first release that changed engine behaviour is **11.0.0** (decision D1, 2026-12-13); the next one is **12.0.0** (decision D7, 2026-12-13: the default of the controller architectures changes). The version moves from one source (`package.json`), read by the engine, the exports and the tools.
 - `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is no longer a gate (decision D2, 2026-12-13): it was run in Phase 0 to record the starting point and stays available on demand.
 - The regression suites become the gate. A check that encodes an intentionally changed behaviour is updated in the same commit, with the reason in the changelog.
+- The behaviour hash (decision D9) is part of the engine: it hashes the state without the paths a test declares as not behaviour. A test or experiment switches it on and configures it; switched off, it costs nothing and nothing changes. The comparison of the catalog before and after a migration (`tools/catalog_state.py`) uses it.
 
 ## 5. Phases
 
@@ -73,6 +77,11 @@ What replaces the rule is the working agreement in Section 3.
 | 0 — Baseline and guardrails | 11.0.0 | S | Done (2026-12-13) |
 | 1 — Hygiene and authoring foundations | 11.0.0 | M | Done (2026-12-13), merged into `main` |
 | 1b — Configurable controller architectures | 12.0.0 | S | Done (2026-12-13), on `feat-controller-architecture-limits` |
+| 1c — Behaviour hash, declared vision frame, last ceilings | 12.0.0 | S | Done (2026-12-13), on `feat-engine-hash-frame-ceilings` |
+| 1d — Camera and views | 12.0.0 | M | Not started |
+| 1e — Phones and desktops | 12.0.0 | M | Not started |
+| 1f — Experiment and observation | 12.0.0 | L | Not started |
+| 1g — Control by the harness, with the house open | 12.0.0 | M | Not started |
 | 2 — Rooms as first-class objects | 12.1.0 | L | Not started |
 | 3 — Object kinds | 12.1.0 | L | Not started |
 | 4 — Triggers and time | 12.2.0 | M | Not started |
@@ -165,6 +174,33 @@ A short phase of its own, before Phase 2 (decision D7): the fixed limits of the 
 
 **Result (2026-12-13):** met on `feat-controller-architecture-limits`. `npm run check` passes and `npm test` is 667/667 (15 suites). `tools/catalog_state.py` reports 107 worlds before, 107 after, 0 behaviour differences: 44 of them (the default house and P7.8) carry the new declaration on the controller of their agents. The interface, the schema, the linter and the run manifest are in the same change. The milestones of Phases 2 to 8 moved to 12.1.0–13.0.0, because the major bump now happens here.
 
+### Phase 1c — Behaviour hash, the declared vision frame, the last ceilings
+
+The engine block of this version, before the interface (decisions D9, D10 and D11; Claudio put the engine first and the interface after it).
+
+1. **Behaviour hash (D9).** `HL.behaviourHash(state, opts)` hashes the state without the paths a test declares as not behaviour: by default `meta` and `agents.*.controller.architectureLimits`, `{ ignore: [...] }` for others, `{ ignore: null }` for none. A world declares it in `meta.behaviourHash`; the experiment layer switches it with `Engine.setBehaviourHash(cfg)`; when it is on, the engine records it at the end of every tick in `log.behaviour_hashes`. It is off by default.
+2. **The vision frame (D10).** `frameSize` must be declared. Without it `Engine.preflight()` reports a refusal, `beginTick()` throws and the architecture returns no decision and makes no call. In the interface the run is blocked until the user gives the size.
+3. **The last ceilings (D11).** `recallEpisodes` (the recall the model asks for), `preloadedEpisodes` (the episodes retrieved at the start of a turn), `toolRequests` and `draftChars` leave the engine and become declarations. Without a declaration there is no ceiling: `Engine.preflight()` reports the keys a controller leaves undeclared, the interface warns before the run and lets the user proceed.
+4. **Built-in worlds.** The catalog and the default house declare the values the engine used to impose (4 episodes per recall, 3 preloaded, 4 tool requests, 1400 characters per draft), so that they behave as before.
+5. **Proof.** 13 checks in `tests/test_mouldability.py` and 1 in `tests/test_schema.py`; `tools/catalog_state.py` compares the behaviour of the 107 worlds with `HL.behaviourHash`.
+
+**Acceptance:** the hash is in the engine, switchable and configurable, and costs nothing when it is off; a vision controller without a declared frame does not run; no ceiling is left in the architectures; a run with undeclared ceilings warns and may proceed; the catalog and the default house behave as before; the full suite is green.
+
+**Result (2026-12-13):** met on `feat-engine-hash-frame-ceilings`. `npm run check` passes and `npm test` is 681/681 (15 suites). `tools/catalog_state.py` reports 107 worlds before, 107 after, 0 behaviour differences: 44 of them (the default house and P7.8) carry the ceilings that left the engine. The interface, the schema, the linter and the run manifest are in the same change.
+
+### Requested for this version — the interface (2026-12-13)
+
+After Phase 1b, Claudio asked for the following in this version (12.0.0, local and unpublished): more freedom in the isometric view, and first- and third-person views of the participants; an interface that works well on phones and on desktops, with clear controls and settings; the configuration of an experiment by choosing a provider and a model, describing the experiment and what is to be measured, with the chosen model configuring the experiment in the house; the observation of the experiment while it happens (prompts, the models' responses, the movement in the graphic interface); and the control of the house by the harness in use (mcode/mavis, Claude Code, Codex, Grok Build, Hermes Agent), with the user able to watch while it is done.
+
+Claudio confirmed the order on 2026-12-13: the engine block first (Phase 1c), then the interface in four blocks. Each block is a phase of its own, on its own branch, with its scope and acceptance fixed before it starts.
+
+1. **Phase 1d — Camera and views.** More freedom to manipulate the isometric view, and first- and third-person views of the participants.
+2. **Phase 1e — Phones and desktops.** An interface that works well on both, with clear controls and settings.
+3. **Phase 1f — Experiment and observation.** The user chooses a provider and a model, describes the experiment and what is to be measured, and the chosen model configures the experiment in the house; the user watches it while it happens: the prompts, the models' responses and the movement in the graphic interface.
+4. **Phase 1g — Control by the harness, with the house open.** In Claudio's words, the harness already controls the house (the agent drives it to test while working on the code); what is missing is that the house can be opened while the harness is controlling it, so that the user can see what is happening. The reading this plan works with, to be confirmed when the phase starts: a browser session driven by the harness that stays open and visible on the user's desktop, with a command line any harness can use — not a bridge into a page the user already has open.
+
+The decisions this work rests on are in Section 7.
+
 ### Phase 2 — Rooms as first-class objects
 
 1. **Room spec.** Add `services`, `state` with `transitions`, `access`, `capacity` and `schedule`. Every field is optional: a room that declares none is open and uncapped. The exact field names are fixed in the phase's design note.
@@ -226,7 +262,7 @@ A short phase of its own, before Phase 2 (decision D7): the fixed limits of the 
 
 1. `tools/run_world.py`: run any world JSON headless with seeds, providers and agent configuration; export packages; resume.
 2. `tools/lint_world.py` using the linter of Phase 1.
-3. CI: lint and a headless smoke run on every pull request; the full suite on pull requests once the runtime is acceptable.
+3. CI: lint and a headless smoke run on every pull request; the full suite on every pull request (decision D6, in the workflow since Phase 1c).
 
 **Acceptance:** a world JSON and a configuration file are enough to reproduce a run outside the browser.
 
@@ -245,11 +281,11 @@ A short phase of its own, before Phase 2 (decision D7): the fixed limits of the 
 
 | ID | Decision | Recommendation | Needed by |
 |---|---|---|---|
-| D6 | Full suite on every pull request | decide after the Phase 0 timing | Phase 8 |
+| — | None open | | |
 
 ### Decided
 
-Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5. Claudio decided D3 and D4 on 2026-12-13, after Phase 1, and D7 the same day.
+Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5. Claudio decided D3 and D4 on 2026-12-13, after Phase 1, and D7 the same day. After Phase 1b, on the same day, he decided D6 and D8 to D12.
 
 | ID | Decision | Outcome |
 |---|---|---|
@@ -259,6 +295,12 @@ Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy
 | D3 | Order of Phases 2 to 5 | **Rooms, kinds, triggers, roles**: the order of the plan. |
 | D4 | Guarantee for existing worlds | A world without new fields behaves exactly as it does in 11.0.0. A default changes only as a breaking change, with a major version bump. |
 | D7 | Limits of the controller architectures | **Configurable, and none by default.** A scenario declares the ceilings on the controller of the agent (`controller.architectureLimits`); a controller that declares nothing is unrestricted. The catalog and the default house declare the old values. Breaking (12.0.0), in a short phase of its own before Phase 2. |
+| D6 | Full suite on every pull request | **Yes.** `npm test` runs on every pull request, and before every merge. |
+| D8 | Treatment of the evidence a test collects | It belongs to the design of each test, is declared with it and may vary. Evidence is not final and does not limit the design of a test until the test is adequate for what it sets out to do. Older tests and their packages are historical records, informative about what worked, what did not and what to watch for; the suite is being extended with new tests and experiments. |
+| D9 | Behaviour hash | It lives in the engine, can be switched on and off as a test needs it, and is configured by the test or experiment that runs. |
+| D10 | Size of the vision frame | It must be declared. Without a declaration the engine refuses to run that controller until the user specifies it. |
+| D11 | Ceilings left in the engine (the size of a recall, the tool requests per pass, the length of a specialist draft) | Removed from the engine and configurable. Without a declaration the engine assumes no ceiling, warns the user before proceeding and lets the user proceed. |
+| D12 | Publication | Nothing is published without Claudio's explicit request; for now the development is local only. |
 
 ## 8. Signatures
 
@@ -299,3 +341,5 @@ How the signatures are applied:
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 completed on `feat-phase-1-hygiene-authoring`: the bundler enforces layering and unused imports, the policy inventory moved the engine's restrictions into the scenarios, the schema and the linter give the authoring a source of truth, the patch operations are complete, and immersion and spatial truth are consistent across the controllers. Version 11.0.0.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Phase 1 merged into `main` and pushed. Claudio decided D3 (rooms, kinds, triggers, roles) and D4 (a world without new fields behaves exactly as in 11.0.0; a default changes only as a breaking change, with a major version bump), and that the fixed limits of the controller architectures become configurable (their default and the phase that carries them are still open).
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio decided D7: the limits of the controller architectures become configurable on the controller of the agent (`controller.architectureLimits`), with no ceiling by default; the catalog and the default house declare the old values; the change of default is breaking (12.0.0) and ships in a short phase of its own before Phase 2. The milestones of Phases 2 to 8 move with it (12.1.0 to 13.0.0).
+- 2026-12-13 — Claudio Drews, Mcode (minimax): after Phase 1b, Claudio decided D6 (the full suite runs on every pull request) and D8 to D12 (evidence belongs to the design of each test; the behaviour hash lives in the engine, switchable and configurable; the vision frame must be declared, with a refusal until the user specifies it; the ceilings left in the engine are removed and become configurable, with a warning before a run proceeds without them; nothing is published without an explicit request). He asked for the interface work of this version: a free isometric view, first- and third-person views, phones and desktops, experiments configured by a chosen model, live observation, and control by the harness in use.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio confirmed the order of this version: the engine block first (Phase 1c), then the interface in four blocks (camera and views; phones and desktops; experiment and observation; control by the harness with the house open). He clarified that the harness already controls the house and that what is missing is that the house can be opened while the harness controls it, so that the user can see what is happening. Phase 1c completed on `feat-engine-hash-frame-ceilings`: the behaviour hash in the engine, the vision frame declared or refused, the last ceilings configurable; the catalog and the default house behave as before.

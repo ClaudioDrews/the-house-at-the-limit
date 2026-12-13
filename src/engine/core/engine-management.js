@@ -7,6 +7,8 @@ import { validateInvariants } from './invariants.js';
 import { checkEffects, checkRules, controllerLabel, normAgent, normDoor, normEntity, normMind, normRoom } from './spec.js';
 import { Expr } from './../dsl/expression.js';
 import { applyDeltaTo, bareMaps, canonicalSerialize, clone, hasOwn, own, sha256, slug, trunc } from './../util/index.js';
+import { BEHAVIOUR_HASH_IGNORE, hashBehaviour } from './behaviour-hash.js';
+import { archUndeclared } from './../architecture/limits.js';
 
 Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
 
@@ -305,9 +307,46 @@ Object.defineProperties(Engine.prototype, Object.getOwnPropertyDescriptors({
     // EN-10.2.4 (#8): the SHA-256 hash of the canonical serialisation of the world state
     try { return sha256(canonicalSerialize(this.snapshot(true))); } catch (e) { return '0'; }
   },
+  // ----- the behaviour hash (decision D9) -----
+  // What is in force: what an experiment set with setBehaviourHash(), else what the world declares
+  // in meta.behaviourHash, else off with the default paths.
+  behaviourHashConfig() {
+    const m = this.w.meta && this.w.meta.behaviourHash;
+    const src = this._behaviourHash || (m && typeof m === 'object' && !Array.isArray(m) ? m : (m === true ? { enabled: true } : {}));
+    return { enabled: src.enabled === true || src.enabled === 'on', ignore: Array.isArray(src.ignore) ? src.ignore.filter(p => typeof p === 'string' && p) : BEHAVIOUR_HASH_IGNORE };
+  },
+  // The experiment layer switches the behaviour hash on or off and configures it. null returns to
+  // the declaration of the world.
+  setBehaviourHash(cfg) {
+    const ok = cfg && typeof cfg === 'object' && !Array.isArray(cfg);
+    this._behaviourHash = ok ? { enabled: cfg.enabled === true || cfg.enabled === 'on', ignore: Array.isArray(cfg.ignore) ? cfg.ignore.slice() : undefined } : null;
+    if (this.w.meta.tick === 0) this.resetManifest();
+    return this.behaviourHashConfig();
+  },
+  // The hash of the state without the paths that are not behaviour. Without options: the paths in
+  // force (behaviourHashConfig()); { ignore: [...] } for other paths, { ignore: null } for none.
+  behaviourHash(opts) {
+    const ignore = opts && opts.ignore === null ? [] : (opts && Array.isArray(opts.ignore) ? opts.ignore : this.behaviourHashConfig().ignore);
+    return hashBehaviour(this.snapshot(true), ignore);
+  },
+  // What the controllers of this world leave undeclared (decisions D10 and D11). A refusal is a
+  // declaration without which the engine does not run that controller; a warning is a ceiling the
+  // engine will not apply. Proceeding with warnings is allowed: the run is recorded with them.
+  preflight() {
+    const out = { refusals: [], warnings: [] }, meta = this.w.meta || {};
+    for (const a of Object.values(this.w.agents || {})) {
+      const c = a.controller || {};
+      if (c.type !== 'llm') continue;
+      const u = archUndeclared(c, meta);
+      for (const key of u.keys) (key === 'frameSize' ? out.refusals : out.warnings).push({ agent: a.id, mode: u.mode, key });
+    }
+    return out;
+  },
   // list of the violated invariants; a structured warning points at the exact tick.
   _recordIntegrity(tick) {
     const m = this.w.meta || {};
+    const bh = this.behaviourHashConfig();
+    if (bh.enabled) this.log.behaviour_hashes.push({ tick, hash: hashBehaviour(this.snapshot(true), bh.ignore) });
     if (m.integrity === false) return;
     const hash = this.stateHash();
     let violations = [];

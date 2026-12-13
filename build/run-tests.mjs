@@ -9,8 +9,8 @@
  *
  *      suite                            checks   comes from
  *      tests/test_bundler.py               12    Phase 1: the bundler's guardrails
- *      tests/test_schema.py                26    Phase 1: the world schema
- *      tests/test_mouldability.py         195    Phase 1: patches, linter, fuzz, round trip, permissive defaults, immersion, spatial truth, no drift; Phase 1b: controller architecture limits
+ *      tests/test_schema.py                27    Phase 1: the world schema
+ *      tests/test_mouldability.py         208    Phase 1: patches, linter, fuzz, round trip, permissive defaults, immersion, spatial truth, no drift; Phase 1b: controller architecture limits; Phase 1c: the declarations the engine needs or warns about, the ceilings that used to be the engine's, the behaviour hash
  *      tests/test_regression_core.py       26    EN-10.2.3a regression
  *      tests/test_regression_resume.py     20    EN-10.2.3a regression
  *      tests/test_regression_capabilities.py 21  EN-10.2.3a regression
@@ -24,7 +24,7 @@
  *      tests/test_matrix_http.py           83    the matrix over HTTP
  *      tests/test_ui_matrix.py             28    the matrix cycle through the UI
  *                                           ---
- *                                           667
+ *                                           681
  *
  * `--quick` runs only the last two (111 checks): the fast loop while editing.
  *

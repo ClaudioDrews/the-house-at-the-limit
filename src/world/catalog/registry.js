@@ -22,11 +22,12 @@ export const corpusPolicy = () => ({
 });
 
 // The internal limits the P7.8 controller architectures carried before the engine stopped imposing
-// any: a recall query of 180 characters, 6 episodes per recall, an arithmetic expression of 240
-// characters and 120 tokens, 64 statistics values of magnitude up to 1e12, and a 112-pixel vision
+// any: a recall query of 180 characters, 4 episodes per recall and 3 preloaded at the start of a
+// turn, an arithmetic expression of 240 characters and 120 tokens, 64 statistics values of magnitude
+// up to 1e12, 4 tool requests per pass, 1400 characters per specialist draft, and a 112-pixel vision
 // frame. A protocol that runs an architecture declares them on the controller of its agents, so the
 // corpus keeps running exactly as it did. A controller that declares none is unrestricted.
-export const corpusArchitectureLimits = () => ({ queryChars: 180, recallEpisodes: 6, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, frameSize: 112 });
+export const corpusArchitectureLimits = () => ({ queryChars: 180, recallEpisodes: 4, preloadedEpisodes: 3, expressionChars: 240, expressionTokens: 120, statValues: 64, statMagnitude: 1e12, toolRequests: 4, draftChars: 1400, frameSize: 112 });
 
 export function proto(id, status, title, card, build) {
   const key = 'p' + id.replace('.', '_');
