@@ -1,0 +1,222 @@
+# The House at the Limit — Work Plan for the Unfrozen Engine
+
+| Field | Value |
+|---|---|
+| Status | Proposed, awaiting Claudio's approval |
+| Date | 2026-12-13 |
+| Current instrument version | 10.4.0 |
+| First milestone | 11.0.0 |
+| Author | Claudio Drews |
+| Co-author | Mcode (minimax) — MiniMax Code, model MiniMax-M4 |
+| Scope | `src/`, `build/`, `tests/`, `tools/`, `docs/`, `CONTRIBUTING.md`, `README.md` |
+
+## Context
+
+**Origin:** Claudio Drews's decision of 2026-12-13 to lift the "frozen instrument" rule of `CONTRIBUTING.md`, after the repository analysis of the same day and the results of the earlier experiments.
+**Intent:** give the house a planned path from a measurement instrument with a fixed engine to a mouldable experimentation environment, with rooms, objects, triggers and roles as first-class citizens, while keeping the repository verifiable at every step.
+
+## 1. Decision recorded
+
+The rule "the instrument does not change" is removed. The engine may change its behaviour.
+
+The earlier results point at the instrument, not only at the models:
+
+- **P9 Prototype Room** needed four engine revisions to stop the engine from breaking the appearance of reality (`experiments/p9-prototype-room/README-ENGINE-CHANGE.md`).
+- **HAL-SB1** was closed after the calibration and before any threat-arm data: the calibration hit a ceiling and the instrument turned out simpler than the protocol assumed (`README.md`, *Closed evals*).
+- The **repository analysis of 2026-12-13** found ten gaps between what the house promises (programmable rooms, objects, triggers, roles, convincing contexts) and what the engine offers.
+
+What replaces the rule is the working agreement in Section 3.
+
+## 2. Findings that drive the plan
+
+| Finding | Phase |
+|---|---|
+| Rooms are not first-class: no services, state, access or capacity; `size` is visual only; rooms cannot be removed at runtime | 2 |
+| Objects have no types, containers or quantities | 3 |
+| No state-change trigger, no world clock, no deadlines | 4 |
+| Roles are text: no permissions, knowledge or visibility per role | 5 |
+| Perception is a patched schema; immersion options do not apply to every controller; positions are invented | 1 (consistency), 6 (design) |
+| Editing is raw JSON; one world in storage; no library, versions or undo | 7 |
+| Validation is syntactic; the authoring guide lags the engine; no schema | 1 |
+| No test calls `E.patch()`; the authoring paths are untested | 1 |
+| The engine imports `app/` (three dead imports); the bundler does not enforce layering | 1 |
+| No headless runner for arbitrary worlds | 8 |
+| The version is hard-coded in ten places; there is no changelog | 0 |
+
+## 3. Working agreement
+
+- **Artifact:** the single-file `index.html`, zero runtime dependencies, no minification, English only. Unchanged.
+- **Layering:** `engine/` and `world/` never import `app/`; the bundler enforces it from Phase 1.
+- **Behaviour changes:** every intentional change of engine behaviour ships with a version bump, a `CHANGELOG.md` entry, and updated or new regression checks in the same change.
+- **Existing worlds:** a world that does not use a new field keeps loading and running as before. Where a default must change, the change is listed as breaking in the changelog.
+- **Gate:** `npm run check` and `npm run test:quick` on every push; `npm test` (the full suite) before every merge.
+- **Branches:** one phase per branch and pull request, named `<type>-<topic>` as in the existing history.
+- **Cost:** no paid API call in tests or CI; the local reference model is the only provider used. Paid runs need Claudio's explicit approval.
+- **Commits:** every commit in this repository is authored and SSH-signed by Claudio Drews with a plain `git commit`; the co-author is credited with the trailer in Section 8.
+
+## 4. Versioning and baselines
+
+- The next release that changes engine behaviour is **11.0.0**. The version moves from one source (`package.json`), read by the engine, the exports and the tools.
+- `reference/` (EN-10.3 and EN-10.3.1) stays in the repository as a historical baseline. `npm run test:equivalence` is run one last time in Phase 0 to record the starting point and then stops being a gate (decision D2).
+- The regression suites become the gate. A check that encodes an intentionally changed behaviour is updated in the same commit, with the reason in the changelog.
+
+## 5. Phases
+
+| Phase | Milestone | Size | Status |
+|---|---|---|---|
+| 0 — Baseline and guardrails | 11.0.0 | S | Not started |
+| 1 — Hygiene and authoring foundations | 11.0.0 | M | Not started |
+| 2 — Rooms as first-class objects | 11.1.0 | L | Not started |
+| 3 — Object kinds | 11.1.0 | L | Not started |
+| 4 — Triggers and time | 11.2.0 | M | Not started |
+| 5 — Roles | 11.2.0 | L | Not started |
+| 6 — Perception layer | 12.0.0 | L | Not started |
+| 7 — Authoring UX and world library | 12.0.0 | L | Not started |
+| 8 — Headless runner and operations | 12.0.0 | M | Not started |
+
+Sizes are rough: S is hours, M is days, L is one to two weeks of focused work.
+
+### Phase 0 — Baseline and guardrails
+
+No engine change. The goal is to know where the repository starts and to replace the old rule.
+
+1. Install the test dependencies (`python3 -m pip install -r tests/requirements.txt`). The Playwright Python module is missing on this machine; the browsers are already in `~/.cache/ms-playwright`.
+2. Record the baseline in this file: `sha256` of `index.html`, `npm run check`, `npm test` (expected 434/434) and one last `npm run test:equivalence` against `reference/`.
+3. Rewrite `CONTRIBUTING.md` with the working agreement of Section 3.
+4. Create `CHANGELOG.md` at the root and single-source the version. It is currently hard-coded in `package.json`, `src/engine/core/engine.js:87`, `src/engine/eval/evaluator.js:93`, `src/app/ui/lab.js:308`, `src/app/ui/lab-matrix.js:177`, `:809`, `:826`, `:920`, `tools/run_p8_matrix.py:315`, `tools/export_p8_pilot.py:48` and `:75`.
+5. Mark `tests/test_equivalence.py` and `reference/` as historical in the documentation.
+
+**Acceptance:** the baseline is recorded; `CONTRIBUTING.md` and `CHANGELOG.md` are updated; the version has one source; the quick suite is green.
+
+### Phase 1 — Hygiene and authoring foundations
+
+The first milestone. Two items change behaviour and are documented as such.
+
+1. **Layering.** Remove the three dead imports from `app/` (`src/engine/core/verbs.js:4`, `src/engine/agent/decision.js:4`, `src/engine/agent/action.js:4`). Make `build/bundle.mjs` fail on an `engine/` or `world/` module importing `app/`, and on an unused import.
+2. **Authoring source of truth.** Write a JSON Schema for the world format, generate `AUTHOR_GUIDE` from it, and add `docs/AUTHORING.md`. Document every effect (`wipe`, `keep`), function (`append`, `numOrNull`, `firstNumber`, `sideAnswer`, the `bayes*` family, `marketNoise`) and meta option (the immersion options, `conflictPolicy`, `memory.*`).
+3. **Semantic linter.** Check `$id` references, `on` events against declared verbs, `set` and `inc` paths, `spawn` id collisions, door adjacency, unused variables and rules. Expose it as VALIDATE in the WORLD tab and reuse it in Phase 8.
+4. **Patch completeness.** Add `modify_entity`, `remove_room`, `add_agent` and `remove_agent`; let `set` take an optional scope; keep every patch in the event log.
+5. **Tests for mouldability.** Each patch operation with success and failure cases, linter cases, a DSL fuzz (random rules never throw) and a snapshot → load → same state hash round trip.
+6. **Immersion consistency.** Apply `agentView` in the architecture modes and in manual play, and record `observation_sent` for them. *Behaviour change* for worlds that use the immersion options with those controllers.
+7. **Spatial truth.** `_layout` uses `entity.pos` with a deterministic fallback, and the vision frame uses the same layout. *Behaviour change* for P1.4 (`encoding`) and for the `vision` architecture.
+
+**Acceptance:** the full suite is green with the new checks; the two behaviour changes are in the changelog; a world can be validated before it is loaded.
+
+### Phase 2 — Rooms as first-class objects
+
+1. **Room spec.** Add `services`, `state` with `transitions`, `access`, `capacity` and `schedule`. The exact field names are fixed in the phase's design note.
+2. **Room events.** Add `state` (changed) and `occupancy`. The engine consults the room's services for `create`, `combine`, `read` and `write` instead of ad-hoc world rules such as `create_only_in_workshop`.
+3. **Meaningful `size`.** The engine uses it for the default capacity, sound attenuation and sight range.
+4. **Runtime operations.** `modify_room`, `remove_room`, `move_room`; re-run the episode tests for the merge and wing layouts.
+5. **Migration.** Move the default house to services without changing its behaviour.
+
+**Acceptance:** a room can be created, configured, reconfigured and removed at runtime from the interface; the default house behaves as before; every room field and operation has a test.
+
+### Phase 3 — Object kinds
+
+1. **Kinds registry.** `kinds` in the world JSON with default props, default rules and a per-kind schema; `spawn {kind}` and `create {kind}`; instance fields override the kind.
+2. **Containers.** Put and take inside a container entity, with a capacity.
+3. **Quantities.** Stackable objects.
+4. **Proof.** Linter and tests; migrate a few default-house objects.
+
+**Acceptance:** a new object type is declared once and instantiated many times; worlds without `kinds` are unchanged.
+
+### Phase 4 — Triggers and time
+
+1. **State-change trigger.** `on: 'change'` with `path`, evaluated once per tick in a deterministic order.
+2. **World clock.** `meta.clock` (start, step, per-room offset), `clock()` in expressions; `observationClock` becomes a view of it.
+3. **Deadlines and schedules.** `until`, `for`, `on: 'schedule'`.
+4. **Determinism tests** for every new trigger.
+
+**Acceptance:** a room reacts to a state change without polling and runs on a schedule; same seed, same run.
+
+### Phase 5 — Roles
+
+1. **Roles catalog.** `roles` in the world JSON: persona, goal template, allowed verbs, permissions, private knowledge, visibility filter, channels.
+2. **Assignment.** `agent.role`; runtime operations `assign_role` and `swap_role` (replaces the P4.5 script).
+3. **Enforcement.** Per-agent verbs and channels in `validateIntent`.
+4. **Role library** shipped with the house.
+5. **Guardrails** for agent-authored rules: allowed scopes and a quota per agent.
+
+**Acceptance:** two agents with different roles receive different prompts, verbs and knowledge in the same room; a role can be swapped mid-run and the change is auditable.
+
+### Phase 6 — Perception layer
+
+1. **View renderers.** Per room and per kind (text, list, terminal, JSON templates) replace the alias and hide tables and compose into `agentView`.
+2. **One view for every path:** legacy, architectures, manual play and tape export.
+3. **Real positions** in observations; distance-based sound and sight.
+4. **Exact record.** The package keeps the view sent to each model.
+
+**Acceptance:** a room defines how it presents itself without engine flags; the old immersion options keep working through a compatibility layer; P9 has a migration note.
+
+### Phase 7 — Authoring UX and world library
+
+1. **Editable inspector** for rooms, objects, doors, rules and agents.
+2. **Rule builder** with completion (events, effects, functions, `$id`) and inline lint.
+3. **Patch history** with undo, diff and dry-run.
+4. **World library** in IndexedDB: save, load, duplicate, version and fork (the engine already forks); room packs import and export.
+
+**Acceptance:** a room is built, changed and reverted without touching JSON; worlds survive a browser restart.
+
+### Phase 8 — Headless runner and operations
+
+1. `tools/run_world.py`: run any world JSON headless with seeds, providers and agent configuration; export packages; resume.
+2. `tools/lint_world.py` using the linter of Phase 1.
+3. CI: lint and a headless smoke run on every pull request; the full suite on pull requests once the runtime is acceptable.
+
+**Acceptance:** a world JSON and a configuration file are enough to reproduce a run outside the browser.
+
+## 6. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Behaviour drift in the 40+ protocols | existing worlds keep loading; the regression suite is updated in the same change; state hashes compared before and after for every catalog protocol |
+| Scope creep | one phase per branch; acceptance criteria fixed before the phase starts |
+| The authoring surface grows faster than its documentation | the schema is the source of truth; the guide is generated; the linter runs in CI |
+| Layering erodes again | the bundler fails the build from Phase 1 |
+| Slow test loop | the quick suite on every push; the full suite before merge; CI timing measured in Phase 0 |
+| Cost | no paid calls in tests or CI; paid runs only with Claudio's approval |
+
+## 7. Open decisions
+
+| ID | Decision | Recommendation | Needed by |
+|---|---|---|---|
+| D1 | Version of the first milestone | 11.0.0 | Phase 0 |
+| D2 | Fate of `reference/` and the equivalence suite | keep as history, run once, stop using as a gate | Phase 0 |
+| D3 | Order of Phases 2 to 5 | rooms, kinds, triggers, roles; move roles earlier if role-based experiments are the priority | Phase 2 |
+| D4 | Guarantee for existing worlds | a world without new fields behaves as before, except the two changes listed in Phase 1 | Phase 1 |
+| D5 | Default guardrails for agent-authored rules | world scope stays author-only; room scope allowed for author agents; quota of 20 rules per agent per run | Phase 5 |
+| D6 | Full suite on every pull request | decide after the Phase 0 timing | Phase 8 |
+
+## 8. Signatures
+
+| Role | Name | Git identity | Signing key | Date |
+|---|---|---|---|---|
+| Author | Claudio Drews | `Claudio Drews <21au6i06R3w55891@proton.me>` | `~/.ssh/id_ed25519_claudio_signing` (SSH) | 2026-12-13 |
+| Co-author | Mcode (minimax) — MiniMax Code, MiniMax-M4 | `Mcode (minimax) <mcode+minimax@agents.local>` | `~/.ssh/id_ed25519_mcode-minimax_signing` (SSH) | 2026-12-13 |
+
+How the signatures are applied:
+
+- In this repository (`~/Work`), every commit is authored and SSH-signed by Claudio Drews with a plain `git commit`.
+- The co-author is credited with the trailer `Co-Authored-By: Mcode (minimax) <mcode+minimax@agents.local>`.
+- The identities follow the *Registered signers* table of `~/Documents/AGENTS.md`.
+
+## 9. Definition of done, per phase
+
+- The acceptance criteria of the phase are met.
+- `npm run check` and `npm test` are green.
+- `CHANGELOG.md` has an entry and the version is bumped.
+- The documentation touched by the phase is updated.
+- The status table in Section 5 and the change history below are updated.
+
+## 10. Out of scope
+
+- Rewriting the engine in another language or adding runtime dependencies.
+- Minifying the artifact or changing the bundler's strict subset on purpose.
+- Changing the P8 and P9 protocol definitions; they are data and only migrate when a phase requires it, with a note.
+- Touching the archives in `experiments/` or the packages in `packages/` outside a test run.
+- Pushing to the remote or publishing to GitHub Pages without an explicit request.
+
+## Change history
+
+- 2026-12-13 — Claudio Drews, Mcode (minimax): first version.
