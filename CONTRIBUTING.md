@@ -16,6 +16,12 @@ decision.
   dependencies, no minification, English only.
 - **Layering.** `engine/` and `world/` never import `app/`. The bundler
   enforces it from Phase 1 of the work plan.
+- **No policy in the engine.** The engine and the shipped resources impose no
+  restriction of their own: every limit, capability, verb, channel, role,
+  trigger and view is configuration of the scenario. The default is
+  unrestricted, and the engine applies whatever a scenario declares. A
+  restriction belongs in the test or world that needs it; the built-in catalog
+  and the default house are tests, so they may pin presets and capabilities.
 - **Behaviour changes.** Every intentional change of engine behaviour ships
   with a version bump, an entry in `CHANGELOG.md`, and updated or new
   regression checks in the same change. Changing prompts, metric definitions,

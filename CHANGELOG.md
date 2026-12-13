@@ -46,6 +46,11 @@ behaviour: the version stays `10.4.0`.
 - `README.md`, `docs/ARCHITECTURE.md` and `CONTRIBUTING.md`: the equivalence
   suite and `reference/` are documented as historical and no longer a gate
   (decision D2).
+- `docs/WORK-PLAN.md` and `CONTRIBUTING.md`: the working agreement states the
+  principle "no policy in the engine" — the default is unrestricted and the
+  engine applies whatever a scenario declares — and Phase 1 gains the
+  inventory that moves the restrictions the engine still carries into the
+  scenarios.
 
 ### Fixed
 

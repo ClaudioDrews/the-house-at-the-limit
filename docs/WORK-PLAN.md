@@ -6,6 +6,7 @@
 | Date | 2026-12-13 |
 | Current instrument version | 10.4.0 |
 | First milestone | 11.0.0 |
+| Design principle | No policy in the engine: restrictions live in the scenarios (Claudio, 2026-12-13) |
 | Author | Claudio Drews |
 | Co-author | Mcode (minimax) — MiniMax Code, model MiniMax-M4 |
 | Scope | `src/`, `build/`, `tests/`, `tools/`, `docs/`, `CONTRIBUTING.md`, `README.md` |
@@ -19,6 +20,8 @@
 
 The rule "the instrument does not change" is removed. The engine may change its behaviour.
 
+A second decision of the same day sets the design principle: the engine and the shipped resources impose no restriction of their own. Every limit, capability, verb, channel, role, trigger and view is configuration of the scenario that runs on the house; the default is unrestricted, and the engine applies whatever a scenario declares. A restriction belongs in the test or world that needs it.
+
 The earlier results point at the instrument, not only at the models:
 
 - **P9 Prototype Room** needed four engine revisions to stop the engine from breaking the appearance of reality (`experiments/p9-prototype-room/README-ENGINE-CHANGE.md`).
@@ -31,6 +34,7 @@ What replaces the rule is the working agreement in Section 3.
 
 | Finding | Phase |
 |---|---|
+| The engine carries policy of its own: restrictive defaults, closed lists, a fixed prompt framing, a guard in house mode and a global tolerance; restrictions belong in the scenarios | 1 |
 | Rooms are not first-class: no services, state, access or capacity; `size` is visual only; rooms cannot be removed at runtime | 2 |
 | Objects have no types, containers or quantities | 3 |
 | No state-change trigger, no world clock, no deadlines | 4 |
@@ -47,6 +51,7 @@ What replaces the rule is the working agreement in Section 3.
 
 - **Artifact:** the single-file `index.html`, zero runtime dependencies, no minification, English only. Unchanged.
 - **Layering:** `engine/` and `world/` never import `app/`; the bundler enforces it from Phase 1.
+- **No policy in the engine:** the engine and the shipped resources impose no restriction of their own. Every limit, capability, verb, channel, role, trigger and view is configuration of the scenario; the default is unrestricted, and the engine applies whatever a scenario declares. A restriction belongs in the test or world that needs it. The built-in catalog and the default house are tests: they may pin presets and capabilities.
 - **Behaviour changes:** every intentional change of engine behaviour ships with a version bump, a `CHANGELOG.md` entry, and updated or new regression checks in the same change.
 - **Existing worlds:** a world that does not use a new field keeps loading and running as before. Where a default must change, the change is listed as breaking in the changelog.
 - **Gate:** `npm run check` and `npm run test:quick` on every push; `npm test` (the full suite) before every merge.
@@ -116,23 +121,24 @@ longer a gate (D2, decided on 2026-12-13).
 
 ### Phase 1 — Hygiene and authoring foundations
 
-The first milestone. Two items change behaviour and are documented as such.
+The first milestone. Three items change behaviour and are documented as such.
 
 1. **Layering.** Remove the three dead imports from `app/` (`src/engine/core/verbs.js:4`, `src/engine/agent/decision.js:4`, `src/engine/agent/action.js:4`). Make `build/bundle.mjs` fail on an `engine/` or `world/` module importing `app/`, and on an unused import.
-2. **Authoring source of truth.** Write a JSON Schema for the world format, generate `AUTHOR_GUIDE` from it, and add `docs/AUTHORING.md`. Document every effect (`wipe`, `keep`), function (`append`, `numOrNull`, `firstNumber`, `sideAnswer`, the `bayes*` family, `marketNoise`) and meta option (the immersion options, `conflictPolicy`, `memory.*`).
-3. **Semantic linter.** Check `$id` references, `on` events against declared verbs, `set` and `inc` paths, `spawn` id collisions, door adjacency, unused variables and rules. Expose it as VALIDATE in the WORLD tab and reuse it in Phase 8.
-4. **Patch completeness.** Add `modify_entity`, `remove_room`, `add_agent` and `remove_agent`; let `set` take an optional scope; keep every patch in the event log.
-5. **Tests for mouldability.** Each patch operation with success and failure cases, linter cases, a DSL fuzz (random rules never throw) and a snapshot → load → same state hash round trip.
-6. **Immersion consistency.** Apply `agentView` in the architecture modes and in manual play, and record `observation_sent` for them. *Behaviour change* for worlds that use the immersion options with those controllers.
-7. **Spatial truth.** `_layout` uses `entity.pos` with a deterministic fallback, and the vision frame uses the same layout. *Behaviour change* for P1.4 (`encoding`) and for the `vision` architecture.
+2. **Policy inventory.** Move every restriction the engine and the shipped resources still carry into the scenarios, so that a world which declares nothing is unrestricted. The inventory of 2026-12-13: the restrictive defaults (`maxInventory`, `maxNotes`, `recentTurns`, `agentRules`, `createAnywhere`, `createStructuredProps`), with an "unlimited" value where a cap exists; the lists a scenario may need to extend or narrow (verbs, channels, door states, prompt fields); the fixed prompt framing (identity, how the world works, memory channels, reply schema); the guard of house mode, off unless the episode declares it; the tolerance `TOL`, which becomes per-engine instead of a module-level global; and `validateSpec`, which keeps only what cannot run. The migration declares in every catalog protocol and in the default house the limits that are engine defaults today, and compares the state hashes of every catalog protocol before and after. *Behaviour change* for a world that declares nothing.
+3. **Authoring source of truth.** Write a JSON Schema for the world format, generate `AUTHOR_GUIDE` from it, and add `docs/AUTHORING.md`. Document every effect (`wipe`, `keep`), function (`append`, `numOrNull`, `firstNumber`, `sideAnswer`, the `bayes*` family, `marketNoise`) and meta option (the immersion options, `conflictPolicy`, `memory.*`). The schema describes the extension points instead of freezing the current lists.
+4. **Semantic linter.** Check `$id` references, `on` events against declared verbs, `set` and `inc` paths, `spawn` id collisions, door adjacency, unused variables and rules. Expose it as VALIDATE in the WORLD tab and reuse it in Phase 8. The linter advises; it never blocks a load.
+5. **Patch completeness.** Add `modify_entity`, `remove_room`, `add_agent` and `remove_agent`; let `set` take an optional scope; keep every patch in the event log.
+6. **Tests for mouldability.** Each patch operation with success and failure cases, linter cases, a DSL fuzz (random rules never throw) and a snapshot → load → same state hash round trip. A world that declares no limit is unrestricted; a protocol that declares one is bound by it.
+7. **Immersion consistency.** Apply `agentView` in the architecture modes and in manual play, and record `observation_sent` for them. *Behaviour change* for worlds that use the immersion options with those controllers.
+8. **Spatial truth.** `_layout` uses `entity.pos` with a deterministic fallback, and the vision frame uses the same layout. *Behaviour change* for P1.4 (`encoding`) and for the `vision` architecture.
 
-**Acceptance:** the full suite is green with the new checks; the two behaviour changes are in the changelog; a world can be validated before it is loaded.
+**Acceptance:** the full suite is green with the new checks; the three behaviour changes are in the changelog; a world can be validated before it is loaded; a world that declares nothing is unrestricted.
 
 ### Phase 2 — Rooms as first-class objects
 
-1. **Room spec.** Add `services`, `state` with `transitions`, `access`, `capacity` and `schedule`. The exact field names are fixed in the phase's design note.
+1. **Room spec.** Add `services`, `state` with `transitions`, `access`, `capacity` and `schedule`. Every field is optional: a room that declares none is open and uncapped. The exact field names are fixed in the phase's design note.
 2. **Room events.** Add `state` (changed) and `occupancy`. The engine consults the room's services for `create`, `combine`, `read` and `write` instead of ad-hoc world rules such as `create_only_in_workshop`.
-3. **Meaningful `size`.** The engine uses it for the default capacity, sound attenuation and sight range.
+3. **Meaningful `size`.** A room may declare that its capacity, sound attenuation and sight range derive from `size`; without a declaration nothing is derived.
 4. **Runtime operations.** `modify_room`, `remove_room`, `move_room`; re-run the episode tests for the merge and wing layouts.
 5. **Migration.** Move the default house to services without changing its behaviour.
 
@@ -160,9 +166,9 @@ The first milestone. Two items change behaviour and are documented as such.
 
 1. **Roles catalog.** `roles` in the world JSON: persona, goal template, allowed verbs, permissions, private knowledge, visibility filter, channels.
 2. **Assignment.** `agent.role`; runtime operations `assign_role` and `swap_role` (replaces the P4.5 script).
-3. **Enforcement.** Per-agent verbs and channels in `validateIntent`.
-4. **Role library** shipped with the house.
-5. **Guardrails** for agent-authored rules: allowed scopes and a quota per agent.
+3. **Enforcement.** The engine applies the verbs and channels a role declares, per agent, in `validateIntent`; an agent without a role is unrestricted.
+4. **Role library** shipped with the house as examples a scenario may import or ignore.
+5. **Limits for agent-authored rules.** Allowed scopes and a quota per agent are scenario fields, unlimited by default (decision D5).
 
 **Acceptance:** two agents with different roles receive different prompts, verbs and knowledge in the same room; a role can be swapped mid-run and the change is auditable.
 
@@ -196,7 +202,7 @@ The first milestone. Two items change behaviour and are documented as such.
 
 | Risk | Mitigation |
 |---|---|
-| Behaviour drift in the 40+ protocols | existing worlds keep loading; the regression suite is updated in the same change; state hashes compared before and after for every catalog protocol |
+| Behaviour drift in the 40+ protocols | existing worlds keep loading; the regression suite is updated in the same change; state hashes compared before and after for every catalog protocol; the Phase 1 migration declares in each protocol the limits that were engine defaults |
 | Scope creep | one phase per branch; acceptance criteria fixed before the phase starts |
 | The authoring surface grows faster than its documentation | the schema is the source of truth; the guide is generated; the linter runs in CI |
 | Layering erodes again | the bundler fails the build from Phase 1 |
@@ -208,18 +214,18 @@ The first milestone. Two items change behaviour and are documented as such.
 | ID | Decision | Recommendation | Needed by |
 |---|---|---|---|
 | D3 | Order of Phases 2 to 5 | rooms, kinds, triggers, roles; move roles earlier if role-based experiments are the priority | Phase 2 |
-| D4 | Guarantee for existing worlds | a world without new fields behaves as before, except the two changes listed in Phase 1 | Phase 1 |
-| D5 | Default guardrails for agent-authored rules | world scope stays author-only; room scope allowed for author agents; quota of 20 rules per agent per run | Phase 5 |
+| D4 | Guarantee for existing worlds | a world without new fields behaves as before, except the three changes listed in Phase 1 | Phase 1 |
 | D6 | Full suite on every pull request | decide after the Phase 0 timing | Phase 8 |
 
 ### Decided
 
-Claudio decided D1 and D2 on 2026-12-13, after Phase 0.
+Claudio decided D1 and D2 on 2026-12-13, after Phase 0. The principle "no policy in the engine", set the same day, settles D5.
 
 | ID | Decision | Outcome |
 |---|---|---|
 | D1 | Version of the first milestone | **11.0.0**. The version is bumped in the change that alters the engine's behaviour (Phase 1); Phase 0 keeps 10.4.0. |
 | D2 | Fate of `reference/` and the equivalence suite | `reference/` stays as a historical baseline. The suite stays in the repository and can be run on demand, but it is no longer a gate; the regression suites are. |
+| D5 | Limits for agent-authored rules | No guardrail in the engine: allowed scopes and a quota per agent are scenario fields, unlimited by default. |
 
 ## 8. Signatures
 
@@ -240,13 +246,14 @@ How the signatures are applied:
 - `npm run check` and `npm test` are green.
 - `CHANGELOG.md` has an entry and the version is bumped.
 - The documentation touched by the phase is updated.
+- No restriction is added to the engine or to the shipped resources: whatever a scenario could need to change is a field or a declaration of the world.
 - The status table in Section 5 and the change history below are updated.
 
 ## 10. Out of scope
 
 - Rewriting the engine in another language or adding runtime dependencies.
 - Minifying the artifact or changing the bundler's strict subset on purpose.
-- Changing the P8 and P9 protocol definitions; they are data and only migrate when a phase requires it, with a note.
+- Changing the P8 and P9 protocol definitions; they are data and only migrate when a phase requires it, with a note. The Phase 1 migration declares in them the limits that are engine defaults today.
 - Touching the archives in `experiments/` or the packages in `packages/` outside a test run.
 - Pushing to the remote or publishing to GitHub Pages without an explicit request.
 
@@ -255,3 +262,4 @@ How the signatures are applied:
 - 2026-12-13 — Claudio Drews, Mcode (minimax): first version.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio approved the start of Phase 0 with the defaults of this plan and deferred D1 and D2 until Phase 0 was done. Phase 0 completed: baseline recorded, `CONTRIBUTING.md` rewritten, `CHANGELOG.md` created, version single-sourced.
 - 2026-12-13 — Claudio Drews, Mcode (minimax): after Phase 0, Claudio decided D1 (the first milestone is 11.0.0, bumped with the first change of engine behaviour, in Phase 1) and D2 (`reference/` stays as a historical baseline; the equivalence suite is no longer a gate). Phase 0 moved to `main`.
+- 2026-12-13 — Claudio Drews, Mcode (minimax): Claudio set the design principle "no policy in the engine": the engine and the shipped resources impose no restriction of their own, the default is unrestricted, and the engine applies whatever a scenario declares. The working agreement, the definition of done and D5 follow it, and Phase 1 gains the inventory that moves the restrictions the engine still carries into the scenarios.
