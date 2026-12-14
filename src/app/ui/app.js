@@ -61,6 +61,15 @@ Object.assign(App, {
       const c = a.controller || {};
       if (c.type !== 'llm') continue;
       const m = (cat && cat.models || []).find(x => x.id === c.model);
+      // An output ceiling with reasoning on: the ceiling counts the reasoning tokens, so a model
+      // that reasons past it returns no decision (empty content, finish_reason=length). The house
+      // sends no ceiling by default; this warns when a run declares one. Skipped when reasoning is
+      // disabled, or when the synced catalog says the model does not reason.
+      const capped = c.maxTokens != null && c.maxTokens !== '' && c.maxTokens !== 'off' && Number(c.maxTokens) > 0;
+      const mSp = m ? (m.supported_parameters || []) : [];
+      const reasons = !(m && mSp.length && !mSp.includes('reasoning') && !mSp.includes('include_reasoning'));
+      if (capped && c.reasoningMode !== 'disabled' && reasons)
+        push('output_cap_with_reasoning', a.id, 'maxTokens ' + Number(c.maxTokens) + ' with reasoning on (' + (c.reasoningMode || 'default') + '): the ceiling counts the reasoning tokens, and a reasoning that reaches it leaves no decision. Run reasoning models with maxTokens off; to bound the reasoning, use reasoningEffort, not the output ceiling.');
       if (cat && c.model && !m) push('model_not_in_catalog', a.id, 'model "' + c.model + '" is not in the synced ' + cat.provider + ' catalog');
       if (m) {
         const est = this.estimatePromptTokens(a.id);

@@ -102,25 +102,46 @@ export async function callLLM(prov, cfg, messages, signal) {
     cache_prompt: !!cfg.cachePrompt
   };
   const r = await fetch(base + '/chat/completions', { method: 'POST', headers, body: JSON.stringify(body), signal });
-  const j = await r.json().catch(() => null);
+  // The body is read as text first, so that a body that is not JSON (empty, or cut when the
+  // connection dropped during a long reasoning) is described in the error instead of becoming null.
+  const rawBody = await r.text().catch(() => '');
+  let j = null; try { j = rawBody ? JSON.parse(rawBody) : null; } catch (e) { j = null; }
   if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + (j && j.error ? (j.error.message || JSON.stringify(j.error)) : r.statusText));
-  if (!j || !j.choices || !j.choices.length) throw new Error('response without "choices": ' + trunc(JSON.stringify(j), 200));
+  if (!j || !j.choices || !j.choices.length) {
+    const what = j ? trunc(JSON.stringify(j), 200)
+      : (rawBody ? 'a body that is not JSON (' + rawBody.length + ' chars): ' + trunc(rawBody, 120) : 'an empty body');
+    const e = new Error('response without "choices": HTTP ' + r.status + ' with ' + what);
+    e.requestMeta = request_meta; throw e;
+  }
   const msg = j.choices[0].message || {};
   let text = msg.content;
   if (Array.isArray(text)) text = text.map(p => p.text || '').join('');
   // EN-10.2.3 — the silent fallback that fed msg.reasoning to the parser when the
   // content came back empty was removed: the reasoning trace has its own field and the
   // erro empty_content_with_reasoning e registrado.
-  const reasoningTrace = { reasoning: msg.reasoning || j.reasoning || j.reasoning_content || null,
+  const reasoningTrace = { reasoning: msg.reasoning || msg.reasoning_content || j.reasoning || j.reasoning_content || null,
     reasoning_details: j.reasoning_details || msg.reasoning_details || null,
     think: (String(text || '').match(/<think>[\s\S]*?<\/think>/gi) || []).join('\n') || null };
-  if (!text && reasoningTrace.reasoning) { const e = new Error('empty_content_with_reasoning: the provider returned reasoning without content'); e.reasoningTrace = reasoningTrace; throw e; }
   // Telemetry (P2/4.4): finish_reason and effective provider. "length" means token truncation,
-  // not a formatting error; distinguish it BEFORE parsing.
+  // not a formatting error; distinguish it BEFORE parsing — and before the empty-content check:
+  // with reasoning on, an output ceiling counts the reasoning tokens, and a reasoning that spends
+  // the whole ceiling comes back as empty content with finish_reason "length".
   const finishReason = j.choices[0].finish_reason || null;
   const truncated = finishReason === 'length';
   const effProv = j.provider || (j.metadata && j.metadata.provider) || null;
-  return { text: text || '', tin: j.usage && j.usage.prompt_tokens, tout: j.usage && j.usage.completion_tokens,
+  const usage = j.usage || {};
+  const reasoningTokens = (usage.completion_tokens_details && usage.completion_tokens_details.reasoning_tokens) ?? null;
+  if (!text && (reasoningTrace.reasoning || reasoningTrace.reasoning_details)) {
+    const e = new Error(truncated
+      ? 'empty_content_with_reasoning: the reasoning spent the output ceiling (max_tokens ' + (maxTokens == null ? 'off' : maxTokens) + ') before any answer (finish_reason=length)'
+      : 'empty_content_with_reasoning: the provider returned reasoning without content (finish_reason=' + (finishReason || 'none') + ')');
+    // What a failed call still has to keep: the trace, the finish reason, the usage and the cost.
+    Object.assign(e, { reasoningTrace, finishReason, truncated, tin: usage.prompt_tokens ?? null, tout: usage.completion_tokens ?? null,
+      reasoningTokens, cost: usage.cost ?? null, effectiveProvider: effProv, effectiveModel: j.model || cfg.model,
+      requestedMaxTokens: maxTokens, requestMeta: request_meta });
+    throw e;
+  }
+  return { text: text || '', tin: j.usage && j.usage.prompt_tokens, tout: j.usage && j.usage.completion_tokens, reasoning_tokens: reasoningTokens,
     finish_reason: finishReason, effective_provider: effProv, model:j.model||cfg.model, cost:j.usage?.cost??null, requested_max_tokens:maxTokens, token_limit_source:maxTokens===null?null:'operator', truncated,
     reasoning_trace: reasoningTrace, effective_model: j.model || cfg.model, request_meta: request_meta };
 }

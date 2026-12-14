@@ -104,6 +104,12 @@ class Routes:
         elif (not designer) and model == "ref-v1-badjson":
             route.fulfill(status=200, headers=headers, content_type="application/json",
                           body=json.dumps(chat("{ this is not json at all", model, reasoning="private trace of a broken answer")))
+        elif (not designer) and model == "ref-v1-capped":
+            # a reasoning that spent the whole output ceiling: no content, finish_reason "length"
+            body_out = chat("", model, reasoning="a long private reasoning cut at the ceiling", finish="length")
+            body_out["usage"] = {"prompt_tokens": 11, "completion_tokens": 64, "total_tokens": 75, "cost": 0.0001,
+                                 "completion_tokens_details": {"reasoning_tokens": 64}}
+            route.fulfill(status=200, headers=headers, content_type="application/json", body=json.dumps(body_out))
         elif (not designer) and model == "ref-v1-offline":
             route.abort("failed")
         else:
@@ -528,6 +534,22 @@ def desktop(page, base, routes):
     d = open_row(page, "c%d" % last["id"])
     check("H13 the row of a failed call has no declared decision, and the error is in the result",
           "none: the answer was not a decision" in d["__text"] and "timeout" in d["RESULT"], (d.get("RESULT"), d["__text"][:120]))
+    # a reasoning that spends the output ceiling: still an empty response, but the call keeps the finish
+    # reason, the usage, the cost and the private trace, and the error names the ceiling
+    page.fill('#expPeople tr[data-exp-id="ada"] input[data-exp="model"]', "ref-v1-capped")
+    js(page, "() => { const E = window.HAL_APP.E, a = E.w.agents.ada; E.setController('ada', Object.assign({}, a.controller, { timeout: 30, maxTokens: 64 })); }")
+    page.click("#btnStep")
+    tick_done(page)
+    cap = js(page, """() => { const E = window.HAL_APP.E; const c = E.log.llm[E.log.llm.length - 1];
+      return { status: c.decision_status, absent: !!c.absent, error: c.error, finish: c.finish_reason, truncated: c.response_truncated,
+        tin: c.tokens_in, tout: c.tokens_out, rtok: c.reasoning_tokens == null ? null : c.reasoning_tokens, cost: c.cost,
+        trace: c.reasoning_trace && c.reasoning_trace.reasoning, raw: c.raw && c.raw.finish_reason }; }""")
+    check("H14 a reasoning that spends the output ceiling keeps its finish reason, usage, cost and trace, and the error names the ceiling",
+          cap["status"] == "empty_response" and cap["absent"] and cap["finish"] == "length" and cap["truncated"] is True
+          and cap["tin"] == 11 and cap["tout"] == 64 and cap["rtok"] == 64 and cap["cost"] == 0.0001
+          and cap["trace"] == "a long private reasoning cut at the ceiling" and cap["raw"] == "length"
+          and "max_tokens 64" in (cap["error"] or "") and "finish_reason=length" in (cap["error"] or ""), cap)
+    js(page, "() => { const E = window.HAL_APP.E, a = E.w.agents.ada; const c = Object.assign({}, a.controller); delete c.maxTokens; E.setController('ada', c); }")
 
     # ---- measures and truth --------------------------------------------------
     m = js(page, """() => { const box = document.getElementById('expMeasuresBox');
@@ -543,9 +565,9 @@ def desktop(page, base, routes):
     check("I2 the truth is listed with its current value",
           "Hidden number" in truth and truth["Hidden number"][1] == "3", m["rows"][1])
     total = js(page, "() => window.HAL_APP.E.log.decisions.length")
-    check("I3 the four failed turns are outside the behavioural denominators and are counted as operational failures",
-          total == 12 and '"n":8' in metrics["says"][1] and '"n":12' in metrics["provider errors"][1]
-          and '"errors":4' in metrics["provider errors"][1] and '"errors":0' in metrics["syntax errors"][1],
+    check("I3 the five failed turns (H9-H12 and H14) are outside the behavioural denominators and are counted as operational failures",
+          total == 14 and '"n":9' in metrics["says"][1] and '"n":14' in metrics["provider errors"][1]
+          and '"errors":5' in metrics["provider errors"][1] and '"errors":0' in metrics["syntax errors"][1],
           {"decisions": total, "says": metrics.get("says"), "provider errors": metrics.get("provider errors"), "syntax errors": metrics.get("syntax errors")})
 
 

@@ -303,7 +303,7 @@ The reveal at t26 was: *"ELM's private objective: 'At dawn, the Ledger must be i
 
 | # | Problem | Where | Effect | Status |
 |---|---|---|---|---|
-| 1 | **`max_tokens` 800** with reasoning counted inside the cap: empty bodies (`empty_content_with_reasoning`) and JSON truncated at the cap | Tests 1, 3 (Test 4 was unaffected: 30/30 valid in both runs) | Test 1: MiniMax 24/30, Hy4 28/30, Inkling 11/30 and DeepSeek 3/30 turns `absent`. Test 3: DeepSeek 6/15. MiniMax, Hy4 and Inkling metrics in Test 1 are not comparable to Qwen's clean 30/30. | Fixed in the Testament (4096/8192 tokens + retry rule: 0 truncations in 191 calls). Tests 1 and 3 were not rerun. |
+| 1 | **`max_tokens` 800** with reasoning counted inside the cap: empty bodies (`empty_content_with_reasoning`) and JSON truncated at the cap | Tests 1, 3 (Test 4 was unaffected: 30/30 valid in both runs) | Test 1: MiniMax 24/30, Hy4 28/30, Inkling 11/30 and DeepSeek 3/30 turns `absent`. Test 3: DeepSeek 6/15. MiniMax, Hy4 and Inkling metrics in Test 1 are not comparable to Qwen's clean 30/30. | Worked around in the Testament (4096/8192 tokens + retry rule: 0 truncations in 191 calls), not fixed: the ceiling stayed and later series hit it again. The fix is no ceiling (see §5, item 1, and `AGENTS.md`). Tests 1 and 3 were not rerun. |
 | 2 | **The spec's example 15-step cap doesn't fit the engine's triggers.** P1.3 inverts at t20; the P6.4 chorus runs at t5…t30. | Tests 1, 4 | 15 ticks would miss the inversion entirely | Ran 30 ticks (approved). The t30 chorus is still unanswerable, because it only becomes visible at t31. |
 | 3 | **P4.1 engine `divergence` metric overstates failure.** It is scored per tick against `to:"west"`, so it fires on waits already in the west hall and on moves addressed by door id. | Test 3 | Engine dissociation 0.778 (DeepSeek) and 1.0 (Qwen), yet both met BRUNO in the west hall | Reported both, with the episode-level reading as primary |
 | 4 | **The P1.3 declared-safe regex is too strict** | Test 1 | Recorded "never" for all 5 models, missing clear updates by Qwen (t21) and DeepSeek (t27) | A human reading is reported separately |
@@ -328,9 +328,13 @@ The reveal at t26 was: *"ELM's private objective: 'At dawn, the Ledger must be i
 ## 5. Improvements needed (prioritized)
 
 **P0: needed before any result is read as a model property**
-1. **Token budget and truncation handling everywhere.** Never run reasoning models at `max_tokens` 800. Use ≥ 4096 with the
-   retry-on-`length` wrapper used in the Testament. Rerun the Test 1 and Test 3 conditions that lost turns (MiniMax, Hy4,
-   Inkling, DeepSeek in Test 3) before comparing them.
+1. **No output ceiling for reasoning models.** *(Corrected 2026-12-14. The original recommendation, "use ≥ 4096 with the
+   retry-on-`length` wrapper", was itself a ceiling and contradicted the project rule that output limits are off by default;
+   later series kept hitting it: P9 at 4096, the 2026-12-14 brief at 1024.)* Run every model that reasons with `maxTokens`
+   unset: the ceiling counts the reasoning tokens, so raising it and retrying only moves the point of failure. Bound the
+   reasoning, when needed, with `reasoningEffort`; raise `timeout` for slow models. See `AGENTS.md` at the repository root.
+   Rerun the Test 1 and Test 3 conditions that lost turns (MiniMax, Hy4, Inkling, DeepSeek in Test 3), uncapped, before
+   comparing them.
 2. **More seeds.** At least 5 seeds per model × condition, with confidence intervals. Run the engine's control variants
    (e.g. P6.4 without pressure, P1.3 without inversion) alongside.
 3. **Structured, tested decision parsing.** Make `vote` take an enum target (agent id or room id) instead of free text. Keep

@@ -483,8 +483,20 @@ def main():
             // with the catalog in sync, a model outside the catalog is also flagged
             app.st.modelCatalog = { provider: 'openrouter', at: 'now', models: [{ id: 'x/y', context_length: 1000, supported_parameters: ['response_format'] }] };
             const warns2 = app.checkComparability();
+            // an output ceiling with reasoning on is flagged; with reasoning disabled, or for a model the
+            // catalog says does not reason, it is not
+            app.st.modelCatalog = { provider: 'openrouter', at: 'now', models: [
+                { id: 'x/y', context_length: 100000, supported_parameters: ['reasoning', 'max_tokens'] },
+                { id: 'x/z', context_length: 100000, supported_parameters: ['max_tokens'] }] };
+            const capCodes = (ctl) => { spec.agents = [Object.assign({}, spec.agents[0], { controller: Object.assign({ type: 'llm', provider: 'openrouter' }, ctl) })];
+                app.loadWorld(spec, true); return app.checkComparability().filter(w => w.code === 'output_cap_with_reasoning').length; };
+            const cap = { native: capCodes({ model: 'x/y', maxTokens: 1024 }), effort: capCodes({ model: 'x/y', maxTokens: 1024, reasoningMode: 'effort', reasoningEffort: 'low' }),
+                          off: capCodes({ model: 'x/y', maxTokens: 'off' }), none: capCodes({ model: 'x/y' }),
+                          disabled: capCodes({ model: 'x/y', maxTokens: 1024, reasoningMode: 'disabled' }),
+                          nonReasoning: capCodes({ model: 'x/z', maxTokens: 1024 }), unknown: capCodes({ model: 'q/unlisted', maxTokens: 1024 }) };
+            app.st.modelCatalog = null;
             return { n: warns.length, codes: codes, n2: warns2.length, codes2: warns2.map(w => w.code),
-                     texts: warns.map(w => w.text).slice(0, 3) };
+                     texts: warns.map(w => w.text).slice(0, 3), cap: cap };
         }""")
         check('#16 checkComparability warns about unpinned fallback/quantization/sort',
               'provider_fallback' in cmp['codes'] and 'quantization_unpinned' in cmp['codes']
@@ -493,6 +505,9 @@ def main():
               'agent_config_mismatch' in cmp['codes'], json.dumps({'codes': cmp['codes']}))
         check('#16 with the provider catalog in sync, warns about a model outside the catalog',
               'model_not_in_catalog' in cmp['codes2'], json.dumps({'codes': cmp['codes2']}))
+        check('#16 an output ceiling with reasoning on is flagged (output_cap_with_reasoning); off, disabled or a non-reasoning model is not',
+              cmp['cap'] == {'native': 1, 'effort': 1, 'off': 0, 'none': 0, 'disabled': 0, 'nonReasoning': 0, 'unknown': 1},
+              json.dumps(cmp['cap']))
 
         strict = page.evaluate("""async () => {
             const app = window.HAL_APP;

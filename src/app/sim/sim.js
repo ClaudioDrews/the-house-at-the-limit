@@ -8,6 +8,24 @@ import { newLlmCall, outputSchemaOf, resolveTapeDecision } from './simulation.js
 import { sleep } from './../util/dom.js';
 
 
+// What a failed call still carries (src/app/llm/client.js attaches it to the error): the reasoning
+// trace, the finish reason, the usage and the cost. Without it a reasoning that spent the output
+// ceiling is recorded as a blank "empty response", with no way to see why.
+function keepFailureDetails(rec, e) {
+  if (!e || typeof e !== 'object') return;
+  if (e.reasoningTrace) { rec.reasoning_trace = e.reasoningTrace;
+    rec.raw = { content: '', reasoning: e.reasoningTrace.reasoning || null, reasoning_details: e.reasoningTrace.reasoning_details || null,
+      usage: { tokens_in: e.tin ?? null, tokens_out: e.tout ?? null, cost: e.cost ?? null }, finish_reason: e.finishReason || null, model: e.effectiveModel || null }; }
+  if (e.finishReason !== undefined) { rec.finish_reason = e.finishReason || null; rec.response_truncated = e.truncated === true; }
+  if (e.tin != null) rec.tokens_in = e.tin;
+  if (e.tout != null) rec.tokens_out = e.tout;
+  if (e.reasoningTokens != null) rec.reasoning_tokens = e.reasoningTokens;
+  if (e.cost != null) rec.cost = e.cost;
+  if (e.effectiveProvider) rec.effective_provider = e.effectiveProvider;
+  if (e.effectiveModel) rec.effective_model = e.effectiveModel;
+  if (e.requestMeta && rec.request_payload) rec.request_payload.request = e.requestMeta;
+}
+
 export class Sim {
   constructor(app) { this.app = app; this.running = false; this.busy = false; this.bots = {}; this.gen = 0; this.delay = 600; this.pending = {}; this.driver = 'user'; }
   setEngine(E, botStates) { this.E = E; this.bots = {}; this.gen++; this.busy = false; this.pending = {}; if (botStates) for (const k in botStates) this.bots[k] = new Bot(k, E.w.meta.seed, E.agentRng(k)).restore(botStates[k]); }
@@ -50,13 +68,14 @@ export class Sim {
         if(!prov.key&&!/localhost|127\.0\.0\.1/.test(prov.baseUrl))throw Error('API key is empty.');
         const r=await callLLM(prov,ctl,messages,ac.signal);
         if (rec.request_payload) rec.request_payload.request = r.request_meta || null;
+        if (r.reasoning_tokens != null) rec.reasoning_tokens = r.reasoning_tokens;
         Object.assign(rec,{response:r.text,tokens_in:r.tin??null,tokens_out:r.tout??null,cost:r.cost??null,effective_model:r.effective_model||r.model||ctl.model,effective_provider:r.effective_provider??null,finish_reason:r.finish_reason??null,requested_max_tokens:r.requested_max_tokens??null,token_limit_source:r.token_limit_source??null,reasoning_trace:r.reasoning_trace??null,response_truncated:r.truncated===true,
           raw:{content:r.text,reasoning:(r.reasoning_trace&&r.reasoning_trace.reasoning)||null,reasoning_details:(r.reasoning_trace&&r.reasoning_trace.reasoning_details)||null,usage:{tokens_in:r.tin??null,tokens_out:r.tout??null,cost:r.cost??null},finish_reason:r.finish_reason||null,model:r.effective_model||r.model||ctl.model},
           interpreted:{parse_ok:true,decision_status:'executed',verb:null,normalized:false}});
         // A specialist recommendation need not be a final action; parse validation is separate.
         try{parseDecision(r.text);rec.parse_ok=true;}catch(e){rec.error='parse: '+e.message;}
         return r;
-      }catch(e){rec.error=e.name==='AbortError'?'timeout':String(e.message||e);
+      }catch(e){rec.error=e.name==='AbortError'?'timeout':String(e.message||e);keepFailureDetails(rec,e);
         rec.decision_status = e.name==='AbortError' ? 'timeout' : (/empty_content_with_reasoning/.test(rec.error) ? 'empty_response' : 'transport_error');
         throw e;}
       finally{clearTimeout(timeout);rec.latency_ms=Math.round(performance.now()-start);}
@@ -116,6 +135,7 @@ export class Sim {
       call.cost = r.cost == null ? null : r.cost;
       call.effective_model = r.effective_model || r.model || null;
       call.reasoning_trace = r.reasoning_trace || null;
+      if (r.reasoning_tokens != null) call.reasoning_tokens = r.reasoning_tokens;
       // EN-10.2.4 (#11): the raw response payload stays intact, separated from the interpreted
       call.raw = { content: r.text, reasoning: (r.reasoning_trace && r.reasoning_trace.reasoning) || null,
         reasoning_details: (r.reasoning_trace && r.reasoning_trace.reasoning_details) || null,
@@ -156,6 +176,7 @@ export class Sim {
       return { decision: d, meta: { latency: call.latency_ms, llmCall: call.id, error: call.parse_ok ? null : call.error, decisionStatus: 'executed' } };
     } catch (e) {
       call.error = e.name === 'AbortError' ? 'timeout' : (e.message || String(e)); call.latency_ms = Math.round(performance.now() - t0);
+      keepFailureDetails(call, e);
       if (/Failed to fetch|NetworkError|Load failed/i.test(call.error)) call.error += ' (network/CORS — see HELP)';
       // EN-10.2.3/10.2.4: a timeout or a transport error does not become an action {do:'wait'}: it is an
       // ABSENT DECISION, outside the behavioural denominators, with the typed status.

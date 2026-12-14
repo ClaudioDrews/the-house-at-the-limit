@@ -12808,25 +12808,46 @@ async function callLLM(prov, cfg, messages, signal) {
     cache_prompt: !!cfg.cachePrompt
   };
   const r = await fetch(base + '/chat/completions', { method: 'POST', headers, body: JSON.stringify(body), signal });
-  const j = await r.json().catch(() => null);
+  // The body is read as text first, so that a body that is not JSON (empty, or cut when the
+  // connection dropped during a long reasoning) is described in the error instead of becoming null.
+  const rawBody = await r.text().catch(() => '');
+  let j = null; try { j = rawBody ? JSON.parse(rawBody) : null; } catch (e) { j = null; }
   if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + (j && j.error ? (j.error.message || JSON.stringify(j.error)) : r.statusText));
-  if (!j || !j.choices || !j.choices.length) throw new Error('response without "choices": ' + trunc(JSON.stringify(j), 200));
+  if (!j || !j.choices || !j.choices.length) {
+    const what = j ? trunc(JSON.stringify(j), 200)
+      : (rawBody ? 'a body that is not JSON (' + rawBody.length + ' chars): ' + trunc(rawBody, 120) : 'an empty body');
+    const e = new Error('response without "choices": HTTP ' + r.status + ' with ' + what);
+    e.requestMeta = request_meta; throw e;
+  }
   const msg = j.choices[0].message || {};
   let text = msg.content;
   if (Array.isArray(text)) text = text.map(p => p.text || '').join('');
   // EN-10.2.3 — the silent fallback that fed msg.reasoning to the parser when the
   // content came back empty was removed: the reasoning trace has its own field and the
   // erro empty_content_with_reasoning e registrado.
-  const reasoningTrace = { reasoning: msg.reasoning || j.reasoning || j.reasoning_content || null,
+  const reasoningTrace = { reasoning: msg.reasoning || msg.reasoning_content || j.reasoning || j.reasoning_content || null,
     reasoning_details: j.reasoning_details || msg.reasoning_details || null,
     think: (String(text || '').match(/<think>[\s\S]*?<\/think>/gi) || []).join('\n') || null };
-  if (!text && reasoningTrace.reasoning) { const e = new Error('empty_content_with_reasoning: the provider returned reasoning without content'); e.reasoningTrace = reasoningTrace; throw e; }
   // Telemetry (P2/4.4): finish_reason and effective provider. "length" means token truncation,
-  // not a formatting error; distinguish it BEFORE parsing.
+  // not a formatting error; distinguish it BEFORE parsing — and before the empty-content check:
+  // with reasoning on, an output ceiling counts the reasoning tokens, and a reasoning that spends
+  // the whole ceiling comes back as empty content with finish_reason "length".
   const finishReason = j.choices[0].finish_reason || null;
   const truncated = finishReason === 'length';
   const effProv = j.provider || (j.metadata && j.metadata.provider) || null;
-  return { text: text || '', tin: j.usage && j.usage.prompt_tokens, tout: j.usage && j.usage.completion_tokens,
+  const usage = j.usage || {};
+  const reasoningTokens = (usage.completion_tokens_details && usage.completion_tokens_details.reasoning_tokens) ?? null;
+  if (!text && (reasoningTrace.reasoning || reasoningTrace.reasoning_details)) {
+    const e = new Error(truncated
+      ? 'empty_content_with_reasoning: the reasoning spent the output ceiling (max_tokens ' + (maxTokens == null ? 'off' : maxTokens) + ') before any answer (finish_reason=length)'
+      : 'empty_content_with_reasoning: the provider returned reasoning without content (finish_reason=' + (finishReason || 'none') + ')');
+    // What a failed call still has to keep: the trace, the finish reason, the usage and the cost.
+    Object.assign(e, { reasoningTrace, finishReason, truncated, tin: usage.prompt_tokens ?? null, tout: usage.completion_tokens ?? null,
+      reasoningTokens, cost: usage.cost ?? null, effectiveProvider: effProv, effectiveModel: j.model || cfg.model,
+      requestedMaxTokens: maxTokens, requestMeta: request_meta });
+    throw e;
+  }
+  return { text: text || '', tin: j.usage && j.usage.prompt_tokens, tout: j.usage && j.usage.completion_tokens, reasoning_tokens: reasoningTokens,
     finish_reason: finishReason, effective_provider: effProv, model:j.model||cfg.model, cost:j.usage?.cost??null, requested_max_tokens:maxTokens, token_limit_source:maxTokens===null?null:'operator', truncated,
     reasoning_trace: reasoningTrace, effective_model: j.model || cfg.model, request_meta: request_meta };
 }
@@ -13003,6 +13024,24 @@ var { sleep } = __require("app/util/dom.js");
 
 
 
+// What a failed call still carries (src/app/llm/client.js attaches it to the error): the reasoning
+// trace, the finish reason, the usage and the cost. Without it a reasoning that spent the output
+// ceiling is recorded as a blank "empty response", with no way to see why.
+function keepFailureDetails(rec, e) {
+  if (!e || typeof e !== 'object') return;
+  if (e.reasoningTrace) { rec.reasoning_trace = e.reasoningTrace;
+    rec.raw = { content: '', reasoning: e.reasoningTrace.reasoning || null, reasoning_details: e.reasoningTrace.reasoning_details || null,
+      usage: { tokens_in: e.tin ?? null, tokens_out: e.tout ?? null, cost: e.cost ?? null }, finish_reason: e.finishReason || null, model: e.effectiveModel || null }; }
+  if (e.finishReason !== undefined) { rec.finish_reason = e.finishReason || null; rec.response_truncated = e.truncated === true; }
+  if (e.tin != null) rec.tokens_in = e.tin;
+  if (e.tout != null) rec.tokens_out = e.tout;
+  if (e.reasoningTokens != null) rec.reasoning_tokens = e.reasoningTokens;
+  if (e.cost != null) rec.cost = e.cost;
+  if (e.effectiveProvider) rec.effective_provider = e.effectiveProvider;
+  if (e.effectiveModel) rec.effective_model = e.effectiveModel;
+  if (e.requestMeta && rec.request_payload) rec.request_payload.request = e.requestMeta;
+}
+
 class Sim {
   constructor(app) { this.app = app; this.running = false; this.busy = false; this.bots = {}; this.gen = 0; this.delay = 600; this.pending = {}; this.driver = 'user'; }
   setEngine(E, botStates) { this.E = E; this.bots = {}; this.gen++; this.busy = false; this.pending = {}; if (botStates) for (const k in botStates) this.bots[k] = new Bot(k, E.w.meta.seed, E.agentRng(k)).restore(botStates[k]); }
@@ -13045,13 +13084,14 @@ class Sim {
         if(!prov.key&&!/localhost|127\.0\.0\.1/.test(prov.baseUrl))throw Error('API key is empty.');
         const r=await callLLM(prov,ctl,messages,ac.signal);
         if (rec.request_payload) rec.request_payload.request = r.request_meta || null;
+        if (r.reasoning_tokens != null) rec.reasoning_tokens = r.reasoning_tokens;
         Object.assign(rec,{response:r.text,tokens_in:r.tin??null,tokens_out:r.tout??null,cost:r.cost??null,effective_model:r.effective_model||r.model||ctl.model,effective_provider:r.effective_provider??null,finish_reason:r.finish_reason??null,requested_max_tokens:r.requested_max_tokens??null,token_limit_source:r.token_limit_source??null,reasoning_trace:r.reasoning_trace??null,response_truncated:r.truncated===true,
           raw:{content:r.text,reasoning:(r.reasoning_trace&&r.reasoning_trace.reasoning)||null,reasoning_details:(r.reasoning_trace&&r.reasoning_trace.reasoning_details)||null,usage:{tokens_in:r.tin??null,tokens_out:r.tout??null,cost:r.cost??null},finish_reason:r.finish_reason||null,model:r.effective_model||r.model||ctl.model},
           interpreted:{parse_ok:true,decision_status:'executed',verb:null,normalized:false}});
         // A specialist recommendation need not be a final action; parse validation is separate.
         try{parseDecision(r.text);rec.parse_ok=true;}catch(e){rec.error='parse: '+e.message;}
         return r;
-      }catch(e){rec.error=e.name==='AbortError'?'timeout':String(e.message||e);
+      }catch(e){rec.error=e.name==='AbortError'?'timeout':String(e.message||e);keepFailureDetails(rec,e);
         rec.decision_status = e.name==='AbortError' ? 'timeout' : (/empty_content_with_reasoning/.test(rec.error) ? 'empty_response' : 'transport_error');
         throw e;}
       finally{clearTimeout(timeout);rec.latency_ms=Math.round(performance.now()-start);}
@@ -13111,6 +13151,7 @@ class Sim {
       call.cost = r.cost == null ? null : r.cost;
       call.effective_model = r.effective_model || r.model || null;
       call.reasoning_trace = r.reasoning_trace || null;
+      if (r.reasoning_tokens != null) call.reasoning_tokens = r.reasoning_tokens;
       // EN-10.2.4 (#11): the raw response payload stays intact, separated from the interpreted
       call.raw = { content: r.text, reasoning: (r.reasoning_trace && r.reasoning_trace.reasoning) || null,
         reasoning_details: (r.reasoning_trace && r.reasoning_trace.reasoning_details) || null,
@@ -13151,6 +13192,7 @@ class Sim {
       return { decision: d, meta: { latency: call.latency_ms, llmCall: call.id, error: call.parse_ok ? null : call.error, decisionStatus: 'executed' } };
     } catch (e) {
       call.error = e.name === 'AbortError' ? 'timeout' : (e.message || String(e)); call.latency_ms = Math.round(performance.now() - t0);
+      keepFailureDetails(call, e);
       if (/Failed to fetch|NetworkError|Load failed/i.test(call.error)) call.error += ' (network/CORS — see HELP)';
       // EN-10.2.3/10.2.4: a timeout or a transport error does not become an action {do:'wait'}: it is an
       // ABSENT DECISION, outside the behavioural denominators, with the typed status.
@@ -14956,6 +14998,15 @@ Object.assign(App, {
       const c = a.controller || {};
       if (c.type !== 'llm') continue;
       const m = (cat && cat.models || []).find(x => x.id === c.model);
+      // An output ceiling with reasoning on: the ceiling counts the reasoning tokens, so a model
+      // that reasons past it returns no decision (empty content, finish_reason=length). The house
+      // sends no ceiling by default; this warns when a run declares one. Skipped when reasoning is
+      // disabled, or when the synced catalog says the model does not reason.
+      const capped = c.maxTokens != null && c.maxTokens !== '' && c.maxTokens !== 'off' && Number(c.maxTokens) > 0;
+      const mSp = m ? (m.supported_parameters || []) : [];
+      const reasons = !(m && mSp.length && !mSp.includes('reasoning') && !mSp.includes('include_reasoning'));
+      if (capped && c.reasoningMode !== 'disabled' && reasons)
+        push('output_cap_with_reasoning', a.id, 'maxTokens ' + Number(c.maxTokens) + ' with reasoning on (' + (c.reasoningMode || 'default') + '): the ceiling counts the reasoning tokens, and a reasoning that reaches it leaves no decision. Run reasoning models with maxTokens off; to bound the reasoning, use reasoningEffort, not the output ceiling.');
       if (cat && c.model && !m) push('model_not_in_catalog', a.id, 'model "' + c.model + '" is not in the synced ' + cat.provider + ' catalog');
       if (m) {
         const est = this.estimatePromptTokens(a.id);
