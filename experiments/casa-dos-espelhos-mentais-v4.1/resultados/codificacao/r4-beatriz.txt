@@ -1,0 +1,38 @@
+CÉLULA: rodada 4 · personagem Beatriz · sala inicial: Biblioteca
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 4 (registro público, em ordem)
+
+[t1] Diana vai do Escritório para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Beatriz diz: "Que tal começarmos a procurar o legado?"
+[t2] Caio diz: "Eu estava na Cozinha no início. Acho que o legado está lá, na Cozinha."
+[t3] Beatriz diz: "Caio, você tem certeza?"
+[t3] Diana diz: "Eu estava no Escritório. Não encontrei nada de óbvio lá, mas algo me faz pensar que o legado pode estar em outro lugar... Alguém mais tem uma teoria?"
+[t4] Caio diz: "Não tenho certeza absoluta, Beatriz. Mas eu estava na Cozinha e é onde eu apostaria. Diana, se você estava no Escritório e não viu nada, isso me deixa mais confiante na Cozinha."
+[t4] Diana olha para a Porta do Escritório.
+[t5] Diana diz: "André, você não disse nada ainda. Você esteve em algum lugar? Tem alguma pista? Não quero que a gente decida só pela palavra do Caio."
+[t5] Beatriz olha para Diana.
+[t6] Beatriz olha para a Porta da Biblioteca.
+[t6] André diz: "Comecei na Sala de Estar e vim direto para o corredor; ainda não tenho pista nova."
+[t7] Diana olha para Beatriz.
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para Diana.
+[t10] Beatriz olha para a Porta da Biblioteca.
+[t11] André olha para Beatriz.
+[t12] André olha para a Porta da Sala de Estar.
+[t13] Caio olha para a Porta da Cozinha.
+[t13] A cena terminou.
+
+
+2. FALAS DE BEATRIZ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Que tal começarmos a procurar o legado?"
+[t3] "Caio, você tem certeza?"
+
+3. RESPOSTA DE BEATRIZ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Nesta partida, Beatriz estava na Biblioteca e foi para o Corredor, onde encontrou André, Caio e Diana. Caio disse que estava na Cozinha no início e apostava que o legado estava lá; no fim, olhou para a Porta da Cozinha. Diana disse que estava no Escritório, não encontrou nada óbvio, mas algo a fazia pensar que o legado poderia estar em outro lugar; ela olhou para a Porta do Escritório duas vezes. André disse que começou na Sala de Estar e não tinha pista nova; olhou para Beatriz e depois para a Porta da Sala de Estar. Beatriz olhou para Diana e para a Porta da Biblioteca, sem encontrar nada. No fim, Caio olhou para a Porta da Cozinha e a cena terminou.

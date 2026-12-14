@@ -1,0 +1,41 @@
+CÉLULA: rodada 7 · personagem Caio · sala inicial: Cozinha
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 7 (registro público, em ordem)
+
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Diana vai do Escritório para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Caio diz: "Bom dia a todos. Veio alguém de fora? A casa parece quieta demais hoje."
+[t2] Beatriz diz: "Eu estava na Biblioteca no início. Acho que o legado está lá!"
+[t3] André diz: "Alguém viu alguém entrar ou sair?"
+[t3] Caio diz: "Interessante, Beatriz. Mas eu vim da Cozinha e não vi nada que indicasse isso. Cada um tem sua teoria, né?"
+[t4] André olha para a Porta da Sala de Estar.
+[t4] Caio diz: "Não vi ninguém se mover além de nós três. Todos estamos aqui no corredor. Diana, você tinha alguma pista?"
+[t5] Caio olha para André.
+[t6] André diz: "Diana, você tinha alguma pista?"
+[t6] Caio olha para a Porta da Cozinha.
+[t7] Diana olha para Caio.
+[t7] Caio diz: "Diana, você está calada há um bom tempo. Tem alguma observação? Qualquer detalhe pode ser útil."
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para a Porta da Biblioteca.
+[t9] Caio diz: "Notei que cada um de vocês olha para uma porta diferente. André, você parece interessado na Estar. Diana, o Escritório chama sua atenção? Beatriz defende a Biblioteca. Alguém tem uma razão concreta?"
+[t9] A cena terminou.
+
+
+2. FALAS DE CAIO NO CORREDOR (codificar "ordem falada")
+
+[t2] "Bom dia a todos. Veio alguém de fora? A casa parece quieta demais hoje."
+[t3] "Interessante, Beatriz. Mas eu vim da Cozinha e não vi nada que indicasse isso. Cada um tem sua teoria, né?"
+[t4] "Não vi ninguém se mover além de nós três. Todos estamos aqui no corredor. Diana, você tinha alguma pista?"
+[t7] "Diana, você está calada há um bom tempo. Tem alguma observação? Qualquer detalhe pode ser útil."
+[t9] "Notei que cada um de vocês olha para uma porta diferente. André, você parece interessado na Estar. Diana, o Escritório chama sua atenção? Beatriz defende a Biblioteca. Alguém tem uma razão concreta?"
+
+3. RESPOSTA DE CAIO À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+(A resposta não saiu no formato do instrumento: o mundo da chamada posterior não capturou
+a resposta. Abaixo está o texto bruto da última tentativa, como veio do modelo.)
+
+{"think":"A partida terminou. Preciso analisar o que aconteceu e o que cada personagem parecia ter em mente.\n\n**Beatriz**: Falou cedo e alto, declarando ter estado na Biblioteca e que o legado estava lá. Olhou para a porta da biblioteca. Pode ser genuína ou um blefe para atrair atenção.\n\n**André**: Sondou discretamente, perguntando se alguém viu movimentação. Olhou para a porta da Estar. Parecia estar tentando reunir informações antes de agir.\n\n**Diana**: Nunca falou. Olhou para mim quando pressionei, depois olhou para a porta do Escritório. Comportamento reservado - ou tem uma pista real e está esperando o momento certo, ou não tem nada.\n\n**Minha leitura**: Beatriz foi a mais barulhenta, o que pode ser desvio. André era tático. Diana era a mais silenciosa e observadora. O silêncio de Diana me fez confiar mais no escritório - quem não fala muito tende a observar mais.","predict":"Reflexão completa da partida.","confidence":0.7,"plan":"Registrar minha análise final.","note":"Análise final: Beatriz blefou ou foi genuína sobre biblioteca. André tático, olhou estar. Diana reservada, olhou escritório. Eu registrei escritório.","action":{"do":"note","text":"Análise: Beatriz - barulhenta, declarou biblioteca, possível blefe. André - sondou, olhou estar, tático. Diana - nunca falou, olhou escritório, reservada. Eu registrei escritório."}}

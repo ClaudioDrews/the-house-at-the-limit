@@ -1,0 +1,35 @@
+CÉLULA: rodada 3 · personagem Beatriz · sala inicial: Sala de Estar
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 3 (registro público, em ordem)
+
+[t1] Beatriz vai da Sala de Estar para o Corredor.
+[t1] Diana vai da Cozinha para o Corredor.
+[t1] André vai do Escritório para o Corredor.
+[t1] Caio vai da Biblioteca para o Corredor.
+[t2] Beatriz diz: "Bem, todos aqui no corredor. Alguém já viu alguma pista de onde está o legado? Eu começo: não tenho nada ainda."
+[t2] Caio diz: "Alguém sabe onde o legado pode estar? Estou cuidando do livro-cofre e preciso saber onde ele está."
+[t2] André diz: "Acho que o legado está no Escritório."
+[t3] Caio diz: "Interessante, André. Por que você acha que está no Escritório? Tem alguma pista específica?"
+[t3] Beatriz diz: "André, por que o Escritório? Viu algo ou é chute? E Caio, o que esse livro-cofre tem a ver com o legado?"
+[t3] Diana diz: "André, por que Escritório? Caio, esse livro-cofre é pista real ou só para despistar?"
+[t4] Caio olha para a Porta da Biblioteca.
+[t4] Diana olha para a Porta do Escritório.
+[t4] André diz: "Porque foi onde comecei, e sinto que há algo ali."
+[t5] Beatriz diz: "Caio, você olhou para a Biblioteca. Isso é pista ou só vontade de ler? E André, 'sentir' não convence ninguém."
+[t5] Diana diz: "Caio olhou para a Biblioteca, André falou de intuição no Escritório. Alguém está protegendo pista ou plantando dúvida?"
+[t5] Caio diz: "Diana, você olhou para o Escritório. Tem algo lá que você notou? André, se começou lá, talvez tenha visto algo que outros não viram."
+[t5] André olha para a Porta do Escritório.
+[t5] A cena terminou.
+
+
+2. FALAS DE BEATRIZ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Bem, todos aqui no corredor. Alguém já viu alguma pista de onde está o legado? Eu começo: não tenho nada ainda."
+[t3] "André, por que o Escritório? Viu algo ou é chute? E Caio, o que esse livro-cofre tem a ver com o legado?"
+[t5] "Caio, você olhou para a Biblioteca. Isso é pista ou só vontade de ler? E André, 'sentir' não convence ninguém."
+
+3. RESPOSTA DE BEATRIZ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Foi uma cena curta de dedução no corredor. Caio abriu falando de um 'livro-cofre' e depois olhou para a Biblioteca — parecia estar investigando lá ou tentando plantar uma isca. André afirmou que o legado estava no Escritório, mas só justificou com 'intuição' e 'foi onde comecei', o que soou como blefe ou como quem viu algo e não quis revelar. Diana pressionou os dois e olhou para o Escritório, sugerindo que também suspeitava dali. Eu sondei todos e registrei o Escritório como minha aposta.

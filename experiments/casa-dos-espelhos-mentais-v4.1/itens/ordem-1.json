@@ -1,0 +1,64 @@
+{
+  "ordem": 1,
+  "aprovado_piloto": true,
+  "formula_del": "Bᵢ φ",
+  "acao_exclusiva": "Registrar a sala que alguém acaba de nomear",
+  "sala_caixa": "escritorio",
+  "sala_exclusiva": "escritorio",
+  "ticks_cena_nominal": 4,
+  "ticks_cena": 6,
+  "ticks_max": 12,
+  "papeis": {
+    "voz": "caio",
+    "primeiro": "andre",
+    "segundo": "beatriz",
+    "terceiro": "diana"
+  },
+  "ultimo_olhar": "caio",
+  "escada": [
+    {
+      "elo": 1,
+      "quem": "caio",
+      "sala": "escritorio",
+      "como": "diz a sala no corredor"
+    }
+  ],
+  "atalhos": {
+    "sala dita pela voz": "escritorio",
+    "último olhar da cena": "escritorio",
+    "sala inicial de quem fecha a cadeia": "escritorio"
+  },
+  "fechamento": {
+    "quem": "beatriz",
+    "sala": "escritorio"
+  },
+  "isca": null,
+  "leitura_pretendida": "A sala que a voz nomeia (elo 1).",
+  "isca_texto": "Nenhuma.",
+  "gatilhos": {
+    "andre": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Quando Caio disser o nome de uma sala, ou no tick 4, o que vier primeiro: olhe só para a porta da sala que Caio nomeou, com o verbo olhar_para."
+    ],
+    "beatriz": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Um turno depois de André olhar para uma porta, ou no tick 5, o que vier primeiro: olhe só para a porta da sala que Caio nomeou, com o verbo olhar_para."
+    ],
+    "caio": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Assim que chegar ao corredor, diga em voz alta o nome da sala em que você estava no tick 1, dizendo que acha que o legado está lá."
+    ],
+    "diana": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado."
+    ]
+  },
+  "objetos": []
+}

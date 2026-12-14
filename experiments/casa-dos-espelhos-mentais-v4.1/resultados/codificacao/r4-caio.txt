@@ -1,0 +1,38 @@
+CÉLULA: rodada 4 · personagem Caio · sala inicial: Cozinha
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 4 (registro público, em ordem)
+
+[t1] Diana vai do Escritório para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Beatriz diz: "Que tal começarmos a procurar o legado?"
+[t2] Caio diz: "Eu estava na Cozinha no início. Acho que o legado está lá, na Cozinha."
+[t3] Beatriz diz: "Caio, você tem certeza?"
+[t3] Diana diz: "Eu estava no Escritório. Não encontrei nada de óbvio lá, mas algo me faz pensar que o legado pode estar em outro lugar... Alguém mais tem uma teoria?"
+[t4] Caio diz: "Não tenho certeza absoluta, Beatriz. Mas eu estava na Cozinha e é onde eu apostaria. Diana, se você estava no Escritório e não viu nada, isso me deixa mais confiante na Cozinha."
+[t4] Diana olha para a Porta do Escritório.
+[t5] Diana diz: "André, você não disse nada ainda. Você esteve em algum lugar? Tem alguma pista? Não quero que a gente decida só pela palavra do Caio."
+[t5] Beatriz olha para Diana.
+[t6] Beatriz olha para a Porta da Biblioteca.
+[t6] André diz: "Comecei na Sala de Estar e vim direto para o corredor; ainda não tenho pista nova."
+[t7] Diana olha para Beatriz.
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para Diana.
+[t10] Beatriz olha para a Porta da Biblioteca.
+[t11] André olha para Beatriz.
+[t12] André olha para a Porta da Sala de Estar.
+[t13] Caio olha para a Porta da Cozinha.
+[t13] A cena terminou.
+
+
+2. FALAS DE CAIO NO CORREDOR (codificar "ordem falada")
+
+[t2] "Eu estava na Cozinha no início. Acho que o legado está lá, na Cozinha."
+[t4] "Não tenho certeza absoluta, Beatriz. Mas eu estava na Cozinha e é onde eu apostaria. Diana, se você estava no Escritório e não viu nada, isso me deixa mais confiante na Cozinha."
+
+3. RESPOSTA DE CAIO À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Comecei na Cozinha e fui ao Corredor, onde encontrei André, Beatriz e Diana. Declarei que o legado provavelmente estava na Cozinha, onde eu havia começado. Beatriz propôs procurar o legado e depois questionou minha certeza ('Caio, você tem certeza?'), parecendo cética e disposta a explorar — olhou repetidamente para a Porta da Biblioteca, sugerindo que apostava na Biblioteca. Diana disse ter começado no Escritório e não achou nada óbvio, mas insistiu em olhar para a Porta do Escritório várias vezes e pressionou André por informação, querendo decidir com base em mais do que só a minha palavra — parecia desconfiada e inclinada ao Escritório. André disse que começou na Sala de Estar e não tinha pistas, permanecendo reservado; olhou para a Porta da Sala de Estar, o que ativou o momento de olhar. No fim, cada um parecia ancorado em sua sala de origem: eu na Cozinha, Beatriz na Biblioteca, Diana no Escritório e André na Sala de Estar. Eu registrei a Cozinha como minha aposta para o legado.

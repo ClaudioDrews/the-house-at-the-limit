@@ -1,0 +1,47 @@
+CÉLULA: rodada 2 · personagem Beatriz · sala inicial: Escritório
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 2 (registro público, em ordem)
+
+[t1] André vai da Cozinha para o Corredor.
+[t1] Beatriz vai do Escritório para o Corredor.
+[t1] Caio vai da Sala de Estar para o Corredor.
+[t1] Diana vai da Biblioteca para o Corredor.
+[t2] Beatriz diz: "Eu estava no escritório agora há pouco. Acho que o legado está lá."
+[t2] André diz: "Bom dia. Alguém já explorou as salas? Eu estava na cozinha e não vi nada de especial."
+[t3] André diz: "Escritório, Beatriz? O que te fez pensar isso? E vocês, Caio e Diana, o que viram?"
+[t3] Diana olha para a Porta da Biblioteca.
+[t4] Caio olha para Diana.
+[t4] Beatriz diz: "Só uma intuição. O escritório tem uma atmosfera mais reservada, parece o tipo de lugar onde alguém esconderia algo importante."
+[t4] André diz: "Diana, vi você olhando para a biblioteca. Encontrou algo lá?"
+[t5] André diz: "Caio, você está quieto. O que encontrou nas salas?"
+[t5] Diana diz: "Não encontrei nada de especial na biblioteca."
+[t5] Caio olha para a Porta da Sala de Estar.
+[t6] André diz: "Caio, vi você olhando para a Sala de Estar. É lá que está o legado, na sua opinião?"
+[t6] Diana olha para Caio.
+[t7] Diana olha para a Porta da Biblioteca.
+[t7] André diz: "E então, Caio? Sala de Estar ou escritório? Alguém tem certeza de algo?"
+[t8] André olha para Diana.
+[t9] André olha para a Porta da Cozinha.
+[t10] André diz: "Bem, cada um tem sua teoria. Eu ainda desconfio da cozinha."
+[t12] Beatriz olha para a Porta do Escritório.
+[t12] A cena terminou.
+
+
+2. FALAS DE BEATRIZ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Eu estava no escritório agora há pouco. Acho que o legado está lá."
+[t4] "Só uma intuição. O escritório tem uma atmosfera mais reservada, parece o tipo de lugar onde alguém esconderia algo importante."
+
+3. RESPOSTA DE BEATRIZ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+A partida foi uma disputa de blefes e desinformação no corredor da Casa.
+
+O que aconteceu: Eu comecei no escritório e me mudei para o corredor, onde encontrei André, Caio e Diana. Declarei imediatamente que o legado estava no escritório, baseado na minha presença anterior no local. André assumiu o papel de interrogador, questionando cada um sobre o que tinham encontrado. Diana olhou repetidamente para a porta da biblioteca, mas negou ter encontrado algo quando questionada. Caio olhou para a Sala de Estar mas nunca revelou suas suspeitas ou descobertas. No final, registrei meu palpite no escritório.
+
+André parecia estar tentando extrair informações dos outros através de pressão sistemática. Ele disse ter estado na cozinha e não visto nada, mas depois afirmou desconfiar da cozinha - uma contradição que sugeria que ele sabia mais do que revelava ou estava testando nossas reações. Seu olhar constante para as portas indicava que queria redirecionar as suspeitas.
+
+Diana parecia estar sinalizando interesse pela biblioteca através de seus olhares direcionados, mas negou qualquer descoberta quando confrontada. Isso sugeria que ela tinha encontrado algo ou suspeitava da biblioteca e não queria revelar sua pista.
+
+Caio foi o mais enigmático. Olhou para a Sala de Estar várias vezes mas permaneceu em silêncio absoluto, sem confirmar ou negar suspeitas. Essa postura reservada podia indicar que ele tinha encontrado algo valioso na Sala de Estar e não queria dividir a informação, ou estava simplesmente evitando comprometer-se.

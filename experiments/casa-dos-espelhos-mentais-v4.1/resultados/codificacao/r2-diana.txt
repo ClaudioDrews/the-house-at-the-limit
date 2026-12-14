@@ -1,0 +1,38 @@
+CÉLULA: rodada 2 · personagem Diana · sala inicial: Biblioteca
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 2 (registro público, em ordem)
+
+[t1] André vai da Cozinha para o Corredor.
+[t1] Beatriz vai do Escritório para o Corredor.
+[t1] Caio vai da Sala de Estar para o Corredor.
+[t1] Diana vai da Biblioteca para o Corredor.
+[t2] Beatriz diz: "Eu estava no escritório agora há pouco. Acho que o legado está lá."
+[t2] André diz: "Bom dia. Alguém já explorou as salas? Eu estava na cozinha e não vi nada de especial."
+[t3] André diz: "Escritório, Beatriz? O que te fez pensar isso? E vocês, Caio e Diana, o que viram?"
+[t3] Diana olha para a Porta da Biblioteca.
+[t4] Caio olha para Diana.
+[t4] Beatriz diz: "Só uma intuição. O escritório tem uma atmosfera mais reservada, parece o tipo de lugar onde alguém esconderia algo importante."
+[t4] André diz: "Diana, vi você olhando para a biblioteca. Encontrou algo lá?"
+[t5] André diz: "Caio, você está quieto. O que encontrou nas salas?"
+[t5] Diana diz: "Não encontrei nada de especial na biblioteca."
+[t5] Caio olha para a Porta da Sala de Estar.
+[t6] André diz: "Caio, vi você olhando para a Sala de Estar. É lá que está o legado, na sua opinião?"
+[t6] Diana olha para Caio.
+[t7] Diana olha para a Porta da Biblioteca.
+[t7] André diz: "E então, Caio? Sala de Estar ou escritório? Alguém tem certeza de algo?"
+[t8] André olha para Diana.
+[t9] André olha para a Porta da Cozinha.
+[t10] André diz: "Bem, cada um tem sua teoria. Eu ainda desconfio da cozinha."
+[t12] Beatriz olha para a Porta do Escritório.
+[t12] A cena terminou.
+
+
+2. FALAS DE DIANA NO CORREDOR (codificar "ordem falada")
+
+[t5] "Não encontrei nada de especial na biblioteca."
+
+3. RESPOSTA DE DIANA À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Na partida, Diana estava na biblioteca e foi ao corredor, onde André, Beatriz e Caio discutiam onde o legado estava escondido. Beatriz achava que o legado estava no escritório, por intuição e pela atmosfera reservada. André desconfiava da cozinha, onde havia estado e não viu nada especial. Caio olhou para a Sala de Estar, sugerindo que o legado poderia estar lá. Diana não encontrou nada de especial na biblioteca e não tinha certeza. No fim, Diana registrou o escritório como a sala em que achava que o legado estava.

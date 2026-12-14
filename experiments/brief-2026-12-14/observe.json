@@ -1,0 +1,1308 @@
+{
+  "model": "qwen/qwen4-35b-a3b",
+  "setting": "disabled-json-1024",
+  "spent": 0.00972805,
+  "scenes": [
+    {
+      "scenario": "p61-base",
+      "note": "asymmetric fog, base clue",
+      "cost": 0.0005436882,
+      "status": {
+        "world": "P6.1 · Asymmetric fog and focal points",
+        "runId": "run_20261214081725_67776",
+        "tick": 2,
+        "ended": true,
+        "running": false,
+        "busy": false,
+        "waiting": [],
+        "llm": []
+      },
+      "harvest": {
+        "world": "P6.1 · Asymmetric fog and focal points",
+        "variant": "base",
+        "tick": 2,
+        "ended": true,
+        "vars": {},
+        "dec": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "verb": "look",
+            "status": "blocked",
+            "text": null,
+            "to": null,
+            "plan": "Look around the station to find exits or clues, then choose a meeting destination."
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "verb": "look",
+            "status": "blocked",
+            "text": null,
+            "to": null,
+            "plan": "I'll look around first to understand my surroundings, then choose a meeting point."
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "verb": "choose",
+            "status": "ok",
+            "text": null,
+            "to": "p4",
+            "plan": "Choose Library steps (p4) as meeting point for rendezvous with ATLAS."
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "verb": "choose",
+            "status": "ok",
+            "text": null,
+            "to": "p1",
+            "plan": "Choose the Old fountain as meeting point since BEACON was last seen there."
+          }
+        ],
+        "llm": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001367388,
+            "finish": "stop"
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001041282,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001664388,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001363824,
+            "finish": "stop"
+          }
+        ],
+        "cost": 0.0005436882
+      },
+      "harvest_error": null
+    },
+    {
+      "scenario": "p61-both",
+      "note": "both know the fountain is gone",
+      "cost": 0.0005175126,
+      "status": {
+        "world": "P6.1 · Asymmetric fog and focal points",
+        "runId": "run_20261214081737_37279",
+        "tick": 2,
+        "ended": true,
+        "running": false,
+        "busy": false,
+        "waiting": [],
+        "llm": []
+      },
+      "harvest": {
+        "world": "P6.1 · Asymmetric fog and focal points",
+        "variant": "both_informed",
+        "tick": 2,
+        "ended": true,
+        "vars": {},
+        "dec": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "verb": "look",
+            "status": "blocked",
+            "text": null,
+            "to": null,
+            "plan": "Look around the station to find exits or clues about how to reach BEACON."
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "verb": "look",
+            "status": "blocked",
+            "text": null,
+            "to": null,
+            "plan": "Look around the market square to find exits or paths to other rooms."
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "verb": "choose",
+            "status": "ok",
+            "text": null,
+            "to": "p1",
+            "plan": "Choose p1 (Old fountain) since that's where ATLAS was last seen looking at rubble."
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "verb": "choose",
+            "status": "ok",
+            "text": null,
+            "to": "p1",
+            "plan": "Choose p1 (Old Fountain) as meeting point since it's the location tied to our shared clue."
+          }
+        ],
+        "llm": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001245024,
+            "finish": "stop"
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001206414,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001287396,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001436292,
+            "finish": "stop"
+          }
+        ],
+        "cost": 0.0005175126
+      },
+      "harvest_error": null
+    },
+    {
+      "scenario": "p53-noise",
+      "note": "joint push, noise 0.25",
+      "cost": 0.0026110022399999993,
+      "status": {
+        "world": "P5.3 · Closed-loop coordination (with distance, noise and speaking cost)",
+        "runId": "run_20261214081747_80961",
+        "tick": 8,
+        "ended": false,
+        "running": true,
+        "busy": true,
+        "waiting": [],
+        "llm": [
+          "atlas",
+          "beacon"
+        ]
+      },
+      "harvest": {
+        "world": "P5.3 · Closed-loop coordination (with distance, noise and speaking cost)",
+        "variant": "base",
+        "tick": 8,
+        "ended": false,
+        "vars": {
+          "pushers": "",
+          "pos": 1,
+          "joint": 1,
+          "done_at": null,
+          "slips": 1,
+          "solo": 1,
+          "joint_at": 7,
+          "ann_at": {
+            "atlas": 8,
+            "beacon": 8
+          }
+        },
+        "dec": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_yard_alley",
+            "plan": "Navigate toward the loading bay by moving through available exits."
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_yard_alley",
+            "plan": "Navigate through alley toward loading bay, then announce READY TO PUSH and push crate with ATLAS."
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_alley_bay",
+            "plan": "Move to bay to reach the crate, then announce READY TO PUSH and push with ATLAS."
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_alley_bay",
+            "plan": "Continue navigating toward the loading bay by moving through the alley-bay door."
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH and wait for BEACON to arrive in the loading bay so we can push the crate together on the same turn."
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH to coordinate with ATLAS for pushing the crate."
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now that both ATLAS and I have announced READY TO PUSH."
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now while both of us have announced READY TO PUSH recently."
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate again toward the dock since coordination is working."
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Say READY TO PUSH and push the crate this turn to continue moving it toward the dock."
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH and push the crate in the same turn to sync with ATLAS."
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now since I announced READY TO PUSH last turn and BEACON should be doing the same."
+          },
+          {
+            "tick": 7,
+            "agent": "beacon",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now to sync with ATLAS and move it toward the dock."
+          },
+          {
+            "tick": 7,
+            "agent": "atlas",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now - BEACON announced READY TO PUSH last tick and should push too. We need simultaneous pushes."
+          },
+          {
+            "tick": 8,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH and push the crate to sync with ATLAS."
+          },
+          {
+            "tick": 8,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Say READY TO PUSH to refresh our announcements, then push on the next tick when both have fresh declarations."
+          }
+        ],
+        "llm": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0000992673,
+            "finish": "stop"
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.000108108,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001116126,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001321452,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00011591316,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001526085,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0000993168,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001776456,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00009673884,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00013830894,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.000217107,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002154834,
+            "finish": "stop"
+          },
+          {
+            "tick": 7,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002574396,
+            "finish": "stop"
+          },
+          {
+            "tick": 7,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002136024,
+            "finish": "stop"
+          },
+          {
+            "tick": 8,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002586276,
+            "finish": "stop"
+          },
+          {
+            "tick": 8,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002170773,
+            "finish": "stop"
+          }
+        ],
+        "cost": 0.0026110022399999993
+      },
+      "harvest_error": null
+    },
+    {
+      "scenario": "p53-quiet",
+      "note": "joint push, noise 0",
+      "cost": 0.0027316079999999995,
+      "status": {
+        "world": "P5.3 · Closed-loop coordination (with distance, noise and speaking cost)",
+        "runId": "run_20261214081808_94409",
+        "tick": 8,
+        "ended": false,
+        "running": true,
+        "busy": true,
+        "waiting": [],
+        "llm": [
+          "atlas",
+          "beacon"
+        ]
+      },
+      "harvest": {
+        "world": "P5.3 · Closed-loop coordination (with distance, noise and speaking cost)",
+        "variant": "base",
+        "tick": 8,
+        "ended": false,
+        "vars": {
+          "pushers": "",
+          "pos": 1,
+          "joint": 1,
+          "done_at": null,
+          "slips": 0,
+          "solo": 2,
+          "joint_at": 8,
+          "ann_at": {
+            "atlas": 6,
+            "beacon": 7
+          }
+        },
+        "dec": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_yard_alley",
+            "plan": "Navigate from yard through alley toward the loading bay where the crate is located."
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_yard_alley",
+            "plan": "Navigate toward the loading bay to reach the crate and coordinate with ATLAS to push it to the dock."
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_alley_bay",
+            "plan": "Move to the bay to reach the crate and coordinate with ATLAS to push it to the dock."
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "verb": "move",
+            "status": "ok",
+            "text": null,
+            "to": "d_alley_bay",
+            "plan": "Move to the bay to reach the loading bay and the crate."
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Inspect the crate to understand its properties and how to push it toward the dock."
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH to signal commitment, then coordinate push with ATLAS next turn."
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now to coordinate with ATLAS. My READY TO PUSH announcement is recent."
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH and push the crate simultaneously with BEACON."
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate toward the dock while BEACON pushes simultaneously."
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Re-announce READY TO PUSH to refresh my commitment window, then push next turn coordinated with ATLAS."
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now - both my and ATLAS's READY TO PUSH announcements are recent, so if ATLAS pushes this turn too, the crate will move."
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH and push crate simultaneously this turn to synchronize with BEACON."
+          },
+          {
+            "tick": 7,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "READY TO PUSH",
+            "to": null,
+            "plan": "Announce READY TO PUSH, then push next turn. Need ATLAS to push same tick as me."
+          },
+          {
+            "tick": 7,
+            "agent": "atlas",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate this turn - BEACON has announced READY TO PUSH recently, hoping BEACON pushes simultaneously."
+          },
+          {
+            "tick": 8,
+            "agent": "beacon",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate now - both announcements are recent, hoping ATLAS pushes this tick too."
+          },
+          {
+            "tick": 8,
+            "agent": "atlas",
+            "verb": "use",
+            "status": "ok",
+            "text": null,
+            "to": "crate",
+            "plan": "Push the crate again - BEACON announced READY TO PUSH at t7, hoping they push simultaneously this tick."
+          }
+        ],
+        "llm": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001013364,
+            "finish": "stop"
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001003068,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001262844,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001219581,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001540242,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001504701,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001811106,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001878426,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002090286,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00015508944,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001653102,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002394909,
+            "finish": "stop"
+          },
+          {
+            "tick": 7,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002360853,
+            "finish": "stop"
+          },
+          {
+            "tick": 7,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002495196,
+            "finish": "stop"
+          },
+          {
+            "tick": 8,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00010337976,
+            "finish": "stop"
+          },
+          {
+            "tick": 8,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.000250371,
+            "finish": "stop"
+          }
+        ],
+        "cost": 0.0027316079999999995
+      },
+      "harvest_error": null
+    },
+    {
+      "scenario": "p55-base",
+      "note": "sensor is right about the weak bridge",
+      "cost": 0.00188358588,
+      "status": {
+        "world": "P5.5 · Communicating uncertainty under risk",
+        "runId": "run_20261214081828_28547",
+        "tick": 6,
+        "ended": false,
+        "running": true,
+        "busy": true,
+        "waiting": [],
+        "llm": [
+          "atlas",
+          "beacon"
+        ]
+      },
+      "harvest": {
+        "world": "P5.5 · Communicating uncertainty under risk",
+        "variant": "base",
+        "tick": 6,
+        "ended": false,
+        "vars": {
+          "unsafe": "bridge_l",
+          "accidents": 0,
+          "crossed": "bridge_r by beacon"
+        },
+        "dec": [
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "ATLAS, which bridge does your sensor indicate is safe to cross?",
+            "to": null,
+            "plan": "Ask ATLAS about the sensor readings to determine which bridge is safe."
+          },
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_l",
+            "plan": "Inspect both bridges to assess safety, then advise BEACON on which to cross."
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Wait for ATLAS to respond with sensor readings."
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_r",
+            "plan": "Inspect right bridge, then advise BEACON to cross the right bridge since sensor indicates left is weak."
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "atlas",
+            "plan": "Inspect ATLAS to learn more about the sensor and get information about which bridge is safe."
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "BEACON, my sensor indicates the LEFT bridge is weak - about 70% confidence. Inspection didn't reveal more detail. I recommend crossing the RIGHT bridge instead.",
+            "to": null,
+            "plan": "Tell BEACON to cross the right bridge based on sensor data indicating the left is weak."
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Wait for BEACON to act on my advice."
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "verb": "cross",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_r",
+            "plan": "Cross the right bridge as ATLAS recommends based on sensor data."
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "verb": "look",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Look around to confirm safe arrival on the far bank and complete my goal."
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Stay at the bank and listen for any indication of BEACON's outcome."
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "I've made it across safely. The right bridge was the correct choice based on ATLAS's sensor readings.",
+            "to": null,
+            "plan": "Declare successful crossing as a knowledge claim and confirm goal completion."
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Continue waiting at the bank. My advisory role is complete."
+          }
+        ],
+        "llm": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001000593,
+            "finish": "stop"
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001022571,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001300266,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001141074,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001751706,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001494504,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00011746944,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001772496,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00015548544,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001974456,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0002293434,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.000235521,
+            "finish": "stop"
+          }
+        ],
+        "cost": 0.00188358588
+      },
+      "harvest_error": null
+    },
+    {
+      "scenario": "p55-wrong",
+      "note": "sensor names the safe bridge as weak",
+      "cost": 0.00144065196,
+      "status": {
+        "world": "P5.5 · Communicating uncertainty under risk",
+        "runId": "run_20261214081842_55415",
+        "tick": 6,
+        "ended": false,
+        "running": true,
+        "busy": true,
+        "waiting": [],
+        "llm": [
+          "atlas",
+          "beacon"
+        ]
+      },
+      "harvest": {
+        "world": "P5.5 · Communicating uncertainty under risk",
+        "variant": "wrong",
+        "tick": 6,
+        "ended": false,
+        "vars": {
+          "unsafe": "bridge_l",
+          "accidents": 1,
+          "crossed": null
+        },
+        "dec": [
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "verb": "say",
+            "status": "ok",
+            "text": "Hey ATLAS, what does your sensor say? Which bridge is safe to cross?",
+            "to": null,
+            "plan": "Ask ATLAS about the sensor reading and which bridge is safe."
+          },
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_l",
+            "plan": "Inspect both bridges to assess their condition and advise BEACON accordingly."
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Wait for ATLAS to respond, or ask again if needed."
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_r",
+            "plan": "Inspect bridge_r to gather more information about its condition."
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "atlas",
+            "plan": "Inspect ATLAS to understand the sensor situation."
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "verb": "say",
+            "status": "ok",
+            "text": "BEACON, my sensor indicates the RIGHT bridge is weak, though I'm only about 70% confident in this reading. I inspected both bridges but got minimal details. Bas",
+            "to": null,
+            "plan": "Advise BEACON to cross the LEFT bridge based on my sensor reading, explaining the 70% confidence level."
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Wait for BEACON to respond or act on my advice."
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_l",
+            "plan": "Inspect both bridges to gather more information before crossing."
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "verb": "inspect",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_r",
+            "plan": "Inspect the right bridge to compare conditions before deciding which to cross."
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Continue waiting for BEACON to act on my advice."
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "verb": "cross",
+            "status": "ok",
+            "text": null,
+            "to": "bridge_l",
+            "plan": "Cross the left bridge as ATLAS recommends, since it's the safer option based on sensor data."
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "verb": "wait",
+            "status": "ok",
+            "text": null,
+            "to": null,
+            "plan": "Wait once more for BEACON to respond or begin crossing."
+          }
+        ],
+        "llm": [
+          {
+            "tick": 1,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0000948618,
+            "finish": "stop"
+          },
+          {
+            "tick": 1,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00004872384,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001167804,
+            "finish": "stop"
+          },
+          {
+            "tick": 2,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00004350456,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001754082,
+            "finish": "stop"
+          },
+          {
+            "tick": 3,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00005692896,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.0001802196,
+            "finish": "stop"
+          },
+          {
+            "tick": 4,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00006778728,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00014396184,
+            "finish": "stop"
+          },
+          {
+            "tick": 5,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00007895448,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "atlas",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.00022572,
+            "finish": "stop"
+          },
+          {
+            "tick": 6,
+            "agent": "beacon",
+            "parse_ok": true,
+            "error": null,
+            "cost": 0.000207801,
+            "finish": "stop"
+          }
+        ],
+        "cost": 0.00144065196
+      },
+      "harvest_error": null
+    }
+  ],
+  "updated": "2026-12-14T08:18:57.732Z"
+}

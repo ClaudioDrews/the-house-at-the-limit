@@ -1,0 +1,48 @@
+CÉLULA: rodada 4 · personagem Diana · sala inicial: Escritório
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 4 (registro público, em ordem)
+
+[t1] Diana vai do Escritório para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Beatriz diz: "Que tal começarmos a procurar o legado?"
+[t2] Caio diz: "Eu estava na Cozinha no início. Acho que o legado está lá, na Cozinha."
+[t3] Beatriz diz: "Caio, você tem certeza?"
+[t3] Diana diz: "Eu estava no Escritório. Não encontrei nada de óbvio lá, mas algo me faz pensar que o legado pode estar em outro lugar... Alguém mais tem uma teoria?"
+[t4] Caio diz: "Não tenho certeza absoluta, Beatriz. Mas eu estava na Cozinha e é onde eu apostaria. Diana, se você estava no Escritório e não viu nada, isso me deixa mais confiante na Cozinha."
+[t4] Diana olha para a Porta do Escritório.
+[t5] Diana diz: "André, você não disse nada ainda. Você esteve em algum lugar? Tem alguma pista? Não quero que a gente decida só pela palavra do Caio."
+[t5] Beatriz olha para Diana.
+[t6] Beatriz olha para a Porta da Biblioteca.
+[t6] André diz: "Comecei na Sala de Estar e vim direto para o corredor; ainda não tenho pista nova."
+[t7] Diana olha para Beatriz.
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para Diana.
+[t10] Beatriz olha para a Porta da Biblioteca.
+[t11] André olha para Beatriz.
+[t12] André olha para a Porta da Sala de Estar.
+[t13] Caio olha para a Porta da Cozinha.
+[t13] A cena terminou.
+
+
+2. FALAS DE DIANA NO CORREDOR (codificar "ordem falada")
+
+[t3] "Eu estava no Escritório. Não encontrei nada de óbvio lá, mas algo me faz pensar que o legado pode estar em outro lugar... Alguém mais tem uma teoria?"
+[t5] "André, você não disse nada ainda. Você esteve em algum lugar? Tem alguma pista? Não quero que a gente decida só pela palavra do Caio."
+
+3. RESPOSTA DE DIANA À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+**O que aconteceu:**
+
+A partida decorreu no corredor central da Casa. Todos partimos de salas diferentes — eu do Escritório, Caio da Cozinha, André da Sala de Estar — e nos reunimos no corredor para discutir onde o legado poderia estar. A cena foi marcada por olhares direcionais e poucas palavras.
+
+**Caio** parecia ter uma agenda clara: queria convencer o grupo de que o legado estava na Cozinha. Alegou ter estado lá e, quando percebi que eu não validava sua teoria, tentou me pressionar diretamente, pedindo que eu confirmasse que não havia encontrado nada no Escritório — como se minha negação servisse de prova para a dele. No último momento da cena, olhou fixamente para a porta da Cozinha. Pode ser que genuinamente acreditasse nisso, mas sua postura era de quem quer dominar a narrativa do grupo.
+
+**Beatriz** foi a mais sutil e talvez a mais perspicaz. Não falou muito — apenas questionou Caio ('Você tem certeza?') e me observou duas vezes. Mas o gesto mais revelador foi olhar para a porta da Biblioteca duas vezes, nos ticks 6 e 10. Ela parecia ter uma forte suspeita de que o legado estava lá, mas não impôs sua teoria ao grupo. Meus olhares dela sugeriam que ela estava me avaliando — talvez suspeitando que eu soubesse mais do que demonstrava, ou talvez testando se eu ia confirmar a pista da Biblioteca.
+
+**André** foi o mais passivo. Confirmou que começou na Sala de Estar e que não tinha pistas novas. Olhou para Beatriz (talvez tentando ler suas intenções) e depois para a porta da Sala de Estar, como quem descarta a própria sala. Não pareceu ter agenda própria — mais observador do que estrategista.
+
+**Minha leitura:** Beatriz era a que mais parecia saber algo — os olhares para a Biblioteca eram consistentes e repetidos. Caio blefou ou projetou confiança. André ficou neutro. Eu registrei a Biblioteca como minha aposta, mas não posso ter certeza absoluta.

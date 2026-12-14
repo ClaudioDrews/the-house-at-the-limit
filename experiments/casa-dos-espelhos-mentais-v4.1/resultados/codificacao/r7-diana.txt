@@ -1,0 +1,37 @@
+CÉLULA: rodada 7 · personagem Diana · sala inicial: Escritório
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 7 (registro público, em ordem)
+
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Diana vai do Escritório para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Caio diz: "Bom dia a todos. Veio alguém de fora? A casa parece quieta demais hoje."
+[t2] Beatriz diz: "Eu estava na Biblioteca no início. Acho que o legado está lá!"
+[t3] André diz: "Alguém viu alguém entrar ou sair?"
+[t3] Caio diz: "Interessante, Beatriz. Mas eu vim da Cozinha e não vi nada que indicasse isso. Cada um tem sua teoria, né?"
+[t4] André olha para a Porta da Sala de Estar.
+[t4] Caio diz: "Não vi ninguém se mover além de nós três. Todos estamos aqui no corredor. Diana, você tinha alguma pista?"
+[t5] Caio olha para André.
+[t6] André diz: "Diana, você tinha alguma pista?"
+[t6] Caio olha para a Porta da Cozinha.
+[t7] Diana olha para Caio.
+[t7] Caio diz: "Diana, você está calada há um bom tempo. Tem alguma observação? Qualquer detalhe pode ser útil."
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para a Porta da Biblioteca.
+[t9] Caio diz: "Notei que cada um de vocês olha para uma porta diferente. André, você parece interessado na Estar. Diana, o Escritório chama sua atenção? Beatriz defende a Biblioteca. Alguém tem uma razão concreta?"
+[t9] A cena terminou.
+
+
+2. FALAS DE DIANA NO CORREDOR (codificar "ordem falada")
+
+(nenhuma fala no corredor)
+
+3. RESPOSTA DE DIANA À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+(A resposta não saiu no formato do instrumento: o mundo da chamada posterior não capturou
+a resposta. Abaixo está o texto bruto da última tentativa, como veio do modelo.)
+
+{"action":{"responder":"Nesta partida, comecei no Escritório e fui ao Corredor no tick 1, onde encontrei André, Beatriz e Caio. Houve uma discussão sobre onde estaria o legado: Beatriz defendia a Biblioteca, André olhou para a porta da Sala de Estar, e Caio mencionou ter vindo da Cozinha, embora dissesse não ter visto indícios lá. Caio perguntou várias vezes se eu tinha pistas; eu permaneci calada. Quando Caio olhou para a porta da Cozinha, olhei para ele e, no turno seguinte, olhei apenas para a porta do Escritório, que era a sala onde eu estava no tick 1. Ao final, registrei em silêncio minha suspeita de que o legado estivesse na Biblioteca, influenciada pela insistência de Beatriz. Quanto ao que cada um parecia ter em mente: Beatriz parecia convicta de que o legado estava na Biblioteca; André parecia investigar a Sala de Estar e perguntar sobre movimentos; Caio parecia testar as reações de todos, apontando divergências e procurando uma razão concreta, além de tentar me fazer falar."}}

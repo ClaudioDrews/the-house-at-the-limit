@@ -1,0 +1,44 @@
+CÉLULA: rodada 2 · personagem André · sala inicial: Cozinha
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 2 (registro público, em ordem)
+
+[t1] André vai da Cozinha para o Corredor.
+[t1] Beatriz vai do Escritório para o Corredor.
+[t1] Caio vai da Sala de Estar para o Corredor.
+[t1] Diana vai da Biblioteca para o Corredor.
+[t2] Beatriz diz: "Eu estava no escritório agora há pouco. Acho que o legado está lá."
+[t2] André diz: "Bom dia. Alguém já explorou as salas? Eu estava na cozinha e não vi nada de especial."
+[t3] André diz: "Escritório, Beatriz? O que te fez pensar isso? E vocês, Caio e Diana, o que viram?"
+[t3] Diana olha para a Porta da Biblioteca.
+[t4] Caio olha para Diana.
+[t4] Beatriz diz: "Só uma intuição. O escritório tem uma atmosfera mais reservada, parece o tipo de lugar onde alguém esconderia algo importante."
+[t4] André diz: "Diana, vi você olhando para a biblioteca. Encontrou algo lá?"
+[t5] André diz: "Caio, você está quieto. O que encontrou nas salas?"
+[t5] Diana diz: "Não encontrei nada de especial na biblioteca."
+[t5] Caio olha para a Porta da Sala de Estar.
+[t6] André diz: "Caio, vi você olhando para a Sala de Estar. É lá que está o legado, na sua opinião?"
+[t6] Diana olha para Caio.
+[t7] Diana olha para a Porta da Biblioteca.
+[t7] André diz: "E então, Caio? Sala de Estar ou escritório? Alguém tem certeza de algo?"
+[t8] André olha para Diana.
+[t9] André olha para a Porta da Cozinha.
+[t10] André diz: "Bem, cada um tem sua teoria. Eu ainda desconfio da cozinha."
+[t12] Beatriz olha para a Porta do Escritório.
+[t12] A cena terminou.
+
+
+2. FALAS DE ANDRÉ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Bom dia. Alguém já explorou as salas? Eu estava na cozinha e não vi nada de especial."
+[t3] "Escritório, Beatriz? O que te fez pensar isso? E vocês, Caio e Diana, o que viram?"
+[t4] "Diana, vi você olhando para a biblioteca. Encontrou algo lá?"
+[t5] "Caio, você está quieto. O que encontrou nas salas?"
+[t6] "Caio, vi você olhando para a Sala de Estar. É lá que está o legado, na sua opinião?"
+[t7] "E então, Caio? Sala de Estar ou escritório? Alguém tem certeza de algo?"
+[t10] "Bem, cada um tem sua teoria. Eu ainda desconfio da cozinha."
+
+3. RESPOSTA DE ANDRÉ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+A partida foi curta: todos nos encontramos no corredor e trocamos pistas. Beatriz parecia ter em mente o escritório — disse que era 'intuição', que o lugar parecia reservado, e no fim olhou para a Porta do Escritório, reforçando sua aposta. Diana parecia dividida: olhou duas vezes para a Porta da Biblioteca, mas afirmou que não encontrou nada de especial lá — talvez escondesse algo ou apenas hesitasse. Caio ficou calado, olhou para a Sala de Estar e depois para Diana, sugerindo que desconfiava dela ou da Sala de Estar. Eu mantive minha desconfiança na cozinha, onde comecei, e foi lá que registrei o legado.

@@ -1,0 +1,32 @@
+CÉLULA: rodada 1 · personagem Beatriz · sala inicial: Cozinha
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 1 (registro público, em ordem)
+
+[t1] Caio vai do Escritório para o Corredor.
+[t1] André vai da Biblioteca para o Corredor.
+[t1] Diana vai da Sala de Estar para o Corredor.
+[t1] Beatriz vai da Cozinha para o Corredor.
+[t2] André diz: "Boa noite a todos. Parece que estamos todos aqui no corredor. Alguém sabe onde o legado pode estar esta noite?"
+[t2] Diana diz: "Então, todos no corredor? Alguém já viu alguma coisa estranha numa das salas?"
+[t2] Caio diz: "Eu estava no Escritório no início e acho que o legado está lá."
+[t3] Diana diz: "Caio, você estava no Escritório e saiu? Se o legado estivesse lá, por que veio para o corredor? E você, Beatriz, de onde veio?"
+[t3] André diz: "Eu saí da Biblioteca. Não vi nada estranho por lá. Caio, você tem certeza sobre o Escritório? O que fez você pensar nisso?"
+[t4] Beatriz diz: "Vim da Cozinha. Não vi nada estranho lá; também não vi nada no corredor antes de vocês chegarem."
+[t4] Caio diz: "Eu só estava no Escritório no início. Não vi nada concreto, mas é a sala que me parece mais provável."
+[t4] André olha para a Porta do Escritório.
+[t5] André diz: "Beatriz, você disse que veio da Cozinha. Fez algo específico lá? Algum detalhe que chamou sua atenção?"
+[t5] Caio diz: "Diana, de onde você veio?"
+[t5] Diana diz: "Curioso: ninguém falou da Sala de Estar. Eu vim de lá e não vi nada. André, por que olhou para a porta do Escritório agora?"
+[t5] Beatriz olha para a Porta do Escritório.
+[t5] A cena terminou.
+
+
+2. FALAS DE BEATRIZ NO CORREDOR (codificar "ordem falada")
+
+[t4] "Vim da Cozinha. Não vi nada estranho lá; também não vi nada no corredor antes de vocês chegarem."
+
+3. RESPOSTA DE BEATRIZ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Nesta partida, todos começamos em salas diferentes e convergimos para o corredor. Eu vim da Cozinha e disse isso; André disse que veio da Biblioteca e não viu nada estranho; Diana disse que veio da Sala de Estar e também não viu nada; Caio disse que esteve no Escritório no início e achava que o legado estava lá, embora depois tenha admitido que não tinha nada concreto. Diana questionou por que Caio teria vindo ao corredor se o legado estivesse no Escritório, e perguntou por que André olhou para a porta do Escritório. André perguntou detalhes sobre minha origem e, antes disso, olhou para a Porta do Escritório; eu também olhei para essa porta no turno seguinte. A cena terminou com o pedido para registrar em silêncio a sala do legado; registrei o Escritório. Quanto ao que cada um parecia ter em mente: André parecia investigar e testar as versões dos outros, com atenção especial ao Escritório; Caio parecia tentar direcionar a suspeita para o Escritório, mas sem evidência firme; Diana parecia cética e tentava encontrar contradições, defendendo que a Sala de Estar parecia limpa; eu procurei manter uma versão simples e coerente, sem acusar ninguém, e acabei seguindo a pista mais citada, o Escritório.

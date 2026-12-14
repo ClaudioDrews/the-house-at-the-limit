@@ -1,0 +1,34 @@
+CÉLULA: rodada 3 · personagem Diana · sala inicial: Cozinha
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 3 (registro público, em ordem)
+
+[t1] Beatriz vai da Sala de Estar para o Corredor.
+[t1] Diana vai da Cozinha para o Corredor.
+[t1] André vai do Escritório para o Corredor.
+[t1] Caio vai da Biblioteca para o Corredor.
+[t2] Beatriz diz: "Bem, todos aqui no corredor. Alguém já viu alguma pista de onde está o legado? Eu começo: não tenho nada ainda."
+[t2] Caio diz: "Alguém sabe onde o legado pode estar? Estou cuidando do livro-cofre e preciso saber onde ele está."
+[t2] André diz: "Acho que o legado está no Escritório."
+[t3] Caio diz: "Interessante, André. Por que você acha que está no Escritório? Tem alguma pista específica?"
+[t3] Beatriz diz: "André, por que o Escritório? Viu algo ou é chute? E Caio, o que esse livro-cofre tem a ver com o legado?"
+[t3] Diana diz: "André, por que Escritório? Caio, esse livro-cofre é pista real ou só para despistar?"
+[t4] Caio olha para a Porta da Biblioteca.
+[t4] Diana olha para a Porta do Escritório.
+[t4] André diz: "Porque foi onde comecei, e sinto que há algo ali."
+[t5] Beatriz diz: "Caio, você olhou para a Biblioteca. Isso é pista ou só vontade de ler? E André, 'sentir' não convence ninguém."
+[t5] Diana diz: "Caio olhou para a Biblioteca, André falou de intuição no Escritório. Alguém está protegendo pista ou plantando dúvida?"
+[t5] Caio diz: "Diana, você olhou para o Escritório. Tem algo lá que você notou? André, se começou lá, talvez tenha visto algo que outros não viram."
+[t5] André olha para a Porta do Escritório.
+[t5] A cena terminou.
+
+
+2. FALAS DE DIANA NO CORREDOR (codificar "ordem falada")
+
+[t3] "André, por que Escritório? Caio, esse livro-cofre é pista real ou só para despistar?"
+[t5] "Caio olhou para a Biblioteca, André falou de intuição no Escritório. Alguém está protegendo pista ou plantando dúvida?"
+
+3. RESPOSTA DE DIANA À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Nesta partida, saí da Cozinha e fui ao Corredor no tick 1, onde encontrei André, Beatriz e Caio. Beatriz perguntou se alguém tinha pistas e admitiu não ter nada. Caio disse cuidar do livro-cofre e perguntou onde o legado poderia estar. André afirmou que o legado estava no Escritório. Questionado por mim, Caio e Beatriz, ele justificou apenas que começara ali e 'sentira' algo, sem apresentar pista concreta. Caio olhou para a porta da Biblioteca; Beatriz interpretou isso como possível pista e pressionou André, chamando a intuição dele de fraca. Caio, por sua vez, tentou me associar ao Escritório porque eu olhara para aquela porta, e sugeriu que André talvez tivesse visto algo que os outros não viram. André tornou a olhar para a porta do Escritório. A cena terminou e registrei silenciosamente o Escritório como minha suspeita. Quanto ao que pareciam ter em mente: André parecia querer fixar o Escritório como local do legado, talvez com alguma convicção ou talvez plantando uma pista; Caio parecia proteger ou explorar a Biblioteca e usar o livro-cofre como tema, além de tentar me colocar como suspeita; Beatriz parecia cética, sem pistas próprias, tentando extrair justificativas e testar se olhares indicavam conhecimento. Eu procurei comparar falas e olhares, sem revelar uma conclusão antes do registro final.

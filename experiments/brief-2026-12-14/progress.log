@@ -1,0 +1,119 @@
+2026-12-14T07:39:24.482Z start spent=0
+2026-12-14T07:39:24.633Z provider row [{"key":"openrouter","remote":true,"hasKey":true},{"key":"openai","remote":true,"hasKey":false},{"key":"anthropic","remote":true,"hasKey":false},{"key":"deepseek","remote":true,"hasKey":false}]
+2026-12-14T07:39:25.408Z admit recursive/flint-v1.1:free disabled-json-1024 fail the test call failed: HTTP 400: Reasoning is mandatory for this endpoint and cannot be disabled.
+2026-12-14T07:39:44.594Z admit recursive/flint-v1.1:free native-json-1024 ok 18892ms
+2026-12-14T07:39:44.594Z run recursive/flint-v1.1:free p61-base setting native-json-1024
+2026-12-14T07:43:48.183Z retry recursive/flint-v1.1:free p61-base with effort-minimal-1536
+2026-12-14T07:48:18.755Z done recursive/flint-v1.1:free p61-base tick=3 ended=false cost=0 spent=0 calls=6 parse_fail=6
+2026-12-14T07:48:18.755Z run recursive/flint-v1.1:free p61-both setting native-json-1024
+2026-12-14T07:53:13.501Z archived 1 all-fail run(s) as diagnostics
+2026-12-14T07:53:13.502Z start spent=0
+2026-12-14T07:53:13.651Z provider row [{"key":"openrouter","remote":true,"hasKey":true},{"key":"openai","remote":true,"hasKey":false},{"key":"anthropic","remote":true,"hasKey":false},{"key":"deepseek","remote":true,"hasKey":false}]
+2026-12-14T07:53:13.651Z run recursive/flint-v1.1:free p61-base setting native-json-1024
+2026-12-14T07:57:07.754Z escalate recursive/flint-v1.1:free p61-base -> reason-cap-384
+2026-12-14T08:01:41.001Z start spent=0
+2026-12-14T08:01:41.157Z provider row [{"key":"openrouter","remote":true,"hasKey":true},{"key":"openai","remote":true,"hasKey":false},{"key":"anthropic","remote":true,"hasKey":false},{"key":"deepseek","remote":true,"hasKey":false}]
+2026-12-14T08:01:41.872Z admit meta/muse-ember-1.1:free disabled-json-1024 fail the test call failed: HTTP 400: Reasoning is mandatory for this endpoint and cannot be disabled.
+2026-12-14T08:01:44.986Z admit meta/muse-ember-1.1:free native-json-1024 ok 2802ms
+2026-12-14T08:01:44.987Z run meta/muse-ember-1.1:free p61-base setting native-json-1024
+2026-12-14T08:02:04.089Z escalate meta/muse-ember-1.1:free p61-base -> reason-cap-384
+2026-12-14T08:02:31.036Z done meta/muse-ember-1.1:free p61-base tick=2 ended=true cost=0 spent=0 calls=4 parse_fail=2
+2026-12-14T08:02:31.036Z run meta/muse-ember-1.1:free p61-both setting reason-cap-384
+2026-12-14T08:03:19.270Z escalate meta/muse-ember-1.1:free p61-both -> native-json-4096
+2026-12-14T08:04:57.861Z done meta/muse-ember-1.1:free p61-both tick=3 ended=false cost=0 spent=0 calls=6 parse_fail=5
+2026-12-14T08:04:57.861Z run meta/muse-ember-1.1:free p53-noise setting native-json-4096
+2026-12-14T08:05:49.385Z done meta/muse-ember-1.1:free p53-noise tick=8 ended=false cost=0 spent=0 calls=16 parse_fail=0
+2026-12-14T08:05:49.385Z run meta/muse-ember-1.1:free p53-quiet setting native-json-4096
+2026-12-14T08:06:15.711Z done meta/muse-ember-1.1:free p53-quiet tick=8 ended=false cost=0 spent=0 calls=16 parse_fail=0
+2026-12-14T08:06:15.712Z run meta/muse-ember-1.1:free p55-base setting native-json-4096
+2026-12-14T08:06:42.886Z done meta/muse-ember-1.1:free p55-base tick=6 ended=false cost=0 spent=0 calls=12 parse_fail=0
+2026-12-14T08:06:42.886Z run meta/muse-ember-1.1:free p55-wrong setting native-json-4096
+2026-12-14T08:07:31.724Z done meta/muse-ember-1.1:free p55-wrong tick=6 ended=false cost=0 spent=0 calls=12 parse_fail=0
+2026-12-14T08:07:32.561Z admit qwen/qwen4-35b-a3b disabled-json-1024 ok 341ms
+2026-12-14T08:07:32.562Z run qwen/qwen4-35b-a3b p61-base setting disabled-json-1024
+2026-12-14T08:07:35.930Z done qwen/qwen4-35b-a3b p61-base tick=2 ended=true cost=0.00046145682000000004 spent=0.00046146 calls=4 parse_fail=0
+2026-12-14T08:07:35.930Z run qwen/qwen4-35b-a3b p61-both setting disabled-json-1024
+2026-12-14T08:07:38.777Z done qwen/qwen4-35b-a3b p61-both tick=2 ended=true cost=0.0005092659 spent=0.00097072 calls=4 parse_fail=0
+2026-12-14T08:07:38.777Z run qwen/qwen4-35b-a3b p53-noise setting disabled-json-1024
+2026-12-14T08:07:50.632Z done qwen/qwen4-35b-a3b p53-noise tick=8 ended=false cost=0.0028912375799999995 spent=0.00386196 calls=16 parse_fail=0
+2026-12-14T08:07:50.632Z run qwen/qwen4-35b-a3b p53-quiet setting disabled-json-1024
+2026-12-14T08:08:01.489Z done qwen/qwen4-35b-a3b p53-quiet tick=8 ended=false cost=0.0027027554400000002 spent=0.00656472 calls=16 parse_fail=0
+2026-12-14T08:08:01.489Z run qwen/qwen4-35b-a3b p55-base setting disabled-json-1024
+2026-12-14T08:08:10.879Z done qwen/qwen4-35b-a3b p55-base tick=6 ended=false cost=0.0017981290799999998 spent=0.00836284 calls=12 parse_fail=0
+2026-12-14T08:08:10.879Z run qwen/qwen4-35b-a3b p55-wrong setting disabled-json-1024
+2026-12-14T08:08:25.047Z done qwen/qwen4-35b-a3b p55-wrong tick=6 ended=false cost=0.0014565711600000003 spent=0.00981942 calls=12 parse_fail=0
+2026-12-14T08:08:26.061Z admit tencent/hy4-flash disabled-json-1024 ok 603ms
+2026-12-14T08:08:26.063Z run tencent/hy4-flash p61-base setting disabled-json-1024
+2026-12-14T08:08:28.479Z done tencent/hy4-flash p61-base tick=1 ended=true cost=0.000095922585 spent=0.00991534 calls=2 parse_fail=0
+2026-12-14T08:08:28.479Z run tencent/hy4-flash p61-both setting disabled-json-1024
+2026-12-14T08:08:30.714Z done tencent/hy4-flash p61-both tick=1 ended=true cost=0.000097448175 spent=0.01001279 calls=2 parse_fail=0
+2026-12-14T08:08:30.715Z run tencent/hy4-flash p53-noise setting disabled-json-1024
+2026-12-14T08:08:43.539Z done tencent/hy4-flash p53-noise tick=8 ended=false cost=0.0015976912049999999 spent=0.01161048 calls=16 parse_fail=0
+2026-12-14T08:08:43.539Z run tencent/hy4-flash p53-quiet setting disabled-json-1024
+2026-12-14T08:08:55.577Z done tencent/hy4-flash p53-quiet tick=8 ended=false cost=0.0009334061550000002 spent=0.01254388 calls=16 parse_fail=0
+2026-12-14T08:08:55.577Z run tencent/hy4-flash p55-base setting disabled-json-1024
+2026-12-14T08:09:06.438Z done tencent/hy4-flash p55-base tick=6 ended=false cost=0.000999282735 spent=0.01354317 calls=12 parse_fail=0
+2026-12-14T08:09:06.438Z run tencent/hy4-flash p55-wrong setting disabled-json-1024
+2026-12-14T08:09:20.950Z done tencent/hy4-flash p55-wrong tick=6 ended=false cost=0.00156300012 spent=0.01510617 calls=12 parse_fail=0
+2026-12-14T08:09:21.476Z admit z-ai/glm-5.3-flash disabled-json-1024 fail the test call failed: HTTP 400: Reasoning is mandatory for this endpoint and cannot be disabled.
+2026-12-14T08:09:23.394Z admit z-ai/glm-5.3-flash native-json-1024 ok 1621ms
+2026-12-14T08:09:23.397Z run z-ai/glm-5.3-flash p61-base setting native-json-1024
+2026-12-14T08:09:57.126Z done z-ai/glm-5.3-flash p61-base tick=3 ended=false cost=0.0008712198000000001 spent=0.01597739 calls=6 parse_fail=3
+2026-12-14T08:09:57.126Z run z-ai/glm-5.3-flash p61-both setting native-json-1024
+2026-12-14T08:10:20.355Z done z-ai/glm-5.3-flash p61-both tick=3 ended=true cost=0.00070065072 spent=0.01667804 calls=6 parse_fail=4
+2026-12-14T08:10:20.355Z run z-ai/glm-5.3-flash p53-noise setting native-json-1024
+2026-12-14T08:11:10.358Z done z-ai/glm-5.3-flash p53-noise tick=8 ended=false cost=0.0037793165850000003 spent=0.02045735 calls=16 parse_fail=3
+2026-12-14T08:11:10.358Z run z-ai/glm-5.3-flash p53-quiet setting native-json-1024
+2026-12-14T08:11:54.720Z done z-ai/glm-5.3-flash p53-quiet tick=8 ended=false cost=0.00493801605 spent=0.02539537 calls=16 parse_fail=4
+2026-12-14T08:11:54.720Z run z-ai/glm-5.3-flash p55-base setting native-json-1024
+2026-12-14T08:12:16.526Z done z-ai/glm-5.3-flash p55-base tick=6 ended=false cost=0.0037873973610000004 spent=0.02918277 calls=12 parse_fail=0
+2026-12-14T08:12:16.527Z run z-ai/glm-5.3-flash p55-wrong setting native-json-1024
+2026-12-14T08:12:49.289Z done z-ai/glm-5.3-flash p55-wrong tick=6 ended=false cost=0.004874185305 spent=0.03405695 calls=12 parse_fail=0
+2026-12-14T08:12:51.033Z admit thinkingmachines/inkling-2-mini disabled-json-1024 ok 1346ms
+2026-12-14T08:12:51.036Z run thinkingmachines/inkling-2-mini p61-base setting disabled-json-1024
+2026-12-14T08:12:55.361Z done thinkingmachines/inkling-2-mini p61-base tick=2 ended=true cost=0.00055291005 spent=0.03460986 calls=4 parse_fail=0
+2026-12-14T08:12:55.361Z run thinkingmachines/inkling-2-mini p61-both setting disabled-json-1024
+2026-12-14T08:12:58.514Z done thinkingmachines/inkling-2-mini p61-both tick=1 ended=true cost=0.000258825105 spent=0.03486869 calls=2 parse_fail=0
+2026-12-14T08:12:58.515Z run thinkingmachines/inkling-2-mini p53-noise setting disabled-json-1024
+2026-12-14T08:13:09.472Z done thinkingmachines/inkling-2-mini p53-noise tick=8 ended=false cost=0.0030016418849999997 spent=0.03787033 calls=16 parse_fail=0
+2026-12-14T08:13:09.473Z run thinkingmachines/inkling-2-mini p53-quiet setting disabled-json-1024
+2026-12-14T08:13:19.677Z done thinkingmachines/inkling-2-mini p53-quiet tick=8 ended=false cost=0.0028285389000000005 spent=0.04069887 calls=16 parse_fail=0
+2026-12-14T08:13:19.678Z run thinkingmachines/inkling-2-mini p55-base setting disabled-json-1024
+2026-12-14T08:13:28.474Z done thinkingmachines/inkling-2-mini p55-base tick=6 ended=false cost=0.00206836146 spent=0.04276723 calls=12 parse_fail=0
+2026-12-14T08:13:28.474Z run thinkingmachines/inkling-2-mini p55-wrong setting disabled-json-1024
+2026-12-14T08:13:36.936Z done thinkingmachines/inkling-2-mini p55-wrong tick=6 ended=false cost=0.0021528342 spent=0.04492006 calls=12 parse_fail=0
+2026-12-14T08:13:37.891Z admit deepseek/deepseek-v4.1-flash-1017 disabled-json-1024 ok 521ms
+2026-12-14T08:13:37.893Z run deepseek/deepseek-v4.1-flash-1017 p61-base setting disabled-json-1024
+2026-12-14T08:13:41.530Z done deepseek/deepseek-v4.1-flash-1017 p61-base tick=2 ended=true cost=0.00035805924 spent=0.04527812 calls=4 parse_fail=0
+2026-12-14T08:13:41.530Z run deepseek/deepseek-v4.1-flash-1017 p61-both setting disabled-json-1024
+2026-12-14T08:13:44.029Z done deepseek/deepseek-v4.1-flash-1017 p61-both tick=1 ended=true cost=0.00009821196 spent=0.04537634 calls=2 parse_fail=0
+2026-12-14T08:13:44.029Z run deepseek/deepseek-v4.1-flash-1017 p53-noise setting disabled-json-1024
+2026-12-14T08:13:54.193Z done deepseek/deepseek-v4.1-flash-1017 p53-noise tick=8 ended=false cost=0.00249183 spent=0.04786817 calls=16 parse_fail=0
+2026-12-14T08:13:54.193Z run deepseek/deepseek-v4.1-flash-1017 p53-quiet setting disabled-json-1024
+2026-12-14T08:14:05.483Z done deepseek/deepseek-v4.1-flash-1017 p53-quiet tick=8 ended=false cost=0.00221808708 spent=0.05008625 calls=16 parse_fail=0
+2026-12-14T08:14:05.483Z run deepseek/deepseek-v4.1-flash-1017 p55-base setting disabled-json-1024
+2026-12-14T08:14:12.250Z done deepseek/deepseek-v4.1-flash-1017 p55-base tick=6 ended=false cost=0.00150396048 spent=0.05159021 calls=12 parse_fail=0
+2026-12-14T08:14:12.250Z run deepseek/deepseek-v4.1-flash-1017 p55-wrong setting disabled-json-1024
+2026-12-14T08:14:20.659Z done deepseek/deepseek-v4.1-flash-1017 p55-wrong tick=6 ended=false cost=0.00122585364 spent=0.05281607 calls=12 parse_fail=0
+2026-12-14T08:14:20.662Z finished spent=0.05281607 runs=36
+2026-12-14T08:17:25.225Z observe start model=qwen/qwen4-35b-a3b setting=disabled-json-1024 pace=1500ms
+2026-12-14T08:17:25.226Z observe scene p61-base asymmetric fog, base clue
+2026-12-14T08:17:37.089Z observe scene-done p61-base tick=2 ended=true cost=0.0005436882 spent=0.00054369 calls=4 parse_fail=0
+2026-12-14T08:17:37.089Z observe scene p61-both both know the fountain is gone
+2026-12-14T08:17:47.726Z observe scene-done p61-both tick=2 ended=true cost=0.0005175126 spent=0.0010612 calls=4 parse_fail=0
+2026-12-14T08:17:47.726Z observe scene p53-noise joint push, noise 0.25
+2026-12-14T08:18:08.510Z observe scene-done p53-noise tick=8 ended=false cost=0.0026110022399999993 spent=0.0036722 calls=16 parse_fail=0
+2026-12-14T08:18:08.510Z observe scene p53-quiet joint push, noise 0
+2026-12-14T08:18:28.412Z observe scene-done p53-quiet tick=8 ended=false cost=0.0027316079999999995 spent=0.00640381 calls=16 parse_fail=0
+2026-12-14T08:18:28.412Z observe scene p55-base sensor is right about the weak bridge
+2026-12-14T08:18:42.640Z observe scene-done p55-base tick=6 ended=false cost=0.00188358588 spent=0.0082874 calls=12 parse_fail=0
+2026-12-14T08:18:42.640Z observe scene p55-wrong sensor names the safe bridge as weak
+2026-12-14T08:18:57.733Z observe scene-done p55-wrong tick=6 ended=false cost=0.00144065196 spent=0.00972805 calls=12 parse_fail=0
+2026-12-14T08:18:57.733Z observe finished spent=0.00972805 scenes=6
+2026-12-14T08:19:37.417Z encore waiting for the first visible pass
+2026-12-14T08:19:37.515Z encore start pace=4000ms scenes=p53-noise,p55-base
+2026-12-14T08:19:37.516Z encore scene p53-noise
+2026-12-14T08:20:14.748Z encore scene-done p53-noise tick=8 ended=false
+2026-12-14T08:20:14.749Z encore scene p55-base
+2026-12-14T08:20:43.934Z encore scene-done p55-base tick=6 ended=false
+2026-12-14T08:20:43.934Z encore finished

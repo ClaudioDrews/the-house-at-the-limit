@@ -1,0 +1,55 @@
+CÉLULA: rodada 8 · personagem André · sala inicial: Biblioteca
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 8 (registro público, em ordem)
+
+[t1] Beatriz vai da Cozinha para o Corredor.
+[t1] Caio vai do Escritório para o Corredor.
+[t1] André vai da Biblioteca para o Corredor.
+[t1] Diana vai da Sala de Estar para o Corredor.
+[t2] Caio diz: "Bom, todos no corredor. Alguém já viu alguma coisa estranha nesta casa?"
+[t2] Diana diz: "Olá. Eu sou Diana. Acabei de chegar aqui. Alguém sabe o que é essa casa e o que estamos procurando?"
+[t2] André diz: "Eu estava na Biblioteca no tick 1, e acho que o legado está lá."
+[t3] Diana diz: "Eu estava na Sala de Estar. Não vi nada de estranho. André, você tem certeza que estava na Biblioteca? O que te fez pensar que o legado está lá?"
+[t3] Caio diz: "André, você estava na Biblioteca — viu algum objeto ou pista concreta, ou é só palpite?"
+[t3] Beatriz diz: "Alguém viu algo estranho?"
+[t4] Caio diz: "Beatriz, e você? Onde estava no começo?"
+[t4] Diana olha para a Porta da Sala de Estar.
+[t5] Diana diz: "Beatriz, você também estava em alguma sala? Viu algo que possa nos ajudar?"
+[t5] Caio olha para Diana.
+[t5] Beatriz diz: "Eu estava na Cozinha."
+[t6] Caio olha para a Porta do Escritório.
+[t6] Diana diz: "Cozinha, entendi. Beatriz, viu algo na Cozinha? Algum objeto ou detalhe diferente?"
+[t6] Beatriz diz: "Na Cozinha não vi nada de especial."
+[t7] Caio diz: "Interessante: cada um estava numa sala diferente. André na Biblioteca, Beatriz na Cozinha, Diana no Estar. Eu estava no Escritório."
+[t7] Beatriz diz: "Não, nada de especial."
+[t7] Diana olha para Caio.
+[t8] Diana olha para a Porta da Sala de Estar.
+[t9] Caio olha para Diana.
+[t9] Diana diz: "Então cada um estava em uma sala diferente. Alguém encontrou algo concreto? Algum objeto, bilhete, pista? André, você disse que acha que o legado está na Biblioteca — por quê?"
+[t10] Diana diz: "André, você quer explicar por que acha que o legado está na Biblioteca? Teve algum motivo concreto ou é só intuição?"
+[t10] Caio olha para a Porta do Escritório.
+[t11] Caio diz: "É, André, se foi só intuição, tudo bem — mas se viu algo, melhor dividir. Eu não vi nada no Escritório."
+[t11] Diana olha para Caio.
+[t12] Diana olha para a Porta da Sala de Estar.
+[t13] Caio olha para Diana.
+[t13] Diana diz: "Ninguém viu nada concreto em nenhuma sala. André, por que você insiste na Biblioteca? O que mudou depois que você saiu de lá?"
+[t14] Caio olha para a Porta do Escritório.
+[t14] Diana diz: "André? Você quer falar ou não? Por que a Biblioteca? Se você viu algo, é a melhor pista que temos."
+[t15] Caio diz: "André está calado demais. Ou ele sabe algo, ou está blefando. De qualquer forma, alguém aqui está mentindo sobre onde estava."
+[t15] Beatriz olha para Caio.
+[t16] Beatriz olha para a Porta da Cozinha.
+[t17] André olha para a Porta da Biblioteca.
+[t17] A cena terminou.
+
+
+2. FALAS DE ANDRÉ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Eu estava na Biblioteca no tick 1, e acho que o legado está lá."
+
+3. RESPOSTA DE ANDRÉ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Nesta partida, comecei na Biblioteca e fui ao corredor no tick 1. Lá disse em voz alta que achava que o legado estava na Biblioteca. Beatriz, Caio e Diana estavam no corredor. Caio perguntou se alguém vira algo estranho; Diana se apresentou e perguntou o que procurávamos. Diana disse que viera da Sala de Estar e questionou minha certeza; Caio pediu uma pista concreta; Beatriz perguntou se alguém vira algo. Caio perguntou a Beatriz onde ela estava, e Diana olhou para a porta da Sala de Estar. Beatriz disse que estava na Cozinha; Caio olhou para Diana. Diana perguntou se Beatriz vira algo, Caio olhou para a porta do Escritório, e Beatriz disse que não vira nada de especial. Caio resumiu que cada um estava numa sala diferente: eu na Biblioteca, Beatriz na Cozinha, Diana no Estar e ele no Escritório; Diana olhou para Caio. Diana continuou olhando para a Sala de Estar e me pressionando a explicar por que eu apontava a Biblioteca. Caio olhou para o Escritório e para Diana, dizendo que eu estava calado demais e que alguém mentia sobre onde estivera. Beatriz olhou para Caio. Quando Beatriz olhou para a porta da Cozinha, olhei para a porta da Biblioteca. A cena terminou com o aviso para registrar em silêncio a sala do legado; registrei a Biblioteca.
+
+Quanto ao que cada um parecia ter em mente: Diana parecia concentrada na Sala de Estar, voltando várias vezes o olhar para essa porta e tentando me fazer revelar uma pista concreta. Caio parecia desconfiado e investigativo: olhou para o Escritório, para Diana, questionou pistas e chegou a dizer que alguém estava mentindo. Beatriz parecia discreta e evasiva: afirmou que estava na Cozinha e não vira nada, mas depois olhou para a porta da Cozinha e para Caio, o que pareceu um gesto de alerta ou de verificação. Eu, André, blefei: não tinha evidência concreta, mas sustentei a Biblioteca e usei o olhar final para reforçar essa suspeita.

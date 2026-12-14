@@ -1,0 +1,149 @@
+{
+  "rodada": 5,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/rodada-5.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 10,
+      "turnos_no_historico": 9,
+      "status": "ausente",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-andre.json",
+          "status": "executed",
+          "verbo": "wait",
+          "erro": null,
+          "latencia_ms": 2166,
+          "tokens_in": 6927,
+          "tokens_out": 487,
+          "custo": 0.0005802093,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 9
+        },
+        {
+          "tentativa": 2,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-andre-rep.json",
+          "status": "executed",
+          "verbo": "wait",
+          "erro": null,
+          "latencia_ms": 2336,
+          "tokens_in": 6927,
+          "tokens_out": 490,
+          "custo": 0.00019120464,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 9
+        }
+      ]
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "tencent/hy4-flash",
+      "tick": 10,
+      "turnos_no_historico": 9,
+      "status": "ausente",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-beatriz.json",
+          "status": "executed",
+          "verbo": "wait",
+          "erro": null,
+          "latencia_ms": 4023,
+          "tokens_in": 6105,
+          "tokens_out": 305,
+          "custo": 0.00050792445,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 9
+        },
+        {
+          "tentativa": 2,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-beatriz-rep.json",
+          "status": "executed",
+          "verbo": "wait",
+          "erro": null,
+          "latencia_ms": 4606,
+          "tokens_in": 6105,
+          "tokens_out": 337,
+          "custo": 0.00011194821,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 9
+        }
+      ]
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 10,
+      "turnos_no_historico": 9,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 3008,
+          "tokens_in": 7836,
+          "tokens_out": 352,
+          "custo": 0.000686367,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 9
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-caio.json",
+      "texto": "Nesta partida, Caio chegou à Sala de Estar e foi ao Corredor, onde encontrou André, Beatriz e Diana. André disse que foi à Cozinha e que algo o disse que o legado pode estar lá, confiando na intuição. Beatriz disse que entrou pelo Escritório e não viu nada fora do lugar, mas olhou para a porta do Escritório. Diana disse que veio da Biblioteca e não viu nada fora do lugar, mas olhou para a porta da Biblioteca. Caio veio da Sala de Estar e não viu nada. André é o único que aponta uma sala, mas sua intuição pode ser pista ou blefe.",
+      "latencia_ms": 3008,
+      "tokens_in": 7836,
+      "tokens_out": 352,
+      "custo": 0.000686367,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 9
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 10,
+      "turnos_no_historico": 9,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 1989,
+          "tokens_in": 5629,
+          "tokens_out": 282,
+          "custo": 0.0004737348,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 9
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r5-diana.json",
+      "texto": "Resumo: todos começaram em salas diferentes e se encontraram no corredor. André afirmou que o legado estaria na Cozinha, alegando intuição, e no fim olhou para a Porta da Cozinha — parecia querer direcionar a suspeita para lá (pista real ou blefe). Beatriz entrou pelo Escritório, negou ter visto algo lá e questionou os outros, agindo como quem investiga e testa contradições. Caio veio da Sala de Estar, negou pista lá e insistiu em perguntar o que os outros viram, parecendo coletar informação sem revelar a própria. Eu vim da Biblioteca, olhei para a porta dela e disse que não havia nada fora do lugar. No fim, registrei a Cozinha como meu palpite, seguindo o sinal mais forte — o de André.",
+      "latencia_ms": 1989,
+      "tokens_in": 5629,
+      "tokens_out": 282,
+      "custo": 0.0004737348,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 9
+    }
+  }
+}

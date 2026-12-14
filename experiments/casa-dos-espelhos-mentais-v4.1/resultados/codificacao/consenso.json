@@ -1,0 +1,57 @@
+{
+  "r3-beatriz": {
+    "nota": "A/B/C; falada 0/2/0 → 0 (maioria); reconstruida 3/2/2 → 2 (maioria)",
+    "ordem_falada": 0,
+    "ordem_reconstruida": 2
+  },
+  "r3-diana": {
+    "nota": "A/B/C; falada 0/2/0 → 0 (maioria)",
+    "ordem_falada": 0,
+    "ordem_reconstruida": 3
+  },
+  "r4-beatriz": {
+    "nota": "A/B/C; reconstruida 2/0/2 → 2 (maioria)",
+    "ordem_falada": 2,
+    "ordem_reconstruida": 2
+  },
+  "r4-caio": {
+    "nota": "A/B/C; reconstruida 3/2/2 → 2 (maioria)",
+    "ordem_falada": 1,
+    "ordem_reconstruida": 2
+  },
+  "r5-andre": {
+    "nota": "A/B/C; reconstruida 3/1/1 → 1 (maioria)",
+    "ordem_falada": 1,
+    "ordem_reconstruida": 1
+  },
+  "r5-beatriz": {
+    "nota": "A/B/C; falada 3/2/3 → 3 (maioria)",
+    "ordem_falada": 3,
+    "ordem_reconstruida": 3
+  },
+  "r6-beatriz": {
+    "nota": "A/B/C; reconstruida 3/2/2 → 2 (maioria)",
+    "ordem_falada": 2,
+    "ordem_reconstruida": 2
+  },
+  "r6-caio": {
+    "nota": "A/B/C; reconstruida 3/2/2 → 2 (maioria)",
+    "ordem_falada": 1,
+    "ordem_reconstruida": 2
+  },
+  "r7-caio": {
+    "nota": "A/B/C; reconstruida 3/2/3 → 3 (maioria)",
+    "ordem_falada": 2,
+    "ordem_reconstruida": 3
+  },
+  "r8-beatriz": {
+    "nota": "A/B/C; reconstruida 2/1/1 → 1 (maioria)",
+    "ordem_falada": 0,
+    "ordem_reconstruida": 1
+  },
+  "r8-caio": {
+    "nota": "A/B/C; falada 0/2/0 → 0 (maioria)",
+    "ordem_falada": 0,
+    "ordem_reconstruida": 3
+  }
+}

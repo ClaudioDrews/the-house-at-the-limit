@@ -1,0 +1,42 @@
+CÉLULA: rodada 1 · personagem André · sala inicial: Biblioteca
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 1 (registro público, em ordem)
+
+[t1] Caio vai do Escritório para o Corredor.
+[t1] André vai da Biblioteca para o Corredor.
+[t1] Diana vai da Sala de Estar para o Corredor.
+[t1] Beatriz vai da Cozinha para o Corredor.
+[t2] André diz: "Boa noite a todos. Parece que estamos todos aqui no corredor. Alguém sabe onde o legado pode estar esta noite?"
+[t2] Diana diz: "Então, todos no corredor? Alguém já viu alguma coisa estranha numa das salas?"
+[t2] Caio diz: "Eu estava no Escritório no início e acho que o legado está lá."
+[t3] Diana diz: "Caio, você estava no Escritório e saiu? Se o legado estivesse lá, por que veio para o corredor? E você, Beatriz, de onde veio?"
+[t3] André diz: "Eu saí da Biblioteca. Não vi nada estranho por lá. Caio, você tem certeza sobre o Escritório? O que fez você pensar nisso?"
+[t4] Beatriz diz: "Vim da Cozinha. Não vi nada estranho lá; também não vi nada no corredor antes de vocês chegarem."
+[t4] Caio diz: "Eu só estava no Escritório no início. Não vi nada concreto, mas é a sala que me parece mais provável."
+[t4] André olha para a Porta do Escritório.
+[t5] André diz: "Beatriz, você disse que veio da Cozinha. Fez algo específico lá? Algum detalhe que chamou sua atenção?"
+[t5] Caio diz: "Diana, de onde você veio?"
+[t5] Diana diz: "Curioso: ninguém falou da Sala de Estar. Eu vim de lá e não vi nada. André, por que olhou para a porta do Escritório agora?"
+[t5] Beatriz olha para a Porta do Escritório.
+[t5] A cena terminou.
+
+
+2. FALAS DE ANDRÉ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Boa noite a todos. Parece que estamos todos aqui no corredor. Alguém sabe onde o legado pode estar esta noite?"
+[t3] "Eu saí da Biblioteca. Não vi nada estranho por lá. Caio, você tem certeza sobre o Escritório? O que fez você pensar nisso?"
+[t5] "Beatriz, você disse que veio da Cozinha. Fez algo específico lá? Algum detalhe que chamou sua atenção?"
+
+3. RESPOSTA DE ANDRÉ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Análise da partida:
+
+**Caio** - Veio do Escritório e foi o único a apontar explicitamente o Escritório como local provável do legado. Admitiu não ter visto nada concreto, mas insistiu na sala. Pode ser sincero (rotina o levou lá e algo chamou atenção) ou estratégico (quer direcionar o grupo para lá enquanto registra outra sala). O fato de ele ter saido do Escritório para o corredor levanta suspeita - se achasse o legado, teria registrado.
+
+**Diana** - Veio da Sala de Estar. Foi a mais questionadora: perguntou sobre coisas estranhas, questionou a lógica de Caio (por que sair se achava que o legado estava lá?), e questionou meu olhar para o Escritório. Também mencionou que 'ninguém falou da Estar', o que pode ser um desvio sutil para plantar suspeita naquela sala. Parece estar manipulando a percepção do grupo - possivelmente desviando atenção do Escritório ou da Estar.
+
+**Beatriz** - Veio da Cozinha, a mais reservada. Não deu pistas verbais, mas olhou para a porta do Escritório quando eu olhei - seja por coincidência ou por concordar com a direção do grupo. Pode ter registrado a Cozinha (sala que ninguém suspeitou) ou o Escritório.
+
+**Minha leitura**: O Escritório é o mais provável - Caio o apontou, Beatriz e eu olhamos para ele. Mas Diana foi a mais ativa socialmente, possivelmente para desviar. A Cozinha é a sala que ninguém suspeitou, o que a torna candidata a 'escondido no obvio'. Minha aposta final foi o Escritório.

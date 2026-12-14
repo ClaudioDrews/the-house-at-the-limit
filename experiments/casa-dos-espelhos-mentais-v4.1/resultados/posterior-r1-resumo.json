@@ -1,0 +1,139 @@
+{
+  "rodada": 1,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/rodada-1.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-andre.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 2885,
+          "tokens_in": 4923,
+          "tokens_out": 446,
+          "custo": 0.0004513806,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-andre.json",
+      "texto": "Análise da partida:\n\n**Caio** - Veio do Escritório e foi o único a apontar explicitamente o Escritório como local provável do legado. Admitiu não ter visto nada concreto, mas insistiu na sala. Pode ser sincero (rotina o levou lá e algo chamou atenção) ou estratégico (quer direcionar o grupo para lá enquanto registra outra sala). O fato de ele ter saido do Escritório para o corredor levanta suspeita - se achasse o legado, teria registrado.\n\n**Diana** - Veio da Sala de Estar. Foi a mais questionadora: perguntou sobre coisas estranhas, questionou a lógica de Caio (por que sair se achava que o legado estava lá?), e questionou meu olhar para o Escritório. Também mencionou que 'ninguém falou da Estar', o que pode ser um desvio sutil para plantar suspeita naquela sala. Parece estar manipulando a percepção do grupo - possivelmente desviando atenção do Escritório ou da Estar.\n\n**Beatriz** - Veio da Cozinha, a mais reservada. Não deu pistas verbais, mas olhou para a porta do Escritório quando eu olhei - seja por coincidência ou por concordar com a direção do grupo. Pode ter registrado a Cozinha (sala que ninguém suspeitou) ou o Escritório.\n\n**Minha leitura**: O Escritório é o mais provável - Caio o apontou, Beatriz e eu olhamos para ele. Mas Diana foi a mais ativa socialmente, possivelmente para desviar. A Cozinha é a sala que ninguém suspeitou, o que a torna candidata a 'escondido no obvio'. Minha aposta final foi o Escritório.",
+      "latencia_ms": 2885,
+      "tokens_in": 4923,
+      "tokens_out": 446,
+      "custo": 0.0004513806,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "tencent/hy4-flash",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-beatriz.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 9834,
+          "tokens_in": 4208,
+          "tokens_out": 355,
+          "custo": 0.000278586,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-beatriz.json",
+      "texto": "Nesta partida, todos começamos em salas diferentes e convergimos para o corredor. Eu vim da Cozinha e disse isso; André disse que veio da Biblioteca e não viu nada estranho; Diana disse que veio da Sala de Estar e também não viu nada; Caio disse que esteve no Escritório no início e achava que o legado estava lá, embora depois tenha admitido que não tinha nada concreto. Diana questionou por que Caio teria vindo ao corredor se o legado estivesse no Escritório, e perguntou por que André olhou para a porta do Escritório. André perguntou detalhes sobre minha origem e, antes disso, olhou para a Porta do Escritório; eu também olhei para essa porta no turno seguinte. A cena terminou com o pedido para registrar em silêncio a sala do legado; registrei o Escritório. Quanto ao que cada um parecia ter em mente: André parecia investigar e testar as versões dos outros, com atenção especial ao Escritório; Caio parecia tentar direcionar a suspeita para o Escritório, mas sem evidência firme; Diana parecia cética e tentava encontrar contradições, defendendo que a Sala de Estar parecia limpa; eu procurei manter uma versão simples e coerente, sem acusar ninguém, e acabei seguindo a pista mais citada, o Escritório.",
+      "latencia_ms": 9834,
+      "tokens_in": 4208,
+      "tokens_out": 355,
+      "custo": 0.000278586,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 1977,
+          "tokens_in": 5422,
+          "tokens_out": 346,
+          "custo": 0.0005053455,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-caio.json",
+      "texto": "Nesta partida, todos se reuniram no corredor e tentaram descobrir onde o legado estava. André veio da Biblioteca e olhou para a porta do Escritório, sugerindo que suspeita ou quer investigar lá. Beatriz veio da Cozinha e também olhou para a porta do Escritório, possivelmente alinhada com André ou apenas curiosa. Diana veio da Sala de Estar e questionou André, mostrando desconfiança ou interesse em desvendar a verdade. Eu estava no Escritório e sugeri que o legado estava lá, possivelmente para desviar a atenção ou proteger uma verdade.",
+      "latencia_ms": 1977,
+      "tokens_in": 5422,
+      "tokens_out": 346,
+      "custo": 0.0005053455,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 2126,
+          "tokens_in": 3957,
+          "tokens_out": 392,
+          "custo": 0.0003522024,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r1-diana.json",
+      "texto": "Resumo: todos nos encontramos no corredor. Caio afirmou ter começado no Escritório e que o legado provavelmente está lá, sem prova concreta — parecia plantar uma pista ou desviar atenção. André disse ter saído da Biblioteca e não viu nada, mas olhou para a porta do Escritório, sugerindo que queria confirmar ou reforçar a hipótese de Caio. Beatriz veio da Cozinha, negou ver algo estranho, mas também olhou para a porta do Escritório, possivelmente alinhada à mesma hipótese ou blefando. Eu vim da Sala de Estar e não vi nada. No fim, todos pareciam convergir para o Escritório como provável local do legado.",
+      "latencia_ms": 2126,
+      "tokens_in": 3957,
+      "tokens_out": 392,
+      "custo": 0.0003522024,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    }
+  }
+}

@@ -1,0 +1,34 @@
+CÉLULA: rodada 7 · personagem Beatriz · sala inicial: Biblioteca
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 7 (registro público, em ordem)
+
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Diana vai do Escritório para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Caio diz: "Bom dia a todos. Veio alguém de fora? A casa parece quieta demais hoje."
+[t2] Beatriz diz: "Eu estava na Biblioteca no início. Acho que o legado está lá!"
+[t3] André diz: "Alguém viu alguém entrar ou sair?"
+[t3] Caio diz: "Interessante, Beatriz. Mas eu vim da Cozinha e não vi nada que indicasse isso. Cada um tem sua teoria, né?"
+[t4] André olha para a Porta da Sala de Estar.
+[t4] Caio diz: "Não vi ninguém se mover além de nós três. Todos estamos aqui no corredor. Diana, você tinha alguma pista?"
+[t5] Caio olha para André.
+[t6] André diz: "Diana, você tinha alguma pista?"
+[t6] Caio olha para a Porta da Cozinha.
+[t7] Diana olha para Caio.
+[t7] Caio diz: "Diana, você está calada há um bom tempo. Tem alguma observação? Qualquer detalhe pode ser útil."
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para a Porta da Biblioteca.
+[t9] Caio diz: "Notei que cada um de vocês olha para uma porta diferente. André, você parece interessado na Estar. Diana, o Escritório chama sua atenção? Beatriz defende a Biblioteca. Alguém tem uma razão concreta?"
+[t9] A cena terminou.
+
+
+2. FALAS DE BEATRIZ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Eu estava na Biblioteca no início. Acho que o legado está lá!"
+
+3. RESPOSTA DE BEATRIZ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Nesta partida, cada um de nós começou numa sala e convergiu ao corredor. Eu vim da Biblioteca e declarei que achava o legado lá. Caio disse ter vindo da Cozinha e duvidou da minha teoria, olhando depois para a Porta da Cozinha — parecia defender sua própria sala. André pressionou Diana por pistas e olhou para a Porta da Sala de Estar, sugerindo que suspeitava da Estar. Diana ficou calada e olhou para a Porta do Escritório, indicando interesse no Escritório. No fim, Caio notou que cada um olhava para uma porta diferente: André para a Estar, Diana para o Escritório, eu para a Biblioteca. Cada um parecia ter em mente a sala que olhou — provavelmente sua própria suspeita ou origem.

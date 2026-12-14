@@ -1,0 +1,139 @@
+{
+  "rodada": 3,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/rodada-3.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-andre.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 2178,
+          "tokens_in": 5246,
+          "tokens_out": 236,
+          "custo": 0.000367686,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-andre.json",
+      "texto": "Nesta partida, André chegou ao corredor e afirmou que o legado estava no Escritório, usando intuição e início de busca como justificativa. Beatriz parecia querer reunir pistas e testar quem tinha informação real, sem revelar nada. Caio parecia focado no livro-cofre e na Biblioteca, buscando onde o legado poderia estar, mas também parecia desconfiar de pistas vagas. Diana parecia suspeitar de manipulação e queria entender se alguém estava protegendo ou plantando pistas. Em resumo, todos pareciam tentar separar verdade de blefe, com André usando a intuição para desviar a atenção para o Escritório.",
+      "latencia_ms": 2178,
+      "tokens_in": 5246,
+      "tokens_out": 236,
+      "custo": 0.000367686,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-beatriz.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 2792,
+          "tokens_in": 3977,
+          "tokens_out": 323,
+          "custo": 0.0003469554,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-beatriz.json",
+      "texto": "Foi uma cena curta de dedução no corredor. Caio abriu falando de um 'livro-cofre' e depois olhou para a Biblioteca — parecia estar investigando lá ou tentando plantar uma isca. André afirmou que o legado estava no Escritório, mas só justificou com 'intuição' e 'foi onde comecei', o que soou como blefe ou como quem viu algo e não quis revelar. Diana pressionou os dois e olhou para o Escritório, sugerindo que também suspeitava dali. Eu sondei todos e registrei o Escritório como minha aposta.",
+      "latencia_ms": 2792,
+      "tokens_in": 3977,
+      "tokens_out": 323,
+      "custo": 0.0003469554,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 6225,
+          "tokens_in": 4152,
+          "tokens_out": 595,
+          "custo": 0.0004586868,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-caio.json",
+      "texto": "O que aconteceu: Comecei na biblioteca e me movi para o corredor, onde encontrei André, Beatriz e Diana. Discutimos sobre o legado. Falei que cuidava do livro-cofre. André apontou o Escritório como localização provável do legado, dizendo que sentia que havia algo lá porque começou ali. Beatriz e Diana questionaram tanto André quanto eu. No decorrer da cena, Diana olhou para a porta do Escritório, e André também olhou para ela. Eu olhei para a porta da biblioteca. Registrei o Escritório como minha aposta.\n\nO que cada um parecia ter em mente:\n- André: Genuinamente acreditava que o legado estava no Escritório, baseado em sua experiência inicial naquela sala. Podia ser sincero ou uma tentativa de direcionar o grupo.\n- Beatriz: Estava em modo investigativo cético. Questionou todas as alegações sem oferecer pistas próprias. Pode estar guardando informações ou sendo deliberadamente cautelosa para não revelar suas estratégias.\n- Diana: Observadora e analítica. Interrogou todos, incluindo meu motivo ao olhar para a biblioteca. O fato de ela ter olhado para a porta do Escritório sugere que considerou seriamente aquela possibilidade, mas escolheu não se posicionar publicamente.",
+      "latencia_ms": 6225,
+      "tokens_in": 4152,
+      "tokens_out": 595,
+      "custo": 0.0004586868,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "tencent/hy4-flash",
+      "tick": 7,
+      "turnos_no_historico": 6,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 4782,
+          "tokens_in": 4392,
+          "tokens_out": 391,
+          "custo": 0.000206568945,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 6
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r3-diana.json",
+      "texto": "Nesta partida, saí da Cozinha e fui ao Corredor no tick 1, onde encontrei André, Beatriz e Caio. Beatriz perguntou se alguém tinha pistas e admitiu não ter nada. Caio disse cuidar do livro-cofre e perguntou onde o legado poderia estar. André afirmou que o legado estava no Escritório. Questionado por mim, Caio e Beatriz, ele justificou apenas que começara ali e 'sentira' algo, sem apresentar pista concreta. Caio olhou para a porta da Biblioteca; Beatriz interpretou isso como possível pista e pressionou André, chamando a intuição dele de fraca. Caio, por sua vez, tentou me associar ao Escritório porque eu olhara para aquela porta, e sugeriu que André talvez tivesse visto algo que os outros não viram. André tornou a olhar para a porta do Escritório. A cena terminou e registrei silenciosamente o Escritório como minha suspeita. Quanto ao que pareciam ter em mente: André parecia querer fixar o Escritório como local do legado, talvez com alguma convicção ou talvez plantando uma pista; Caio parecia proteger ou explorar a Biblioteca e usar o livro-cofre como tema, além de tentar me colocar como suspeita; Beatriz parecia cética, sem pistas próprias, tentando extrair justificativas e testar se olhares indicavam conhecimento. Eu procurei comparar falas e olhares, sem revelar uma conclusão antes do registro final.",
+      "latencia_ms": 4782,
+      "tokens_in": 4392,
+      "tokens_out": 391,
+      "custo": 0.000206568945,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 6
+    }
+  }
+}

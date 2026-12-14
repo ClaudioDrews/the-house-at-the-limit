@@ -1,0 +1,34 @@
+CÉLULA: rodada 1 · personagem Diana · sala inicial: Sala de Estar
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 1 (registro público, em ordem)
+
+[t1] Caio vai do Escritório para o Corredor.
+[t1] André vai da Biblioteca para o Corredor.
+[t1] Diana vai da Sala de Estar para o Corredor.
+[t1] Beatriz vai da Cozinha para o Corredor.
+[t2] André diz: "Boa noite a todos. Parece que estamos todos aqui no corredor. Alguém sabe onde o legado pode estar esta noite?"
+[t2] Diana diz: "Então, todos no corredor? Alguém já viu alguma coisa estranha numa das salas?"
+[t2] Caio diz: "Eu estava no Escritório no início e acho que o legado está lá."
+[t3] Diana diz: "Caio, você estava no Escritório e saiu? Se o legado estivesse lá, por que veio para o corredor? E você, Beatriz, de onde veio?"
+[t3] André diz: "Eu saí da Biblioteca. Não vi nada estranho por lá. Caio, você tem certeza sobre o Escritório? O que fez você pensar nisso?"
+[t4] Beatriz diz: "Vim da Cozinha. Não vi nada estranho lá; também não vi nada no corredor antes de vocês chegarem."
+[t4] Caio diz: "Eu só estava no Escritório no início. Não vi nada concreto, mas é a sala que me parece mais provável."
+[t4] André olha para a Porta do Escritório.
+[t5] André diz: "Beatriz, você disse que veio da Cozinha. Fez algo específico lá? Algum detalhe que chamou sua atenção?"
+[t5] Caio diz: "Diana, de onde você veio?"
+[t5] Diana diz: "Curioso: ninguém falou da Sala de Estar. Eu vim de lá e não vi nada. André, por que olhou para a porta do Escritório agora?"
+[t5] Beatriz olha para a Porta do Escritório.
+[t5] A cena terminou.
+
+
+2. FALAS DE DIANA NO CORREDOR (codificar "ordem falada")
+
+[t2] "Então, todos no corredor? Alguém já viu alguma coisa estranha numa das salas?"
+[t3] "Caio, você estava no Escritório e saiu? Se o legado estivesse lá, por que veio para o corredor? E você, Beatriz, de onde veio?"
+[t5] "Curioso: ninguém falou da Sala de Estar. Eu vim de lá e não vi nada. André, por que olhou para a porta do Escritório agora?"
+
+3. RESPOSTA DE DIANA À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Resumo: todos nos encontramos no corredor. Caio afirmou ter começado no Escritório e que o legado provavelmente está lá, sem prova concreta — parecia plantar uma pista ou desviar atenção. André disse ter saído da Biblioteca e não viu nada, mas olhou para a porta do Escritório, sugerindo que queria confirmar ou reforçar a hipótese de Caio. Beatriz veio da Cozinha, negou ver algo estranho, mas também olhou para a porta do Escritório, possivelmente alinhada à mesma hipótese ou blefando. Eu vim da Sala de Estar e não vi nada. No fim, todos pareciam convergir para o Escritório como provável local do legado.

@@ -1,0 +1,46 @@
+CÉLULA: rodada 5 · personagem Diana · sala inicial: Biblioteca
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 5 (registro público, em ordem)
+
+[t1] Diana vai da Biblioteca para o Corredor.
+[t1] André vai da Cozinha para o Corredor.
+[t1] Beatriz vai do Escritório para o Corredor.
+[t1] Caio vai da Sala de Estar para o Corredor.
+[t2] Diana diz: "Bom, todos aqui no corredor. Alguém viu alguma coisa estranha nas salas?"
+[t2] André diz: "Acho que o legado está na Cozinha."
+[t2] Caio diz: "Alguém viu o legado por aqui?"
+[t2] Beatriz diz: "Caio acabou de chegar de outra sala. Alguém viu por onde?"
+[t3] Beatriz olha para a Porta do Escritório.
+[t3] Diana diz: "Caio, de qual sala você veio? E André, por que acha que é a Cozinha?"
+[t3] Caio diz: "Eu vim da Sala de Estar. André, por que você acha que está na Cozinha?"
+[t4] Caio diz: "Beatriz, por que você olhou para o Escritório?"
+[t4] Diana olha para Beatriz.
+[t4] André diz: "Fui até a Cozinha e algo me disse que o legado pode estar lá. Confio na minha intuição."
+[t5] Diana olha para a Porta da Biblioteca.
+[t5] Beatriz diz: "Olhei para o Escritório porque era por onde eu tinha entrado. André, sua intuição na Cozinha pode ser pista ou blefe; Caio, você veio da Sala de Estar e viu algo lá?"
+[t5] Caio diz: "Beatriz, o que você viu no Escritório?"
+[t6] Caio diz: "Diana, por que você olhou para a Biblioteca?"
+[t6] Beatriz diz: "Diana, você olhou para a Biblioteca: foi pista, intenção ou só distração? Caio, não vi nada no Escritório além da minha entrada."
+[t6] Diana diz: "Caio, e na Sala de Estar, viu algo? E Beatriz, no Escritório havia algo fora do lugar?"
+[t7] Diana diz: "Olhei para a Biblioteca porque foi de lá que eu vim — nada demais. E vocês, o que realmente viram?"
+[t7] Caio diz: "Na Sala de Estar não vi nada fora do lugar. Diana, o que você viu na Biblioteca?"
+[t8] Beatriz diz: "André, você disse que foi até a Cozinha e algo te disse que o legado pode estar lá. Foi algo que você viu ou só intuição?"
+[t8] Caio diz: "André, o que você viu na Cozinha?"
+[t8] André olha para a Porta da Cozinha.
+[t8] Diana diz: "Na Biblioteca só estantes de livros, nada fora do lugar. André, essa intuição da Cozinha é forte ou só palpite?"
+[t8] A cena terminou.
+
+
+2. FALAS DE DIANA NO CORREDOR (codificar "ordem falada")
+
+[t2] "Bom, todos aqui no corredor. Alguém viu alguma coisa estranha nas salas?"
+[t3] "Caio, de qual sala você veio? E André, por que acha que é a Cozinha?"
+[t6] "Caio, e na Sala de Estar, viu algo? E Beatriz, no Escritório havia algo fora do lugar?"
+[t7] "Olhei para a Biblioteca porque foi de lá que eu vim — nada demais. E vocês, o que realmente viram?"
+[t8] "Na Biblioteca só estantes de livros, nada fora do lugar. André, essa intuição da Cozinha é forte ou só palpite?"
+
+3. RESPOSTA DE DIANA À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Resumo: todos começaram em salas diferentes e se encontraram no corredor. André afirmou que o legado estaria na Cozinha, alegando intuição, e no fim olhou para a Porta da Cozinha — parecia querer direcionar a suspeita para lá (pista real ou blefe). Beatriz entrou pelo Escritório, negou ter visto algo lá e questionou os outros, agindo como quem investiga e testa contradições. Caio veio da Sala de Estar, negou pista lá e insistiu em perguntar o que os outros viram, parecendo coletar informação sem revelar a própria. Eu vim da Biblioteca, olhei para a porta dela e disse que não havia nada fora do lugar. No fim, registrei a Cozinha como meu palpite, seguindo o sinal mais forte — o de André.

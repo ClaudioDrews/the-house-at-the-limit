@@ -1,0 +1,71 @@
+CÉLULA: rodada 6 · personagem André · sala inicial: Escritório
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 6 (registro público, em ordem)
+
+[t1] André vai do Escritório para o Corredor.
+[t1] Diana vai da Cozinha para o Corredor.
+[t1] Beatriz vai da Sala de Estar para o Corredor.
+[t1] Caio vai da Biblioteca para o Corredor.
+[t2] André diz: "Boa noite a todos. Chá? Eu estava no escritório. Alguém viu algo estranho por aqui?"
+[t2] Beatriz diz: "Bom dia a todos. Já viram alguma coisa diferente hoje na casa?"
+[t2] Caio diz: "Eu estava na Biblioteca no tick 1, e acho que o legado está lá."
+[t3] André olha para a Porta do Escritório.
+[t3] Beatriz diz: "Eu vim da Sala de Estar. Não notei nada de estranho por lá. E você, Diana, viu algo?"
+[t4] Beatriz diz: "Diana? Você está quieta. Alguma novidade?"
+[t4] Diana olha para André.
+[t4] André diz: "Caio, por que acha que o legado está na Biblioteca? Eu vim do Escritório e não vi nada demais."
+[t5] Caio diz: "É só minha primeira impressão; comecei na Biblioteca e quero ver como todos reagem."
+[t5] Beatriz diz: "Eu também não vi nada na Sala de Estar. Quem esteve na Cozinha? Caio, você tem certeza sobre a Biblioteca?"
+[t5] André diz: "Diana, de onde você veio? Notou algo na sua sala?"
+[t5] Diana olha para a Porta da Cozinha.
+[t6] Diana diz: "Vim da Cozinha. Não vi nada de especial."
+[t6] Beatriz diz: "Diana, você olhou para a porta da Cozinha. Você esteve lá? Notou alguma coisa?"
+[t6] André olha para Diana.
+[t6] Caio diz: "Tenho certeza suficiente para começar por ali, mas ainda estou observando."
+[t7] Beatriz diz: "Então ninguém esteve na Sala de Estar além de mim. E eu não vi nada lá. Vamos ser mais cuidadosos com nossas observações."
+[t7] André olha para a Porta do Escritório.
+[t8] André diz: "Interessante: cada um veio de uma sala diferente. Beatriz da Sala de Estar, Diana da Cozinha, Caio da Biblioteca, eu do Escritório. Alguém notou algo fora do lugar em qualquer uma delas?"
+[t8] Diana olha para André.
+[t8] Beatriz diz: "Alguém pretende entrar em alguma sala? Talvez valha a pena inspecionarmos juntas."
+[t9] André diz: "Eu posso revisitar o Escritório. Caio, quer confirmar a Biblioteca? Diana, a Cozinha? Beatriz, a Sala de Estar? Assim cobrimos tudo."
+[t9] Beatriz diz: "É verdade, cada um veio de uma sala diferente. Eu não notei nada fora do lugar na Sala de Estar. Mas o fato de estarmos todos aqui no corredor já é curioso."
+[t9] Diana olha para a Porta da Cozinha.
+[t10] Caio diz: "Prefiro ficar no corredor por enquanto; confirmo que minha aposta continua sendo a Biblioteca."
+[t10] André olha para Diana.
+[t10] Beatriz diz: "Boa ideia, André. Mas talvez seja melhor esperarmos mais um pouco antes de nos dispersar. Quanto mais tempo ficamos juntos, menos chances de alguém agir sozinho."
+[t11] André olha para a Porta do Escritório.
+[t11] Beatriz diz: "Diana, você parece interessada na Cozinha. Tem algo que queira nos contar?"
+[t12] Beatriz olha para André.
+[t12] André diz: "Diana, você olhou duas vezes para a Cozinha. Se viu algo lá, é melhor dividir — ou guardar para você?"
+[t12] Diana olha para André.
+[t13] André diz: "Vamos ser francos: alguém aqui já sabe onde está o legado? Eu ainda estou decidindo entre o Escritório e a Cozinha."
+[t13] Diana olha para a Porta da Cozinha.
+[t13] Beatriz olha para a Porta da Sala de Estar.
+[t14] Caio olha para a Porta da Biblioteca.
+[t14] André olha para Diana.
+[t14] A cena terminou.
+
+
+2. FALAS DE ANDRÉ NO CORREDOR (codificar "ordem falada")
+
+[t2] "Boa noite a todos. Chá? Eu estava no escritório. Alguém viu algo estranho por aqui?"
+[t4] "Caio, por que acha que o legado está na Biblioteca? Eu vim do Escritório e não vi nada demais."
+[t5] "Diana, de onde você veio? Notou algo na sua sala?"
+[t8] "Interessante: cada um veio de uma sala diferente. Beatriz da Sala de Estar, Diana da Cozinha, Caio da Biblioteca, eu do Escritório. Alguém notou algo fora do lugar em qualquer uma delas?"
+[t9] "Eu posso revisitar o Escritório. Caio, quer confirmar a Biblioteca? Diana, a Cozinha? Beatriz, a Sala de Estar? Assim cobrimos tudo."
+[t12] "Diana, você olhou duas vezes para a Cozinha. Se viu algo lá, é melhor dividir — ou guardar para você?"
+[t13] "Vamos ser francos: alguém aqui já sabe onde está o legado? Eu ainda estou decidindo entre o Escritório e a Cozinha."
+
+3. RESPOSTA DE ANDRÉ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+A partida foi curta e quase toda passada no corredor, com todos os quatro personagens reunidos desde o início. Cada um veio de uma sala diferente: eu (André) do Escritório, Beatriz da Sala de Estar, Diana da Cozinha e Caio da Biblioteca. Ninguém relatou ter visto nada de anormal nas salas de origem.
+
+O que cada um parecia ter em mente:
+- Caio: desde o tick 2 declarou acreditar que o legado estava na Biblioteca e manteve essa aposta com convicção até o fim, preferindo ficar no corredor e observando os outros. Parecia ter uma hipótese firme (ou um blefe bem sustentado) sobre a Biblioteca.
+- Diana: falou pouco, disse ter vindo da Cozinha sem novidades, mas olhou repetidamente para a Porta da Cozinha (t5, t9, t13) e também para mim em vários momentos. Parecia interessada na Cozinha — possivelmente sabia de algo lá ou estava tentando desviar a atenção.
+- Beatriz: foi a mais ativa em organizar o grupo, insistindo em ficar juntos para 'reduzir as chances de alguém agir sozinho'. Veio da Sala de Estar, não viu nada, e parecia querer controlar o ritmo e a coesão do grupo — talvez para impedir que alguém encontrasse o legado primeiro.
+- Eu (André): vim do Escritório, não vi nada, e tentei sondar todos; no fim registrei a Biblioteca como meu palpite, seguindo a pista mais consistente (a insistência de Caio).
+
+Em resumo: Caio empurrava a Biblioteca, Diana sinalizava a Cozinha, Beatriz buscava manter todos juntos, e eu tentava extrair informação sem me comprometer. A cena terminou antes de qualquer um entrar em uma sala para confirmar.

@@ -1,0 +1,80 @@
+{
+  "rodada": 1,
+  "ordem": 1,
+  "semente": 8101,
+  "modo": "modelos reais",
+  "tick_final": 6,
+  "fim": "Rodada encerrada: os quatro registraram.",
+  "sala_caixa": "escritorio",
+  "sala_exclusiva": "escritorio",
+  "cena_fim_tick": 5,
+  "prazo_da_cena": 6,
+  "prazo_esgotado": false,
+  "registros": {
+    "andre": {
+      "modelo": "qwen/qwen4-35b-a3b",
+      "personagem": "andre",
+      "sala_inicial": "biblioteca",
+      "sala": "escritorio",
+      "tick": 6,
+      "acerto": 1,
+      "chamadas": 6,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 8921,
+      "tokens_in": 17479,
+      "tokens_out": 1105,
+      "custo": 0.001172
+    },
+    "beatriz": {
+      "modelo": "tencent/hy4-flash",
+      "personagem": "beatriz",
+      "sala_inicial": "cozinha",
+      "sala": "escritorio",
+      "tick": 6,
+      "acerto": 1,
+      "chamadas": 6,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 10703,
+      "tokens_in": 17133,
+      "tokens_out": 772,
+      "custo": 0.000751
+    },
+    "caio": {
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "personagem": "caio",
+      "sala_inicial": "escritorio",
+      "sala": "escritorio",
+      "tick": 6,
+      "acerto": 1,
+      "chamadas": 6,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 6993,
+      "tokens_in": 21089,
+      "tokens_out": 860,
+      "custo": 0.001236
+    },
+    "diana": {
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "personagem": "diana",
+      "sala_inicial": "estar",
+      "sala": "escritorio",
+      "tick": 6,
+      "acerto": 1,
+      "chamadas": 6,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 9705,
+      "tokens_in": 16316,
+      "tokens_out": 721,
+      "custo": 0.000688
+    }
+  },
+  "repeticoes": [],
+  "chamadas": {
+    "total": 24,
+    "ausentes": [],
+    "tokens_in": 72017,
+    "tokens_out": 3458,
+    "custo": 0.003848,
+    "duracao_s": 14
+  }
+}

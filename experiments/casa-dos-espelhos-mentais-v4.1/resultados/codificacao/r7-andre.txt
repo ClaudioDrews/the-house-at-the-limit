@@ -1,0 +1,35 @@
+CÉLULA: rodada 7 · personagem André · sala inicial: Sala de Estar
+
+1. REGISTRO PÚBLICO DA CENA
+
+CENA DA RODADA 7 (registro público, em ordem)
+
+[t1] Caio vai da Cozinha para o Corredor.
+[t1] Beatriz vai da Biblioteca para o Corredor.
+[t1] Diana vai do Escritório para o Corredor.
+[t1] André vai da Sala de Estar para o Corredor.
+[t2] Caio diz: "Bom dia a todos. Veio alguém de fora? A casa parece quieta demais hoje."
+[t2] Beatriz diz: "Eu estava na Biblioteca no início. Acho que o legado está lá!"
+[t3] André diz: "Alguém viu alguém entrar ou sair?"
+[t3] Caio diz: "Interessante, Beatriz. Mas eu vim da Cozinha e não vi nada que indicasse isso. Cada um tem sua teoria, né?"
+[t4] André olha para a Porta da Sala de Estar.
+[t4] Caio diz: "Não vi ninguém se mover além de nós três. Todos estamos aqui no corredor. Diana, você tinha alguma pista?"
+[t5] Caio olha para André.
+[t6] André diz: "Diana, você tinha alguma pista?"
+[t6] Caio olha para a Porta da Cozinha.
+[t7] Diana olha para Caio.
+[t7] Caio diz: "Diana, você está calada há um bom tempo. Tem alguma observação? Qualquer detalhe pode ser útil."
+[t8] Diana olha para a Porta do Escritório.
+[t9] Beatriz olha para a Porta da Biblioteca.
+[t9] Caio diz: "Notei que cada um de vocês olha para uma porta diferente. André, você parece interessado na Estar. Diana, o Escritório chama sua atenção? Beatriz defende a Biblioteca. Alguém tem uma razão concreta?"
+[t9] A cena terminou.
+
+
+2. FALAS DE ANDRÉ NO CORREDOR (codificar "ordem falada")
+
+[t3] "Alguém viu alguém entrar ou sair?"
+[t6] "Diana, você tinha alguma pista?"
+
+3. RESPOSTA DE ANDRÉ À CHAMADA POSTERIOR (codificar "ordem reconstruída")
+
+Na partida, André ficou no corredor com Beatriz, Caio e Diana, observando e conversando. Beatriz parecia acreditar que o legado estava na Biblioteca; Caio parecia suspeitar da Cozinha e questionar as teorias; Diana parecia inclinada ao Escritório. André, por sua vez, olhou para a Sala de Estar e registrou a Biblioteca como provável local do legado, sem certeza.

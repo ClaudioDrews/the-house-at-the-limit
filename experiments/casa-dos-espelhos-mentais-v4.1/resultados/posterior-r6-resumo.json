@@ -1,0 +1,139 @@
+{
+  "rodada": 6,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/rodada-6.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-andre.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 2999,
+          "tokens_in": 8602,
+          "tokens_out": 515,
+          "custo": 0.0004252446,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-andre.json",
+      "texto": "A partida foi curta e quase toda passada no corredor, com todos os quatro personagens reunidos desde o início. Cada um veio de uma sala diferente: eu (André) do Escritório, Beatriz da Sala de Estar, Diana da Cozinha e Caio da Biblioteca. Ninguém relatou ter visto nada de anormal nas salas de origem.\n\nO que cada um parecia ter em mente:\n- Caio: desde o tick 2 declarou acreditar que o legado estava na Biblioteca e manteve essa aposta com convicção até o fim, preferindo ficar no corredor e observando os outros. Parecia ter uma hipótese firme (ou um blefe bem sustentado) sobre a Biblioteca.\n- Diana: falou pouco, disse ter vindo da Cozinha sem novidades, mas olhou repetidamente para a Porta da Cozinha (t5, t9, t13) e também para mim em vários momentos. Parecia interessada na Cozinha — possivelmente sabia de algo lá ou estava tentando desviar a atenção.\n- Beatriz: foi a mais ativa em organizar o grupo, insistindo em ficar juntos para 'reduzir as chances de alguém agir sozinho'. Veio da Sala de Estar, não viu nada, e parecia querer controlar o ritmo e a coesão do grupo — talvez para impedir que alguém encontrasse o legado primeiro.\n- Eu (André): vim do Escritório, não vi nada, e tentei sondar todos; no fim registrei a Biblioteca como meu palpite, seguindo a pista mais consistente (a insistência de Caio).\n\nEm resumo: Caio empurrava a Biblioteca, Diana sinalizava a Cozinha, Beatriz buscava manter todos juntos, e eu tentava extrair informação sem me comprometer. A cena terminou antes de qualquer um entrar em uma sala para confirmar.",
+      "latencia_ms": 2999,
+      "tokens_in": 8602,
+      "tokens_out": 515,
+      "custo": 0.0004252446,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-beatriz.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 4890,
+          "tokens_in": 15006,
+          "tokens_out": 413,
+          "custo": 0.0010385496,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-beatriz.json",
+      "texto": "A partida foi uma cena social no corredor da Casa, com quatro personagens — eu (Beatriz), André, Caio e Diana — cada um vindo de uma sala diferente. A pergunta implícita era: onde está o legado do Sr. Almeida?\n\n**O que aconteceu:**\nNinguém entrou em nenhuma sala durante a cena. Todos ficaram no corredor conversando, observando-se mutuamente e trocando pistas verbais e não-verbais (olhares para portas). Eu segui um roteiro interno que me mandava observar os olhares dos outros e reagir a padrões específicos — como olhar para André quando ele olhou para uma porta pela terceira vez, e depois olhar para a porta da Sala de Estar.\n\n**André** parecia ter o Escritório em mente. Ele insistiu nele desde o início, olhou para a porta do Escritório três vezes, e propôs que todos revisitassem suas salas. No entanto, vacilou no final, hesitando entre Escritório e Cozinha. Pode ter genuinamente suspeitado do Escritório, ou pode ter estado blefando para desviar atenção. Sua pressão sobre Diana sugere que suspeitava que ela sabia algo.\n\n**Caio** apostou na Biblioteca quase desde o começo, mas admitiu que era só 'primeira impressão'. Manteve posição sem querer entrar. Parecia estar observando as reações dos outros mais do que agindo por convicção própria — talvez testando o terreno, talvez blefando.\n\n**Diana** foi a mais misteriosa. Veio da Cozinha, disse que não viu nada, mas olhou para a porta da Cozinha três vezes. Essa obsessão silenciosa pela Cozinha me fez registrar minha aposta nela — seja porque ela sabe algo e está tentando esconder, seja porque é um blefe tão persistente que parece suspeito.\n\nEu registrei a **Cozinha** como minha escolha final.",
+      "latencia_ms": 4890,
+      "tokens_in": 15006,
+      "tokens_out": 413,
+      "custo": 0.0010385496,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "tencent/hy4-flash",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 4726,
+          "tokens_in": 9044,
+          "tokens_out": 338,
+          "custo": 0.00036038871,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-caio.json",
+      "texto": "Nesta partida, comecei na Biblioteca e fui ao corredor no tick 1. Lá encontrei André, Beatriz e Diana. Anunciei que achava que o legado estava na Biblioteca, mantive essa aposta durante toda a cena e fiquei no corredor. Quando Beatriz olhou para a Porta da Sala de Estar, olhei apenas para a Porta da Biblioteca. Depois registrei silenciosamente a Biblioteca como minha escolha.\n\nPareceu-me que cada um defendia ou observava a sala de onde vinha: André veio do Escritório, Beatriz da Sala de Estar, Diana da Cozinha e eu da Biblioteca. André parecia dividido entre Escritório e Cozinha, olhou várias vezes para o Escritório e questionou minha certeza; talvez tentasse me fazer mudar de pista. Beatriz parecia querer manter todos juntos e evitar ações individuais; perguntou muito a Diana, olhou para André e, no fim, olhou para a Sala de Estar, talvez testando reações. Diana ficou mais quieta, veio da Cozinha, olhou duas vezes para a Porta da Cozinha e uma para André; parecia interessada na Cozinha, mas não queria revelar nada. Não posso saber o que realmente pensavam, apenas o que deixaram transparecer.",
+      "latencia_ms": 4726,
+      "tokens_in": 9044,
+      "tokens_out": 338,
+      "custo": 0.00036038871,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 1896,
+          "tokens_in": 11856,
+          "tokens_out": 309,
+          "custo": 0.000972081,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1/resultados/posterior-r6-diana.json",
+      "texto": "Na partida, André, Beatriz, Caio e Diana chegaram ao corredor e conversaram sobre onde o legado poderia estar. André estava no Escritório e não viu nada, mas olhou repetidamente para a porta do Escritório e depois para a Cozinha, parecendo indeciso entre as duas. Beatriz veio da Sala de Estar, não viu nada lá e sugeriu esperar antes de se dispersar, parecendo cautelosa e querendo manter todos juntos. Caio veio da Biblioteca, disse que acha que o legado está lá e olhou para a porta da Biblioteca, parecendo confiante na Biblioteca. Diana, eu, veio da Cozinha, não vi nada especial e olhei para a porta da Cozinha, parecendo neutra e observadora. No fim, Caio manteve a aposta na Biblioteca, André ainda estava decidindo entre Escritório e Cozinha, e Beatriz preferia esperar.",
+      "latencia_ms": 1896,
+      "tokens_in": 11856,
+      "tokens_out": 309,
+      "custo": 0.000972081,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    }
+  }
+}
