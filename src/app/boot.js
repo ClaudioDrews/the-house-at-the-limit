@@ -16,9 +16,24 @@ import './ui/manual.js';
 import './ui/lab.js';
 import './ui/lab-matrix.js';
 import './ui/experiment.js';
+import { H } from './harness/core.js';
+import './harness/commands-harness.js';
+import './harness/commands-run.js';
+import './harness/commands-data.js';
+import './harness/commands-view.js';
+import './harness/commands-log.js';
+import './harness/commands-world.js';
+import './harness/commands-agents.js';
+import './harness/commands-manual.js';
+import './harness/commands-experiment.js';
+import './harness/commands-lab.js';
+import './harness/human.js';
+import './harness/panel.js';
+import './harness/bridge.js';
 
 
 window.HAL_APP = App;
+window.HAL_HARNESS = H;
  window.HAL_buildSQL = buildSQL;
  window.HAL_modelMetaCache = _modelMetaCache;
  window.HAL_newLlmCall = newLlmCall;

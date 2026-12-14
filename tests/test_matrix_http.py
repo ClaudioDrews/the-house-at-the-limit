@@ -32,6 +32,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from browser import launch  # noqa: E402  (HOUSE_HEADED=1 shows the window)
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 
@@ -211,7 +213,7 @@ if rep:
 # --------------------------------------------------------------------------- round trip through the UI
 if HTML.exists():
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--allow-file-access-from-files"])
+        browser = launch(pw, args=["--allow-file-access-from-files"])
         page = browser.new_page(viewport={"width": 1600, "height": 1000})
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))

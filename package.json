@@ -12,6 +12,7 @@
     "build": "node build/build.mjs",
     "check": "node build/build.mjs --check",
     "serve": "node build/serve.mjs",
+    "house": "node tools/house.mjs",
     "test": "node build/run-tests.mjs",
     "test:quick": "node build/run-tests.mjs --quick",
     "test:equivalence": "python3 tests/test_equivalence.py"

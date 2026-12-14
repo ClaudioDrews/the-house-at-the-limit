@@ -9,7 +9,7 @@ import { sleep } from './../util/dom.js';
 
 
 export class Sim {
-  constructor(app) { this.app = app; this.running = false; this.busy = false; this.bots = {}; this.gen = 0; this.delay = 600; this.pending = {}; }
+  constructor(app) { this.app = app; this.running = false; this.busy = false; this.bots = {}; this.gen = 0; this.delay = 600; this.pending = {}; this.driver = 'user'; }
   setEngine(E, botStates) { this.E = E; this.bots = {}; this.gen++; this.busy = false; this.pending = {}; if (botStates) for (const k in botStates) this.bots[k] = new Bot(k, E.w.meta.seed, E.agentRng(k)).restore(botStates[k]); }
   bot(id) { return this.bots[id] || (this.bots[id] = new Bot(id, this.E.w.meta.seed, this.E.agentRng(id))); }
   async decide(aid, obs) {
@@ -245,6 +245,8 @@ export class Sim {
   }
   async step() {
     if (this.busy || !this.E) return;
+    // Phase 1g: a tick the harness started never runs while the user holds the house.
+    if (this.driver === 'harness' && this.app.harnessHeld()) { this.stop(); return; }
     const E = this.E, gen = this.gen;
     if (E.w.meta.ended) { this.stop(); return; }
     this.busy = true; this.app.onBusy(true);

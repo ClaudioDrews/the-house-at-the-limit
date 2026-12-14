@@ -21,6 +21,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from browser import launch  # noqa: E402  (HOUSE_HEADED=1 shows the window)
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 ARTIFACTS = ROOT / 'artifacts'
@@ -538,7 +540,7 @@ def tablet(page, tag):
 def main():
     all_errs = []
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch(p)
 
         # phones: portrait and sideways
         for w, h in [(390, 844), (360, 640), (844, 390)]:

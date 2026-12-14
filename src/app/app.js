@@ -24,7 +24,17 @@ export const App = {
     this.checkResume();
     this.initLayout();
     setInterval(() => { this.updateStatus(); if (typeof this.expLive === 'function') this.expLive(false); }, 250);
+    if (typeof this.initHarness === 'function') this.initHarness();
   },
+  // The dialogs of the interface. A harness answers them with declared arguments (Phase 1g) instead of a native dialog.
+  askText(msg, def) { try { return window.prompt(msg, def); } catch (e) { return null; } },
+  askYes(msg) { try { return window.confirm(msg); } catch (e) { return false; } },
+  // Replaced by the harness module when it is loaded.
+  harnessHeld() { return false; },
+  harnessAttached() { return false; },
+  harnessInput(e) { return false; },
+  harnessHold(reason) { },
+  harnessRelease() { },
   colorOf(id) { if (!this.st.colors[id]) { const a = this.E && this.E.w.agents[id]; this.st.colors[id] = (a && a.color) || PALETTE[Object.keys(this.st.colors).length % PALETTE.length]; } return this.st.colors[id]; },
   nameOf(id) { const a = this.E.w.agents[id]; return a ? a.name : id; },
   loadWorld(spec, silent, botStates) {
@@ -33,6 +43,10 @@ export const App = {
     const E = new Engine(spec);
     if (bundle) E.restoreBundle(bundle);
     if (this.E) this.sim.stop();
+    // A world that is replaced while a reply is pending: the old turn is dropped (the tick of the old world is over).
+    for (const q of this.st.manualQ) q.resolve({ decision: { think: '(the world was replaced before the reply)', action: { do: 'wait' } }, meta: { cancelled: true } });
+    this.st.manualQ = [];
+    if (typeof this.showManual === 'function') this.showManual();
     if (this.unsub) this.unsub();
     this.E = E; this.st.labCmp = ''; this.st.labCmpData = null; this.st.colors = {}; this.st.lastTick = -1; this.st.actBuf = null; this.st.selected = null;
     // EN-10.2.4 (#7): a new world invalidates the timeline of the previous run
@@ -56,7 +70,7 @@ export const App = {
     const E = this.E; const s = clone(E.initialSpec); const variant = (s.variants || []).find(v => v.id === s.meta?.variant);
     const init = variant ? HL.materialize(s).agents || [] : s.agents || []; const out = [];
     for (const a of Object.values(E.w.agents)) {
-      const base = init.find(x => x.id === a.id) || { id: a.id };
+      const base = init.find(x => x.id === a.id) || { id: a.id, room: a.room };   // an inhabitant added at runtime restarts in its room
       out.push(Object.assign({}, base, { name: a.name, shape: a.shape, color: a.color, goal: a.goal, persona: a.persona, canAuthor: a.canAuthor, active: a.active, controller: clone(a.controller) }));
     }
     if (variant) {

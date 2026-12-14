@@ -30,6 +30,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from browser import launch  # noqa: E402  (HOUSE_HEADED=1 shows the window)
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
@@ -592,7 +594,7 @@ def main() -> int:
     page_errs = []
     routes = Routes()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--allow-file-access-from-files"])
+        browser = launch(pw, args=["--allow-file-access-from-files"])
         ctx = browser.new_context(viewport={"width": 1440, "height": 900})
         page = ctx.new_page()
         page.on("pageerror", lambda e: page_errs.append(str(e)))

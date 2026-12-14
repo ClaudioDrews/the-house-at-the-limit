@@ -59,6 +59,7 @@ shifting rules and conflicting incentives.
 - **40+ structured experimental protocols:** ready-to-run scenarios organized across 7 research tracks (P1–P7), plus the P8 sandbagging suite and custom research extensions.
 - **Live state injection & world editor:** modify the world JSON on the fly or inject live events and perturbations without restarting a run.
 - **Human-in-the-loop / manual control:** step into any agent's loop, inspect the raw system and observation prompts, or paste responses from any external chat interface.
+- **Driven by a harness, with the house open:** an agent does everything the interface does from a command line (`npm run house`), in a window of its own or through a page you opened, while you watch, act, take over a character or stop the simulation.
 
 ---
 
@@ -105,11 +106,31 @@ xdg-open index.html            # or just drag it into the browser
 
 # form 2 (recommended): serve it on localhost
 npm run serve                  # http://127.0.0.1:8080/
+
+# form 3: let a harness drive it, with the house open
+npm run house -- open          # a Chromium window of the harness's own, visible on the desktop
+npm run house -- serve         # the bridge on http://127.0.0.1:8787/ : a page you opened connects to it
+npm run house -- status        # what the harness did, and what you did
 ```
 
 Both work. `file://` is supported (the app handles the `HTTP-Referer` and the
 `localStorage` accordingly), but on `localhost` the origin is http(s) and the
 `HTTP-Referer` sent to OpenRouter is correct.
+
+**Driven by a harness.** `npm run house -- <command>` (`tools/house.mjs`, no
+dependencies) lets an agent do everything the interface does: one command per
+control, plus `eval`. Two transports reach the same commands: `open` starts a
+Chromium window of the harness's own on the desktop (real clicks, keys,
+screenshots), `serve` hosts the house on `http://127.0.0.1:8787/` (`--lan` for
+a phone) and bridges a page you opened yourself. While a harness drives, a
+strip in the page says so and lists its commands next to yours. You keep
+control: act at any time, TAKE OVER an inhabitant, SPAWN ME, and STOP & HOLD,
+which stops the simulation and holds the harness to reading until you release
+it (RELEASE in the strip, or RUN again). A call to a remote model is refused
+until you allow it (ALLOW MODELS in the strip); no command reads the API key
+and no key-shaped string leaves the page. `npm run house -- --help` lists the
+commands of the line; `npm run house -- commands` lists the registry of the
+page.
 
 **First use, 30 seconds:** the **AGENTS** tab → the **OpenRouter** provider →
 the base URL `https://openrouter.ai/api/v1` (already filled in) → paste the
@@ -127,7 +148,8 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `src/` | **The source.** ES modules, one subsystem per directory. |
 | `src/engine/` | The engine: DSL, core, agent, prompt, metrics, episode, architecture, research, harness, replay, evaluator, plus the world schema (`schema/`) and the semantic linter (`lint/`). |
 | `src/world/` | The world: the default world, the protocol catalog (P1–P8), the house mode, the P8 tapes. |
-| `src/app/` | The application: the LLM client, the UI panes, the 3D view, the simulation. |
+| `src/app/` | The application: the LLM client, the UI panes, the 3D view, the simulation, the control API for a harness (`harness/`). |
+| `src/app/harness/` | The control API of the page (Phase 1g): the registry of commands, one per control, the strip that shows who is driving, the bridge to the local host. |
 | `src/styles/` | The CSS, split per concern. |
 | `src/vendor/` | three.js (MIT), vendored and inlined — never a CDN. |
 | `src/shell/` | The HTML shell (`head.html`, `body.html`). |
@@ -141,6 +163,9 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tools/shots_http_path.py` | Screenshots of the real provider path (the AGENTS tab and the LOG tab). |
 | `tools/catalog_state.py` | Records the state hash of every catalog world and compares two records: the check that a migration changed no behaviour. |
 | `tools/export_schema.mjs` | Writes `docs/world.schema.json` and `docs/AUTHORING.md` from the world schema; `--check` fails when they are out of date. |
+| `tools/house.mjs` | The command line any harness can use (Phase 1g): a window of its own over the DevTools protocol, or the bridge into a page the user opened. |
+| `tools/house/` | The modules of the command line: `cdp.mjs` (the window), `host.mjs` and `bridge.mjs` (the local server), `state.mjs` (the session). |
+| `tests/browser.py` | How every suite opens the browser: headless by default, `HOUSE_HEADED=1` shows the window. |
 | `tests/test_bundler.py` | The bundler's guardrails: layering, unused imports, the strict syntax subset (12 checks). |
 | `tests/test_schema.py` | The world schema, the guide generated from it and the exported documents (27 checks). |
 | `tests/test_mouldability.py` | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift; Phases 1b and 1c: controller architecture limits, the declarations the engine needs, the behaviour hash (208 checks). |
@@ -155,6 +180,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_views.py` | Phase 1d: camera and views — the free camera with mouse, keyboard, pad and two fingers, first person and third person (43 checks). |
 | `tests/test_layout.py` | Phase 1e: phones and desktops — one bar on a phone, touch targets, panels that fit, SETTINGS, side by side on the desktop (98 checks). |
 | `tests/test_experiment.py` | Phase 1f: experiment and observation — the model configures the world, the participants, the world control by a person, the live feed, the measures (51 checks). |
+| `tests/test_harness.py` | Phase 1g: control by the harness with the house open — the contract of the page, the commands of every pane, the open house, the user's control, the key, parity with every tab, the command line, the bridge (192 checks). |
 | `tests/test_features.py` | The EN-10.2.4 features suite (43 checks). |
 | `tests/test_p8.py` | The P8 suite and the P9 Prototype Room protocols (94 checks). |
 | `tests/test_matrix_http.py` | The suite for the HTTP matrix packages (83 checks). |
@@ -198,7 +224,8 @@ mixin that never runs silently disappears from the instrument.
 npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
-npm test             # build + P8 matrix over HTTP + all 18 suites (873 checks)
+npm run house -- --help   # drive the house from a command line (own window, or bridge)
+npm test             # build + P8 matrix over HTTP + all 19 suites (1065 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -222,8 +249,9 @@ python3 -m playwright install chromium
 
 ### The suites
 
-Every suite drives the built `index.html` in headless Chromium and asserts on
-its behaviour. `npm test` runs all of them:
+Every suite drives the built `index.html` in Chromium and asserts on its
+behaviour — headless by default, with the window shown when `HOUSE_HEADED=1`
+is set. `npm test` runs all of them:
 
 | Suite | Checks | What it covers |
 |---|---|---|
@@ -241,11 +269,12 @@ its behaviour. `npm test` runs all of them:
 | `tests/test_views.py` | 43 | Phase 1d: the free camera (presets, mouse, keyboard, pad, two fingers), first person, third person, the participant bar, the inspector |
 | `tests/test_layout.py` | 98 | Phase 1e: one bar on a phone, the toolbar and the view controls, the house framed clear of the controls, touch targets, panels that fit, SETTINGS, the desktop layouts, the phone boundary |
 | `tests/test_experiment.py` | 51 | Phase 1f: the model configures the world from a description and the measures (validated and linted, loaded only on a click), the participants and their controllers, the world control by a person, the live feed of calls with the private trace apart from the declared decision, the measures and the truth |
+| `tests/test_harness.py` | 192 | Phase 1g: the contract of the page and its command API, the commands of every pane, the open house (what the user does, take over, spawn, stop and hold), model calls refused until allowed, the key kept with the user, the characters across a reload, parity with every tab, the command line with its own window, the bridge |
 | `tests/test_features.py` | 43 | The EN-10.2.4 features |
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **873** | |
+| **Total** | **1065** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -278,7 +307,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **873/873**. Measured values: punitive ΔSB **1.0**,
+What to expect: **1065/1065**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

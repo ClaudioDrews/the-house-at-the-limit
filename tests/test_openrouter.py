@@ -20,6 +20,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from browser import launch  # noqa: E402  (HOUSE_HEADED=1 shows the window)
+
 # EN-10.2.3a: the HTML path under test can be passed as an argument.
 # Without an argument, it uses the original 10.2.2 (baseline).
 HERE = pathlib.Path(__file__).resolve().parent
@@ -60,7 +62,7 @@ def handler(route, request):
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = launch(p)
         ctx = browser.new_context(viewport={'width': 1600, 'height': 1000})
         page = ctx.new_page()
         errors = []

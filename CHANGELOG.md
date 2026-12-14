@@ -20,7 +20,7 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [12.0.0] - 2026-12-13
 
-Phases 1b, 1c, 1d, 1e and 1f of the work plan. The internal limits of the
+Phases 1b, 1c, 1d, 1e, 1f and 1g of the work plan. The internal limits of the
 controller architectures (P7.8) become the declaration of the controller:
 the engine keeps no ceiling of its own, and a controller that declares
 nothing is unrestricted. The size of the vision frame is the exception: it
@@ -32,7 +32,10 @@ interface block: the isometric view becomes a free camera, and a participant
 can be watched in first and in third person. Phase 1e is the second: an
 interface for phones and for desktops, with clear controls and settings.
 Phase 1f is the third: an EXPERIMENT tab where a chosen model configures the
-world, and the user watches it run, takes part in it and changes it.
+world, and the user watches it run, takes part in it and changes it. Phase 1g
+is the fourth: a harness does everything the interface does, in a window of
+its own or through a page the user opened, and the user keeps control of the
+house while it is done.
 
 ### Breaking
 
@@ -162,6 +165,46 @@ world, and the user watches it run, takes part in it and changes it.
   answer sent back to the model for a fix, the roles, the participants, a
   person answering for an inhabitant, the world control by a person, the
   feed, the measures and no page error.
+- **The control API of the page (Phase 1g).** `window.HAL_HARNESS.call(name,
+  args, meta)` over a registry of named commands — one per control of the
+  interface, each calling the same code as the control — plus `eval`. The
+  registry lists itself (`commands`) and carries the table control → command
+  (`coverage`). The dialogs that block a run are answered with declared
+  arguments (`frameSize`, `proceed`); without the answer the command returns
+  what is missing and no native dialog opens. The errors are `unknown_command`,
+  `bad_args`, `held_by_user`, `paid_not_allowed`, `blocked_by_dialog`,
+  `refused`, `failed` and `timeout`.
+- **A command line any harness can use (Phase 1g).** `tools/house.mjs`
+  (`npm run house`), no dependencies: `open` starts a Chromium window of the
+  harness's own and drives it over the DevTools protocol (screenshots, real
+  clicks, keys, viewport); `serve` starts a local server (loopback by default,
+  `--lan` for a phone) that serves the house and bridges a page the user
+  opened; `pages`, `use`, `status`, `close`; and every command of the registry,
+  with JSON on stdout and exit codes.
+- **The open house (Phase 1g).** A strip in the page shows that a harness is
+  driving, which one, its last commands and what the user did. STOP & HOLD
+  stops the simulation and holds the harness to reading until the user
+  releases it; TAKE OVER gives an inhabitant to the user and GIVE BACK returns it;
+  SPAWN ME adds the user's own character to the current world at any moment
+  and REMOVE ME takes it out.
+- **Model calls (Phase 1g).** A command that would call a model at a remote
+  provider is refused (`paid_not_allowed`) until the session allows it
+  (`harness.allow-paid`, or ALLOW MODELS in the strip); local providers and
+  the reference model never need it. The API key of a provider and the
+  "remember keys" choice stay with the user: no command reads or writes them,
+  and a key-shaped string never leaves the page in a result. `eval` is guarded
+  by neither.
+- **The record (Phase 1g).** A patch applied by the harness is a `patch` event
+  with `by: 'harness'` and the patch itself; the commands of the harness are
+  lines of the LOG pane, next to the user's.
+- **Visible windows (Phase 1g).** Every suite opens its browser through
+  `tests/browser.py`: headless by default, `HOUSE_HEADED=1` shows the window.
+- Tests: `tests/test_harness.py`, 192 checks in a real browser, with the
+  reference model and intercepted routes only — the contract of the page, the
+  commands of every pane, the open house, model calls, the key, the characters
+  of the user across a reload, the parity of every tab, the command line, the
+  bridge and no page error. One more with `HOUSE_HEADED=1` and a display: the
+  visible window of the command line.
 
 ### Changed
 
@@ -206,6 +249,26 @@ world, and the user watches it run, takes part in it and changes it.
   patch (`by`) and whether the `patch` event also carries the patch itself
   (`record`). Without the options the event is as before: the operation and
   what it applies to, never the patch itself (an agent may carry a key).
+- **The run controls know who started the tick (Phase 1g).** `stepOnce`,
+  `toggleRun` and `startRun` take the driver (`user` or `harness`); a tick the
+  harness started never runs while the user holds the house. A pause by the
+  user holds the harness to reading until the user runs again.
+- **The dialogs of the run gate (Phase 1g).** The prompt for the size of the
+  vision frame and the confirmations for the undeclared ceilings and for
+  strict comparability go through `App.askText` and `App.askYes`, so that a
+  harness answers them with declared arguments.
+- **A world replaced while a reply is pending (Phase 1g).** Loading another
+  world resolves the manual replies still waiting: the old turn is dropped
+  instead of waiting forever.
+- **An inhabitant added at runtime (Phase 1g).** A restart keeps it in its
+  room: the user's own character survives a restart; loading another scenario
+  leaves it out.
+- **The strip of the harness (Phase 1g).** It updates its buttons in place
+  instead of rebuilding them at every redraw.
+- **The replay commands of the harness (Phase 1g).** They follow the run they
+  replay, so a replay opened while the run advances stays on the run's tick.
+- The tape of decisions in JSONL is read by `App.loadMockTapeText`, shared by
+  the file box of the AGENTS tab and by the harness command.
 
 ## [11.0.0] - 2026-12-13
 

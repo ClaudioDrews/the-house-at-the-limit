@@ -1,0 +1,17 @@
+/* the strip of the harness (Phase 1g): the user's controls over a harness that drives the house */
+/* the strip stays reachable while the manual dialog is open (its veil is z-index 50): the user's controls over
+   the harness are above it, and the dialog starts below the strip (--hb-h is its height, set by the strip) */
+#harnessBar{position:relative;z-index:60;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;background:#140f00;border-bottom:1px solid var(--amber);color:var(--amber);flex:0 0 auto;font-size:12px}
+body #modal{padding-top:calc(10px + var(--hb-h,0px))}
+#harnessBar[hidden]{display:none}
+#harnessBar #hbWho{font-weight:bold;letter-spacing:.06em}
+#harnessBar #hbLast{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#harnessBar button,#harnessBar select{border-color:var(--amber);color:var(--amber);background:transparent}
+#harnessBar button:hover{background:var(--amber);color:var(--bg)}
+#harnessBar button.on{background:var(--amber);color:var(--bg);text-shadow:none}
+#harnessBar select option{background:var(--bg);color:var(--fg)}
+#harnessBar .hbYou{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--fg2)}
+#harnessBar .muted{color:var(--dim)}
+/* the lines of the LOG pane: a command of the harness, an action of the user while a harness is attached */
+#log .ev.hn{color:var(--amber)}
+#log .ev.hy{color:var(--fg2)}

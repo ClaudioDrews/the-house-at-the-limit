@@ -21,6 +21,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+from browser import launch  # noqa: E402  (HOUSE_HEADED=1 shows the window)
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else (ROOT / 'index.html')
@@ -501,7 +503,7 @@ def main():
     check('every definition of the schema is used', not unused, unused[:10])
 
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch(p)
         page = b.new_page()
         errs = []
         page.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))

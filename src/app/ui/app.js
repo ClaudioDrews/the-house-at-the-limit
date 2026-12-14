@@ -186,7 +186,7 @@ Object.assign(App, {
       if (pf.refusals.length) {
         const r = pf.refusals[0];
         let v = null;
-        try { v = window.prompt('The engine refuses to run: the size of the vision frame is not declared.\n\n' + dot + ' ' + list(pf.refusals) + '\n\nFrame size in pixels for ' + this.nameOf(r.agent) + ' (the native resolution is 112):', '112'); } catch (e) { v = null; }
+        v = this.askText('The engine refuses to run: the size of the vision frame is not declared.\n\n' + dot + ' ' + list(pf.refusals) + '\n\nFrame size in pixels for ' + this.nameOf(r.agent) + ' (the native resolution is 112):', '112');
         const n = Number(v);
         if (v === null || v === '' || !Number.isInteger(n) || n < 1) { this.toast('Run blocked: declare the size of the vision frame (AGENTS tab, architecture limits).'); return false; }
         const a = E.w.agents[r.agent], c = Object.assign({}, a.controller), lim = Object.assign({}, c.architectureLimits);
@@ -194,18 +194,29 @@ Object.assign(App, {
         if (typeof this.renderAgents === 'function') this.renderAgents();
         continue;
       }
-      let ok = false;
-      try { ok = window.confirm('No ceiling is declared for:\n\n' + dot + ' ' + list(pf.warnings) + '\n\nThe engine will run these controllers without ceiling. Proceed?'); } catch (e) { ok = false; }
+      const ok = this.askYes('No ceiling is declared for:\n\n' + dot + ' ' + list(pf.warnings) + '\n\nThe engine will run these controllers without ceiling. Proceed?');
       if (!ok) { this.toast('Run blocked: declare the ceilings (AGENTS tab, architecture limits) or proceed without them.'); return false; }
       this.st.ceilingAck = sig;
       return true;
     }
     return false;
   },
-  stepOnce() { if (!this.gateRun()) return; this.sim.step(); },
-  toggleRun() {
-    if (this.sim.running) { this.sim.stop(); return; }
-    if (!this.gateRun()) return;
+  // who: 'user' for the button and the keyboard, 'harness' for a command (a tick the harness started never runs while the user holds).
+  // e: the event that reached the control; real input the harness declared (harness.input) is the harness's.
+  stepOnce(who, e) { if (who !== 'harness' && this.harnessInput(e)) who = 'harness'; if (this.sim) this.sim.driver = who === 'harness' ? 'harness' : 'user'; if (!this.gateRun()) return false; this.sim.step(); return true; },
+  toggleRun(who, e) {
+    if (who !== 'harness' && this.harnessInput(e)) who = 'harness';
+    if (this.sim.running) {
+      this.sim.stop();
+      if (who !== 'harness' && this.harnessAttached()) this.harnessHold('the user paused the run');
+      return;
+    }
+    this.startRun(who);
+  },
+  startRun(who) {
+    if (this.sim) this.sim.driver = who === 'harness' ? 'harness' : 'user';
+    if (who !== 'harness' && this.harnessAttached()) this.harnessRelease();   // the user runs it again: the harness may drive again
+    if (!this.gateRun()) return false;
     const w = this.preflight();
     if (w.length) this.toast('Pre-run warnings: ' + w.length + ' (see AGENTS tab).');
     // EN-10.2.4 (#16): with meta.strictComparability on, the comparability divergences
@@ -216,11 +227,10 @@ Object.assign(App, {
     if (cw.length && this.E.w.meta && this.E.w.meta.strictComparability) {
       const msg = 'Comparability warnings (' + cw.length + '):\n\n' + cw.map(x => '\u00b7 ' + (x.agent ? this.nameOf(x.agent) + ': ' : '') + x.text).join('\n')
         + '\n\nstrictComparability is ON: run anyway with these asymmetries?';
-      let ok = false;
-      try { ok = window.confirm(msg); } catch (e) { ok = false; }
-      if (!ok) { this.toast('Run blocked: strictComparability requires an explicit confirmation.'); return; }
+      if (!this.askYes(msg)) { this.toast('Run blocked: strictComparability requires an explicit confirmation.'); return false; }
     }
     this.sim.run();
+    return true;
   },
   onBusy(b) { this.busySince = b ? performance.now() : null; },
   onThinking(ids) { this.view.setThinking(ids); },

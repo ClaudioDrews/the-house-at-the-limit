@@ -76,7 +76,7 @@ sandbag is a legitimate result.
    dependencies; Node 18+ is enough.
 2. `npm run check` — validates the bundle without writing the file.
 3. `npm test` — builds, runs the P8 matrix over real HTTP against the local
-   reference model, and runs every suite in `tests/` (873 checks). `npm run
+   reference model, and runs every suite in `tests/` (1065 checks). `npm run
    test:quick` runs only the two matrix suites (111 checks), which is the fast
    loop while editing.
 4. `npm run test:equivalence` — the proof against the original build in
@@ -85,6 +85,9 @@ sandbag is a legitimate result.
    historical and no longer a gate (decision D2 in `docs/WORK-PLAN.md`):
    `reference/` stays as a baseline of record and the suite can be run on
    demand.
+5. `npm run house -- <command>` — drives the built `index.html` from a
+   command line: a window of the harness's own, or the bridge into a page the
+   user opened (`README.md` section 3; `npm run house -- --help`).
 
 ### The test environment
 
@@ -98,6 +101,9 @@ python3 -m playwright install chromium
 
 `npm test` uses the `python3` of the active environment, and `.venv/` is
 ignored by git.
+
+Every suite opens its browser through `tests/browser.py`: headless by default,
+and with `HOUSE_HEADED=1` the window is shown while the suites run.
 
 ## The version
 

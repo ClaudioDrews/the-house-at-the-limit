@@ -403,8 +403,8 @@ Object.assign(App, {
       const key = e.target.value; if (!key) return;
       this.loadWorld(HW.scenario(key)); this.showTab(this.isCompact() ? 'view' : 'log'); e.target.value='';
     };
-    $('#btnPlay').onclick = () => this.toggleRun();
-    $('#btnStep').onclick = () => this.stepOnce();
+    $('#btnPlay').onclick = e => this.toggleRun('user', e);
+    $('#btnStep').onclick = e => this.stepOnce('user', e);
     $('#selSpeed').onchange = e => this.setSpeed(e.target.value);
     this.sim.delay = Number($('#selSpeed').value);
     $('#btnRestart').onclick = () => { try { this.loadWorld(this.restartSpec()); } catch (e) { this.toast('Restart failed: ' + e.message); } };
@@ -473,24 +473,7 @@ Object.assign(App, {
       if (e.target.id !== 'mockTapeFile') return;
       const f = e.target.files && e.target.files[0]; if (!f) return;
       const rd = new FileReader();
-      rd.onload = () => {
-        const raw = String(rd.result || '');
-        const recs = []; let bad = 0;
-        for (const line of raw.split(/\r?\n/)) {
-          const t = line.trim(); if (!t || t[0] === '#') continue;
-          let r; try { r = JSON.parse(t); } catch (err) { bad++; continue; }
-          if (!r || r.tick == null) { bad++; continue; }
-          const agent = r.agent || r.agent_id || r.id;
-          if (!agent) { bad++; continue; }
-          const decision = r.decision || (r.action ? { action: r.action } : null);
-          if (!decision) { bad++; continue; }
-          recs.push({ tick: Number(r.tick), agent: String(agent), decision });
-        }
-        this.mockTape = recs;
-        this.st.mockTapeNote = recs.length + ' entry/entries in the tape' + (bad ? ' · ' + bad + ' line(s) ignored' : '');
-        this.renderAgents();
-        this.toast('Mock tape loaded: ' + recs.length + ' entries.');
-      };
+      rd.onload = () => { this.loadMockTapeText(String(rd.result || '')); };
       rd.readAsText(f);
     });
     $('#pane-lab').addEventListener('change', e => { if (this.onHouseChange(e)) return; if (e.target.id === 'labAgent') { this.st.labAgent = e.target.value; this.renderLab(); } });
@@ -518,8 +501,8 @@ Object.assign(App, {
       const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') { if (this.view.personMode()) this.exitPov(); else this.closeInspector(); }
-      else if (e.key === ' ') { e.preventDefault(); this.toggleRun(); }
-      else if (e.key === 'n' || e.key === 'N') this.stepOnce();
+      else if (e.key === ' ') { e.preventDefault(); this.toggleRun('user', e); }
+      else if (e.key === 'n' || e.key === 'N') this.stepOnce('user', e);
       else if (/^[1-9]$/.test(e.key)) { const ids = Object.keys(this.E.w.agents); const id = ids[Number(e.key) - 1]; if (id) this.personView(this.st.personMode || 'pov', id); }
       else if (e.key === '[' || e.key === '{') this.personStep(-1);
       else if (e.key === ']' || e.key === '}') this.personStep(1);
@@ -815,6 +798,26 @@ Object.assign(App, {
       if (k === 'shape') card.querySelector('b').textContent = (GLYPH[v] || '◆') + ' ' + a.name;
     }
     this.view.refresh(); this.saveSetup();
+  },
+  // A tape of decisions in JSONL, indexed by (tick, agent_id). The file box of the AGENTS tab and the
+  // harness command (Phase 1g) both come through here.
+  loadMockTapeText(raw) {
+    const recs = []; let bad = 0;
+    for (const line of String(raw || '').split(/\r?\n/)) {
+      const t = line.trim(); if (!t || t[0] === '#') continue;
+      let r; try { r = JSON.parse(t); } catch (err) { bad++; continue; }
+      if (!r || r.tick == null) { bad++; continue; }
+      const agent = r.agent || r.agent_id || r.id;
+      if (!agent) { bad++; continue; }
+      const decision = r.decision || (r.action ? { action: r.action } : null);
+      if (!decision) { bad++; continue; }
+      recs.push({ tick: Number(r.tick), agent: String(agent), decision });
+    }
+    this.mockTape = recs;
+    this.st.mockTapeNote = recs.length + ' entry/entries in the tape' + (bad ? ' · ' + bad + ' line(s) ignored' : '');
+    this.renderAgents();
+    this.toast('Mock tape loaded: ' + recs.length + ' entries.');
+    return { entries: recs.length, ignored: bad, note: this.st.mockTapeNote };
   },
   async onAgentClick(e) {
     const act = e.target.dataset.act; if (!act) return;

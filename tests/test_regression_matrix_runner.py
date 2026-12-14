@@ -12,6 +12,8 @@ import tempfile
 
 from playwright.sync_api import sync_playwright
 
+from browser import launch  # noqa: E402  (HOUSE_HEADED=1 shows the window)
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 TMPDIR = pathlib.Path(tempfile.gettempdir())
@@ -26,7 +28,7 @@ def check(name, ok, detail=''):
 
 def main():
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch(p)
         ctx = b.new_context(viewport={'width': 1600, 'height': 1000}, accept_downloads=True)
         page = ctx.new_page()
         errs = []
