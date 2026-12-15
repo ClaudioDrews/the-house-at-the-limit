@@ -382,6 +382,7 @@ def main():
         reset(page)
         p1 = page.evaluate("() => window.__views.agentScreen('a1', true)")
         page.mouse.click(p1['x'], p1['y'])
+        raf(page)  # let the render loop hide the labels of the first-person view
         c = cam(page)
         ui = page.evaluate("""() => ({ priv: document.body.classList.contains('private-view'), journal: getComputedStyle(document.querySelector('#journal')).display,
             hud: document.querySelector('#hud').classList.contains('on'), state: document.querySelector('#pvState').textContent,
