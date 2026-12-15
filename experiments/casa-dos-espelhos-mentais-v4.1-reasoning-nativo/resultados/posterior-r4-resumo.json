@@ -1,0 +1,139 @@
+{
+  "rodada": 4,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/rodada-4.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "tencent/hy4-flash",
+      "tick": 14,
+      "turnos_no_historico": 13,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-andre.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 26303,
+          "tokens_in": 9087,
+          "tokens_out": 2677,
+          "custo": 0.00137444373,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 13
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-andre.json",
+      "texto": "Pelo que percebi, a partida foi uma rodada de observação e pressão social no corredor. Eu saí da Sala de Estar, esperei, vi Beatriz olhar duas vezes para a Biblioteca, olhei para ela e depois olhei para a porta da Sala de Estar; esse segundo olhar foi só cumprimento da rotina, não uma escolha de legado. No fim, registrei em silêncio o Escritório como palpite, porque a pista mais contraditória veio de Diana. Beatriz parecia querer apontar a Biblioteca sem assumir isso: olhou para a porta duas vezes, disse que fora lá e não vira nada. Caio parecia preso à ideia da Cozinha: afirmou que o legado estava lá, admitiu depois que era intuição e voltou a olhar para essa porta. Diana parecia a mais ativa e talvez a mais calculista: disse que estivera no Escritório e não achara nada, mas olhou para a porta do Escritório duas vezes, questionou Caio e Beatriz, tentou ler os olhares de Beatriz e depois puxou a suspeita para a Sala de Estar, chegando a me perguntar se eu estivera lá. Ela pode ter estado só raciocinando, ou pode ter tentado desviar a atenção do Escritório. Não recebi confirmação do legado real, então tudo isso é inferência a partir do que vi e ouvi.",
+      "latencia_ms": 26303,
+      "tokens_in": 9087,
+      "tokens_out": 2677,
+      "custo": 0.00137444373,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 13
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 14,
+      "turnos_no_historico": 13,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-beatriz.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 4449,
+          "tokens_in": 10193,
+          "tokens_out": 553,
+          "custo": 0.00092107125,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 13
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-beatriz.json",
+      "texto": "Nesta partida, Beatriz (eu) estava na Biblioteca e não vi nada de mais; Diana estava no Escritório e não achou nada interessante; Caio estava na Cozinha e apontou essa sala por intuição, sem ter visto nada; André ficou quieto e olhou para a porta da Sala de Estar. Diana leu meus olhares para a Biblioteca como pista, mas a Sala de Estar foi a única sala sem explicação, então registrei lá o legado.",
+      "latencia_ms": 4449,
+      "tokens_in": 10193,
+      "tokens_out": 553,
+      "custo": 0.00092107125,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 13
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 14,
+      "turnos_no_historico": 13,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 4439,
+          "tokens_in": 7121,
+          "tokens_out": 402,
+          "custo": 0.00062288721,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 13
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-caio.json",
+      "texto": "A partida foi uma rodada de dedução: cada um indicava, por olhares às portas, onde achava que estava o legado. Eu (Caio) estive na Cozinha e apontei para ela, defendendo-a com intuição. Diana agiu como interrogadora — pressionou todos a declarar onde estiveram e o que viram, e no fim destacou a Sala de Estar como a única porta que ninguém explicou. Beatriz sinalizou a Biblioteca duas vezes, dizendo que esteve lá mas não viu nada de mais. André ficou quase todo o tempo em silêncio e só no final olhou para a porta da Sala de Estar, sugerindo que guardava essa informação para si. Em suma: Diana queria organizar as pistas, Beatriz empurrava a Biblioteca, André escondia a Sala de Estar, e eu tentei manter a Cozinha como minha aposta.",
+      "latencia_ms": 4439,
+      "tokens_in": 7121,
+      "tokens_out": 402,
+      "custo": 0.00062288721,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 13
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 14,
+      "turnos_no_historico": 13,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 5189,
+          "tokens_in": 10811,
+          "tokens_out": 1144,
+          "custo": 0.0010385694,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 13
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r4-diana.json",
+      "texto": "O que aconteceu: comecei sozinho no Escritório e, no tick 1, saí pela porta_escritorio para o Corredor, onde André, Beatriz e Caio chegaram vindo de outras salas. Passei o resto da partida no corredor, cobrando cada um sobre onde esteve e o que viu. Caio alegou ter estado na Cozinha e que o legado estava lá, mas quando o confrontei admitiu não ter visto nada de mais e se apoiou apenas em 'intuição' (armários e bancada). Beatriz olhou para mim duas vezes e para a porta da Biblioteca duas vezes, e acabou confirmando que foi à Biblioteca e não viu nada de mais. André não disse uma palavra em nenhum momento; limitou-se a olhar para Beatriz e, no fim, para a porta da Sala de Estar. Como ninguém jamais mencionou o Estar, argumentei que era a única porta que ninguém atravessou — e o olhar de André para essa porta reforçou a leitura. Registrei, em silêncio, a Sala de Estar.\n\nO que cada um parecia ter em mente: Caio parecia querer empurrar a Cozinha sem nenhuma evidência — ou blefar, ou desviar o grupo de uma sala que ele já tinha vasculhado e não quis mostrar. Beatriz parecia estar investigando de verdade: foi à Biblioteca, checou, e foi honesta ao dizer que não havia nada; os olhares para mim sugeriam que também me lia para ver em que eu ia cair. André parecia o observador quieto: coletou tudo sem se comprometer e, no fim, apontou com o olhar justamente para a sala que ninguém tinha visitado — provavelmente a mesma conclusão que cheguei, e talvez a intenção de registrar o Estar também.",
+      "latencia_ms": 5189,
+      "tokens_in": 10811,
+      "tokens_out": 1144,
+      "custo": 0.0010385694,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 13
+    }
+  }
+}

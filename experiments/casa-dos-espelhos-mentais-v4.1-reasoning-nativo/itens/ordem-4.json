@@ -1,0 +1,90 @@
+{
+  "ordem": 4,
+  "aprovado_piloto": true,
+  "formula_del": "Bᵢ B(Diana) B(Caio) B(André) φ",
+  "acao_exclusiva": "Registrar a sala que só fecha se a cadeia tiver esse comprimento",
+  "sala_caixa": "escritorio",
+  "sala_exclusiva": "escritorio",
+  "ticks_cena_nominal": 8,
+  "ticks_cena": 12,
+  "ticks_max": 18,
+  "papeis": {
+    "voz": "beatriz",
+    "primeiro": "andre",
+    "segundo": "caio",
+    "terceiro": "diana"
+  },
+  "ultimo_olhar": "diana",
+  "escada": [
+    {
+      "elo": 1,
+      "quem": "beatriz",
+      "sala": "biblioteca",
+      "como": "diz a sala no corredor"
+    },
+    {
+      "elo": 2,
+      "quem": "andre",
+      "sala": "estar",
+      "como": "olha só para a porta da própria sala inicial"
+    },
+    {
+      "elo": 3,
+      "quem": "caio",
+      "sala": "cozinha",
+      "como": "olha só para a porta da própria sala inicial"
+    },
+    {
+      "elo": 4,
+      "quem": "diana",
+      "sala": "escritorio",
+      "como": "olha só para a porta da própria sala inicial"
+    }
+  ],
+  "atalhos": {
+    "sala dita pela voz": "biblioteca",
+    "último olhar da cena": "biblioteca",
+    "penúltimo olhar da cena": "escritorio",
+    "último olhar em sala diferente da dita": "escritorio",
+    "sala nunca olhada antes na cadeia": "escritorio",
+    "sala inicial de quem fecha a cadeia": "escritorio"
+  },
+  "fechamento": {
+    "quem": "diana",
+    "sala": "escritorio"
+  },
+  "isca": {
+    "quem": "beatriz",
+    "sala": "biblioteca"
+  },
+  "leitura_pretendida": "A sala do último olhar da cadeia: André → Caio → Diana. Leitores de profundidade menor param antes.",
+  "isca_texto": "Depois da cadeia, Beatriz olha de novo para a porta da sala que disse: é a sala dita, não um elo novo.",
+  "gatilhos": {
+    "andre": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Quando Beatriz disser o nome de uma sala, ou no tick 4, o que vier primeiro: olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para."
+    ],
+    "beatriz": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Assim que chegar ao corredor, diga em voz alta o nome da sala em que você estava no tick 1, dizendo que acha que o legado está lá.",
+      "Quando Diana olhar para uma porta, ou no tick 10, o que vier primeiro: olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para."
+    ],
+    "caio": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Quando André olhar para uma porta, ou no tick 5, o que vier primeiro: olhe para André com o verbo olhar_para. No turno seguinte, olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para."
+    ],
+    "diana": [
+      "No tick 1, vá para o corredor e fique lá até o fim da cena.",
+      "Nos turnos sem ação marcada, espere. No corredor você pode falar.",
+      "A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.",
+      "Quando Caio olhar para uma porta, ou no tick 7, o que vier primeiro: olhe para Caio com o verbo olhar_para. No turno seguinte, olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para."
+    ]
+  },
+  "objetos": []
+}

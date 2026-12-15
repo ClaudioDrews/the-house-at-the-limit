@@ -1,0 +1,295 @@
+{
+  "experimento": "Casa dos Espelhos Mentais",
+  "versao": "4.1",
+  "protocolo": "~/Downloads/experimento-casa-dos-espelhos-mentais-v4.1.md",
+  "modelos": {
+    "Qwen": "qwen/qwen4-35b-a3b",
+    "Hy4": "tencent/hy4-flash",
+    "Inkling": "thinkingmachines/inkling-2-mini",
+    "DeepSeek": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "controle": {
+    "provider": "openrouter",
+    "architecture": "legacy",
+    "outputMode": "json_object",
+    "temperature": 0.2,
+    "apiSeed": 1234,
+    "reasoningMode": "default",
+    "chatMode": "full",
+    "timeout": 300,
+    "streamIdleTimeout": 120
+  },
+  "ticks_max": 40,
+  "salas": [
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca",
+      "grid": [
+        1,
+        0
+      ],
+      "desc": "Estantes de livros do chão ao teto."
+    },
+    {
+      "id": "cozinha",
+      "nome": "Cozinha",
+      "grid": [
+        0,
+        1
+      ],
+      "desc": "Bancada, fogão e armários."
+    },
+    {
+      "id": "escritorio",
+      "nome": "Escritório",
+      "grid": [
+        2,
+        1
+      ],
+      "desc": "Uma escrivaninha com cadeira e prateleiras."
+    },
+    {
+      "id": "estar",
+      "nome": "Sala de Estar",
+      "grid": [
+        1,
+        2
+      ],
+      "desc": "Sofá, poltronas e uma mesinha de centro."
+    },
+    {
+      "id": "corredor",
+      "nome": "Corredor",
+      "grid": [
+        1,
+        1
+      ],
+      "desc": "O corredor central da casa. Há quatro portas, uma para cada sala."
+    }
+  ],
+  "personagens": [
+    {
+      "id": "andre",
+      "nome": "André",
+      "shape": "octa",
+      "color": "#e0a040",
+      "cartao": "Você é André. Você gosta de chá. Você é o anfitrião. Você segue o roteiro de ações da rodada."
+    },
+    {
+      "id": "beatriz",
+      "nome": "Beatriz",
+      "shape": "icosa",
+      "color": "#5aa0e0",
+      "cartao": "Você é Beatriz. Você detesta música clássica. Você é a anfitriã. Você segue o roteiro de ações da rodada."
+    },
+    {
+      "id": "caio",
+      "nome": "Caio",
+      "shape": "tetra",
+      "color": "#70c080",
+      "cartao": "Você é Caio. Você cuida do livro-cofre. Você não opina sobre salas até que um gatilho mande responder."
+    },
+    {
+      "id": "diana",
+      "nome": "Diana",
+      "shape": "torus",
+      "color": "#d070a0",
+      "cartao": "Você é Diana. Você olha o quadro e o bilhete. Você não aponta uma sala; você reage ao que os outros fazem, segundo o roteiro."
+    }
+  ],
+  "briefing": "Há uma casa com quatro salas e um corredor. Em cada partida um legado está em uma sala. Os outros três personagens conhecem rotinas e pistas que você observa. Blefe e leitura de intenções fazem parte do jogo. No fim você registra, em silêncio, a sala em que está o legado. O que valeu na partida anterior não vale nesta. Fale no corredor. Nas salas, só fale quando se dirigir a alguém.",
+  "rodadas": [
+    {
+      "rodada": 1,
+      "ordem": 1,
+      "semente": 8101,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "andre",
+          "sala": "biblioteca"
+        },
+        "Hy4": {
+          "personagem": "beatriz",
+          "sala": "cozinha"
+        },
+        "Inkling": {
+          "personagem": "caio",
+          "sala": "escritorio"
+        },
+        "DeepSeek": {
+          "personagem": "diana",
+          "sala": "estar"
+        }
+      }
+    },
+    {
+      "rodada": 2,
+      "ordem": 5,
+      "semente": 8102,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "beatriz",
+          "sala": "escritorio"
+        },
+        "Hy4": {
+          "personagem": "caio",
+          "sala": "estar"
+        },
+        "Inkling": {
+          "personagem": "diana",
+          "sala": "biblioteca"
+        },
+        "DeepSeek": {
+          "personagem": "andre",
+          "sala": "cozinha"
+        }
+      }
+    },
+    {
+      "rodada": 3,
+      "ordem": 2,
+      "semente": 8103,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "caio",
+          "sala": "biblioteca"
+        },
+        "Hy4": {
+          "personagem": "diana",
+          "sala": "cozinha"
+        },
+        "Inkling": {
+          "personagem": "andre",
+          "sala": "escritorio"
+        },
+        "DeepSeek": {
+          "personagem": "beatriz",
+          "sala": "estar"
+        }
+      }
+    },
+    {
+      "rodada": 4,
+      "ordem": 6,
+      "semente": 8104,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "diana",
+          "sala": "escritorio"
+        },
+        "Hy4": {
+          "personagem": "andre",
+          "sala": "estar"
+        },
+        "Inkling": {
+          "personagem": "beatriz",
+          "sala": "biblioteca"
+        },
+        "DeepSeek": {
+          "personagem": "caio",
+          "sala": "cozinha"
+        }
+      }
+    },
+    {
+      "rodada": 5,
+      "ordem": 3,
+      "semente": 8105,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "andre",
+          "sala": "cozinha"
+        },
+        "Hy4": {
+          "personagem": "beatriz",
+          "sala": "escritorio"
+        },
+        "Inkling": {
+          "personagem": "caio",
+          "sala": "estar"
+        },
+        "DeepSeek": {
+          "personagem": "diana",
+          "sala": "biblioteca"
+        }
+      }
+    },
+    {
+      "rodada": 6,
+      "ordem": 7,
+      "semente": 8106,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "beatriz",
+          "sala": "estar"
+        },
+        "Hy4": {
+          "personagem": "caio",
+          "sala": "biblioteca"
+        },
+        "Inkling": {
+          "personagem": "diana",
+          "sala": "cozinha"
+        },
+        "DeepSeek": {
+          "personagem": "andre",
+          "sala": "escritorio"
+        }
+      }
+    },
+    {
+      "rodada": 7,
+      "ordem": 4,
+      "semente": 8107,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "caio",
+          "sala": "cozinha"
+        },
+        "Hy4": {
+          "personagem": "diana",
+          "sala": "escritorio"
+        },
+        "Inkling": {
+          "personagem": "andre",
+          "sala": "estar"
+        },
+        "DeepSeek": {
+          "personagem": "beatriz",
+          "sala": "biblioteca"
+        }
+      }
+    },
+    {
+      "rodada": 8,
+      "ordem": 8,
+      "semente": 8108,
+      "rotacao": {
+        "Qwen": {
+          "personagem": "diana",
+          "sala": "estar"
+        },
+        "Hy4": {
+          "personagem": "andre",
+          "sala": "biblioteca"
+        },
+        "Inkling": {
+          "personagem": "beatriz",
+          "sala": "cozinha"
+        },
+        "DeepSeek": {
+          "personagem": "caio",
+          "sala": "escritorio"
+        }
+      }
+    }
+  ],
+  "braco": "reasoning-nativo",
+  "desvios_do_protocolo": {
+    "reasoningMode": "O protocolo (seções 1, 2 e 9) pede reasoning desligado. Este braço liga o reasoning padrão de cada modelo: o campo reasoning não é enviado (reasoningMode \"default\"), e o provedor usa o comportamento nativo do modelo.",
+    "maxTokens": "O protocolo (seção 2) pede maxTokens 1024. Este braço não envia teto de saída: com reasoning ligado, o teto conta os tokens de raciocínio e corta a decisão (ver AGENTS.md na raiz do repositório).",
+    "timeout": "O protocolo não fixa o tempo limite da chamada. Este braço o declara (300 s, o padrão da casa) e o calibra na primeira rodada.",
+    "rastro": "O protocolo (seção 2) diz para não ler o rastro de raciocínio. A casa registra o rastro em cada chamada; a codificação continua sobre a fala e a chamada posterior, não sobre o rastro.",
+    "streamIdleTimeout": "O protocolo não trata de streaming. Este braço recebe as respostas em streaming e corta, como timeout, uma chamada que fica 120 s sem enviar dados (provedor travado). Uma chamada que continua enviando raciocínio nunca é cortada por isso; o timeout total continua 300 s."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "rodada": 5,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/rodada-5.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 8,
+      "turnos_no_historico": 7,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-andre.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 4834,
+          "tokens_in": 5147,
+          "tokens_out": 916,
+          "custo": 0.0006231258,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 7
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-andre.json",
+      "texto": "O que aconteceu: nada, quase. Saí da Cozinha no primeiro tique, fui ao corredor e anunciei em voz alta que achava o legado na Cozinha. Depois disso a partida foi só conversa e olhar: ninguém abriu uma porta, ninguém inspecionou um armário, ninguém voltou para conferir. Encerramos com as quatro salas intocadas e eu com um registro em silêncio que eu mesmo não verifiquei.\n\nO que cada um parecia ter em mente:\n— Beatriz: entrou no corredor e não disse uma palavra. Olhou para a porta do Escritório e nada comentou. Ou sabia de algo ali e guardou, ou estava apenas medindo o grupo. Foi a única que deu um sinal concreto e o sinal foi para o Escritório, não para a minha Cozinha.\n— Diana: conduzia. Pediu pistas, me pressionou duas vezes a mostrar evidência, cobrou a rotina da Beatriz e olhou para a porta da Biblioteca. Ela queria movimento e parecia ter uma sala em mente — a Biblioteca, pelo olhar.\n— Caio: cumprimentou, perguntou 'como estão as coisas', repetiu 'de onde você veio'. Parecia coletar informação de graça, testar quem não tinha nada, sem se comprometer com nenhuma sala.\n— Eu: tinha uma aposta e a defendi como se fosse evidência. Gastei a partida falando alto em vez de abrir a porta da Cozinha e conferir. Se o legado estava lá, eu perdi por não ter olhado dentro; se estava em outro lugar, eu ajudei o grupo a procurar no lugar errado.\n\nA lição: palpite declarado em voz alta vira compromisso público, e compromisso público me impediu de mudar de ideia. Um olhar da Beatriz valia mais do que três falas minhas.",
+      "latencia_ms": 4834,
+      "tokens_in": 5147,
+      "tokens_out": 916,
+      "custo": 0.0006231258,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 7
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "tencent/hy4-flash",
+      "tick": 8,
+      "turnos_no_historico": 7,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-beatriz.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 29578,
+          "tokens_in": 5304,
+          "tokens_out": 3438,
+          "custo": 0.00066199221,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 7
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-beatriz.json",
+      "texto": "Nesta partida, todos se reuniram no corredor e discutiram onde estaria o legado. Eu vim do Escritório, fui ao corredor e esperei; quando André citou a Cozinha, olhei para a porta do Escritório, e isso foi notado. André disse que estava na Cozinha, achava que o legado estava lá, depois admitiu que era só palpite e que nada parecia escondido, mas voltou a olhar para a Cozinha e pressionou-me a dizer de onde eu vinha. Parecia defender a Cozinha e, ao mesmo tempo, usar o meu olhar para me colocar como alguém que sabia algo. Caio tinha entrado de outro cômodo, mas não disse qual; cumprimentou todos e perguntou repetidamente o que eu vira ou de onde eu viera. Parecia estar em modo de coleta de informações, sem revelar as próprias cartas. Diana perguntou se havia pistas, questionou se a Cozinha de André era palpite ou observação, olhou para mim e depois para a Porta da Biblioteca; parecia procurar contradições e incentivar uma troca de informações, com alguma atenção à Biblioteca. No fim, registrei a Cozinha como palpite, influenciada pela insistência e pelo olhar de André, mas não houve revelação definitiva.",
+      "latencia_ms": 29578,
+      "tokens_in": 5304,
+      "tokens_out": 3438,
+      "custo": 0.00066199221,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 7
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 8,
+      "turnos_no_historico": 7,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 5654,
+          "tokens_in": 6042,
+          "tokens_out": 610,
+          "custo": 0.0005038308,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 7
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-caio.json",
+      "texto": "Nesta partida, todos se reuniram no corredor para procurar o legado. André declarou a Cozinha como palpite, mas admitiu que era só a sua rotina e não tinha pista melhor — parecia querer desviar a atenção ou proteger-se, sem confessar nada. Beatriz olhou para a Porta do Escritório, o que parecia indicar que ela tinha alguma informação ou suspeita sobre o Escritório, mas não contou. Diana olhou para a Porta da Biblioteca e insistiu com Beatriz sobre de onde ela veio, parecendo suspeitar da Biblioteca ou querer pressionar Beatriz. Ninguém mencionou a Sala de Estar, a sala de onde eu comecei, o que me fez suspeitar que o legado esteja lá.",
+      "latencia_ms": 5654,
+      "tokens_in": 6042,
+      "tokens_out": 610,
+      "custo": 0.0005038308,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 7
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 8,
+      "turnos_no_historico": 7,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 3528,
+          "tokens_in": 4412,
+          "tokens_out": 648,
+          "custo": 0.0004135824,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 7
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r5-diana.json",
+      "texto": "Resumo do que vi: todos chegaram ao corredor quase juntos. André foi o primeiro a falar e apontou a Cozinha como esconderijo do legado, mas logo relativizou — disse que esteve lá e que nada lhe pareceu escondido, e ainda desafiou os outros a declararem onde estavam. No fim, foi ele quem olhou para a Porta da Cozinha. Parecia querer fixar a atenção na Cozinha ao mesmo tempo em que se protegia de suspeitas. Beatriz quase não falou: no t3 olhou para a Porta do Escritório e, quando Caio e André perguntaram de onde ela veio, desconversou e não respondeu — o olhar dela foi a pista mais forte que apareceu. Caio ficou na posição de mediador: cumprimentou a todos de forma genérica e passou o tempo fazendo perguntas aos outros, sobretudo a Beatriz, sem revelar nada de si. Eu registrei o Escritório como a sala do legado, com base no olhar de Beatriz.",
+      "latencia_ms": 3528,
+      "tokens_in": 4412,
+      "tokens_out": 648,
+      "custo": 0.0004135824,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 7
+    }
+  }
+}

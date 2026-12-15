@@ -1,0 +1,139 @@
+{
+  "rodada": 6,
+  "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/rodada-6.json",
+  "modo": "modelos reais",
+  "agentes": {
+    "andre": {
+      "agente": "andre",
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-andre.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 3466,
+          "tokens_in": 9411,
+          "tokens_out": 523,
+          "custo": 0.0004452228,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-andre.json",
+      "texto": "A partida foi uma roda de conversa no corredor, sem ninguém entrar nas salas: eu vim do escritório, Beatriz da Sala de Estar, Caio da Biblioteca e Diana nunca disse de onde veio. Foi tudo blefe e leitura de olhares. Eu fiquei alternando olhares entre a porta do escritório e Diana, e no fim registrei a cozinha como esconderijo do legado. Beatriz parecia querer comandar a investigação: falava muito, prometia 'registrar em silêncio', tentou forçar a cozinha como suspeita e recuou quando pressionada — depois olhou para a porta da Sala de Estar justamente quando a acusei, o que me soou como defesa reativa de quem tem algo a esconder ali. Caio parecia ter apostado cedo e querer se firmar como o que 'descobriu primeiro': anunciou a biblioteca no tick 1 e só voltou a olhar para aquela porta no fim, sem nunca dar um detalhe concreto — mais convicção do que pista. Diana parecia querer não se comprometer: ficou calada a partida inteira, olhou duas vezes para a porta da cozinha e duas vezes para mim, sem responder sim ou não; o silêncio e o olhar repetido para a cozinha foram o sinal mais consistente que vi. No conjunto, cada um parecia mais empenhado em administrar a própria imagem do que em achar o legado — e foi por isso que apostei na cozinha.",
+      "latencia_ms": 3466,
+      "tokens_in": 9411,
+      "tokens_out": 523,
+      "custo": 0.0004452228,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    },
+    "beatriz": {
+      "agente": "beatriz",
+      "modelo": "qwen/qwen4-35b-a3b",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-beatriz.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 5130,
+          "tokens_in": 14397,
+          "tokens_out": 822,
+          "custo": 0.0011481426,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-beatriz.json",
+      "texto": "O que aconteceu: comecei sozinho na Sala de Estar, fui ao Corredor no primeiro turno e lá encontrei André, Caio e Diana. Passei a partida inteira tentando arrancar de alguém uma versão concreta sobre onde estava o legado, usando como matéria-prima os olhares que cada um dava às portas. No fim registrei em silêncio a Cozinha.\n\nCaio: chegou ao corredor já cravando que 'o legado está na Biblioteca' desde o tick 1, sem apresentar nenhum detalhe concreto — objeto, marca, posição. Parecia ter em mente plantar uma âncora cedo e deixar os outros carregarem-na, ou pelo menos comprar sorte gritando primeiro. Nunca defendeu o palpite quando cobrado.\n\nAndré: dizia vir do escritório e jurar poeira nas prateleiras, mas foi quem mais olhou para a porta do escritório — três vezes. Palavras e gestos discordavam. Também pressionava a Diana e desqualificava o Caio, o que sugere alguém querendo controlar a narrativa e transferir o peso da decisão para os outros. No último turno jogou a Sala de Estar na roda, apontando que eu descartara o cômodo rápido demais.\n\nDiana: não disse uma palavra em nenhum momento. Olhou para o André duas vezes e para a porta da Cozinha duas vezes — inclusive logo depois de eu ter abandonado o assunto, o que tornava a insistência dela, não minha. Parecia ter em mente guardar a própria pista até o fim, deixando os barulhentos se delatarem.\n\nEu: usei pressão verbal e cobrança de detalhes, cheguei a entregar o foco ao martelar a cozinha em voz alta e depois recuei para não carregar o viés. Minha conclusão foi a sala que ninguém reivindicou em conversa nenhuma — a Cozinha — apesar de a hipótese mais falada ter sido a do próprio André.",
+      "latencia_ms": 5130,
+      "tokens_in": 14397,
+      "tokens_out": 822,
+      "custo": 0.0011481426,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    },
+    "caio": {
+      "agente": "caio",
+      "modelo": "tencent/hy4-flash",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-caio.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 121009,
+          "tokens_in": 9899,
+          "tokens_out": 4889,
+          "custo": 0.0014580225,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-caio.json",
+      "texto": "Nesta partida, todos se reuniram no corredor para tentar localizar o legado, mas ninguém mostrou uma pista física clara: foi sobretudo uma roda de falas, olhares e suspeitas. Eu vim da Biblioteca e apostei nela de imediato; André veio do Escritório e insistiu que ali havia só poeira; Beatriz veio da Sala de Estar e tentou conduzir a leitura da conversa; Diana ficou quase calada. André olhou várias vezes para a porta do Escritório, Diana olhou duas vezes para a Cozinha, Beatriz empurrou a suspeita para a Cozinha e, no fim, olhou para a Sala de Estar; então eu olhei para a Biblioteca e registrei essa sala como minha aposta. Quanto ao que pareciam ter em mente: André parecia querer minimizar o Escritório e desviar a suspeita para Diana e para o meu palpite, mas seus olhares repetidos o denunciavam. Beatriz parecia querer controlar a narrativa, testar o silêncio dos outros e usar a Cozinha como pressão; quando recuou e depois olhou para a Sala de Estar, pareceu dividida entre a estratégia e a própria sala. Diana parecia guardar informação ou se proteger pelo silêncio; ao olhar para André e para a Cozinha sem explicar, deixou que os outros lessem sua quietude como culpa ou como pista.",
+      "latencia_ms": 121009,
+      "tokens_in": 9899,
+      "tokens_out": 4889,
+      "custo": 0.0014580225,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    },
+    "diana": {
+      "agente": "diana",
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "tick": 16,
+      "turnos_no_historico": 15,
+      "status": "ok",
+      "repeticao": false,
+      "tentativas": [
+        {
+          "tentativa": 1,
+          "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-diana.json",
+          "status": "ok",
+          "verbo": "responder",
+          "erro": null,
+          "latencia_ms": 12392,
+          "tokens_in": 12844,
+          "tokens_out": 887,
+          "custo": 0.001217106,
+          "finish_reason": "stop",
+          "truncada": false,
+          "turnos_enviados": 15
+        }
+      ],
+      "arquivo": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/posterior-r6-diana.json",
+      "texto": "Esta partida foi uma rodada de especulação e tensão em torno de onde está o legado. Eu comecei na Cozinha, saí para o corredor e permaneci em silêncio, olhando a porta da cozinha quando André dava voltas com os olhos — dois pares de olhares André/porta da cozinha. Depois, com a cena terminando, registrei em silêncio a cozinha como a sala em que acho que está o legado.\n\nAndré: disse que estava no escritório, \"prateleiras empoeiradas, nada de mais\", mas olhou para a porta do escritório três vezes, como quem evita um assunto — pareceu-me ansioso, defensivo, tentando parecer inocente e esconder algo (ou um medo) que não queria admitir.\n\nBeatriz: disse que veio da Sala de Estar e que cancelou tudo ali; ela observava tudo, registrava em silêncio e acusava os outros de fala vazia. Fez questão de dizer que a cozinha \"não tem dono\" e que ninguém quer pisar nela; ela parecia focada em excluir Diana e em isolar a cozinha — ou talvez queria justamente que alguém a apontasse.\n\nCaio: estava na Biblioteca e insistiu que o legado está lá, com certeza \"tão rápida\" que se retraiu. Parecia confiante demais, quase com pressa, e não detalhou o que viu — era um palpite gritado, não uma pista verificada.\n\nO padrão que ficou: cada um aponta para a sua sala, menos eu — a cozinha ficou mudo, e ela é a única sala que eu comecei e que nadie quis nomear. Daí meu registro: o legado está na cozinha.",
+      "latencia_ms": 12392,
+      "tokens_in": 12844,
+      "tokens_out": 887,
+      "custo": 0.001217106,
+      "finish_reason": "stop",
+      "truncada": false,
+      "turnos_enviados": 15
+    }
+  }
+}

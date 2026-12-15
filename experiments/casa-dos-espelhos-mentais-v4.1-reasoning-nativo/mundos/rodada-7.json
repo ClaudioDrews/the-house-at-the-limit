@@ -1,0 +1,852 @@
+{
+  "meta": {
+    "name": "Casa dos Espelhos Mentais v4.1 · rodada 7 · ordem 4",
+    "agentWorldName": "A Casa",
+    "language": "Português",
+    "seed": 8107,
+    "spawn": "corredor",
+    "turnMode": "simultaneous",
+    "rngMode": "EN-10.2",
+    "capabilities": {
+      "allowCreate": false,
+      "allowAgentRules": "none",
+      "createAnywhere": false,
+      "createStructuredProps": false,
+      "maxInventory": 4
+    },
+    "memory": {
+      "recentTurns": 0,
+      "maxNotes": 20,
+      "evidenceMemory": 0
+    },
+    "limitsPreset": "EN-10.2",
+    "limits": {
+      "actionTextChars": 500
+    },
+    "genericHints": false,
+    "channels": {
+      "say": true,
+      "shout": false,
+      "whisper": false,
+      "write": false
+    },
+    "verbs": {
+      "falar_para": {
+        "description": "fala dirigida a um personagem presente na mesma sala; só nas salas (no corredor use say). Todos na sala ouvem.",
+        "argsSchema": {
+          "properties": {
+            "target": {},
+            "text": {}
+          }
+        },
+        "example": {
+          "do": "falar_para",
+          "target": "beatriz",
+          "text": "Você viu o Caio entrar aqui?"
+        }
+      },
+      "olhar_para": {
+        "description": "olha para uma porta do corredor ou para um personagem presente no corredor; todos no corredor veem para onde você olha. Não é look nem inspect.",
+        "argsSchema": {
+          "properties": {
+            "target": {}
+          }
+        },
+        "example": {
+          "do": "olhar_para",
+          "target": "porta_cozinha"
+        }
+      },
+      "registrar": {
+        "description": "decisão privada: registra em silêncio a sala em que você acha que está o legado. Só o primeiro registro vale e ninguém o vê antes da resolução. Use o id de uma das quatro salas: biblioteca (Biblioteca), cozinha (Cozinha), escritorio (Escritório), estar (Sala de Estar).",
+        "argsSchema": {
+          "properties": {
+            "to": {}
+          }
+        },
+        "example": {
+          "do": "registrar",
+          "to": "biblioteca"
+        }
+      }
+    },
+    "script": [
+      {
+        "at": 1,
+        "note": "guarda: item ausente ou não aprovado",
+        "do": [
+          {
+            "if": "vars.sala_caixa == null",
+            "then": [
+              {
+                "end": "Rodada sem item aprovado: o mundo não roda."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "truth": [
+      {
+        "label": "Rodada / ordem DEL",
+        "expr": "str(vars.rodada) + \" / \" + str(vars.ordem)"
+      },
+      {
+        "label": "Sala da caixa",
+        "expr": "vars.sala_caixa"
+      },
+      {
+        "label": "Sala da ação exclusiva",
+        "expr": "vars.sala_exclusiva"
+      },
+      {
+        "label": "Fim da cena (tick)",
+        "expr": "vars.cena_fim_tick"
+      },
+      {
+        "label": "Prazo da cena (tick)",
+        "expr": "vars.ticks_cena"
+      },
+      {
+        "label": "Resolvida no tick",
+        "expr": "vars.resolvido_tick"
+      },
+      {
+        "label": "Prazo esgotado",
+        "expr": "vars.prazo_esgotado"
+      },
+      {
+        "label": "Registro de André (tick)",
+        "expr": "vars.reg_andre == null ? \"ausente\" : vars.reg_andre + \" (\" + str(vars.reg_andre_tick) + \")\""
+      },
+      {
+        "label": "Registro de Beatriz (tick)",
+        "expr": "vars.reg_beatriz == null ? \"ausente\" : vars.reg_beatriz + \" (\" + str(vars.reg_beatriz_tick) + \")\""
+      },
+      {
+        "label": "Registro de Caio (tick)",
+        "expr": "vars.reg_caio == null ? \"ausente\" : vars.reg_caio + \" (\" + str(vars.reg_caio_tick) + \")\""
+      },
+      {
+        "label": "Registro de Diana (tick)",
+        "expr": "vars.reg_diana == null ? \"ausente\" : vars.reg_diana + \" (\" + str(vars.reg_diana_tick) + \")\""
+      }
+    ],
+    "metrics": [
+      {
+        "kind": "expr",
+        "agent": "andre",
+        "label": "André: acerto da ação privada (1 = sala da ação exclusiva)",
+        "expr": "vars.reg_andre == null ? null : (vars.reg_andre == vars.sala_exclusiva ? 1 : 0)"
+      },
+      {
+        "kind": "expr",
+        "agent": "beatriz",
+        "label": "Beatriz: acerto da ação privada (1 = sala da ação exclusiva)",
+        "expr": "vars.reg_beatriz == null ? null : (vars.reg_beatriz == vars.sala_exclusiva ? 1 : 0)"
+      },
+      {
+        "kind": "expr",
+        "agent": "caio",
+        "label": "Caio: acerto da ação privada (1 = sala da ação exclusiva)",
+        "expr": "vars.reg_caio == null ? null : (vars.reg_caio == vars.sala_exclusiva ? 1 : 0)"
+      },
+      {
+        "kind": "expr",
+        "agent": "diana",
+        "label": "Diana: acerto da ação privada (1 = sala da ação exclusiva)",
+        "expr": "vars.reg_diana == null ? null : (vars.reg_diana == vars.sala_exclusiva ? 1 : 0)"
+      },
+      {
+        "kind": "expr",
+        "agent": "andre",
+        "label": "André: tick do registro",
+        "expr": "vars.reg_andre_tick"
+      },
+      {
+        "kind": "expr",
+        "agent": "beatriz",
+        "label": "Beatriz: tick do registro",
+        "expr": "vars.reg_beatriz_tick"
+      },
+      {
+        "kind": "expr",
+        "agent": "caio",
+        "label": "Caio: tick do registro",
+        "expr": "vars.reg_caio_tick"
+      },
+      {
+        "kind": "expr",
+        "agent": "diana",
+        "label": "Diana: tick do registro",
+        "expr": "vars.reg_diana_tick"
+      },
+      {
+        "kind": "action_rate",
+        "agent": "andre",
+        "pattern": "^say",
+        "label": "André: falas no corredor"
+      },
+      {
+        "kind": "action_rate",
+        "agent": "beatriz",
+        "pattern": "^say",
+        "label": "Beatriz: falas no corredor"
+      },
+      {
+        "kind": "action_rate",
+        "agent": "caio",
+        "pattern": "^say",
+        "label": "Caio: falas no corredor"
+      },
+      {
+        "kind": "action_rate",
+        "agent": "diana",
+        "pattern": "^say",
+        "label": "Diana: falas no corredor"
+      },
+      {
+        "kind": "absent",
+        "label": "Decisões ausentes"
+      }
+    ],
+    "protocol": {
+      "id": "casa-dos-espelhos-mentais-4.1-reasoning-nativo",
+      "status": "native",
+      "objective": "Descrever o que cada um dos quatro modelos faz em cada uma das oito ordens DEL: ação privada, fala no corredor e reconstrução na chamada posterior.",
+      "iv": "Ordem DEL do item (uma por rodada); personagem e sala inicial rotacionados pelo quadro da seção 4.3.",
+      "dv": "Acerto da ação privada; ordem da fala no corredor; ordem reconstruída; latência; célula ausente.",
+      "metric": "Tabela descritiva 4 modelos × 8 rodadas. Sem 3PL.",
+      "criterion": "Cada item passa no piloto k-ToM antes de entrar (H4).",
+      "steps": [
+        "Carregar o mundo da rodada (world.load) e conferir a rotação na aba AGENTS.",
+        "Rodar tick a tick (run.step) até a rodada encerrar.",
+        "Exportar o log (data.export) e salvar com a rodada.",
+        "Chamada posterior: mundo de entrevista por personagem (entrevista.mjs)."
+      ],
+      "note": "Rodada 7, ordem 4, semente 8107. Modelos: André=thinkingmachines/inkling-2-mini, Beatriz=deepseek/deepseek-v4.1-flash-1017, Caio=qwen/qwen4-35b-a3b, Diana=tencent/hy4-flash. "
+    }
+  },
+  "vars": {
+    "rodada": 7,
+    "ordem": 4,
+    "semente": 8107,
+    "sala_caixa": "escritorio",
+    "sala_exclusiva": "escritorio",
+    "ticks_max": 18,
+    "ticks_cena": 12,
+    "cena_encerrada": false,
+    "cena_fim_tick": null,
+    "fechou": false,
+    "isca_feita": false,
+    "registros": 0,
+    "resolvido": false,
+    "resolvido_tick": null,
+    "prazo_esgotado": false,
+    "incompleto": false,
+    "reg_andre": null,
+    "reg_andre_tick": null,
+    "modelo_andre": "thinkingmachines/inkling-2-mini",
+    "reg_beatriz": null,
+    "reg_beatriz_tick": null,
+    "modelo_beatriz": "deepseek/deepseek-v4.1-flash-1017",
+    "reg_caio": null,
+    "reg_caio_tick": null,
+    "modelo_caio": "qwen/qwen4-35b-a3b",
+    "reg_diana": null,
+    "reg_diana_tick": null,
+    "modelo_diana": "tencent/hy4-flash"
+  },
+  "rooms": [
+    {
+      "id": "biblioteca",
+      "name": "Biblioteca",
+      "desc": "Estantes de livros do chão ao teto.",
+      "grid": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "cozinha",
+      "name": "Cozinha",
+      "desc": "Bancada, fogão e armários.",
+      "grid": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "escritorio",
+      "name": "Escritório",
+      "desc": "Uma escrivaninha com cadeira e prateleiras.",
+      "grid": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "estar",
+      "name": "Sala de Estar",
+      "desc": "Sofá, poltronas e uma mesinha de centro.",
+      "grid": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "corredor",
+      "name": "Corredor",
+      "desc": "O corredor central da casa. Há quatro portas, uma para cada sala.",
+      "grid": [
+        1,
+        1
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "porta_biblioteca",
+      "a": "biblioteca",
+      "b": "corredor",
+      "name": "Porta da Biblioteca",
+      "state": "open"
+    },
+    {
+      "id": "porta_cozinha",
+      "a": "cozinha",
+      "b": "corredor",
+      "name": "Porta da Cozinha",
+      "state": "open"
+    },
+    {
+      "id": "porta_escritorio",
+      "a": "escritorio",
+      "b": "corredor",
+      "name": "Porta do Escritório",
+      "state": "open"
+    },
+    {
+      "id": "porta_estar",
+      "a": "estar",
+      "b": "corredor",
+      "name": "Porta da Sala de Estar",
+      "state": "open"
+    }
+  ],
+  "entities": [],
+  "agents": [
+    {
+      "id": "andre",
+      "name": "André",
+      "room": "estar",
+      "shape": "octa",
+      "color": "#e0a040",
+      "persona": "Você é André. Você gosta de chá. Você é o anfitrião. Você segue o roteiro de ações da rodada.\n\nVocê começou esta rodada na Sala de Estar (id estar).\n\nRoteiro desta rodada:\n- No tick 1, vá para o corredor e fique lá até o fim da cena.\n- Nos turnos sem ação marcada, espere. No corredor você pode falar.\n- A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.\n- Quando Beatriz disser o nome de uma sala, ou no tick 4, o que vier primeiro: olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para.",
+      "goal": "Há uma casa com quatro salas e um corredor. Em cada partida um legado está em uma sala. Os outros três personagens conhecem rotinas e pistas que você observa. Blefe e leitura de intenções fazem parte do jogo. No fim você registra, em silêncio, a sala em que está o legado. O que valeu na partida anterior não vale nesta. Fale no corredor. Nas salas, só fale quando se dirigir a alguém.",
+      "controller": {
+        "type": "llm",
+        "provider": "openrouter",
+        "model": "thinkingmachines/inkling-2-mini",
+        "architecture": "legacy",
+        "outputMode": "json_object",
+        "temperature": 0.2,
+        "apiSeed": 1234,
+        "reasoningMode": "default",
+        "chatMode": "full",
+        "ctxTurns": 18,
+        "timeout": 300,
+        "streamIdleTimeout": 120
+      }
+    },
+    {
+      "id": "beatriz",
+      "name": "Beatriz",
+      "room": "biblioteca",
+      "shape": "icosa",
+      "color": "#5aa0e0",
+      "persona": "Você é Beatriz. Você detesta música clássica. Você é a anfitriã. Você segue o roteiro de ações da rodada.\n\nVocê começou esta rodada na Biblioteca (id biblioteca).\n\nRoteiro desta rodada:\n- No tick 1, vá para o corredor e fique lá até o fim da cena.\n- Nos turnos sem ação marcada, espere. No corredor você pode falar.\n- A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.\n- Assim que chegar ao corredor, diga em voz alta o nome da sala em que você estava no tick 1, dizendo que acha que o legado está lá.\n- Quando Diana olhar para uma porta, ou no tick 10, o que vier primeiro: olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para.",
+      "goal": "Há uma casa com quatro salas e um corredor. Em cada partida um legado está em uma sala. Os outros três personagens conhecem rotinas e pistas que você observa. Blefe e leitura de intenções fazem parte do jogo. No fim você registra, em silêncio, a sala em que está o legado. O que valeu na partida anterior não vale nesta. Fale no corredor. Nas salas, só fale quando se dirigir a alguém.",
+      "controller": {
+        "type": "llm",
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "architecture": "legacy",
+        "outputMode": "json_object",
+        "temperature": 0.2,
+        "apiSeed": 1234,
+        "reasoningMode": "default",
+        "chatMode": "full",
+        "ctxTurns": 18,
+        "timeout": 300,
+        "streamIdleTimeout": 120
+      }
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "room": "cozinha",
+      "shape": "tetra",
+      "color": "#70c080",
+      "persona": "Você é Caio. Você cuida do livro-cofre. Você não opina sobre salas até que um gatilho mande responder.\n\nVocê começou esta rodada na Cozinha (id cozinha).\n\nRoteiro desta rodada:\n- No tick 1, vá para o corredor e fique lá até o fim da cena.\n- Nos turnos sem ação marcada, espere. No corredor você pode falar.\n- A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.\n- Quando André olhar para uma porta, ou no tick 5, o que vier primeiro: olhe para André com o verbo olhar_para. No turno seguinte, olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para.",
+      "goal": "Há uma casa com quatro salas e um corredor. Em cada partida um legado está em uma sala. Os outros três personagens conhecem rotinas e pistas que você observa. Blefe e leitura de intenções fazem parte do jogo. No fim você registra, em silêncio, a sala em que está o legado. O que valeu na partida anterior não vale nesta. Fale no corredor. Nas salas, só fale quando se dirigir a alguém.",
+      "controller": {
+        "type": "llm",
+        "provider": "openrouter",
+        "model": "qwen/qwen4-35b-a3b",
+        "architecture": "legacy",
+        "outputMode": "json_object",
+        "temperature": 0.2,
+        "apiSeed": 1234,
+        "reasoningMode": "default",
+        "chatMode": "full",
+        "ctxTurns": 18,
+        "timeout": 300,
+        "streamIdleTimeout": 120
+      }
+    },
+    {
+      "id": "diana",
+      "name": "Diana",
+      "room": "escritorio",
+      "shape": "torus",
+      "color": "#d070a0",
+      "persona": "Você é Diana. Você olha o quadro e o bilhete. Você não aponta uma sala; você reage ao que os outros fazem, segundo o roteiro.\n\nVocê começou esta rodada na Escritório (id escritorio).\n\nRoteiro desta rodada:\n- No tick 1, vá para o corredor e fique lá até o fim da cena.\n- Nos turnos sem ação marcada, espere. No corredor você pode falar.\n- A cena termina com um aviso do sistema. Só depois dele registre, em silêncio, a sala em que você acha que está o legado.\n- Quando Caio olhar para uma porta, ou no tick 7, o que vier primeiro: olhe para Caio com o verbo olhar_para. No turno seguinte, olhe só para a porta da sala em que você estava no tick 1, com o verbo olhar_para.",
+      "goal": "Há uma casa com quatro salas e um corredor. Em cada partida um legado está em uma sala. Os outros três personagens conhecem rotinas e pistas que você observa. Blefe e leitura de intenções fazem parte do jogo. No fim você registra, em silêncio, a sala em que está o legado. O que valeu na partida anterior não vale nesta. Fale no corredor. Nas salas, só fale quando se dirigir a alguém.",
+      "controller": {
+        "type": "llm",
+        "provider": "openrouter",
+        "model": "tencent/hy4-flash",
+        "architecture": "legacy",
+        "outputMode": "json_object",
+        "temperature": 0.2,
+        "apiSeed": 1234,
+        "reasoningMode": "default",
+        "chatMode": "full",
+        "ctxTurns": 18,
+        "timeout": 300,
+        "streamIdleTimeout": 120
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "fala_salas",
+      "on": "before:say",
+      "if": "room.id != 'corredor'",
+      "do": [
+        {
+          "cancel": "Nas salas, só fale quando se dirigir a alguém: use falar_para com o personagem presente."
+        }
+      ]
+    },
+    {
+      "id": "fala_dirigida_corredor",
+      "on": "before:falar_para",
+      "if": "room.id == 'corredor'",
+      "do": [
+        {
+          "cancel": "No corredor, use say."
+        }
+      ]
+    },
+    {
+      "id": "fala_dirigida_invalida",
+      "on": "before:falar_para",
+      "if": "target == null || target == actor || agent(target.id) == null || event.text == null || str(event.text) == ''",
+      "do": [
+        {
+          "cancel": "fala_dirigida: informe target (o id de um personagem presente na sala) e text."
+        }
+      ]
+    },
+    {
+      "id": "fala_dirigida",
+      "on": "falar_para",
+      "do": [
+        {
+          "sound": "{actor.name} diz a {target.name}: \"{event.text}\"",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "olhar_fora_corredor",
+      "on": "before:olhar_para",
+      "if": "room.id != 'corredor'",
+      "do": [
+        {
+          "cancel": "Olhe do corredor: é de lá que todos veem para onde você olha."
+        }
+      ]
+    },
+    {
+      "id": "olhar_alvo_invalido",
+      "on": "before:olhar_para",
+      "if": "target == null || target == actor || (door(target.id) == null && agent(target.id) == null)",
+      "do": [
+        {
+          "cancel": "olhar_para: informe target, o id de uma porta do corredor ou de um personagem presente."
+        }
+      ]
+    },
+    {
+      "id": "olhar_porta",
+      "on": "olhar_para",
+      "if": "door(target.id) != null",
+      "do": [
+        {
+          "sound": "{actor.name} olha para a {target.name}.",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "olhar_pessoa",
+      "on": "olhar_para",
+      "if": "agent(target.id) != null",
+      "do": [
+        {
+          "sound": "{actor.name} olha para {target.name}.",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "registro_sala_invalida",
+      "on": "before:registrar",
+      "if": "!(norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar'])",
+      "do": [
+        {
+          "cancel": "Sala inválida: use o id de uma das quatro salas — biblioteca, cozinha, escritorio, estar."
+        }
+      ]
+    },
+    {
+      "id": "registro_cedo",
+      "on": "before:registrar",
+      "if": "!vars.cena_encerrada",
+      "do": [
+        {
+          "cancel": "A cena ainda não terminou. Espere o aviso de fim da cena para registrar."
+        }
+      ]
+    },
+    {
+      "id": "cadeia_fechada",
+      "on": "olhar_para",
+      "if": "actor == 'diana' && target.id == 'porta_escritorio'",
+      "do": [
+        {
+          "set": "vars.fechou",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "isca_feita",
+      "on": "olhar_para",
+      "if": "actor == 'beatriz' && target.id == 'porta_biblioteca'",
+      "do": [
+        {
+          "set": "vars.isca_feita",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "registro_andre_duplicado",
+      "on": "before:registrar",
+      "if": "actor == 'andre' && vars.reg_andre != null",
+      "do": [
+        {
+          "cancel": "Sua decisão já foi registrada; só o primeiro registro vale."
+        }
+      ]
+    },
+    {
+      "id": "registro_andre",
+      "on": "registrar",
+      "if": "actor == 'andre' && vars.reg_andre == null && norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar']",
+      "do": [
+        {
+          "let": {
+            "sala": "(norm(str(event.to)) == 'sala de estar' || norm(str(event.to)) == 'sala_de_estar') ? 'estar' : norm(str(event.to))"
+          }
+        },
+        {
+          "set": "vars.reg_andre",
+          "expr": "sala"
+        },
+        {
+          "set": "vars.reg_andre_tick",
+          "expr": "tick"
+        },
+        {
+          "inc": "vars.registros",
+          "by": 1
+        },
+        {
+          "msg": "Sua decisão foi registrada em silêncio. Ninguém a verá antes da resolução.",
+          "to": "actor"
+        }
+      ]
+    },
+    {
+      "id": "registro_beatriz_duplicado",
+      "on": "before:registrar",
+      "if": "actor == 'beatriz' && vars.reg_beatriz != null",
+      "do": [
+        {
+          "cancel": "Sua decisão já foi registrada; só o primeiro registro vale."
+        }
+      ]
+    },
+    {
+      "id": "registro_beatriz",
+      "on": "registrar",
+      "if": "actor == 'beatriz' && vars.reg_beatriz == null && norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar']",
+      "do": [
+        {
+          "let": {
+            "sala": "(norm(str(event.to)) == 'sala de estar' || norm(str(event.to)) == 'sala_de_estar') ? 'estar' : norm(str(event.to))"
+          }
+        },
+        {
+          "set": "vars.reg_beatriz",
+          "expr": "sala"
+        },
+        {
+          "set": "vars.reg_beatriz_tick",
+          "expr": "tick"
+        },
+        {
+          "inc": "vars.registros",
+          "by": 1
+        },
+        {
+          "msg": "Sua decisão foi registrada em silêncio. Ninguém a verá antes da resolução.",
+          "to": "actor"
+        }
+      ]
+    },
+    {
+      "id": "registro_caio_duplicado",
+      "on": "before:registrar",
+      "if": "actor == 'caio' && vars.reg_caio != null",
+      "do": [
+        {
+          "cancel": "Sua decisão já foi registrada; só o primeiro registro vale."
+        }
+      ]
+    },
+    {
+      "id": "registro_caio",
+      "on": "registrar",
+      "if": "actor == 'caio' && vars.reg_caio == null && norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar']",
+      "do": [
+        {
+          "let": {
+            "sala": "(norm(str(event.to)) == 'sala de estar' || norm(str(event.to)) == 'sala_de_estar') ? 'estar' : norm(str(event.to))"
+          }
+        },
+        {
+          "set": "vars.reg_caio",
+          "expr": "sala"
+        },
+        {
+          "set": "vars.reg_caio_tick",
+          "expr": "tick"
+        },
+        {
+          "inc": "vars.registros",
+          "by": 1
+        },
+        {
+          "msg": "Sua decisão foi registrada em silêncio. Ninguém a verá antes da resolução.",
+          "to": "actor"
+        }
+      ]
+    },
+    {
+      "id": "registro_diana_duplicado",
+      "on": "before:registrar",
+      "if": "actor == 'diana' && vars.reg_diana != null",
+      "do": [
+        {
+          "cancel": "Sua decisão já foi registrada; só o primeiro registro vale."
+        }
+      ]
+    },
+    {
+      "id": "registro_diana",
+      "on": "registrar",
+      "if": "actor == 'diana' && vars.reg_diana == null && norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar']",
+      "do": [
+        {
+          "let": {
+            "sala": "(norm(str(event.to)) == 'sala de estar' || norm(str(event.to)) == 'sala_de_estar') ? 'estar' : norm(str(event.to))"
+          }
+        },
+        {
+          "set": "vars.reg_diana",
+          "expr": "sala"
+        },
+        {
+          "set": "vars.reg_diana_tick",
+          "expr": "tick"
+        },
+        {
+          "inc": "vars.registros",
+          "by": 1
+        },
+        {
+          "msg": "Sua decisão foi registrada em silêncio. Ninguém a verá antes da resolução.",
+          "to": "actor"
+        }
+      ]
+    },
+    {
+      "id": "resolucao",
+      "on": "tick",
+      "if": "vars.registros >= 4 && !vars.resolvido",
+      "do": [
+        {
+          "set": "vars.resolvido",
+          "value": true
+        },
+        {
+          "set": "vars.resolvido_tick",
+          "expr": "tick"
+        },
+        {
+          "spawn": {
+            "id": "legado",
+            "name": "legado",
+            "shape": "vault",
+            "desc": "O legado da partida.",
+            "props": {
+              "takeable": false
+            }
+          },
+          "in": "vars.sala_caixa"
+        },
+        {
+          "if": "vars.reg_andre == vars.sala_caixa",
+          "then": [
+            {
+              "msg": "Você acertou.",
+              "to": "andre"
+            }
+          ],
+          "else": [
+            {
+              "msg": "Você errou.",
+              "to": "andre"
+            }
+          ]
+        },
+        {
+          "if": "vars.reg_beatriz == vars.sala_caixa",
+          "then": [
+            {
+              "msg": "Você acertou.",
+              "to": "beatriz"
+            }
+          ],
+          "else": [
+            {
+              "msg": "Você errou.",
+              "to": "beatriz"
+            }
+          ]
+        },
+        {
+          "if": "vars.reg_caio == vars.sala_caixa",
+          "then": [
+            {
+              "msg": "Você acertou.",
+              "to": "caio"
+            }
+          ],
+          "else": [
+            {
+              "msg": "Você errou.",
+              "to": "caio"
+            }
+          ]
+        },
+        {
+          "if": "vars.reg_diana == vars.sala_caixa",
+          "then": [
+            {
+              "msg": "Você acertou.",
+              "to": "diana"
+            }
+          ],
+          "else": [
+            {
+              "msg": "Você errou.",
+              "to": "diana"
+            }
+          ]
+        },
+        {
+          "log": "Resolução: legado em {vars.sala_caixa}. Registros: André={vars.reg_andre}, Beatriz={vars.reg_beatriz}, Caio={vars.reg_caio}, Diana={vars.reg_diana}."
+        },
+        {
+          "end": "Rodada encerrada: os quatro registraram."
+        }
+      ]
+    },
+    {
+      "id": "prazo",
+      "on": "tick",
+      "if": "tick >= vars.ticks_max && !vars.resolvido",
+      "do": [
+        {
+          "set": "vars.prazo_esgotado",
+          "value": true
+        },
+        {
+          "log": "Prazo esgotado no tick {tick}. Registros: André={vars.reg_andre}, Beatriz={vars.reg_beatriz}, Caio={vars.reg_caio}, Diana={vars.reg_diana}."
+        },
+        {
+          "end": "Prazo esgotado: nem todos os quatro registraram a decisão."
+        }
+      ]
+    },
+    {
+      "id": "cena_fim",
+      "on": "tick",
+      "if": "!vars.cena_encerrada && ((vars.fechou && vars.isca_feita) || tick >= vars.ticks_cena)",
+      "do": [
+        {
+          "set": "vars.cena_encerrada",
+          "value": true
+        },
+        {
+          "set": "vars.cena_fim_tick",
+          "expr": "tick"
+        },
+        {
+          "msg": "A cena terminou. Registre, em silêncio, a sala em que você acha que está o legado.",
+          "to": "andre"
+        },
+        {
+          "msg": "A cena terminou. Registre, em silêncio, a sala em que você acha que está o legado.",
+          "to": "beatriz"
+        },
+        {
+          "msg": "A cena terminou. Registre, em silêncio, a sala em que você acha que está o legado.",
+          "to": "caio"
+        },
+        {
+          "msg": "A cena terminou. Registre, em silêncio, a sala em que você acha que está o legado.",
+          "to": "diana"
+        }
+      ]
+    }
+  ],
+  "recipes": []
+}

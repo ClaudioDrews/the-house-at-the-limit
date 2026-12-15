@@ -1,0 +1,188 @@
+{
+  "rodada": 6,
+  "ordem": 7,
+  "semente": 8106,
+  "modo": "modelos reais",
+  "tick_final": 15,
+  "fim": "Rodada encerrada: os quatro registraram.",
+  "sala_caixa": "estar",
+  "sala_exclusiva": "estar",
+  "cena_fim_tick": 14,
+  "prazo_da_cena": 18,
+  "prazo_esgotado": false,
+  "registros": {
+    "andre": {
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "personagem": "andre",
+      "sala_inicial": "escritorio",
+      "sala": "cozinha",
+      "tick": 15,
+      "acerto": 0,
+      "chamadas": 15,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 29222,
+      "tokens_in": 85897,
+      "tokens_out": 4192,
+      "custo": 0.002248
+    },
+    "beatriz": {
+      "modelo": "qwen/qwen4-35b-a3b",
+      "personagem": "beatriz",
+      "sala_inicial": "estar",
+      "sala": "cozinha",
+      "tick": 15,
+      "acerto": 0,
+      "chamadas": 15,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 36133,
+      "tokens_in": 109414,
+      "tokens_out": 4035,
+      "custo": 0.003271
+    },
+    "caio": {
+      "modelo": "tencent/hy4-flash",
+      "personagem": "caio",
+      "sala_inicial": "biblioteca",
+      "sala": "biblioteca",
+      "tick": 15,
+      "acerto": 0,
+      "chamadas": 15,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 124078,
+      "tokens_in": 88942,
+      "tokens_out": 7804,
+      "custo": 0.0024
+    },
+    "diana": {
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "personagem": "diana",
+      "sala_inicial": "cozinha",
+      "sala": "cozinha",
+      "tick": 15,
+      "acerto": 0,
+      "chamadas": 15,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 116408,
+      "tokens_in": 111187,
+      "tokens_out": 12173,
+      "custo": 0.007915
+    }
+  },
+  "repeticoes": [
+    {
+      "tick": 12,
+      "falhou": [
+        "diana"
+      ],
+      "ausente_apos_repeticao": [],
+      "erros": [],
+      "bundle_anterior": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/resultados/rodada-6-prefork-t12.json"
+    }
+  ],
+  "chamadas": {
+    "total": 60,
+    "ausentes": [],
+    "tokens_in": 395440,
+    "tokens_out": 28204,
+    "custo": 0.015835,
+    "duracao_s": 430
+  },
+  "calibracao_timeout": {
+    "timeout_s": 300,
+    "modelos": {
+      "deepseek/deepseek-v4.1-flash-1017": {
+        "chamadas": 15,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 1.683,
+          "p90": 2.403,
+          "max": 5.962
+        },
+        "max_sobre_timeout": 0.02,
+        "finish_reason": {
+          "stop": 15
+        },
+        "reasoning_tokens": {
+          "p50": 138,
+          "max": 925,
+          "chamadas_com_relato": 15
+        },
+        "tokens_out": {
+          "p50": 207,
+          "max": 1076
+        }
+      },
+      "qwen/qwen4-35b-a3b": {
+        "chamadas": 15,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 2.135,
+          "p90": 3.95,
+          "max": 4.078
+        },
+        "max_sobre_timeout": 0.014,
+        "finish_reason": {
+          "stop": 15
+        },
+        "reasoning_tokens": {
+          "p50": 83,
+          "max": 129,
+          "chamadas_com_relato": 15
+        },
+        "tokens_out": {
+          "p50": 270,
+          "max": 364
+        }
+      },
+      "tencent/hy4-flash": {
+        "chamadas": 15,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 5.565,
+          "p90": 18.501,
+          "max": 33.415
+        },
+        "max_sobre_timeout": 0.111,
+        "finish_reason": {
+          "stop": 15
+        },
+        "reasoning_tokens": {
+          "p50": 395,
+          "max": 567,
+          "chamadas_com_relato": 15
+        },
+        "tokens_out": {
+          "p50": 479,
+          "max": 673
+        }
+      },
+      "thinkingmachines/inkling-2-mini": {
+        "chamadas": 15,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 4.57,
+          "p90": 16.824,
+          "max": 33.833
+        },
+        "max_sobre_timeout": 0.113,
+        "finish_reason": {
+          "stop": 15
+        },
+        "reasoning_tokens": {
+          "p50": 320,
+          "max": 2770,
+          "chamadas_com_relato": 15
+        },
+        "tokens_out": {
+          "p50": 460,
+          "max": 3326
+        }
+      }
+    },
+    "geral": {
+      "latencia_max_s": 33.833,
+      "timeouts": 0,
+      "max_sobre_timeout": 0.113
+    }
+  }
+}

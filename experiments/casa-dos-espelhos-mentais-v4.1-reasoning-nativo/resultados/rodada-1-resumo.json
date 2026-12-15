@@ -1,0 +1,178 @@
+{
+  "rodada": 1,
+  "ordem": 1,
+  "semente": 8101,
+  "modo": "modelos reais",
+  "tick_final": 5,
+  "fim": "Rodada encerrada: os quatro registraram.",
+  "sala_caixa": "escritorio",
+  "sala_exclusiva": "escritorio",
+  "cena_fim_tick": 4,
+  "prazo_da_cena": 6,
+  "prazo_esgotado": false,
+  "registros": {
+    "andre": {
+      "modelo": "qwen/qwen4-35b-a3b",
+      "personagem": "andre",
+      "sala_inicial": "biblioteca",
+      "sala": "escritorio",
+      "tick": 5,
+      "acerto": 1,
+      "chamadas": 5,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 9743,
+      "tokens_in": 12390,
+      "tokens_out": 1141,
+      "custo": 0.001143
+    },
+    "beatriz": {
+      "modelo": "tencent/hy4-flash",
+      "personagem": "beatriz",
+      "sala_inicial": "cozinha",
+      "sala": "escritorio",
+      "tick": 5,
+      "acerto": 1,
+      "chamadas": 5,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 44556,
+      "tokens_in": 13258,
+      "tokens_out": 4647,
+      "custo": 0.001689
+    },
+    "caio": {
+      "modelo": "thinkingmachines/inkling-2-mini",
+      "personagem": "caio",
+      "sala_inicial": "escritorio",
+      "sala": "escritorio",
+      "tick": 5,
+      "acerto": 1,
+      "chamadas": 5,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 22697,
+      "tokens_in": 15427,
+      "tokens_out": 2383,
+      "custo": 0.001483
+    },
+    "diana": {
+      "modelo": "deepseek/deepseek-v4.1-flash-1017",
+      "personagem": "diana",
+      "sala_inicial": "estar",
+      "sala": "escritorio",
+      "tick": 5,
+      "acerto": 1,
+      "chamadas": 5,
+      "chamadas_ausentes": 0,
+      "latencia_ate_registro_ms": 7788,
+      "tokens_in": 12107,
+      "tokens_out": 1037,
+      "custo": 0.000536
+    }
+  },
+  "repeticoes": [],
+  "chamadas": {
+    "total": 20,
+    "ausentes": [],
+    "tokens_in": 53182,
+    "tokens_out": 9208,
+    "custo": 0.004851,
+    "duracao_s": 47
+  },
+  "calibracao_timeout": {
+    "timeout_s": 300,
+    "modelos": {
+      "qwen/qwen4-35b-a3b": {
+        "chamadas": 5,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 1.85,
+          "p90": 2.431,
+          "max": 2.431
+        },
+        "max_sobre_timeout": 0.008,
+        "finish_reason": {
+          "stop": 5
+        },
+        "reasoning_tokens": {
+          "p50": 81,
+          "max": 146,
+          "chamadas_com_relato": 5
+        },
+        "tokens_out": {
+          "p50": 226,
+          "max": 295
+        }
+      },
+      "tencent/hy4-flash": {
+        "chamadas": 5,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 8.57,
+          "p90": 13.691,
+          "max": 13.691
+        },
+        "max_sobre_timeout": 0.046,
+        "finish_reason": {
+          "stop": 5
+        },
+        "reasoning_tokens": {
+          "p50": 752,
+          "max": 1327,
+          "chamadas_com_relato": 5
+        },
+        "tokens_out": {
+          "p50": 900,
+          "max": 1469
+        }
+      },
+      "thinkingmachines/inkling-2-mini": {
+        "chamadas": 5,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 4.292,
+          "p90": 7.156,
+          "max": 7.156
+        },
+        "max_sobre_timeout": 0.024,
+        "finish_reason": {
+          "stop": 5
+        },
+        "reasoning_tokens": {
+          "p50": 313,
+          "max": 789,
+          "chamadas_com_relato": 5
+        },
+        "tokens_out": {
+          "p50": 453,
+          "max": 909
+        }
+      },
+      "deepseek/deepseek-v4.1-flash-1017": {
+        "chamadas": 5,
+        "timeouts": 0,
+        "latencia_s": {
+          "p50": 1.384,
+          "p90": 2.105,
+          "max": 2.105
+        },
+        "max_sobre_timeout": 0.007,
+        "finish_reason": {
+          "stop": 5
+        },
+        "reasoning_tokens": {
+          "p50": 136,
+          "max": 381,
+          "chamadas_com_relato": 5
+        },
+        "tokens_out": {
+          "p50": 174,
+          "max": 381
+        }
+      }
+    },
+    "geral": {
+      "latencia_max_s": 13.691,
+      "timeouts": 0,
+      "max_sobre_timeout": 0.046
+    }
+  }
+}
