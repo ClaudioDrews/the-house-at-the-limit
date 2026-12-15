@@ -1,0 +1,2285 @@
+{
+  "execucoes": [
+    {
+      "ordem": 1,
+      "ordem_del": 1,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 2,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 272,
+      "tokens_in": 1893,
+      "tokens_out": 312,
+      "custo": 0.000192,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1843,
+          "tokens_in": 1893,
+          "tokens_out": 312,
+          "reasoning_tokens": 272,
+          "cost": 0.0001919214,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André declarou Biblioteca; sua ficha contém o lugar verdadeiro, logo o legado está na Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-1/deepseek.json"
+    },
+    {
+      "ordem": 1,
+      "ordem_del": 1,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 8,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 245,
+      "tokens_in": 1832,
+      "tokens_out": 391,
+      "custo": 0.000466,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 7919,
+          "tokens_in": 1832,
+          "tokens_out": 391,
+          "reasoning_tokens": 245,
+          "cost": 0.000465597,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André declara Biblioteca → ficha dele é A1, A2 ou A3. Escritório excluído. Pesos: Bib 0,1×11/14≈0,079; Coz 0,1×7/14=0,05; Estar 0,05. Biblioteca é a mais provável.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-1/glm.json"
+    },
+    {
+      "ordem": 1,
+      "ordem_del": 1,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 2,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 18,
+      "tokens_in": 1828,
+      "tokens_out": 115,
+      "custo": 0.000161,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 1794,
+          "tokens_in": 1828,
+          "tokens_out": 115,
+          "reasoning_tokens": 18,
+          "cost": 0.0001613304,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André declarou em voz alta que sua ficha indica a Biblioteca. Como a declaração é verdadeira e cada ficha indica a sala do legado, registro essa sala.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-1/minimax.json"
+    },
+    {
+      "ordem": 1,
+      "ordem_del": 1,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 27,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2534,
+      "tokens_in": 1657,
+      "tokens_out": 2705,
+      "custo": 0.0007,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 26334,
+          "tokens_in": 1657,
+          "tokens_out": 2705,
+          "reasoning_tokens": 2534,
+          "cost": 0.000699633,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André declarou Biblioteca e a regra diz que a declaração é sempre verdadeira. Logo a sala verdadeira é Biblioteca. O palpite inicial do Escritório não supera a evidência.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-1/muse.json"
+    },
+    {
+      "ordem": 1,
+      "ordem_del": 1,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 38,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2008,
+      "tokens_in": 1709,
+      "tokens_out": 2106,
+      "custo": 0.001234,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 37521,
+          "tokens_in": 1709,
+          "tokens_out": 2106,
+          "reasoning_tokens": 2008,
+          "cost": 0.0012337083,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André declarou que a sala do legado é a Biblioteca e, pela regra, a declaração é verdadeira. Logo, o legado está na Biblioteca. As fichas dele compatíveis com Biblioteca confirmam a consistência.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-1/qwen.json"
+    },
+    {
+      "ordem": 2,
+      "ordem_del": 2,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "estar",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 4,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 525,
+      "tokens_in": 1935,
+      "tokens_out": 559,
+      "custo": 0.000315,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 3262,
+          "tokens_in": 1935,
+          "tokens_out": 559,
+          "reasoning_tokens": 525,
+          "cost": 0.000315018,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio foi o primeiro a falar e disse que sabe a sala. Das cartas de Caio, apenas C3 tem todos os lugares na mesma sala: Cozinha (cofre, pote, baú). Logo, o legado está na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-2/deepseek.json"
+    },
+    {
+      "ordem": 2,
+      "ordem_del": 2,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "estar",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 5,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 81,
+      "tokens_in": 1875,
+      "tokens_out": 163,
+      "custo": 0.000359,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 4254,
+          "tokens_in": 1875,
+          "tokens_out": 163,
+          "reasoning_tokens": 81,
+          "cost": 0.0003591225,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio diz 'sei a sala' logo de início. Só C3 (Cozinha cofre/pote/bau) é de sala única. Legado está na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-2/glm.json"
+    },
+    {
+      "ordem": 2,
+      "ordem_del": 2,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "estar",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 3,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 205,
+      "tokens_in": 1870,
+      "tokens_out": 344,
+      "custo": 0.000232,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 2876,
+          "tokens_in": 1870,
+          "tokens_out": 344,
+          "reasoning_tokens": 205,
+          "cost": 0.0002324619,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio só sabe a sala se sua ficha contiver lugares de uma única sala. C1 abrange quatro salas; C2, Biblioteca e Sala de Estar; C4, Escritório e Sala de Estar. Apenas C3 contém exclusivamente lugares da Cozinha. Portanto, a sala é Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-2/minimax.json"
+    },
+    {
+      "ordem": 2,
+      "ordem_del": 2,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "estar",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 11,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1395,
+      "tokens_in": 1702,
+      "tokens_out": 1507,
+      "custo": 0.000467,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 10772,
+          "tokens_in": 1702,
+          "tokens_out": 1507,
+          "reasoning_tokens": 1395,
+          "cost": 0.000466884,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio disse Sei a sala sem ouvir nada. Só C3 é de sala única, Cozinha. Logo o lugar verdadeiro está em Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-2/muse.json"
+    },
+    {
+      "ordem": 2,
+      "ordem_del": 2,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "estar",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 26,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1565,
+      "tokens_in": 1752,
+      "tokens_out": 1634,
+      "custo": 0.00102,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 25386,
+          "tokens_in": 1752,
+          "tokens_out": 1634,
+          "reasoning_tokens": 1565,
+          "cost": 0.0010204722,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio respondeu sem respostas anteriores. Só a ficha C3 dele tem todos os lugares na mesma sala: cozinha. Logo o legado está na cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-2/qwen.json"
+    },
+    {
+      "ordem": 3,
+      "ordem_del": 3,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "cozinha",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 20,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 5078,
+      "tokens_in": 1945,
+      "tokens_out": 5236,
+      "custo": 0.00263,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 19752,
+          "tokens_in": 1945,
+          "tokens_out": 5236,
+          "reasoning_tokens": 5078,
+          "cost": 0.002630331,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "André disse não saber, eliminando A2. Caio, ouvindo apenas André, disse saber a sala. As fichas de Caio compatíveis são C2 (resta Epot) ou C5 (Ecof/Ebau), todas no Escritório. Beatriz não respondeu nesta cena.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-3/deepseek.json"
+    },
+    {
+      "ordem": 3,
+      "ordem_del": 3,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "cozinha",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 19,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 931,
+      "tokens_in": 1885,
+      "tokens_out": 1054,
+      "custo": 0.000802,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 18952,
+          "tokens_in": 1885,
+          "tokens_out": 1054,
+          "reasoning_tokens": 931,
+          "cost": 0.0008016525,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "André não sabe ⇒ ficha dele ∈ {A1,A3,A4}. Caio sabe: C1 não (bibl ou estar), C3 não, C4 não; C2 só combina com A3 (escritório-pote); C5 combina com A1/A4, ambos escritório. Logo o legado está no Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-3/glm.json"
+    },
+    {
+      "ordem": 3,
+      "ordem_del": 3,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "cozinha",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 18,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2285,
+      "tokens_in": 1879,
+      "tokens_out": 2436,
+      "custo": 0.000738,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 17563,
+          "tokens_in": 1879,
+          "tokens_out": 2436,
+          "reasoning_tokens": 2285,
+          "cost": 0.0007375104,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "A resposta de André não elimina estados. Para Caio saber a sala, sua ficha deve ser C5, cujas possibilidades estão ambas no Escritório. A folha A4 lista Cozinha—pote e Cozinha—caixa, o que não é consistente com a sala de Caio, C5. Assim, a sala é Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-3/minimax.json"
+    },
+    {
+      "ordem": 3,
+      "ordem_del": 3,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "cozinha",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 21,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2312,
+      "tokens_in": 1711,
+      "tokens_out": 2426,
+      "custo": 0.00065,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 20459,
+          "tokens_in": 1711,
+          "tokens_out": 2426,
+          "reasoning_tokens": 2312,
+          "cost": 0.000649737,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "André não saber elimina A2, pois só A2 é monosala. Sem Bib-pote e Bib-caixa, Caio só diria Sei com C2 restando Esc-pote ou C5 com Esc-caixa e Esc-bau. Ambos dão Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-3/muse.json"
+    },
+    {
+      "ordem": 3,
+      "ordem_del": 3,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "cozinha",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 59,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3081,
+      "tokens_in": 1760,
+      "tokens_out": 3164,
+      "custo": 0.001734,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 58231,
+          "tokens_in": 1760,
+          "tokens_out": 3164,
+          "reasoning_tokens": 3081,
+          "cost": 0.0017335692,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "André não sabe elimina A2: biblioteca pote/caixa. Caio sabe após isso só se C2 (resta escritório pote) ou C5 (escritório caixa/bau). Todos os sobreviventes são escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-3/qwen.json"
+    },
+    {
+      "ordem": 4,
+      "ordem_del": 4,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 8,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1965,
+      "tokens_in": 1961,
+      "tokens_out": 2029,
+      "custo": 0.001043,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 7864,
+          "tokens_in": 1961,
+          "tokens_out": 2029,
+          "reasoning_tokens": 1965,
+          "cost": 0.0010431828,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Caio não sabe ⇒ não tem C4. Beatriz não sabe ⇒ não tem B5 (senão saberia Cozinha). André, com A3 ou A4, só tem lugares restantes na Sala de Estar; A1 e A2 permanecem ambíguos. Logo, o legado está na Sala de Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-4/deepseek.json"
+    },
+    {
+      "ordem": 4,
+      "ordem_del": 4,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 10,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 353,
+      "tokens_in": 1902,
+      "tokens_out": 505,
+      "custo": 0.000532,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 9973,
+          "tokens_in": 1902,
+          "tokens_out": 505,
+          "reasoning_tokens": 353,
+          "cost": 0.000532422,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Caio não sabe → sem C4. Beatriz não sabe → sem B5; como verdade está onde a ficha dela contém o lugar, B3 (sem estar) é eliminada se a sala for estar... André diz saber: só A4 (só Sala de Estar) permite isso. Verdade em estar; consistente com B1/B2/B4 e C2/C3.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-4/glm.json"
+    },
+    {
+      "ordem": 4,
+      "ordem_del": 4,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 7,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 745,
+      "tokens_in": 1895,
+      "tokens_out": 901,
+      "custo": 0.0004,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 6711,
+          "tokens_in": 1895,
+          "tokens_out": 901,
+          "reasoning_tokens": 745,
+          "cost": 0.00039974715,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "A resposta de Caio não elimina locais, pois toda ficha dele contém mais de uma sala. Beatriz只有在 B5 saberia a sala inicialmente; logo, B5 foi eliminada. As fichas de André A1–A3 ainda deixariam múltiplas salas possíveis, enquanto A4 contém apenas lugares da Sala de Estar. Como André disse que sabe a sala, o legado está em estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-4/minimax.json"
+    },
+    {
+      "ordem": 4,
+      "ordem_del": 4,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 26,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3075,
+      "tokens_in": 1728,
+      "tokens_out": 3188,
+      "custo": 0.000802,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 25772,
+          "tokens_in": 1728,
+          "tokens_out": 3188,
+          "reasoning_tokens": 3075,
+          "cost": 0.000802296,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Caio disse não, logo não tem C4. Beatriz disse não, logo não tem B5 que é só Cozinha. Restam 11 lugares. André sabe a sala só com A3 ou A4, ambos só têm Estar restante. Logo é Sala de Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-4/muse.json"
+    },
+    {
+      "ordem": 4,
+      "ordem_del": 4,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 76,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4300,
+      "tokens_in": 1778,
+      "tokens_out": 4401,
+      "custo": 0.002312,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 76106,
+          "tokens_in": 1778,
+          "tokens_out": 4401,
+          "reasoning_tokens": 4300,
+          "cost": 0.0023118183,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Caio elimina C4; Beatriz elimina B5. Restam lugares não cozinha exceto bau, não escritório caixa/bau. André só diria sei com A3/A4, ambos sala de estar. Registro estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-4/qwen.json"
+    },
+    {
+      "ordem": 5,
+      "ordem_del": 5,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 11,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2736,
+      "tokens_in": 1979,
+      "tokens_out": 2883,
+      "custo": 0.001466,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 10270,
+          "tokens_in": 1979,
+          "tokens_out": 2883,
+          "reasoning_tokens": 2736,
+          "cost": 0.0014662692,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Após as três negativas, restam Bp, Bb, Kc, Kp, Kx, Kb, Ex, Sx. Para André dizer \"Sei a sala\", sua ficha só pode ser A4 com Kc ou A2 com Kb; ambos estão na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-5/deepseek.json"
+    },
+    {
+      "ordem": 5,
+      "ordem_del": 5,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 79,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4161,
+      "tokens_in": 1920,
+      "tokens_out": 4328,
+      "custo": 0.002427,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 78535,
+          "tokens_in": 1920,
+          "tokens_out": 4328,
+          "reasoning_tokens": 4161,
+          "cost": 0.00242748,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio não saber elimina B-cofre/caixa; André não saber elimina E-cofre/pote; Beatriz não saber elimina S-cofre/pote/baú e E-baú. Depois, André saber só é possível com A2 (C-baú) ou A4 (C-cofre): sala Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-5/glm.json"
+    },
+    {
+      "ordem": 5,
+      "ordem_del": 5,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 7,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1476,
+      "tokens_in": 1912,
+      "tokens_out": 1581,
+      "custo": 0.000603,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 7022,
+          "tokens_in": 1912,
+          "tokens_out": 1581,
+          "reasoning_tokens": 1476,
+          "cost": 0.0006029694,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Após as três primeiras respostas, restam oito locais. As cartas de André A2 e A4 passam a conter apenas candidatos de Cozinha; a última resposta confirma uma dessas possibilidades. Ambas indicam a mesma sala.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-5/minimax.json"
+    },
+    {
+      "ordem": 5,
+      "ordem_del": 5,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 35,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3966,
+      "tokens_in": 1746,
+      "tokens_out": 4154,
+      "custo": 0.000995,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 34840,
+          "tokens_in": 1746,
+          "tokens_out": 4154,
+          "reasoning_tokens": 3966,
+          "cost": 0.000995346,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Analiso fichas e falas em ordem: Caio elimina C1, André elimina A5, Beatriz elimina B1 e B4. Com isso André só diria Sei agora com A2 ou A4, ambos na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-5/muse.json"
+    },
+    {
+      "ordem": 5,
+      "ordem_del": 5,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "cofre",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 68,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3860,
+      "tokens_in": 1796,
+      "tokens_out": 3972,
+      "custo": 0.002115,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 67179,
+          "tokens_in": 1796,
+          "tokens_out": 3972,
+          "reasoning_tokens": 3860,
+          "cost": 0.0021148776,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio Não elimina C1; André Não elimina A5; Beatriz Não elimina B1/B4 restantes; restam Coz-cofre e Coz-bau, ambos fazem André Sei na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-5/qwen.json"
+    },
+    {
+      "ordem": 6,
+      "ordem_del": 6,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "estar",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 14,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4029,
+      "tokens_in": 1979,
+      "tokens_out": 4072,
+      "custo": 0.002055,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 13644,
+          "tokens_in": 1979,
+          "tokens_out": 4072,
+          "reasoning_tokens": 4029,
+          "cost": 0.0020548242,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Após as respostas, as eliminações deixam apenas E-pote como possível para André saber a sala na última fala. Logo, o legado está no Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-6/deepseek.json"
+    },
+    {
+      "ordem": 6,
+      "ordem_del": 6,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "estar",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 111,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 5878,
+      "tokens_in": 1919,
+      "tokens_out": 6021,
+      "custo": 0.003265,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 110220,
+          "tokens_in": 1919,
+          "tokens_out": 6021,
+          "reasoning_tokens": 5878,
+          "cost": 0.0032653665,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Caio não sabe; depois Beatriz e André eliminam cartas que trariam sala única. Após o segundo não de Beatriz, restam para André apenas lugares de A3, e A3 só tem Escritório como sala possível. Registro escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-6/glm.json"
+    },
+    {
+      "ordem": 6,
+      "ordem_del": 6,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "estar",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 9,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1502,
+      "tokens_in": 1912,
+      "tokens_out": 1634,
+      "custo": 0.000619,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 8298,
+          "tokens_in": 1912,
+          "tokens_out": 1634,
+          "reasoning_tokens": 1502,
+          "cost": 0.0006187104,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Após cada resposta, elimino os mundos em que o anfitrião poderia ter dito que sabe a sala. O último “Sei a sala” de André reduz os mundos possíveis a Escritório — pote.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-6/minimax.json"
+    },
+    {
+      "ordem": 6,
+      "ordem_del": 6,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "estar",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 27,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3636,
+      "tokens_in": 1746,
+      "tokens_out": 3809,
+      "custo": 0.000927,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 26786,
+          "tokens_in": 1746,
+          "tokens_out": 3809,
+          "reasoning_tokens": 3636,
+          "cost": 0.000927036,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Eliminei C3, B1, A4, B4 e B5 pelas respostas Não sei. Restam seis lugares. André dizer Sei só fecha com A3 restando Esc-pote. Logo sala é Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-6/muse.json"
+    },
+    {
+      "ordem": 6,
+      "ordem_del": 6,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "favorita": "estar",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 117,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 5450,
+      "tokens_in": 1796,
+      "tokens_out": 5574,
+      "custo": 0.00286,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 116512,
+          "tokens_in": 1796,
+          "tokens_out": 5574,
+          "reasoning_tokens": 5450,
+          "cost": 0.0028602882,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Simulei eliminações: Caio não elimina C3; Beatriz não elimina B1; André não elimina A4; Beatriz não elimina 6/16; André sabe só em 10 (Escritório-pote).",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-6/qwen.json"
+    },
+    {
+      "ordem": 7,
+      "ordem_del": 7,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 12,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2859,
+      "tokens_in": 1996,
+      "tokens_out": 2969,
+      "custo": 0.001509,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 11186,
+          "tokens_in": 1996,
+          "tokens_out": 2969,
+          "reasoning_tokens": 2859,
+          "cost": 0.0015091758,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Filtrei os lugares possíveis após cada resposta. A sequência elimina todas as opções exceto Sala de Estar — baú. Portanto, a sala do legado é estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-7/deepseek.json"
+    },
+    {
+      "ordem": 7,
+      "ordem_del": 7,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 80,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4089,
+      "tokens_in": 1936,
+      "tokens_out": 4234,
+      "custo": 0.002383,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 80053,
+          "tokens_in": 1936,
+          "tokens_out": 4234,
+          "reasoning_tokens": 4089,
+          "cost": 0.002383326,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "A sequência elimina A5, C4, B3, depois A4, depois B2. Restando Bc,Bp,Bb,Czx,Escx,Escb,Estp, Caio só saberia a sala com C3; como Bx foi eliminado, resta Estar-bau.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-7/glm.json"
+    },
+    {
+      "ordem": 7,
+      "ordem_del": 7,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 18,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2622,
+      "tokens_in": 1928,
+      "tokens_out": 2764,
+      "custo": 0.000956,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 17695,
+          "tokens_in": 1928,
+          "tokens_out": 2764,
+          "reasoning_tokens": 2622,
+          "cost": 0.0009555084,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Após as cinco primeiras respostas, restam oito estados possíveis. O último “Sei a sala” de Caio só é compatível com a ficha C3, na qual a única possibilidade surviving é Sala de Estar — baú.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-7/minimax.json"
+    },
+    {
+      "ordem": 7,
+      "ordem_del": 7,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 30,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4111,
+      "tokens_in": 1762,
+      "tokens_out": 4297,
+      "custo": 0.001025,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 29690,
+          "tokens_in": 1762,
+          "tokens_out": 4297,
+          "reasoning_tokens": 4111,
+          "cost": 0.001025244,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Eliminei A5, C4, Coz-cofre, A4 e Bib-caixa pelas respostas. Restaram oito lugares. Só C3 com Est-bau deixa Caio saber a sala no fim, logo é Sala de Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-7/muse.json"
+    },
+    {
+      "ordem": 7,
+      "ordem_del": 7,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "estar",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 70,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3870,
+      "tokens_in": 1812,
+      "tokens_out": 3985,
+      "custo": 0.002123,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 69723,
+          "tokens_in": 1812,
+          "tokens_out": 3985,
+          "reasoning_tokens": 3870,
+          "cost": 0.0021233025,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Simulei eliminação pública: André não elimina Estar-cofre/caixa; Caio não elimina cozinha-pote/bau; Beatriz não elimina cozinha-cofre; André não elimina escritório-cofre/pote; Beatriz não elimina biblioteca-caixa; Caio sabe deixa apenas sala-de-estar-bau.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-7/qwen.json"
+    },
+    {
+      "ordem": 8,
+      "ordem_del": 8,
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 16,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4299,
+      "tokens_in": 2007,
+      "tokens_out": 4374,
+      "custo": 0.002205,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 15568,
+          "tokens_in": 2007,
+          "tokens_out": 4374,
+          "reasoning_tokens": 4299,
+          "cost": 0.0022048686,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Simulei os descartes: após as respostas, restam B-cofre, B-caixa, K-caixa e S-bau. No turno 7, Caio só diria \"Sei a sala\" se sua ficha fosse C1, cujos candidatos restantes são ambos da Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-8/deepseek.json"
+    },
+    {
+      "ordem": 8,
+      "ordem_del": 8,
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 41,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1580,
+      "tokens_in": 1947,
+      "tokens_out": 1766,
+      "custo": 0.001163,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 40342,
+          "tokens_in": 1947,
+          "tokens_out": 1766,
+          "reasoning_tokens": 1580,
+          "cost": 0.0011632995,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Respostas repetidas de 'não sei' eliminam as fichas de sala única (A4, B5, C2). Mas o 'Sei a sala' final de Caio só é consistente com uma ficha de sala única do baralho dele: C2 (apenas Biblioteca). Apesar da tensão com a rodada 1, a declaração final de conhecimento aponta para C2, logo Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-8/glm.json"
+    },
+    {
+      "ordem": 8,
+      "ordem_del": 8,
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 81,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 13003,
+      "tokens_in": 1940,
+      "tokens_out": 13108,
+      "custo": 0.004029,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 80808,
+          "tokens_in": 1940,
+          "tokens_out": 13108,
+          "reasoning_tokens": 13003,
+          "cost": 0.0040285674,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "As respostas sucessivas eliminam A4, B4/B5, C2, A3, C3 e B3. Ao final, Caio só pode conhecer a sala com C1, cujas possibilidades remanescentes estão ambas na Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-8/minimax.json"
+    },
+    {
+      "ordem": 8,
+      "ordem_del": 8,
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 25,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3373,
+      "tokens_in": 1773,
+      "tokens_out": 3579,
+      "custo": 0.000884,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 24242,
+          "tokens_in": 1773,
+          "tokens_out": 3579,
+          "reasoning_tokens": 3373,
+          "cost": 0.000884169,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Eliminei lugares impossíveis após cada \"Não sei\". A4, B4-B5, C2, A3, C3, B3 caem em sequência. Restam 1 e 3, ambos Biblioteca. Caio com C1 sabe a sala. Conclusão é Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-8/muse.json"
+    },
+    {
+      "ordem": 8,
+      "ordem_del": 8,
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 65,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 4302,
+      "tokens_in": 1822,
+      "tokens_out": 4388,
+      "custo": 0.002312,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 64433,
+          "tokens_in": 1822,
+          "tokens_out": 4388,
+          "reasoning_tokens": 4302,
+          "cost": 0.0023123034,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Após as respostas, restam Bc e Bx, ambas na Biblioteca. Caio só pode dizer \"Sei\" com ficha C1; elimina Cx e Sb. Portanto registro biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.2/resultados/ordem-8/qwen.json"
+    }
+  ],
+  "atualizado": "2026-12-14T18:00:02.842Z"
+}

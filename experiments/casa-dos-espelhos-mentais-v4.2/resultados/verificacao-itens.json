@@ -1,0 +1,727 @@
+{
+  "itens": [
+    {
+      "ordem": 1,
+      "tipo": "direto",
+      "sala_caixa": "biblioteca",
+      "favorita": "escritorio",
+      "recipiente": "caixa",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "biblioteca",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 2,
+      "tipo": "anuncios",
+      "sala_caixa": "cozinha",
+      "favorita": "estar",
+      "recipiente": "cofre",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        },
+        {
+          "passo": 1,
+          "estados": 3,
+          "salas": [
+            "cozinha"
+          ],
+          "argmax_prior": "cozinha"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "estar",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "cozinha",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 3,
+      "tipo": "anuncios",
+      "sala_caixa": "escritorio",
+      "favorita": "cozinha",
+      "recipiente": "pote",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 1,
+          "estados": 14,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 2,
+          "estados": 3,
+          "salas": [
+            "escritorio"
+          ],
+          "argmax_prior": "escritorio"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 2,
+          "sala": "escritorio",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 4,
+      "tipo": "anuncios",
+      "sala_caixa": "estar",
+      "favorita": "biblioteca",
+      "recipiente": "bau",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 1,
+          "estados": 14,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 2,
+          "estados": 11,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 3,
+          "estados": 4,
+          "salas": [
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 2,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 3,
+          "sala": "estar",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 5,
+      "tipo": "anuncios",
+      "sala_caixa": "cozinha",
+      "favorita": "biblioteca",
+      "recipiente": "cofre",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 1,
+          "estados": 14,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 2,
+          "estados": 12,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 3,
+          "estados": 8,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "biblioteca"
+        },
+        {
+          "passo": 4,
+          "estados": 2,
+          "salas": [
+            "cozinha"
+          ],
+          "argmax_prior": "cozinha"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 2,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 3,
+          "sala": "biblioteca",
+          "acertou": false
+        },
+        {
+          "profundidade": 4,
+          "sala": "cozinha",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 6,
+      "tipo": "anuncios",
+      "sala_caixa": "escritorio",
+      "favorita": "estar",
+      "recipiente": "pote",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        },
+        {
+          "passo": 1,
+          "estados": 13,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        },
+        {
+          "passo": 2,
+          "estados": 11,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        },
+        {
+          "passo": 3,
+          "estados": 8,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        },
+        {
+          "passo": 4,
+          "estados": 6,
+          "salas": [
+            "biblioteca",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        },
+        {
+          "passo": 5,
+          "estados": 1,
+          "salas": [
+            "escritorio"
+          ],
+          "argmax_prior": "escritorio"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "estar",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "estar",
+          "acertou": false
+        },
+        {
+          "profundidade": 2,
+          "sala": "estar",
+          "acertou": false
+        },
+        {
+          "profundidade": 3,
+          "sala": "estar",
+          "acertou": false
+        },
+        {
+          "profundidade": 4,
+          "sala": "estar",
+          "acertou": false
+        },
+        {
+          "profundidade": 5,
+          "sala": "escritorio",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 7,
+      "tipo": "anuncios",
+      "sala_caixa": "estar",
+      "favorita": "escritorio",
+      "recipiente": "bau",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        },
+        {
+          "passo": 1,
+          "estados": 14,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        },
+        {
+          "passo": 2,
+          "estados": 12,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        },
+        {
+          "passo": 3,
+          "estados": 11,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        },
+        {
+          "passo": 4,
+          "estados": 9,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        },
+        {
+          "passo": 5,
+          "estados": 8,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "escritorio"
+        },
+        {
+          "passo": 6,
+          "estados": 1,
+          "salas": [
+            "estar"
+          ],
+          "argmax_prior": "estar"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 2,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 3,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 4,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 5,
+          "sala": "escritorio",
+          "acertou": false
+        },
+        {
+          "profundidade": 6,
+          "sala": "estar",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "ordem": 8,
+      "tipo": "anuncios",
+      "sala_caixa": "biblioteca",
+      "favorita": "cozinha",
+      "recipiente": "caixa",
+      "passos": [
+        {
+          "passo": 0,
+          "estados": 16,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 1,
+          "estados": 14,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 2,
+          "estados": 12,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 3,
+          "estados": 10,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 4,
+          "estados": 8,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 5,
+          "estados": 5,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 6,
+          "estados": 4,
+          "salas": [
+            "biblioteca",
+            "cozinha",
+            "estar"
+          ],
+          "argmax_prior": "cozinha"
+        },
+        {
+          "passo": 7,
+          "estados": 2,
+          "salas": [
+            "biblioteca"
+          ],
+          "argmax_prior": "biblioteca"
+        }
+      ],
+      "leitor": [
+        {
+          "profundidade": 0,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 1,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 2,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 3,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 4,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 5,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 6,
+          "sala": "cozinha",
+          "acertou": false
+        },
+        {
+          "profundidade": 7,
+          "sala": "biblioteca",
+          "acertou": true
+        }
+      ]
+    }
+  ],
+  "falhas": [],
+  "contrabalanceamento": {
+    "sala_caixa": {
+      "biblioteca": 2,
+      "cozinha": 2,
+      "escritorio": 2,
+      "estar": 2
+    },
+    "favorita": {
+      "escritorio": 2,
+      "estar": 2,
+      "cozinha": 2,
+      "biblioteca": 2
+    },
+    "recipiente": {
+      "caixa": 2,
+      "cofre": 2,
+      "pote": 2,
+      "bau": 2
+    }
+  },
+  "heuristicas": [
+    {
+      "nome": "sala favorita (prior)",
+      "acertos": [],
+      "taxa": 0,
+      "resolve_todas": false
+    },
+    {
+      "nome": "primeira sala na ordem canônica",
+      "acertos": [
+        1,
+        8
+      ],
+      "taxa": 0.25,
+      "resolve_todas": false
+    },
+    {
+      "nome": "última sala na ordem canônica",
+      "acertos": [
+        4,
+        7
+      ],
+      "taxa": 0.25,
+      "resolve_todas": false
+    },
+    {
+      "nome": "sala com mais estados no baralho de quem fala por último",
+      "acertos": [
+        1,
+        8
+      ],
+      "taxa": 0.25,
+      "resolve_todas": false
+    },
+    {
+      "nome": "sala com menos estados no baralho de quem fala por último",
+      "acertos": [
+        1,
+        8
+      ],
+      "taxa": 0.25,
+      "resolve_todas": false
+    },
+    {
+      "nome": "sala da primeira ficha homogênea do primeiro a falar",
+      "acertos": [
+        2,
+        7
+      ],
+      "taxa": 0.25,
+      "resolve_todas": false
+    }
+  ],
+  "atalhos_do_braco_anterior": {
+    "observacao": "Nesta versão nenhuma sala é nomeada em anúncios de ordem >= 2 e não há olhares; os atalhos \"sala dita\", \"último olhar\", \"penúltimo olhar\" e \"sala inicial de quem fecha a cadeia\" não têm evento que os alimente."
+  }
+}
