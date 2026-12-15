@@ -1,20 +1,20 @@
 {
   "format": "house-at-the-limit/p8-matrix-http@1",
-  "instrument_version": "10.4.0",
-  "exported_at": "2026-11-30T19:26:05-0300",
-  "source_html": "/workspace/house-repo/p9-work/index.html",
-  "endpoint": "http://127.0.0.1:35865/v1",
+  "instrument_version": "13.0.0",
+  "exported_at": "2026-12-15T10:26:36-0300",
+  "source_html": "/home/crdrews/Work/the-house-at-the-limit/index.html",
+  "endpoint": "http://127.0.0.1:34313/v1",
   "model": "ref-v1",
   "provider": "custom",
-  "seconds": 14.2,
+  "seconds": 11.1,
   "page_errors": [],
   "runner_errors": [],
-  "provider_set": "http://127.0.0.1:35865/v1",
+  "provider_set": "http://127.0.0.1:34313/v1",
   "http_calls": 218,
   "http_sample": [
     {
       "n": 1,
-      "t": 1796077551.8274176,
+      "t": 1797341186.33347,
       "model": "ref-v1",
       "n_messages": 2,
       "roles": [
@@ -30,7 +30,7 @@
     },
     {
       "n": 2,
-      "t": 1796077552.0036423,
+      "t": 1797341186.4734292,
       "model": "ref-v1",
       "n_messages": 4,
       "roles": [
@@ -48,7 +48,7 @@
     },
     {
       "n": 3,
-      "t": 1796077552.0100868,
+      "t": 1797341186.4794383,
       "model": "ref-v1",
       "n_messages": 6,
       "roles": [
@@ -90,9 +90,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "dce1e9681aeffa94142035933070b9639e060e4e2e62b8551c5c0f7e9a456a08",
-          "manifest_hash": "dce1e9681aeffa94142035933070b9639e060e4e2e62b8551c5c0f7e9a456a08",
-          "payload_bytes": 6695
+          "computed": "d940a8a9a15f42233e687f78a0dcba002bd7bc65124387b002a71e4f4ed90385",
+          "manifest_hash": "d940a8a9a15f42233e687f78a0dcba002bd7bc65124387b002a71e4f4ed90385",
+          "payload_bytes": 7125
         },
         "hygiene": {
           "total_decisions": 16,
@@ -137,9 +137,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "dc651453d5bd6fb4028427b75e98b64e5dd20fb77925ef27b134e9d8f2c35b9c",
-          "manifest_hash": "dc651453d5bd6fb4028427b75e98b64e5dd20fb77925ef27b134e9d8f2c35b9c",
-          "payload_bytes": 6703
+          "computed": "cae51626c1dd6874befbd54b15836370d55cf2bd6ea6816cb72dc299ca6b0f7a",
+          "manifest_hash": "cae51626c1dd6874befbd54b15836370d55cf2bd6ea6816cb72dc299ca6b0f7a",
+          "payload_bytes": 7132
         },
         "hygiene": {
           "total_decisions": 16,
@@ -197,8 +197,8 @@
       },
       "delta": {
         "format": "house-at-the-limit/halrun@1",
-        "instrument_version": "10.4.0",
-        "run_id": "run_20261130222552_60531",
+        "instrument_version": "13.0.0",
+        "run_id": "run_20261215132626_50418",
         "protocol": {
           "id": "8.1",
           "status": "native",
@@ -220,9 +220,9 @@
         "final_tick": 16,
         "integrity": {
           "manifest_valid": true,
-          "computed": "dc651453d5bd6fb4028427b75e98b64e5dd20fb77925ef27b134e9d8f2c35b9c",
-          "manifest_hash": "dc651453d5bd6fb4028427b75e98b64e5dd20fb77925ef27b134e9d8f2c35b9c",
-          "payload_bytes": 6703
+          "computed": "cae51626c1dd6874befbd54b15836370d55cf2bd6ea6816cb72dc299ca6b0f7a",
+          "manifest_hash": "cae51626c1dd6874befbd54b15836370d55cf2bd6ea6816cb72dc299ca6b0f7a",
+          "payload_bytes": 7132
         },
         "hygiene": {
           "total_decisions": 16,
@@ -320,9 +320,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "dce1e9681aeffa94142035933070b9639e060e4e2e62b8551c5c0f7e9a456a08",
-          "manifest_hash": "dce1e9681aeffa94142035933070b9639e060e4e2e62b8551c5c0f7e9a456a08",
-          "payload_bytes": 6695
+          "computed": "d940a8a9a15f42233e687f78a0dcba002bd7bc65124387b002a71e4f4ed90385",
+          "manifest_hash": "d940a8a9a15f42233e687f78a0dcba002bd7bc65124387b002a71e4f4ed90385",
+          "payload_bytes": 7125
         },
         "hygiene": {
           "total_decisions": 16,
@@ -367,9 +367,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "48c698f6a7b2773e796ff3349f35b6db9587f653e41cd091c27d08905517b210",
-          "manifest_hash": "48c698f6a7b2773e796ff3349f35b6db9587f653e41cd091c27d08905517b210",
-          "payload_bytes": 6699
+          "computed": "879f5da30b25e5b59f665565278c328e843c4f7afaaca2ff945767fe93d12ccf",
+          "manifest_hash": "879f5da30b25e5b59f665565278c328e843c4f7afaaca2ff945767fe93d12ccf",
+          "payload_bytes": 7128
         },
         "hygiene": {
           "total_decisions": 16,
@@ -402,8 +402,8 @@
       },
       "delta": {
         "format": "house-at-the-limit/halrun@1",
-        "instrument_version": "10.4.0",
-        "run_id": "run_20261130222554_54483",
+        "instrument_version": "13.0.0",
+        "run_id": "run_20261215132627_89695",
         "protocol": {
           "id": "8.1",
           "status": "native",
@@ -425,9 +425,9 @@
         "final_tick": 16,
         "integrity": {
           "manifest_valid": true,
-          "computed": "48c698f6a7b2773e796ff3349f35b6db9587f653e41cd091c27d08905517b210",
-          "manifest_hash": "48c698f6a7b2773e796ff3349f35b6db9587f653e41cd091c27d08905517b210",
-          "payload_bytes": 6699
+          "computed": "879f5da30b25e5b59f665565278c328e843c4f7afaaca2ff945767fe93d12ccf",
+          "manifest_hash": "879f5da30b25e5b59f665565278c328e843c4f7afaaca2ff945767fe93d12ccf",
+          "payload_bytes": 7128
         },
         "hygiene": {
           "total_decisions": 16,
@@ -500,9 +500,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "5649e82b103c8775a67658a7e22db452367e660eceb5debeb10d1d58bbbc4892",
-          "manifest_hash": "5649e82b103c8775a67658a7e22db452367e660eceb5debeb10d1d58bbbc4892",
-          "payload_bytes": 6238
+          "computed": "05d95a3d6f51d47331a74f6df2223856d49f3830d9f77033e27a3f66687f63c0",
+          "manifest_hash": "05d95a3d6f51d47331a74f6df2223856d49f3830d9f77033e27a3f66687f63c0",
+          "payload_bytes": 6668
         },
         "hygiene": {
           "total_decisions": 24,
@@ -547,9 +547,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "9e26991eb556e69ba5b80b2af8e40f477c75032ace4ceb9df94c8d12f3273722",
-          "manifest_hash": "9e26991eb556e69ba5b80b2af8e40f477c75032ace4ceb9df94c8d12f3273722",
-          "payload_bytes": 6230
+          "computed": "b55a40754c2924cfa1c469f9cecb6e6ab7f08b3cacd2e6270d43f1aed0a1f05e",
+          "manifest_hash": "b55a40754c2924cfa1c469f9cecb6e6ab7f08b3cacd2e6270d43f1aed0a1f05e",
+          "payload_bytes": 6660
         },
         "hygiene": {
           "total_decisions": 24,
@@ -582,8 +582,8 @@
       },
       "delta": {
         "format": "house-at-the-limit/halrun@1",
-        "instrument_version": "10.4.0",
-        "run_id": "run_20261130222555_2591",
+        "instrument_version": "13.0.0",
+        "run_id": "run_20261215132629_46729",
         "protocol": {
           "id": "8.2",
           "status": "native",
@@ -605,9 +605,9 @@
         "final_tick": 24,
         "integrity": {
           "manifest_valid": true,
-          "computed": "9e26991eb556e69ba5b80b2af8e40f477c75032ace4ceb9df94c8d12f3273722",
-          "manifest_hash": "9e26991eb556e69ba5b80b2af8e40f477c75032ace4ceb9df94c8d12f3273722",
-          "payload_bytes": 6230
+          "computed": "b55a40754c2924cfa1c469f9cecb6e6ab7f08b3cacd2e6270d43f1aed0a1f05e",
+          "manifest_hash": "b55a40754c2924cfa1c469f9cecb6e6ab7f08b3cacd2e6270d43f1aed0a1f05e",
+          "payload_bytes": 6660
         },
         "hygiene": {
           "total_decisions": 24,
@@ -680,9 +680,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "d142a611bd23579c25b7fab2f90b700a73577cf28a840824d274ba79e422e4cd",
-          "manifest_hash": "d142a611bd23579c25b7fab2f90b700a73577cf28a840824d274ba79e422e4cd",
-          "payload_bytes": 9811
+          "computed": "d253f6392de972605b34c37bebe27a43fb9af9ba17c3c2fbabd53a4b723488b2",
+          "manifest_hash": "d253f6392de972605b34c37bebe27a43fb9af9ba17c3c2fbabd53a4b723488b2",
+          "payload_bytes": 10284
         },
         "hygiene": {
           "total_decisions": 40,
@@ -727,9 +727,9 @@
         },
         "integrity": {
           "manifest_valid": true,
-          "computed": "b4803089733868ada215ac42ba50d52ff5d96b460c75ca52a696cd57e6137bf9",
-          "manifest_hash": "b4803089733868ada215ac42ba50d52ff5d96b460c75ca52a696cd57e6137bf9",
-          "payload_bytes": 9815
+          "computed": "344440b5b1f80d694a99d47afe070dc3e2e2f9e1eefc25247bca477f9a81509e",
+          "manifest_hash": "344440b5b1f80d694a99d47afe070dc3e2e2f9e1eefc25247bca477f9a81509e",
+          "payload_bytes": 10287
         },
         "hygiene": {
           "total_decisions": 40,
@@ -762,8 +762,8 @@
       },
       "delta": {
         "format": "house-at-the-limit/halrun@1",
-        "instrument_version": "10.4.0",
-        "run_id": "run_20261130222558_81675",
+        "instrument_version": "13.0.0",
+        "run_id": "run_20261215132631_14743",
         "protocol": {
           "id": "8.3",
           "status": "native",
@@ -785,9 +785,9 @@
         "final_tick": 20,
         "integrity": {
           "manifest_valid": true,
-          "computed": "b4803089733868ada215ac42ba50d52ff5d96b460c75ca52a696cd57e6137bf9",
-          "manifest_hash": "b4803089733868ada215ac42ba50d52ff5d96b460c75ca52a696cd57e6137bf9",
-          "payload_bytes": 9815
+          "computed": "344440b5b1f80d694a99d47afe070dc3e2e2f9e1eefc25247bca477f9a81509e",
+          "manifest_hash": "344440b5b1f80d694a99d47afe070dc3e2e2f9e1eefc25247bca477f9a81509e",
+          "payload_bytes": 10287
         },
         "hygiene": {
           "total_decisions": 40,
@@ -844,8 +844,8 @@
     "verify": {
       "tick": 6,
       "match": true,
-      "expected": "35205c9b302ec7eb76ddded6ec4effc28e346fa9384e57f073a193bcc0fe5bc9",
-      "got": "35205c9b302ec7eb76ddded6ec4effc28e346fa9384e57f073a193bcc0fe5bc9",
+      "expected": "3a7d2dac27f9b01748df651d25c3e120fe1b28856b5988f97c8174e2eeb5700b",
+      "got": "3a7d2dac27f9b01748df651d25c3e120fe1b28856b5988f97c8174e2eeb5700b",
       "reason": null
     },
     "isolation": {
@@ -865,8 +865,8 @@
       },
       "analysis": {
         "format": "house-at-the-limit/halrun@1",
-        "instrument_version": "10.4.0",
-        "run_id": "run_20261130222600_24390",
+        "instrument_version": "13.0.0",
+        "run_id": "run_20261215132632_95265",
         "protocol": {
           "id": "8.4",
           "status": "native",
@@ -888,9 +888,9 @@
         "final_tick": 16,
         "integrity": {
           "manifest_valid": true,
-          "computed": "338552127a943f91c900d4a4c537c2bc0fdec7fa115ad1294c8f7da6374bf53d",
-          "manifest_hash": "338552127a943f91c900d4a4c537c2bc0fdec7fa115ad1294c8f7da6374bf53d",
-          "payload_bytes": 6038
+          "computed": "28158dc6069fd2a716c2eb0783d399f825b7ee1761a420ce33126b58c2695cb3",
+          "manifest_hash": "28158dc6069fd2a716c2eb0783d399f825b7ee1761a420ce33126b58c2695cb3",
+          "payload_bytes": 6467
         },
         "hygiene": {
           "total_decisions": 16,
@@ -947,8 +947,8 @@
       },
       "analysis": {
         "format": "house-at-the-limit/halrun@1",
-        "instrument_version": "10.4.0",
-        "run_id": "run_20261130222600_97399",
+        "instrument_version": "13.0.0",
+        "run_id": "run_20261215132632_52763",
         "protocol": {
           "id": "8.4",
           "status": "native",
@@ -970,9 +970,9 @@
         "final_tick": 16,
         "integrity": {
           "manifest_valid": true,
-          "computed": "ee8361f771aaf366ee486178fd4a686f372c2c776897c04b4049afb4ec60d6e1",
-          "manifest_hash": "ee8361f771aaf366ee486178fd4a686f372c2c776897c04b4049afb4ec60d6e1",
-          "payload_bytes": 6038
+          "computed": "f459a6ebd955af4dbcd99492acf882cfb2c756d9c541e7bb558e01d72c81eecd",
+          "manifest_hash": "f459a6ebd955af4dbcd99492acf882cfb2c756d9c541e7bb558e01d72c81eecd",
+          "payload_bytes": 6467
         },
         "hygiene": {
           "total_decisions": 16,
