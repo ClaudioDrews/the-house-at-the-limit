@@ -24,3 +24,7 @@ body.compact #tabs button[data-tab="experiment"] .sm{display:inline}
 .xf pre{border-left:1px solid var(--dimmer);margin:2px 0 6px 4px;padding:4px 8px;color:#8fd6a3;max-height:360px;overflow:auto}
 .xf .lbl{color:var(--dim);margin-top:4px}
 .xf .hum{word-break:break-word}
+
+/* STREAMING NOW: what each pending model is writing */
+#expStream .xstream { margin: 4px 0 8px; }
+#expStream .xpre { white-space: pre-wrap; word-break: break-word; max-height: 14em; overflow: auto; margin: 2px 0; padding: 4px 6px; border-left: 1px solid var(--dimmer); color: #8fd6a3; font-size: 11px; }

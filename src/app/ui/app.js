@@ -250,7 +250,14 @@ Object.assign(App, {
     const el = $('#status'); if (!this.sim) return;
     const pend = Object.keys(this.sim.pending);
     if (this.st.manualQ.length) { el.textContent = 'waiting for manual reply: ' + this.st.manualQ.map(q => q.agent.name).join(', '); el.className = 'busy'; }
-    else if (pend.length) { const t = (performance.now() - Math.min(...pend.map(k => this.sim.pending[k].t0))) / 1000; el.textContent = 'waiting for ' + pend.map(k => this.nameOf(k)).join(', ') + ' · ' + t.toFixed(1) + 's'; el.className = 'busy'; }
+    else if (pend.length) {
+      const now = performance.now(), wall = Date.now();
+      const one = k => { const p = this.sim.pending[k], g = p.stream, t = ((now - p.t0) / 1000).toFixed(0) + 's';
+        if (!g) return this.nameOf(k) + ' ' + t;
+        const quiet = g.lastDataAt == null ? 'no data yet' : ((wall - g.lastDataAt) / 1000).toFixed(0) + 's since data';
+        return this.nameOf(k) + ' ' + t + ' (reasoning ' + g.reasoning.length + ' · answer ' + g.content.length + ' chars · ' + quiet + ')'; };
+      el.textContent = 'waiting for ' + pend.map(one).join(', '); el.className = 'busy';
+    }
     else { el.textContent = this.sim.running ? 'running' : 'paused'; el.className = ''; }
   },
   toast(msg) { this.logLine(`<div class="ev legend">◇ ${esc(msg)}</div>`, null); }

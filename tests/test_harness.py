@@ -296,7 +296,7 @@ def section_a(browser, base, pw=None):
 
     cmds = page.evaluate("() => HAL_HARNESS.commands()")
     groups = sorted(set(c["group"] for c in cmds))
-    check("A2 the registry has 187 commands in 17 groups", len(cmds) == 187 and groups == GROUPS, "%d commands, groups %s" % (len(cmds), groups))
+    check("A2 the registry has 188 commands in 17 groups", len(cmds) == 188 and groups == GROUPS, "%d commands, groups %s" % (len(cmds), groups))
     well = all(c["name"].split(".")[0] == c["group"] and c["name"].count(".") == 1 and isinstance(c["summary"], str) and c["summary"].strip()
                and isinstance(c["args"], list) and all(set(a) == {"name", "type", "required", "default", "description"} for a in c["args"])
                and isinstance(c["writes"], bool) and isinstance(c["models"], bool) for c in cmds)
@@ -319,7 +319,7 @@ def section_a(browser, base, pw=None):
 
     e = P.err("run.nothing", code="unknown_command")
     e0 = P.err("nope.nothing", code="unknown_command")
-    check("A8 an unknown command is unknown_command, with the commands of its group", "run.step" in (e.get("commands") or []) and len(e["commands"]) == 12 and e0.get("commands") == [], [e, e0])
+    check("A8 an unknown command is unknown_command, with the commands of its group", "run.step" in (e.get("commands") or []) and len(e["commands"]) == 13 and e0.get("commands") == [], [e, e0])
     e = P.err("run.step", {"n": 1, "zzz": 1}, code="bad_args")
     check("A9 an unknown argument is bad_args and lists the allowed ones", "n" in (e.get("allowed") or []) and "zzz" in e["message"], e)
     e1 = P.err("agents.get", {}, code="bad_args")
@@ -387,6 +387,8 @@ def section_b(browser, base, pw=None):
 
     # ---- run
     st, sc = P.ok("run.status"), P.ok("run.scenarios")
+    live = P.ok("run.live")
+    check("B1b run.live lists the model calls in progress (none while the house is idle)", live == [], live)
     check("B1 run.status and run.scenarios describe the run that is there",
           st["world"] == "The House at the Limit" and st["tick"] == 0 and st["running"] is False and "house" in [s["key"] for s in sc]
           and all(set(s) == {"key", "label", "group"} for s in sc), [st, sc[:2]])

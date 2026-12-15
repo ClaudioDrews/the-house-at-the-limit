@@ -20,6 +20,22 @@ function tickState() {
 
 H.def('run.status', 'The state of the run: the world, the tick, whether it is running or busy, and who is waited for (a manual answer, a model).', {}, () => Object.assign({ world: App.E.w.meta.name, runId: App.E.runId || null }, tickState()), { writes: false });
 
+H.def('run.live', 'The model calls in progress, while they stream: for each one the agent, the model, the seconds since it started and since the last data, the chunks and keepalives, the effective provider, and the reasoning and the answer received so far (the last "tail" characters of each).', {
+  tail: ['number', false, 2000, 'how many characters of the reasoning and of the answer to return (the end of each)'],
+}, a => {
+  const n = Math.max(0, Math.floor(Number(a.tail) || 0)), now = performance.now(), wall = Date.now();
+  const cut = s => (n && s.length > n ? s.slice(-n) : (n ? s : ''));
+  return Object.entries(App.sim.pending || {}).map(([id, p]) => {
+    const g = p.stream;
+    return { agent: id, model: p.model || null, elapsed_s: Math.round((now - p.t0) / 100) / 10,
+      streaming: !!g, since_data_s: g && g.lastDataAt != null ? Math.round((wall - g.lastDataAt) / 100) / 10 : null,
+      first_data_s: g && g.firstDataAt != null ? Math.round((g.firstDataAt - g.startedAt) / 100) / 10 : null,
+      chunks: g ? g.chunks : 0, keepalives: g ? g.keepalives : 0, provider: g ? g.provider : null,
+      reasoning_chars: g ? g.reasoning.length : 0, answer_chars: g ? g.content.length : 0,
+      reasoning: g ? cut(g.reasoning) : '', answer: g ? cut(g.content) : '' };
+  });
+}, { writes: false });
+
 H.def('run.scenarios', 'The scenarios of the selector: key, label and group.', {}, () => {
   const sel = $('#scenario');
   return [...sel.options].filter(o => o.value).map(o => ({ key: o.value, label: o.textContent, group: o.parentElement && o.parentElement.tagName === 'OPTGROUP' ? o.parentElement.label : '' }));

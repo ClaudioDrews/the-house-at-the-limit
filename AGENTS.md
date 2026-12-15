@@ -38,6 +38,24 @@ The house warns when a run breaks this rule: `checkComparability` emits
 and frozen into the run manifest's `comparability_warnings`). Treat that
 warning as a configuration error, not as noise.
 
+## Streaming: watch a call while it runs
+
+Calls to OpenAI-compatible endpoints stream by default (server-sent events;
+`stream: false` in a controller turns it off; the Anthropic path does not
+stream yet). While a call is open:
+
+- `run.live` (harness) returns, per pending call, the seconds elapsed and
+  since the last data, chunks, keepalives, the effective provider, and the
+  reasoning and answer received so far. The page shows the same in the status
+  bar and in STREAMING NOW (EXPERIMENT tab).
+- A long call that is still sending reasoning is a model thinking; let it
+  run. A call with no data for a long time (only keepalives, or nothing) is a
+  stalled provider. `streamIdleTimeout` (seconds, off unless declared) cuts
+  such a call as a `timeout` with the error `... (stalled)`, without
+  shortening a call that is still sending.
+- A cut call (total timeout, stall, error inside the stream) keeps its partial
+  reasoning trace, partial answer and stream telemetry (`stream` on the call).
+
 ## Reading a failed call
 
 A call that failed still records its `finish_reason`, `tokens_in`/`tokens_out`,

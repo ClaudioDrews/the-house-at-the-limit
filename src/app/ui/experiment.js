@@ -613,7 +613,7 @@ Object.assign(App, {
         '<h3>PARTICIPANTS</h3><div class="muted">Who controls each inhabitant of the world in the house. A person answers in the place of a model: the tick waits for the reply.</div><div id="expPeople"></div>' +
         '<h3>WORLD CONTROL</h3><div id="expCtl"></div>' +
         '<h3>MEASURES AND TRUTH</h3><div id="expMeasuresBox"></div>' +
-        '<h3>LIVE FEED</h3><div class="muted">Newest first. Open a row for the system prompt, the observation as sent, the history, the raw response, the private reasoning trace, the declared decision and the result.</div><div id="expFeedNote" class="muted"></div><div id="expFeed"></div>';
+        '<h3>STREAMING NOW</h3><div id="expStream" class="muted">no call in progress</div><h3>LIVE FEED</h3><div class="muted">Newest first. Open a row for the system prompt, the observation as sent, the history, the raw response, the private reasoning trace, the declared decision and the result.</div><div id="expFeedNote" class="muted"></div><div id="expFeed"></div>';
       pane.dataset.built = '1';
     }
     this.renderExpForm(); this.renderExpResult(); this.renderExpPeople(); this.renderExpCtl(); this.renderExpFeed(true); this.renderExpMeasures(true);
@@ -661,8 +661,25 @@ Object.assign(App, {
     st.open.add(key);
     if (!d.dataset.filled) { d.insertAdjacentHTML('beforeend', this.expDetailByKey(key)); d.dataset.filled = '1'; }
   },
+  // What each pending model is writing, as it arrives (the tail of the reasoning and of the answer).
+  renderExpStream() {
+    const box = $('#expStream'); if (!box) return;
+    const pend = Object.entries(this.sim.pending || {});
+    if (!pend.length) { if (box.dataset.sig !== '') { box.dataset.sig = ''; box.textContent = 'no call in progress'; } return; }
+    const now = performance.now(), wall = Date.now(), tail = (s, n) => s.length > n ? '…' + s.slice(-n) : s;
+    const html = pend.map(([id, p]) => {
+      const g = p.stream, t = ((now - p.t0) / 1000).toFixed(0) + ' s';
+      const head = '<b style="color:' + this.colorOf(id) + '">' + esc(this.nameOf(id)) + '</b> <span class="muted">' + esc(p.model || '') + ' · ' + t +
+        (g ? ' · ' + g.chunks + ' chunks · ' + (g.lastDataAt == null ? 'no data yet' : ((wall - g.lastDataAt) / 1000).toFixed(0) + ' s since data') + (g.keepalives ? ' · ' + g.keepalives + ' keepalives' : '') + (g.provider ? ' · ' + esc(g.provider) : '') : ' · waiting for the first byte') + '</span>';
+      const body = g ? (g.reasoning ? '<div class="muted">reasoning (' + g.reasoning.length + ' chars)</div><pre class="xpre">' + esc(tail(g.reasoning, 1200)) + '</pre>' : '') +
+        (g.content ? '<div class="muted">answer (' + g.content.length + ' chars)</div><pre class="xpre">' + esc(tail(g.content, 600)) + '</pre>' : '') : '';
+      return '<div class="xstream">' + head + body + '</div>';
+    }).join('');
+    if (box.dataset.sig !== html) { box.dataset.sig = html; box.innerHTML = html; }
+  },
   expLive(force) {
     if (!this.E || this.st.tab !== 'experiment') return;
+    this.renderExpStream();
     this.renderExpFeed(force); this.renderExpPeople(force); this.renderExpMeasures(force);
   },
   expAfterTick() {
