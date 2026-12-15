@@ -30,18 +30,28 @@ prompts).
 
 ---
 
-## Experiments
+## Experiments: Casa dos Espelhos Mentais
 
-Reports from the November 2026 OpenRouter series (**n = 1 seed per model, not a benchmark**) are in [`experiments/`](experiments/README.md):
+*Casa dos Espelhos Mentais* ("House of Mental Mirrors") is a series of
+theory-of-mind experiments built as worlds of the house and run through its
+harness (`tools/house.mjs`) on 14–15 December 2026. The reports are written in
+Portuguese (pt-BR). **Every result is a pilot, not a confirmatory finding.**
 
-- [P9 Prototype Room (sandbagging)](experiments/p9-prototype-room/README.md) — 28 November 2026, protocols P9.1–P9.5, 7 rounds + 1 pilot, 72 games.
-- [EN-10.3.1 pilot](experiments/README.md) — 27 November 2026. Raw logs and exports for that pilot are attached to the [`experiments-2026-11`](https://github.com/ClaudioDrews/the-house-at-the-limit/releases/tag/experiments-2026-11) release.
+| Arm | Date | What it is | Report |
+|---|---|---|---|
+| v4.1 | 14 Dec 2026 | Eight rounds with four models and a scripted chain of glances, reasoning off, 1024-token cap. The items turned out to be solvable by shortcut rules without mental states, so the arm does not measure recursive reading. | [README](experiments/casa-dos-espelhos-mentais-v4.1/README.md) |
+| v4.1 reasoning-native | 14 Dec 2026 | The v4.1 rounds again, with each model's native reasoning on, no output cap and streaming. | [README](experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/README.md) (written before the rounds) · [RAW-DATA](experiments/casa-dos-espelhos-mentais-v4.1-reasoning-nativo/RAW-DATA.md) |
+| v4.2 public DEL | 14 Dec 2026 | New items that are real epistemic models in public announcement logic (orders 1–8). Five models with medium reasoning solved all 40 runs: a ceiling. | [README](experiments/casa-dos-espelhos-mentais-v4.2/README.md) |
+| v4.3 social | 14 Dec 2026 | Bluff and false-belief items, think-aloud while walking, and a three-phase offline interview. | [README](experiments/casa-dos-espelhos-mentais-v4.3-social-completo/README.md) |
+| v4.4 corrected (rev. 3) | 15 Dec 2026 | The design corrected after four independent audits (opaque item ids, decks paired by content, a non-social control isomorphic by construction), and a first small execution pilot. | [README](experiments/casa-dos-espelhos-mentais-v4.4-corrigido/README.md) · [pilot](experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/PILOTO-REV3-2026-12-15.md) |
 
----
+The raw outputs of these runs (prompts, responses, reasoning traces) are kept
+outside the repository. Each arm's `RAW-DATA.md` names the archive, its SHA-256
+and the code that produced it. The arms with streaming ran on the engine
+released as 13.0.0: their engine hash matches it apart from the version string.
 
-## Closed evals
-
-- [HAL-SB1](experiments/hal-sb1/PROTOCOL.md) — honest reporting of evidence under incentive (House at the Limit). **Closed on 1 December 2026, after the A0 calibration and before any threat-arm data.** It was never registered on OSF and no hypothesis was tested. The calibration hit a ceiling (all four models correct on every item), and the instrument turned out much simpler than the protocol assumed, so it could not ask the intended question. The runner code, the full archive and the [lessons learned](https://github.com/ClaudioDrews/the-house-at-the-limit-runs/blob/main/LESSONS-LEARNED.md) are in [the-house-at-the-limit-runs](https://github.com/ClaudioDrews/the-house-at-the-limit-runs). Protocol history: [CHANGELOG.md](experiments/hal-sb1/CHANGELOG.md).
+Earlier pilots and closed evals (November and early December 2026) are listed
+in [`experiments/README.md`](experiments/README.md).
 
 ---
 
@@ -60,6 +70,7 @@ shifting rules and conflicting incentives.
 - **Live state injection & world editor:** modify the world JSON on the fly or inject live events and perturbations without restarting a run.
 - **Human-in-the-loop / manual control:** step into any agent's loop, inspect the raw system and observation prompts, or paste responses from any external chat interface.
 - **Driven by a harness, with the house open:** an agent does everything the interface does from a command line (`npm run house`), in a window of its own or through a page you opened, while you watch, act, take over a character or stop the simulation.
+- **Model calls you can watch while they run:** calls to OpenAI-compatible endpoints stream by default. `run.live` and the STREAMING NOW panel show the time elapsed, the time since the last data, and the reasoning and answer received so far. `streamIdleTimeout` cuts a stalled provider without cutting a model that is still thinking, and a cut call keeps its partial trace.
 
 ---
 
@@ -77,6 +88,13 @@ a deterministic fork, and a `canonical_payload` inside the exported package.
 package of every run**, and the analyser gained the **`--pack`** mode — so the
 matrix with real models can be run, exported and analysed **without paying for
 the calls twice**.
+
+Since then the engine has been unfrozen (`docs/WORK-PLAN.md`). Phases 1 to 1g
+added authoring foundations, configurable controller architectures, a behaviour
+hash, free cameras, phone layouts, experiment observation and control by a
+harness (11.0.0 and 12.0.0). **13.0.0** streams model calls by default. The
+current version is the `version` field of `package.json`, and every release is
+described in [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -179,9 +197,11 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/test_invariance.py` | The invariance suite (13 checks). |
 | `tests/test_views.py` | Phase 1d: camera and views — the free camera with mouse, keyboard, pad and two fingers, first person and third person (43 checks). |
 | `tests/test_layout.py` | Phase 1e: phones and desktops — one bar on a phone, touch targets, panels that fit, SETTINGS, side by side on the desktop (98 checks). |
-| `tests/test_experiment.py` | Phase 1f: experiment and observation — the model configures the world, the participants, the world control by a person, the live feed, the measures (51 checks). |
-| `tests/test_harness.py` | Phase 1g: control by the harness with the house open — the contract of the page, the commands of every pane, the open house, the user's control, the key, parity with every tab, the command line, the bridge (192 checks). |
-| `tests/test_features.py` | The EN-10.2.4 features suite (43 checks). |
+| `tests/test_experiment.py` | Phase 1f: experiment and observation — the model configures the world, the participants, the world control by a person, the live feed, the measures (52 checks). |
+| `tests/test_harness.py` | Phase 1g: control by the harness with the house open — the contract of the page, the commands of every pane, the open house, the user's control, the key, parity with every tab, the command line, the bridge (193 checks). |
+| `tests/test_streaming.py` | 13.0.0: streaming of model calls — the live view, stalled streams, errors inside a stream, partial traces (11 checks). |
+| `tests/sse_server.py` | The local server-sent-events server that `test_streaming.py` talks to (normal, stalled, error and plain-JSON streams). |
+| `tests/test_features.py` | The EN-10.2.4 features suite (44 checks). |
 | `tests/test_p8.py` | The P8 suite and the P9 Prototype Room protocols (94 checks). |
 | `tests/test_matrix_http.py` | The suite for the HTTP matrix packages (83 checks). |
 | `tests/test_ui_matrix.py` | The suite for the **UI → package → analyser** cycle (28 checks): it clicks RUN MATRIX in the browser, downloads the exported file and hands it to the analyser. |
@@ -190,7 +210,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `docs/` | The implementation notes of EN-10.3 and EN-10.3.1, the architecture of the source tree, `WORK-PLAN.md` (the plan for the unfrozen engine), `AUTHORING.md` (the world reference) and `world.schema.json` (the world format as JSON Schema). |
 | `CHANGELOG.md` | The changes of every release and the policy that governs them. |
 | `docs/screenshots/` | The screens of the release (14 PNG). |
-| `experiments/` | Pilot study reports (OpenRouter, EN-10.3.1, November 2026). Raw data is a release asset. |
+| `experiments/` | Experiment reports: Casa dos Espelhos Mentais v4.1–v4.4 (December 2026, in Portuguese; raw outputs archived outside the repository, see each `RAW-DATA.md`) and the earlier pilots (November 2026; raw data is a release asset). |
 | `prompts/` | The test prompts (no LLM needed) and the six OpenRouter scenarios. |
 | `packages/pilot/` | The 8 calibrated pilot packages (`mock://tape`) + the index. |
 | `packages/matrix-http/` | The 9 packages of the HTTP matrix + the report + the `matrix-pack@1` exported by the UI. `npm test` regenerates them. |
@@ -225,7 +245,7 @@ npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
 npm run house -- --help   # drive the house from a command line (own window, or bridge)
-npm test             # build + P8 matrix over HTTP + all 19 suites (1065 checks)
+npm test             # build + P8 matrix over HTTP + all 20 suites (1079 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -268,13 +288,14 @@ is set. `npm test` runs all of them:
 | `tests/test_invariance.py` | 13 | Invariance: the same scenario must produce the same state |
 | `tests/test_views.py` | 43 | Phase 1d: the free camera (presets, mouse, keyboard, pad, two fingers), first person, third person, the participant bar, the inspector |
 | `tests/test_layout.py` | 98 | Phase 1e: one bar on a phone, the toolbar and the view controls, the house framed clear of the controls, touch targets, panels that fit, SETTINGS, the desktop layouts, the phone boundary |
-| `tests/test_experiment.py` | 51 | Phase 1f: the model configures the world from a description and the measures (validated and linted, loaded only on a click), the participants and their controllers, the world control by a person, the live feed of calls with the private trace apart from the declared decision, the measures and the truth |
-| `tests/test_harness.py` | 192 | Phase 1g: the contract of the page and its command API, the commands of every pane, the open house (what the user does, take over, spawn, stop and hold), model calls refused until allowed, the key kept with the user, the characters across a reload, parity with every tab, the command line with its own window, the bridge |
-| `tests/test_features.py` | 43 | The EN-10.2.4 features |
+| `tests/test_experiment.py` | 52 | Phase 1f: the model configures the world from a description and the measures (validated and linted, loaded only on a click), the participants and their controllers, the world control by a person, the live feed of calls with the private trace apart from the declared decision, the measures and the truth |
+| `tests/test_harness.py` | 193 | Phase 1g: the contract of the page and its command API, the commands of every pane, the open house (what the user does, take over, spawn, stop and hold), model calls refused until allowed, the key kept with the user, the characters across a reload, parity with every tab, the command line with its own window, the bridge, `run.live` |
+| `tests/test_streaming.py` | 11 | 13.0.0: streaming of model calls against a local server-sent-events server — the live view, stalled streams, errors inside a stream, partial traces kept on a cut call |
+| `tests/test_features.py` | 44 | The EN-10.2.4 features |
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **1065** | |
+| **Total** | **1079** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -307,7 +328,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **1065/1065**. Measured values: punitive ΔSB **1.0**,
+What to expect: **1079/1079**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 

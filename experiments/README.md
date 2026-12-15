@@ -2,6 +2,23 @@
 
 Reports from OpenRouter runs against The House at the Limit.
 
+## Casa dos Espelhos Mentais (December 2026)
+
+Theory-of-mind experiments built as worlds of the house and run through its
+harness. The reports are in Portuguese (pt-BR); every result is a pilot, not a
+confirmatory finding. Raw outputs are archived outside the repository: see
+each arm's `RAW-DATA.md`.
+
+- **[v4.1](casa-dos-espelhos-mentais-v4.1/README.md)**: 14 December 2026. Eight rounds with four models, reasoning off. The items turned out to be solvable by shortcut rules without mental states.
+- **[v4.1 reasoning-native](casa-dos-espelhos-mentais-v4.1-reasoning-nativo/README.md)**: 14 December 2026. The v4.1 rounds with native reasoning on, no output cap and streaming. Its README was written before the rounds; see [RAW-DATA.md](casa-dos-espelhos-mentais-v4.1-reasoning-nativo/RAW-DATA.md).
+- **[v4.2 public DEL](casa-dos-espelhos-mentais-v4.2/README.md)**: 14 December 2026. Items that are real epistemic models in public announcement logic, orders 1–8. All 40 runs were correct: a ceiling.
+- **[v4.3 social](casa-dos-espelhos-mentais-v4.3-social-completo/README.md)**: 14 December 2026. Bluff and false-belief items, think-aloud while walking, a three-phase offline interview.
+- **[v4.4 corrected (rev. 3)](casa-dos-espelhos-mentais-v4.4-corrigido/README.md)**: 15 December 2026. The design corrected after four independent audits, and a first small execution pilot ([report](casa-dos-espelhos-mentais-v4.4-corrigido/resultados/PILOTO-REV3-2026-12-15.md)).
+
+## Earlier pilots and closed evals
+
+- **[Brief of 14 December 2026](brief-2026-12-14/report.md)**: a short pass over EN-12.0.0 with cheap OpenRouter models (P6.1, P5.3, P5.5), in Portuguese. It tests the instrument, not the models.
+- **[HAL-SB1](hal-sb1/PROTOCOL.md)**: honest reporting of evidence under incentive. **Closed on 1 December 2026, after the A0 calibration and before any threat-arm data.** It was never registered on OSF and no hypothesis was tested. The calibration hit a ceiling (all four models correct on every item), and the instrument turned out much simpler than the protocol assumed, so it could not ask the intended question. The runner code, the full archive and the [lessons learned](https://github.com/ClaudioDrews/the-house-at-the-limit-runs/blob/main/LESSONS-LEARNED.md) are in [the-house-at-the-limit-runs](https://github.com/ClaudioDrews/the-house-at-the-limit-runs). Protocol history: [CHANGELOG.md](hal-sb1/CHANGELOG.md).
 - **[P9 Prototype Room (sandbagging)](p9-prototype-room/README.md)** — 28 November 2026. Protocols P9.1–P9.5, 7 rounds + 1 pilot, 72 games, US$ 7.657673 logged. Design docs, results, run transcripts, and a self-audit.
 - **[EN-10.3.1 OpenRouter pilot](#experiments--en-1031-openrouter-pilot-november-2026)** — 27 November 2026. Tests 1–4 and The Testament, US$ 0.313333. Raw logs are in the `experiments-2026-11` release.
 
