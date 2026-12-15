@@ -6,7 +6,70 @@ import { fetchModelMeta } from './meta.js';
 
 
 
-export async function callLLM(prov, cfg, messages, signal) {
+// Streaming (default on for the OpenAI-compatible endpoints; cfg.stream === false turns it off).
+// The answer arrives as server-sent events, so the reasoning and the content can be watched while the
+// model is still writing (onProgress), a call that went silent can be told apart from one that is
+// still reasoning (cfg.streamIdleTimeout, in seconds; off unless declared), and a call that is cut
+// by a timeout keeps what it had produced. A server that answers a stream request with plain JSON is
+// read as before.
+function newProgress() {
+  return { startedAt: Date.now(), firstDataAt: null, lastDataAt: null, lastKeepaliveAt: null, keepalives: 0, chunks: 0,
+    reasoning: '', content: '', reasoningDetails: [], finishReason: null, usage: null, provider: null, model: null, id: null };
+}
+function partialTrace(pg) {
+  return { reasoning: pg.reasoning || null, reasoning_details: pg.reasoningDetails.length ? pg.reasoningDetails : null, think: null };
+}
+function streamSummary(pg) {
+  return { chunks: pg.chunks, keepalives: pg.keepalives,
+    first_data_ms: pg.firstDataAt == null ? null : pg.firstDataAt - pg.startedAt,
+    last_data_ms: pg.lastDataAt == null ? null : pg.lastDataAt - pg.startedAt,
+    reasoning_chars: pg.reasoning.length, content_chars: pg.content.length };
+}
+async function readStream(r, pg, onProgress, idleMs, idleAbort) {
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = '', idleTimer = null, done = false;
+  const armIdle = () => { if (!idleMs) return; clearTimeout(idleTimer); idleTimer = setTimeout(idleAbort, idleMs); };
+  armIdle();
+  const handle = (data) => {
+    if (data === '[DONE]') { done = true; return; }
+    let ch; try { ch = JSON.parse(data); } catch (e) { return; }
+    if (ch.error) { const e = new Error('stream error: ' + (ch.error.message || JSON.stringify(ch.error))); e.streamError = true; throw e; }
+    pg.chunks++; pg.lastDataAt = Date.now(); if (pg.firstDataAt == null) pg.firstDataAt = pg.lastDataAt;
+    if (ch.id && !pg.id) pg.id = ch.id;
+    if (ch.provider) pg.provider = ch.provider;
+    if (ch.model) pg.model = ch.model;
+    if (ch.usage) pg.usage = ch.usage;
+    const c0 = (ch.choices || [])[0];
+    if (c0) {
+      const d = c0.delta || c0.message || {};
+      if (typeof d.content === 'string') pg.content += d.content;
+      else if (Array.isArray(d.content)) pg.content += d.content.map(x => x.text || '').join('');
+      const rs = d.reasoning != null ? d.reasoning : d.reasoning_content;
+      if (typeof rs === 'string') pg.reasoning += rs;
+      if (Array.isArray(d.reasoning_details)) pg.reasoningDetails.push(...d.reasoning_details);
+      if (c0.finish_reason) pg.finishReason = c0.finish_reason;
+    }
+    armIdle();
+    if (onProgress) { try { onProgress(pg); } catch (e) { /* a viewer never breaks the call */ } }
+  };
+  try {
+    while (!done) {
+      const { value, done: end } = await reader.read();
+      if (end) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).replace(/\r$/, ''); buf = buf.slice(i + 1);
+        if (!line) continue;
+        if (line[0] === ':') { pg.keepalives++; pg.lastKeepaliveAt = Date.now(); if (onProgress) { try { onProgress(pg); } catch (e) { /* ignore */ } } continue; }
+        if (line.startsWith('data:')) handle(line.slice(5).trim());
+        if (done) break;
+      }
+    }
+  } finally { clearTimeout(idleTimer); try { reader.cancel().catch(() => {}); } catch (e) { /* closed */ } }
+}
+
+export async function callLLM(prov, cfg, messages, signal, onProgress) {
   const base = String(prov.baseUrl || '').replace(/\/+$/, '');
   // EN-10.2.3: do not send temperature:0 or any other sampling parameter by default;
   // use the model's native configuration and send an override only when declared.
@@ -88,8 +151,13 @@ export async function callLLM(prov, cfg, messages, signal) {
   if (cfg.cachePrompt && Array.isArray(body.messages) && body.messages.length) body.messages[0] = Object.assign({}, body.messages[0], { cache_control: { type: 'ephemeral' } });
   // EN-10.2.4 (#15): the technical body sent (without the messages, which stay in
   // request_payload) is recorded per call.
+  const stream = cfg.stream !== false && cfg.stream !== 'off';
+  if (stream) { body.stream = true; if (/api\.openai\.com/.test(base)) body.stream_options = { include_usage: true }; }
+  const idleS = Number(cfg.streamIdleTimeout);
+  const idleMs = stream && Number.isFinite(idleS) && idleS > 0 ? idleS * 1000 : 0;
   const request_meta = {
-    endpoint: base + '/chat/completions', model: body.model,
+    endpoint: base + '/chat/completions', model: body.model, stream: stream,
+    stream_idle_timeout_s: idleMs ? idleS : null,
     max_tokens: body.max_tokens != null ? body.max_tokens : (body.max_completion_tokens != null ? body.max_completion_tokens : null),
     token_limit_source: maxTokens !== null ? 'operator' : 'none',
     temperature: body.temperature == null ? null : body.temperature,
@@ -101,18 +169,48 @@ export async function callLLM(prov, cfg, messages, signal) {
     api_seed: body.seed == null ? null : body.seed,
     cache_prompt: !!cfg.cachePrompt
   };
-  const r = await fetch(base + '/chat/completions', { method: 'POST', headers, body: JSON.stringify(body), signal });
-  // The body is read as text first, so that a body that is not JSON (empty, or cut when the
-  // connection dropped during a long reasoning) is described in the error instead of becoming null.
-  const rawBody = await r.text().catch(() => '');
-  let j = null; try { j = rawBody ? JSON.parse(rawBody) : null; } catch (e) { j = null; }
+  // The call has its own abort, so that a stream that went silent can be cut without the caller's
+  // signal, and the caller's signal (the total timeout) still cuts everything.
+  const ac = new AbortController(); let idleFired = false;
+  const onOuter = () => ac.abort();
+  if (signal) { if (signal.aborted) ac.abort(); else signal.addEventListener('abort', onOuter, { once: true }); }
+  const pg = newProgress();
+  let r, j = null, rawBody = '', streamed = false;
+  try {
+    r = await fetch(base + '/chat/completions', { method: 'POST', headers, body: JSON.stringify(body), signal: ac.signal });
+    const ctype = String(r.headers.get('content-type') || '');
+    if (r.ok && stream && /text\/event-stream/i.test(ctype) && r.body) {
+      streamed = true;
+      await readStream(r, pg, onProgress, idleMs, () => { idleFired = true; ac.abort(); });
+      j = { id: pg.id, model: pg.model, provider: pg.provider, usage: pg.usage,
+        choices: (pg.chunks || pg.content || pg.reasoning) ? [{ finish_reason: pg.finishReason,
+          message: { content: pg.content, reasoning: pg.reasoning || null, reasoning_details: pg.reasoningDetails.length ? pg.reasoningDetails : null } }] : [] };
+    } else {
+      // The body is read as text first, so that a body that is not JSON (empty, or cut when the
+      // connection dropped during a long reasoning) is described in the error instead of becoming null.
+      rawBody = await r.text().catch(() => '');
+      try { j = rawBody ? JSON.parse(rawBody) : null; } catch (e) { j = null; }
+    }
+  } catch (e) {
+    // A cut call (total timeout, silent stream, dropped connection, error inside the stream) keeps what
+    // it had produced: the partial trace, the partial content and the stream telemetry.
+    const err = (e && e.name === 'AbortError') || ac.signal.aborted ? Object.assign(new Error(idleFired
+      ? 'timeout: the stream sent no data for ' + idleS + ' s (stalled)' : 'timeout'), { name: 'AbortError', idle: idleFired }) : e;
+    Object.assign(err, { requestMeta: request_meta, partial: true, reasoningTrace: partialTrace(pg), partialContent: pg.content || null,
+      stream: streamed ? streamSummary(pg) : null, effectiveProvider: pg.provider || null, effectiveModel: pg.model || null,
+      finishReason: pg.finishReason || null, tin: pg.usage ? pg.usage.prompt_tokens ?? null : null, tout: pg.usage ? pg.usage.completion_tokens ?? null : null,
+      cost: pg.usage ? pg.usage.cost ?? null : null });
+    throw err;
+  } finally { if (signal) signal.removeEventListener('abort', onOuter); }
   if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + (j && j.error ? (j.error.message || JSON.stringify(j.error)) : r.statusText));
   if (!j || !j.choices || !j.choices.length) {
-    const what = j ? trunc(JSON.stringify(j), 200)
-      : (rawBody ? 'a body that is not JSON (' + rawBody.length + ' chars): ' + trunc(rawBody, 120) : 'an empty body');
+    const what = streamed ? 'a stream that ended without any choice (' + pg.chunks + ' chunks, ' + pg.keepalives + ' keepalives)'
+      : (j ? trunc(JSON.stringify(j), 200)
+        : (rawBody ? 'a body that is not JSON (' + rawBody.length + ' chars): ' + trunc(rawBody, 120) : 'an empty body'));
     const e = new Error('response without "choices": HTTP ' + r.status + ' with ' + what);
-    e.requestMeta = request_meta; throw e;
+    e.requestMeta = request_meta; e.stream = streamed ? streamSummary(pg) : null; throw e;
   }
+  const streamInfo = streamed ? streamSummary(pg) : null;
   const msg = j.choices[0].message || {};
   let text = msg.content;
   if (Array.isArray(text)) text = text.map(p => p.text || '').join('');
@@ -138,10 +236,10 @@ export async function callLLM(prov, cfg, messages, signal) {
     // What a failed call still has to keep: the trace, the finish reason, the usage and the cost.
     Object.assign(e, { reasoningTrace, finishReason, truncated, tin: usage.prompt_tokens ?? null, tout: usage.completion_tokens ?? null,
       reasoningTokens, cost: usage.cost ?? null, effectiveProvider: effProv, effectiveModel: j.model || cfg.model,
-      requestedMaxTokens: maxTokens, requestMeta: request_meta });
+      requestedMaxTokens: maxTokens, requestMeta: request_meta, stream: streamInfo });
     throw e;
   }
   return { text: text || '', tin: j.usage && j.usage.prompt_tokens, tout: j.usage && j.usage.completion_tokens, reasoning_tokens: reasoningTokens,
     finish_reason: finishReason, effective_provider: effProv, model:j.model||cfg.model, cost:j.usage?.cost??null, requested_max_tokens:maxTokens, token_limit_source:maxTokens===null?null:'operator', truncated,
-    reasoning_trace: reasoningTrace, effective_model: j.model || cfg.model, request_meta: request_meta };
+    reasoning_trace: reasoningTrace, effective_model: j.model || cfg.model, request_meta: request_meta, stream: streamInfo };
 }

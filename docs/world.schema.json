@@ -1302,6 +1302,17 @@
           "description": "Seconds before the call is abandoned (300 by default).",
           "x-sketch": false
         },
+        "stream": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stream the answer (server-sent events), so the reasoning and the answer can be watched while they arrive and a cut call keeps what it produced. On by default for OpenAI-compatible endpoints; false turns it off.",
+          "x-sketch": false
+        },
+        "streamIdleTimeout": {
+          "type": "number",
+          "description": "Seconds a stream may go without data before the call is cut as stalled (the decision is a timeout). Off unless declared; it does not shorten a call that is still sending.",
+          "x-sketch": false
+        },
         "jsonSchema": {
           "type": "object",
           "properties": {},

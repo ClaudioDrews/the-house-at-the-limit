@@ -18,6 +18,29 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [Unreleased]
 
+## [13.0.0] - 2026-12-15
+
+Streaming of model calls (server-sent events) is the default for
+OpenAI-compatible endpoints.
+
+### Breaking
+
+- **OpenAI-compatible model calls stream by default.** A controller that does
+  not declare `controller.stream` now sends `stream: true` (and
+  `stream_options.include_usage` to api.openai.com), so existing worlds send
+  different requests and record the new stream fields in the run manifest and
+  behaviour block. Set `controller.stream: false` (or `"off"`) to keep plain
+  responses.
+
+### Added
+
+- `controller.stream` and `controller.streamIdleTimeout`: streaming can be
+  disabled per controller, and a stream silent for the declared timeout is cut
+  as stalled without shortening a call that keeps sending data.
+- Streamed reasoning and answer are visible while a call runs (`run.live`, the
+  status bar, STREAMING NOW). A cut call keeps its partial reasoning and
+  content and its stream telemetry (`stream` on the call).
+
 ## [12.0.0] - 2026-12-13
 
 Phases 1b, 1c, 1d, 1e, 1f and 1g of the work plan. The internal limits of the

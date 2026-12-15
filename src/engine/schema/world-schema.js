@@ -387,6 +387,8 @@ DEFS.controller = O({
   ctxTurns: I('How many previous turns are sent again as context.', { minimum: 0, 'x-sketch': false }),
   chatMode: S('The chat mode asked of the provider.', { 'x-sketch': false }),
   timeout: NUM('Seconds before the call is abandoned (300 by default).', { 'x-sketch': false }),
+  stream: B('Stream the answer (server-sent events), so the reasoning and the answer can be watched while they arrive and a cut call keeps what it produced. On by default for OpenAI-compatible endpoints; false turns it off.', true, { 'x-sketch': false }),
+  streamIdleTimeout: NUM('Seconds a stream may go without data before the call is cut as stalled (the decision is a timeout). Off unless declared; it does not shorten a call that is still sending.', { 'x-sketch': false }),
   jsonSchema: O({}, 'An output schema demanded from the provider.', { 'x-sketch': false }),
   apiKey: S('Never put a key in a world file: the engine drops it and the linter warns.', { 'x-sketch': false })
 }, 'The controller of an agent: who decides its actions, and with which settings.');

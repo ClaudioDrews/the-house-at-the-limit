@@ -81,6 +81,7 @@ export class Engine {
           output_mode: c.outputMode || (c.jsonMode ? 'json_object' : 'text_json'),
           reasoning_mode: c.reasoningMode || 'default', reasoning_effort: c.reasoningEffort || null,
           reasoning_max_tokens: num(c.reasoningMaxTokens), max_tokens: num(c.maxTokens),
+          stream: c.stream !== false && c.stream !== 'off', stream_idle_timeout_s: num(c.streamIdleTimeout),
           temperature: num(c.temperature), provider_sort: c.providerSort || 'default',
           provider_routing: c.providerRouting || null,
           api_seed: num(c.apiSeed), ctx_turns: Math.max(0, Math.floor(Number(c.ctxTurns) || 0)),

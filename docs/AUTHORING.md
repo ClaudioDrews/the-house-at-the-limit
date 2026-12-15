@@ -623,6 +623,8 @@ An inhabitant.
 | `agents[].controller.ctxTurns` | integer |  | How many previous turns are sent again as context. |
 | `agents[].controller.chatMode` | string |  | The chat mode asked of the provider. |
 | `agents[].controller.timeout` | number |  | Seconds before the call is abandoned (300 by default). |
+| `agents[].controller.stream` | boolean | true | Stream the answer (server-sent events), so the reasoning and the answer can be watched while they arrive and a cut call keeps what it produced. On by default for OpenAI-compatible endpoints; false turns it off. |
+| `agents[].controller.streamIdleTimeout` | number |  | Seconds a stream may go without data before the call is cut as stalled (the decision is a timeout). Off unless declared; it does not shorten a call that is still sending. |
 | `agents[].controller.jsonSchema` | object |  | An output schema demanded from the provider. |
 | `agents[].controller.apiKey` | string |  | Never put a key in a world file: the engine drops it and the linter warns. |
 

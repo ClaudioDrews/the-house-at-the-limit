@@ -24,7 +24,11 @@ function keepFailureDetails(rec, e) {
   if (e.effectiveProvider) rec.effective_provider = e.effectiveProvider;
   if (e.effectiveModel) rec.effective_model = e.effectiveModel;
   if (e.requestMeta && rec.request_payload) rec.request_payload.request = e.requestMeta;
+  if (e.stream) rec.stream = e.stream;
+  if (e.partialContent) { rec.partial_content = e.partialContent; if (rec.raw) rec.raw.content = e.partialContent; }
 }
+// The error text of a cut call: a silent stream says so; the total timeout stays 'timeout'.
+const failureText = (e) => e && e.name === 'AbortError' ? (e.idle ? String(e.message) : 'timeout') : String((e && e.message) || e);
 
 export class Sim {
   constructor(app) { this.app = app; this.running = false; this.busy = false; this.bots = {}; this.gen = 0; this.delay = 600; this.pending = {}; this.driver = 'user'; }
@@ -75,7 +79,7 @@ export class Sim {
         // A specialist recommendation need not be a final action; parse validation is separate.
         try{parseDecision(r.text);rec.parse_ok=true;}catch(e){rec.error='parse: '+e.message;}
         return r;
-      }catch(e){rec.error=e.name==='AbortError'?'timeout':String(e.message||e);keepFailureDetails(rec,e);
+      }catch(e){rec.error=failureText(e);keepFailureDetails(rec,e);
         rec.decision_status = e.name==='AbortError' ? 'timeout' : (/empty_content_with_reasoning/.test(rec.error) ? 'empty_response' : 'transport_error');
         throw e;}
       finally{clearTimeout(timeout);rec.latency_ms=Math.round(performance.now()-start);}
@@ -125,8 +129,11 @@ export class Sim {
       if (!ctl.model) throw new Error('model not set (AGENTS tab)');
       if (!prov.key && !/localhost|127\.0\.0\.1/.test(prov.baseUrl)) throw new Error('API key is empty for ' + prov.label + ' (AGENTS tab)');
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), (Number(ctl.timeout) || 300) * 1000);
-      this.pending[a.id] = { t0 };
-      let r; try { r = await callLLM(prov, ctl, messages, ac.signal); } finally { clearTimeout(to); }
+      this.pending[a.id] = { t0, model: ctl.model || null, stream: null };
+      // The stream is watched while it arrives: the page and the harness read this.pending[id].stream.
+      const watch = pg => { const p = this.pending[a.id]; if (p) p.stream = pg; };
+      let r; try { r = await callLLM(prov, ctl, messages, ac.signal, watch); } finally { clearTimeout(to); }
+      if (r.stream) call.stream = r.stream;
       call.response = r.text; call.tokens_in = r.tin == null ? null : r.tin; call.tokens_out = r.tout == null ? null : r.tout; call.latency_ms = Math.round(performance.now() - t0);
       if (call.request_payload) call.request_payload.request = r.request_meta || null;
       call.requested_max_tokens = r.requested_max_tokens ?? null; call.token_limit_source = r.token_limit_source ?? null;
@@ -175,7 +182,7 @@ export class Sim {
         decisionStatus: call.decision_status || 'parse_error', error: call.error } };
       return { decision: d, meta: { latency: call.latency_ms, llmCall: call.id, error: call.parse_ok ? null : call.error, decisionStatus: 'executed' } };
     } catch (e) {
-      call.error = e.name === 'AbortError' ? 'timeout' : (e.message || String(e)); call.latency_ms = Math.round(performance.now() - t0);
+      call.error = failureText(e); call.latency_ms = Math.round(performance.now() - t0);
       keepFailureDetails(call, e);
       if (/Failed to fetch|NetworkError|Load failed/i.test(call.error)) call.error += ' (network/CORS — see HELP)';
       // EN-10.2.3/10.2.4: a timeout or a transport error does not become an action {do:'wait'}: it is an

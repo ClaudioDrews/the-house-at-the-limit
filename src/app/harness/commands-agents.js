@@ -13,8 +13,8 @@ import { H } from './core.js';
 const SHAPES = ['octa', 'icosa', 'tetra', 'dodeca', 'sphere', 'box', 'cone', 'torus'];
 const TYPES = ['bot', 'llm', 'manual', 'script'];
 const PLAIN_FIELDS = ['name', 'shape', 'active', 'canAuthor', 'goal', 'persona'];
-const CTRL_FIELDS = ['type', 'provider', 'architecture', 'model', 'maxTokens', 'temperature', 'ctxTurns', 'timeout', 'jsonMode', 'reasoningMode', 'reasoningEffort', 'outputMode', 'modelMetaFallback', 'providerSort', 'apiSeed'];
-const NUM_FIELDS = ['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed'];
+const CTRL_FIELDS = ['type', 'provider', 'architecture', 'model', 'maxTokens', 'temperature', 'ctxTurns', 'timeout', 'stream', 'streamIdleTimeout', 'jsonMode', 'reasoningMode', 'reasoningEffort', 'outputMode', 'modelMetaFallback', 'providerSort', 'apiSeed'];
+const NUM_FIELDS = ['temperature', 'maxTokens', 'ctxTurns', 'timeout', 'apiSeed', 'streamIdleTimeout'];
 const TEXT_FIELDS = ['type', 'provider', 'architecture', 'model', 'reasoningMode', 'reasoningEffort', 'outputMode', 'modelMetaFallback', 'providerSort'];
 const ARCH_LIMITS = ['queryChars', 'recallEpisodes', 'preloadedEpisodes', 'expressionChars', 'expressionTokens', 'statValues', 'statMagnitude', 'toolRequests', 'draftChars', 'frameSize'];
 
@@ -80,7 +80,7 @@ H.def('agents.remove', 'REMOVE of a card: remove an inhabitant from the world (t
   return { removed: a.id, name: ag.name };
 });
 
-H.def('agents.set', 'Change one field of an inhabitant, as the box or the menu of its card does. The fields: name, shape, active, canAuthor, goal, persona, controller.<f> with f = type (bot | llm | manual | script), provider, architecture, model, maxTokens, temperature, ctxTurns, timeout, jsonMode, reasoningMode, reasoningEffort, outputMode, modelMetaFallback, providerSort, apiSeed, and controller.architectureLimits.<ceiling> (a blank ceiling is no ceiling). It waits for the tick in progress to end and applies from the next tick.', {
+H.def('agents.set', 'Change one field of an inhabitant, as the box or the menu of its card does. The fields: name, shape, active, canAuthor, goal, persona, controller.<f> with f = type (bot | llm | manual | script), provider, architecture, model, maxTokens, temperature, ctxTurns, timeout, stream (true | false), streamIdleTimeout (seconds without data before a stalled stream is cut), jsonMode, reasoningMode, reasoningEffort, outputMode, modelMetaFallback, providerSort, apiSeed, and controller.architectureLimits.<ceiling> (a blank ceiling is no ceiling). It waits for the tick in progress to end and applies from the next tick.', {
   id: ['string', true, null, 'the inhabitant id'], field: ['string', true, null, 'the field'], value: ['any', true, null, 'the new value: a text, a number (or "" for none), true or false'],
 }, async (a, ctx) => {
   const ag = need(a.id), k = a.field;
@@ -101,7 +101,7 @@ H.def('agents.set', 'Change one field of an inhabitant, as the box or the menu o
       if (typeof App.renderPreflight === 'function') App.renderPreflight();
     } else {
       must(CTRL_FIELDS.indexOf(f) >= 0, 'unknown controller field: ' + f + ' (the fields: ' + CTRL_FIELDS.join(', ') + ')');
-      if (f === 'jsonMode') { must(typeof v === 'boolean', 'jsonMode takes true or false'); }
+      if (f === 'jsonMode' || f === 'stream') { must(typeof v === 'boolean', f + ' takes true or false'); }
       else if (NUM_FIELDS.indexOf(f) >= 0) {
         if (v === '' || v === null) v = null;
         else { must(typeof v === 'number' && Number.isFinite(v), f + ' takes a number, or "" for none'); v = Number(v); }
