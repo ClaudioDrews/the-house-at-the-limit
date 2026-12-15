@@ -18,6 +18,31 @@ in `README.md` and in the implementation notes in `docs/`.
 
 ## [Unreleased]
 
+## [13.1.0] - 2026-12-15
+
+Provenance of the code in every run manifest.
+
+### Added
+
+- `code_hash` in the run manifest: the SHA-256 of the app bundle with the
+  instrument version neutralized, computed at build time and injected as
+  `CODE_HASH` (the same marker mechanism as the version). It stays the same
+  across version-only bumps and is available outside the browser;
+  `engine_hash` remains the hash of the final script bundle, version included,
+  and keeps identifying the exact artifact. `HL.CODE_HASH` exposes the build
+  constant.
+- `tests/test_provenance.py`: builds the artifact in a temporary tree with two
+  versions, checks that `code_hash` is stable while `engine_hash` changes, and
+  checks that a missing marker fails the build.
+
+### Fixed
+
+- The EXPERIMENT tab no longer rebuilds the PARTICIPANTS table under a model
+  or provider field being edited; an edit that comes from the UI keeps
+  `peopleSig` in step with the field, and changes made by the harness still
+  re-render the table. This removes a race that could lose a model edit before
+  the next tick.
+
 ## [13.0.0] - 2026-12-15
 
 Streaming of model calls (server-sent events) is the default for

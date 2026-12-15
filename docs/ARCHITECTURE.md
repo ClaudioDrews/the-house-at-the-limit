@@ -114,14 +114,17 @@ engine evaluates. It advises; only what `validateSpec` refuses stops a load.
 ## The instrument version
 
 The version has a single source: the `version` field of `package.json`.
-`src/version.js` exports `INSTRUMENT_VERSION` and the `<title>` of
-`src/shell/head.html` carries the same marker; `build/build.mjs` replaces the
-marker `@INSTRUMENT_VERSION@` with that value while it assembles the artifact,
-and fails the build if the marker is gone or if the version is not a semantic
-version. The engine manifest, the evaluator and the exports of the LAB tab
-read the constant, and the tools report the version of the instrument that
-produced the packages. A release is a bump of `package.json` plus a
-`CHANGELOG.md` entry.
+`src/version.js` exports `INSTRUMENT_VERSION` and `CODE_HASH`; the `<title>` of
+`src/shell/head.html` carries the version marker; `build/build.mjs` replaces
+the markers `@INSTRUMENT_VERSION@` and `@CODE_HASH@` while it assembles the
+artifact, and fails the build if either marker is gone or if the version is not
+a semantic version. The code hash is computed over the bundle with the version
+marker (including the banner) and its own marker still in place, so it is
+independent of the version string; `engine_hash` keeps identifying the final
+script bundle, version included. The engine manifest, the evaluator and the
+exports of the LAB tab read the version constant, and the tools report the
+version of the instrument that produced the packages. A release is a bump of
+`package.json` plus a `CHANGELOG.md` entry.
 
 ## The styles
 

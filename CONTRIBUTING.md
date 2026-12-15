@@ -111,8 +111,13 @@ The instrument version has a single source: the `version` field of
 `package.json`. `src/version.js` and the `<title>` of `src/shell/head.html`
 carry the marker `@INSTRUMENT_VERSION@`, which `build/build.mjs` replaces when
 it assembles the artifact; the build fails if the marker is lost or if the
-version is not a semantic version. To release, bump `package.json` and add the
-`CHANGELOG.md` entry — nothing else in the repository carries a version.
+version is not a semantic version. `src/version.js` also carries
+`@CODE_HASH@`: the build computes the SHA-256 of the bundle with the version
+marker (including the banner) and its own marker still in place, then injects
+it as `CODE_HASH`. `code_hash` stays stable across version-only bumps;
+`engine_hash` continues to identify the final script bundle, version included.
+To release, bump `package.json` and add the `CHANGELOG.md` entry — nothing else
+in the repository carries a version or a code hash.
 
 ## Reporting a bug
 

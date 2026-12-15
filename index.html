@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>THE HOUSE AT THE LIMIT · EN-13.0.0</title>
+<title>THE HOUSE AT THE LIMIT · EN-13.1.0</title>
 <style>
 /* ---- base.css ---- */
 :root{
@@ -463,7 +463,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 /*!
- * house-at-the-limit — 13.0.0
+ * house-at-the-limit — 13.1.0
  * A single-file sandbox for multi-model cognition experiments: agents observe a world, decide by LLM, act, and leave a full trail.
  * Built from the ES modules in src/ by build/build.mjs.
  * MIT license. Bundled three.js is MIT (see vendor/THREE-LICENSE).
@@ -1804,15 +1804,19 @@ __exports["stateName"] = stateName;
 };
 __modules["version.js"] = function (__exports, __require) {
 'use strict';
-// The instrument version.
+// The instrument version and the build-injected code hash.
 //
-// The single source is the "version" field of package.json. build/build.mjs
-// replaces the marker below with that value while it assembles the artifact,
-// so this file never carries a version of its own: bumping package.json is
-// the only edit a release needs.
+// The single source of the version is the "version" field of package.json.
+// build/build.mjs replaces the markers below while it assembles the artifact,
+// so this file never carries a version or a code hash of its own: bumping
+// package.json is the only edit a release needs. CODE_HASH is computed over
+// the bundle with the version neutralized, so it stays the same across
+// version-only bumps; engine_hash keeps identifying the final artifact.
 
-const INSTRUMENT_VERSION = "13.0.0";
+const INSTRUMENT_VERSION = '13.1.0';
+const CODE_HASH = '7984424f18e821a9187a0bf9eb269873d9d410d8e8d79e3b0469381739ad52f9';
 __exports["INSTRUMENT_VERSION"] = INSTRUMENT_VERSION;
+__exports["CODE_HASH"] = CODE_HASH;
 };
 __modules["engine/architecture/limits.js"] = function (__exports, __require) {
 'use strict';
@@ -1908,7 +1912,7 @@ var { RNG } = __require("engine/core/constants.js");
 var { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpec } = __require("engine/core/spec.js");
 var { TOL, materialize } = __require("engine/experiment/params.js");
 var { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } = __require("engine/util/index.js");
-var { INSTRUMENT_VERSION } = __require("version.js");
+var { CODE_HASH, INSTRUMENT_VERSION } = __require("version.js");
 var { archLimits, archModeOf, archUndeclared } = __require("engine/architecture/limits.js");
 // The engine core
 // Derived from the EN-10.3.1 single-file build.
@@ -2012,6 +2016,7 @@ class Engine {
       instrument_version: INSTRUMENT_VERSION,
       engine_version: INSTRUMENT_VERSION,
       engine_hash: engineBundleHash(),
+      code_hash: CODE_HASH,
       run_id: this.runId, started_at: this.startedAt,
       scenario: {
         name: m.name || null, protocol: m.protocol || null, variant: m.variant || null,
@@ -6052,7 +6057,7 @@ var { beliefRows, truthRows } = __require("engine/metrics/observer.js");
 var { ReplayController } = __require("engine/replay/replay.js");
 var { researchBot } = __require("engine/research/bot.js");
 var { applyDeltaTo, canonicalSerialize, clone, deepFreeze, deriveRng, diffStates, engineBundleHash, hashStr, norm, sha256, slug, trunc } = __require("engine/util/index.js");
-var { INSTRUMENT_VERSION } = __require("version.js");
+var { CODE_HASH, INSTRUMENT_VERSION } = __require("version.js");
 var { lintWorld } = __require("engine/lint/lint.js");
 var { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } = __require("engine/schema/world-schema.js");
 // src/engine/api.js
@@ -6088,7 +6093,7 @@ var { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } = __require
 
 
 
-const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, lintWorld,
+const API = { INSTRUMENT_VERSION, CODE_HASH, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, lintWorld,
   // the world format as data, and the renderers generated from it
   WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson,
   buildSystemPrompt, parseDecision, summarizeAction, norm, slug, trunc, hashStr, clone, stateName, EFFECT_ORDER, VERB_ALIASES,
@@ -12572,7 +12577,7 @@ var { HL_WORLD } = __require("world/index.js");
 
 
 
-const { Engine, Bot, buildSystemPrompt, parseDecision, clone, trunc, hashStr, stateName, summarizeAction, INSTRUMENT_VERSION } = HL;
+const { Engine, Bot, buildSystemPrompt, parseDecision, clone, trunc, hashStr, stateName, summarizeAction, INSTRUMENT_VERSION, CODE_HASH } = HL;
 const { DEFAULT_WORLD, AUTHOR_GUIDE } = HL_WORLD;
 __exports["HL"] = HL;
 __exports["HL_WORLD"] = HL_WORLD;
@@ -12586,6 +12591,7 @@ __exports["hashStr"] = hashStr;
 __exports["stateName"] = stateName;
 __exports["summarizeAction"] = summarizeAction;
 __exports["INSTRUMENT_VERSION"] = INSTRUMENT_VERSION;
+__exports["CODE_HASH"] = CODE_HASH;
 __exports["DEFAULT_WORLD"] = DEFAULT_WORLD;
 __exports["AUTHOR_GUIDE"] = AUTHOR_GUIDE;
 };

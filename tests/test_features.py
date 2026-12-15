@@ -202,6 +202,10 @@ def main():
               manifest_fields: Object.keys(man0 || {}),
               agents: ((man0 || {}).agents || []).length,
               engine_hash: (((man0 || {}).engine_hash) || '').length,
+              code_hash: (((man0 || {}).code_hash) || '').length,
+              code_hash_hex: /^[0-9a-f]{64}$/.test(String((man0 || {}).code_hash || '')),
+              code_hash_value: (man0 || {}).code_hash || '',
+              built_code_hash: window.HL.CODE_HASH,
               warnings: (((man0 || {}).comparability_warnings) || []).length,
               bundle_hash: bundle.manifest_hash, bundle_manifest: !!bundle.run_manifest,
               pkg_hash: pkg.manifest_hash, pkg_fields: Object.keys(pkg),
@@ -213,8 +217,11 @@ def main():
               json.dumps({'agents': man['agents'], 'fields': man['manifest_fields']}))
         check('#5 the manifest_hash is a 64-hex SHA-256',
               man['hash_hex'] and man['hash_len'] == 64, json.dumps({'hash': man['hash'], 'len': man['hash_len']}))
-        check('#5 the manifest keeps the hash of the engine bundle',
-              man['engine_hash'] == 64, json.dumps({'engine_hash_len': man['engine_hash']}))
+        check('#5 the manifest keeps the hash of the engine bundle and the code hash',
+              man['engine_hash'] == 64 and man['code_hash'] == 64 and man['code_hash_hex']
+              and man['code_hash_value'] == man['built_code_hash'],
+              json.dumps({'engine_hash_len': man['engine_hash'], 'code_hash_len': man['code_hash'],
+                          'built': man['built_code_hash'][:16]}))
         check('#5 the bundle and the .halrun.json package carry manifest_hash and run_manifest',
               man['bundle_hash'] == man['hash'] and man['bundle_manifest'] and man['pkg_hash'] == man['hash'],
               json.dumps({'bundle': man['bundle_hash'], 'pkg': man['pkg_hash']}))

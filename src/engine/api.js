@@ -26,12 +26,12 @@ import { beliefRows, truthRows } from './metrics/observer.js';
 import { ReplayController } from './replay/replay.js';
 import { researchBot } from './research/bot.js';
 import { applyDeltaTo, canonicalSerialize, clone, deepFreeze, deriveRng, diffStates, engineBundleHash, hashStr, norm, sha256, slug, trunc } from './util/index.js';
-import { INSTRUMENT_VERSION } from '../version.js';
+import { CODE_HASH, INSTRUMENT_VERSION } from '../version.js';
 import { lintWorld } from './lint/lint.js';
 import { WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson } from './schema/world-schema.js';
 
 
-export const API = { INSTRUMENT_VERSION, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, lintWorld,
+export const API = { INSTRUMENT_VERSION, CODE_HASH, Engine, Expr, RNG, Bot, materialize, computeMetrics, truthRows, beliefRows, METRICS, validateSpec, lintWorld,
   // the world format as data, and the renderers generated from it
   WORLD_SCHEMA, renderAuthorGuide, renderReference, schemaJson,
   buildSystemPrompt, parseDecision, summarizeAction, norm, slug, trunc, hashStr, clone, stateName, EFFECT_ORDER, VERB_ALIASES,

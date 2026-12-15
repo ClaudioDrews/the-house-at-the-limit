@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 import { bundle } from './bundle.mjs';
 
@@ -29,6 +30,7 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 // below instead of a version, and the build replaces it. A version that is
 // not a semantic version never reaches the artifact.
 const VERSION_MARK = '@INSTRUMENT_VERSION@';
+const CODE_HASH_MARK = '@CODE_HASH@';
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 if (typeof pkg.version !== 'string' || !SEMVER.test(pkg.version)) {
   console.error(`\n  build failed: package.json "version" must be a semantic version (found ${JSON.stringify(pkg.version)})\n`);
@@ -60,7 +62,7 @@ const shell = shellSource.split(VERSION_MARK).join(pkg.version);
 const three = readFileSync(join(SRC, 'vendor', 'three.min.js'), 'utf8');
 
 const banner = `/*!
- * ${pkg.name} — ${pkg.version}
+ * ${pkg.name} — ${VERSION_MARK}
  * ${pkg.description}
  * Built from the ES modules in src/ by build/build.mjs.
  * ${pkg.license} license. Bundled three.js is MIT (see vendor/THREE-LICENSE).
@@ -77,13 +79,28 @@ try {
   throw err;
 }
 
-// src/version.js carries the marker inside a string literal, never a version.
+// src/version.js carries the markers inside string literals, never a version
+// or a code hash. The code hash is computed over the bundle with both markers
+// intact: it is independent of package.json's version and of its own value,
+// and identifies the code across version-only bumps. engine_hash keeps
+// identifying the final artifact, version included.
 const markedLiteral = `'${VERSION_MARK}'`;
 if (!js.includes(markedLiteral)) {
   console.error(`\n  build failed: src/version.js no longer carries the version marker ${VERSION_MARK}\n`);
   process.exit(1);
 }
-js = js.split(markedLiteral).join(JSON.stringify(pkg.version));
+const markedCodeLiteral = `'${CODE_HASH_MARK}'`;
+if (!js.includes(markedCodeLiteral)) {
+  console.error(`\n  build failed: src/version.js no longer carries the code hash marker ${CODE_HASH_MARK}\n`);
+  process.exit(1);
+}
+const codeHash = createHash('sha256').update(js, 'utf8').digest('hex');
+js = js.split(VERSION_MARK).join(pkg.version);
+js = js.split(CODE_HASH_MARK).join(codeHash);
+if (js.includes(VERSION_MARK) || js.includes(CODE_HASH_MARK)) {
+  console.error('\n  build failed: a version or code hash marker survived substitution\n');
+  process.exit(1);
+}
 
 // The single-file artifact: the DOM shell, the styles, the vendored three.js
 // and the bundled application — nothing else.

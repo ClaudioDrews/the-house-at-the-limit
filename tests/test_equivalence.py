@@ -9,8 +9,9 @@ resulting .halrun.json packages byte for byte.
 
 What MUST be identical
 ----------------------
-  * the canonical payload, once the three volatile leaves are removed:
+  * the canonical payload, once the volatile leaves are removed:
       - engine_hash   the engine code changed: that IS the refactor
+      - code_hash     present only on the rebuild (normalized away)
       - run_id        wall clock
       - started_at    wall clock
   * every other field of the package
@@ -59,7 +60,7 @@ DEFAULT_HTML = _pick(ROOT / "index.html")
 DEFAULT_REF = _pick(ROOT / "reference" / "house-at-the-limit-EN-10.3.1.html")
 WORK = ROOT / "packages" / "equivalence"
 
-VOLATILE_PAYLOAD = ("engine_hash", "run_id", "started_at", "instrument_version", "engine_version")
+VOLATILE_PAYLOAD = ("engine_hash", "code_hash", "run_id", "started_at", "instrument_version", "engine_version")
 VOLATILE_PKG = ("run_id", "started_at", "exported_at", "instrument_version", "engine_version")
 
 CHECKS: list[tuple[str, bool, str]] = []
@@ -193,6 +194,8 @@ def main() -> int:
 
         pa = strip(json.loads(a["canonical_payload"]), VOLATILE_PAYLOAD)
         pb = strip(json.loads(b["canonical_payload"]), VOLATILE_PAYLOAD)
+        for p in (pa, pb):
+            p.pop("code_hash", None)
         check("%s · the canonical payload is identical" % name.split("__")[0], pa == pb)
 
         na = strip_fork_hash(strip_timing(strip(a, VOLATILE_PKG)))
@@ -202,6 +205,7 @@ def main() -> int:
             d.pop("manifest_hash", None)
             if isinstance(d.get("run_manifest"), dict):
                 d["run_manifest"].pop("engine_hash", None)
+                d["run_manifest"].pop("code_hash", None)
         is_fork = bool((a.get("final_state") or {}).get("meta", {}).get("fork_of"))
         if is_fork:
             # the fork's state hashes cover the parent manifest hash, which

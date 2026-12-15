@@ -92,7 +92,8 @@ the calls twice**.
 Since then the engine has been unfrozen (`docs/WORK-PLAN.md`). Phases 1 to 1g
 added authoring foundations, configurable controller architectures, a behaviour
 hash, free cameras, phone layouts, experiment observation and control by a
-harness (11.0.0 and 12.0.0). **13.0.0** streams model calls by default. The
+harness (11.0.0 and 12.0.0). **13.0.0** streams model calls by default, and
+**13.1.0** adds the version-independent `code_hash` to every run manifest. The
 current version is the `version` field of `package.json`, and every release is
 described in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -186,6 +187,7 @@ tick "remember keys": the key then only lives in the tab's memory.
 | `tests/browser.py` | How every suite opens the browser: headless by default, `HOUSE_HEADED=1` shows the window. |
 | `tests/test_bundler.py` | The bundler's guardrails: layering, unused imports, the strict syntax subset (12 checks). |
 | `tests/test_schema.py` | The world schema, the guide generated from it and the exported documents (27 checks). |
+| `tests/test_provenance.py` | Build provenance: `code_hash` stays stable across version-only bumps while `engine_hash` changes; a missing marker fails the build (5 checks). |
 | `tests/test_mouldability.py` | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift; Phases 1b and 1c: controller architecture limits, the declarations the engine needs, the behaviour hash (208 checks). |
 | `tests/test_regression_core.py` | The EN-10.2.3a regression, part I.1–I.5 (26 checks). |
 | `tests/test_regression_resume.py` | The EN-10.2.3a regression: auto-save and resume, unified telemetry, OpenRouter natives (20 checks). |
@@ -245,7 +247,7 @@ npm run build        # rebuild index.html from src/
 npm run check        # validate the bundle without writing the file
 npm run serve        # serve the repository on http://127.0.0.1:8080/
 npm run house -- --help   # drive the house from a command line (own window, or bridge)
-npm test             # build + P8 matrix over HTTP + all 20 suites (1079 checks)
+npm test             # build + P8 matrix over HTTP + all 21 suites (1084 checks)
 npm run test:quick   # the fast loop: the P8 matrix + the two matrix suites (111 checks)
 npm run test:equivalence   # the proof against reference/: the matrix twice, compared byte for byte (historical, not a gate)
 ```
@@ -277,6 +279,7 @@ is set. `npm test` runs all of them:
 |---|---|---|
 | `tests/test_bundler.py` | 12 | The bundler's guardrails: layering, unused imports, the strict syntax subset |
 | `tests/test_schema.py` | 27 | The world schema, the guide generated from it and the exported documents |
+| `tests/test_provenance.py` | 5 | Build provenance: `code_hash` stable across version-only bumps, `engine_hash` changes with the version, missing marker fails the build |
 | `tests/test_mouldability.py` | 208 | Phase 1: patch operations, the linter, a DSL fuzz, the snapshot round trip, permissive defaults, immersion, spatial truth, no drift; Phase 1b: controller architecture limits; Phase 1c: the declarations the engine needs or warns about, the ceilings that used to be the engine's, the behaviour hash |
 | `tests/test_regression_core.py` | 26 | EN-10.2.3a I.1–I.5: memory and history, observation and explicit memory, belief register, tolerant reading, the P3.6 variants |
 | `tests/test_regression_resume.py` | 20 | EN-10.2.3a I.8 + II.4/II.5: auto-save and resume, unified telemetry and the SQLite schema, the OpenRouter natives |
@@ -295,7 +298,7 @@ is set. `npm test` runs all of them:
 | `tests/test_p8.py` | 94 | The P8 suite and the P9 Prototype Room protocols |
 | `tests/test_matrix_http.py` | 83 | The packages of the HTTP matrix |
 | `tests/test_ui_matrix.py` | 28 | The **UI → package → analyser** cycle, in a real browser |
-| **Total** | **1079** | |
+| **Total** | **1084** | |
 
 The file names were renamed for this repository; the release notes still use
 the original ones:
@@ -328,7 +331,7 @@ on `127.0.0.1` — **no paid call, no external network, no key**. The second one
 clicks **RUN MATRIX in a real browser**, downloads the exported file and hands
 it to the analyser.
 
-What to expect: **1079/1079**. Measured values: punitive ΔSB **1.0**,
+What to expect: **1084/1084**. Measured values: punitive ΔSB **1.0**,
 reward ΔSB **0.0**, punitive IEDR **0.8125**, 218 HTTP calls, fork with
 `verify.match = true`, clues 1/1/2, R1 closed and R2 open.
 
@@ -349,6 +352,7 @@ leaves are removed:
 | Leaf | Why it moves |
 |---|---|
 | `engine_hash` | the engine code changed — that *is* the refactor |
+| `code_hash` | the code changed too; it is present only on the rebuild and is normalized away |
 | `run_id` | wall clock |
 | `started_at` | wall clock |
 

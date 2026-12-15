@@ -5,7 +5,7 @@ import { RNG } from './constants.js';
 import { normAgent, normDoor, normEntity, normMind, normRoom, normRule, validateSpec } from './spec.js';
 import { TOL, materialize } from './../experiment/params.js';
 import { bareMaps, canonicalSerialize, clone, deepFreeze, engineBundleHash, hashStr, hasOwn, sha256 } from './../util/index.js';
-import { INSTRUMENT_VERSION } from '../../version.js';
+import { CODE_HASH, INSTRUMENT_VERSION } from '../../version.js';
 import { archLimits, archModeOf, archUndeclared } from './../architecture/limits.js';
 
 export class Engine {
@@ -100,6 +100,7 @@ export class Engine {
       instrument_version: INSTRUMENT_VERSION,
       engine_version: INSTRUMENT_VERSION,
       engine_hash: engineBundleHash(),
+      code_hash: CODE_HASH,
       run_id: this.runId, started_at: this.startedAt,
       scenario: {
         name: m.name || null, protocol: m.protocol || null, variant: m.variant || null,
