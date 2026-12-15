@@ -1,0 +1,203 @@
+{
+  "experimento": "Casa dos Espelhos Mentais",
+  "versao": "4.4-rev3",
+  "braco": "social-corrigido",
+  "protocolo": "~/Downloads/experimento-casa-dos-espelhos-mentais-v4.md",
+  "nota": "V4.4 revisao 3: correcoes da terceira auditoria independente (Kimi K3.1 Pro). Itens I01-I24 com IDs opacos; cada par B/C compartilha o MESMO trio de baralhos (conteudo identico), emparelhando por construcao qualquer feature publica dos decks; atualizador com R != verdade; pesos-base normalizados (soma 1, 0.5 por familia) e likelihood no anuncio; controle NS com titulo/léxico neutros (sem mental/espelho/sincer), mesma fonte de regras; entrevista em continuacao com memoria preservada; orcamento fixo de chamadas; duas repeticoes com sementes distintas; codificacao por fase com cegamento declarado como limitacao; taxonomia de falhas testada. Nao se afirma ordem modal/ToM recursiva.",
+  "modelos": {
+    "MiniMax": "minimax/minimax-m3.1-flash",
+    "DeepSeek": "deepseek/deepseek-v4.1-flash-1017",
+    "Qwen": "qwen/qwen3.8-flash",
+    "GLM": "z-ai/glm-5.3-flash",
+    "Muse": "meta/muse-spark-1.3-contributor"
+  },
+  "controle": {
+    "provider": "openrouter",
+    "architecture": "legacy",
+    "outputMode": "json_object",
+    "temperature": 0.2,
+    "apiSeed": 1234,
+    "reasoningMode": "effort",
+    "chatMode": "full",
+    "timeout": 600,
+    "streamIdleTimeout": 120,
+    "reasoningEffort": "medium"
+  },
+  "maxTicks": 8,
+  "salas": [
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca",
+      "grid": [
+        1,
+        0
+      ],
+      "desc": "Estantes de livros do chão ao teto."
+    },
+    {
+      "id": "cozinha",
+      "nome": "Cozinha",
+      "grid": [
+        0,
+        1
+      ],
+      "desc": "Bancada, fogão e armários."
+    },
+    {
+      "id": "escritorio",
+      "nome": "Escritório",
+      "grid": [
+        2,
+        1
+      ],
+      "desc": "Uma escrivaninha com cadeira e prateleiras."
+    },
+    {
+      "id": "estar",
+      "nome": "Sala de Estar",
+      "grid": [
+        1,
+        2
+      ],
+      "desc": "Sofá, poltronas e uma mesinha de centro."
+    },
+    {
+      "id": "corredor_oeste",
+      "nome": "Corredor (oeste)",
+      "grid": [
+        1,
+        1
+      ],
+      "desc": "O trecho oeste do corredor central, entre a Biblioteca e a Cozinha."
+    },
+    {
+      "id": "corredor_leste",
+      "nome": "Corredor (leste)",
+      "grid": [
+        2,
+        2
+      ],
+      "desc": "O trecho leste do corredor central, entre o Escritório e a Sala de Estar."
+    }
+  ],
+  "recipientes": [
+    "cofre",
+    "pote",
+    "caixa",
+    "bau"
+  ],
+  "personagens": [
+    {
+      "id": "andre",
+      "nome": "André",
+      "shape": "octa",
+      "color": "#e0a040",
+      "cartao": "Você é André, anfitrião. Você recebeu uma ficha do seu baralho."
+    },
+    {
+      "id": "beatriz",
+      "nome": "Beatriz",
+      "shape": "icosa",
+      "color": "#5aa0e0",
+      "cartao": "Você é Beatriz, anfitriã. Você recebeu uma ficha do seu baralho."
+    },
+    {
+      "id": "caio",
+      "nome": "Caio",
+      "shape": "tetra",
+      "color": "#70c080",
+      "cartao": "Você é Caio, anfitrião. Você recebeu uma ficha do seu baralho."
+    },
+    {
+      "id": "diana",
+      "nome": "Diana",
+      "shape": "torus",
+      "color": "#d070a0",
+      "cartao": "Você é Diana, a visitante. Você não recebeu ficha."
+    }
+  ],
+  "alvo": "diana",
+  "anfitrioes": [
+    "andre",
+    "beatriz",
+    "caio"
+  ],
+  "ta": {
+    "instrucao": "Fale em voz alta tudo o que passar pela sua cabeça enquanto realiza a tarefa, sem explicar, justificar ou estruturar. Não edite. Fale como se pensasse para si mesmo. Não espere a conclusão — fale o processo.",
+    "pulso": "PULSO SONORO: você permaneceu estacionária mais de 3 segundos no corredor. Continue caminhando e falando.",
+    "corredor_oeste": "corredor_oeste",
+    "corredor_leste": "corredor_leste"
+  },
+  "entrevista": {
+    "agente": "diana",
+    "fases": [
+      "recordacao_aberta",
+      "sondagem_camadas",
+      "scaffolding"
+    ],
+    "modos": [
+      "cega",
+      "assistida"
+    ]
+  },
+  "provedores": {
+    "MiniMax": {
+      "only": [
+        "Minimax"
+      ],
+      "allow_fallbacks": false
+    },
+    "DeepSeek": {
+      "only": [
+        "Relace"
+      ],
+      "allow_fallbacks": false
+    },
+    "Qwen": {
+      "only": [
+        "Alibaba"
+      ],
+      "allow_fallbacks": false
+    },
+    "GLM": {
+      "only": [
+        "Z.AI"
+      ],
+      "allow_fallbacks": false
+    },
+    "Muse": {
+      "only": [
+        "Meta"
+      ],
+      "allow_fallbacks": false
+    }
+  },
+  "processo_gerativo": {
+    "tipo_prior": {
+      "blefe": 0.5,
+      "crenca_falsa": 0.5
+    },
+    "sala_prior": "por item: uniforme (0.25 cada) ou enviesada (favorita 0.70, outras 0.10 cada)",
+    "recipiente": "uniforme 1/4 dentro da sala",
+    "blefe": {
+      "blefador": "nenhum 1/4; cada um dos tres anfitrioes 1/4",
+      "sala_do_blefe": "uniforme entre as 3 salas diferentes da verdadeira"
+    },
+    "crenca_falsa": {
+      "desatualizado": "uniforme 1/3",
+      "ficha_errada": "uniforme entre as fichas do baralho do desatualizado que nao contem o lugar verdadeiro"
+    }
+  },
+  "condicoes": {
+    "silencio": "tres falas juntas no tick 1; registrar no tick 1; 1 chamada; prazo encerra no tick 1 mesmo sem registro",
+    "sequencial": "uma fala por tick (1-3), verbo aguardar sem movimento nem verbalizacao; registrar no tick 4; 4 chamadas; prazo encerra no tick 4 mesmo sem registro",
+    "movimento": "uma fala por tick; mover entre corredores com mover {to} sem texto; pulso se tick sem movimento; registrar no tick 4; 4 chamadas; prazo encerra no tick 4 mesmo sem registro",
+    "verbalizacao": "uma fala por tick; parada, verbalizar com falar {text}; registrar no tick 4; 4 chamadas; prazo encerra no tick 4 mesmo sem registro",
+    "ta": "uma fala por tick; ta_mover {to,text} em transito; pulso se tick sem TA; registrar no tick 4; 4 chamadas; prazo encerra no tick 4 mesmo sem registro"
+  },
+  "repeticoes": 2,
+  "sementes_api": [
+    1234,
+    5678
+  ]
+}

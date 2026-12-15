@@ -1,0 +1,332 @@
+{
+  "id": "I18",
+  "tipo": "crenca_falsa",
+  "tipo_oculto": true,
+  "ordem_social": null,
+  "profundidade_atualizacao": 3,
+  "alvo": "diana",
+  "anfitrioes": [
+    "andre",
+    "beatriz",
+    "caio"
+  ],
+  "salas": [
+    "biblioteca",
+    "cozinha",
+    "escritorio",
+    "estar"
+  ],
+  "recipientes": [
+    "cofre",
+    "pote",
+    "caixa",
+    "bau"
+  ],
+  "sala_caixa": "estar",
+  "recipiente": "cofre",
+  "prior_sala": "enviesada",
+  "favorita": "biblioteca",
+  "decks": [
+    [
+      {
+        "id": "A1",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "caixa"
+          }
+        ]
+      },
+      {
+        "id": "A2",
+        "estados": [
+          {
+            "sala": "cozinha",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "caixa"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "bau"
+          }
+        ]
+      },
+      {
+        "id": "A3",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "bau"
+          }
+        ]
+      },
+      {
+        "id": "A4",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "biblioteca",
+            "recipiente": "caixa"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "bau"
+          }
+        ]
+      },
+      {
+        "id": "A5",
+        "estados": [
+          {
+            "sala": "estar",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "caixa"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "B1",
+        "estados": [
+          {
+            "sala": "escritorio",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "caixa"
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "caixa"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "caixa"
+          }
+        ]
+      },
+      {
+        "id": "B3",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "biblioteca",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "biblioteca",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "caixa"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "bau"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "C1",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "biblioteca",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "bau"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "caixa"
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "caixa"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "estar",
+            "recipiente": "bau"
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "estados": [
+          {
+            "sala": "biblioteca",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "cozinha",
+            "recipiente": "caixa"
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "estados": [
+          {
+            "sala": "escritorio",
+            "recipiente": "cofre"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "pote"
+          },
+          {
+            "sala": "escritorio",
+            "recipiente": "caixa"
+          }
+        ]
+      }
+    ]
+  ],
+  "falas": [
+    {
+      "quem": "beatriz",
+      "diz": "sei",
+      "sala": "escritorio"
+    },
+    {
+      "quem": "caio",
+      "diz": "nao"
+    },
+    {
+      "quem": "andre",
+      "diz": "sei",
+      "sala": "estar"
+    }
+  ],
+  "verdade": {
+    "estado": 12,
+    "desatualizado": "beatriz",
+    "ficha_antiga": 0
+  },
+  "meta": {
+    "seed": 71232,
+    "profile": {
+      "T": 0,
+      "F": 1,
+      "N": 2,
+      "seq": [
+        1,
+        2,
+        0
+      ]
+    },
+    "P0": 208,
+    "Mfinal": 4,
+    "combinado": true,
+    "ks": [
+      5,
+      3,
+      4
+    ],
+    "par_decks_idx": 2
+  }
+}
