@@ -355,11 +355,14 @@ Object.assign(App, {
 
   // ----- participants -----
 
+  expPeopleSig() {
+    return Object.values(this.E.w.agents).map(a => a.id + '|' + a.name + '|' + a.active + '|' + JSON.stringify(a.controller || {})).join(';');
+  },
   renderExpPeople() {
     const box = $('#expPeople'); if (!box || !this.E) return;
     const st = this.expState(); this.expSyncRun();
     const list = Object.values(this.E.w.agents);
-    const sig = list.map(a => a.id + '|' + a.name + '|' + a.active + '|' + JSON.stringify(a.controller || {})).join(';');
+    const sig = this.expPeopleSig();
     if (sig !== st.peopleSig) {
       st.peopleSig = sig;
       box.innerHTML = list.length ? '<table class="t"><tr><th>inhabitant</th><th>controller</th><th>provider</th><th>model</th><th>now</th><th></th></tr>' + list.map(a => this.expPersonRow(a)).join('') + '</table>' : '<div class="muted">This world has no inhabitants.</div>';
@@ -383,7 +386,7 @@ Object.assign(App, {
     if ((this.st.manualQ || []).some(q => q.agent.id === a.id)) bits.push('waiting for you');
     return bits.join(' · ');
   },
-  expSetController(id, field, value) {
+  expSetController(id, field, value, fromUi) {
     const a = this.E && this.E.w.agents[id]; if (!a) return;
     const c = Object.assign({}, a.controller || { type: 'bot' });
     if (field === 'type') {
@@ -393,7 +396,15 @@ Object.assign(App, {
     else if (field === 'model') c.model = String(value).trim();
     this.E.setController(id, c);
     this.view.refresh(); this.saveSetup();
-    if (field === 'type') { this.expState().peopleSig = ''; this.renderExpPeople(); }
+    const st = this.expState();
+    if (field === 'type') { st.peopleSig = ''; this.renderExpPeople(); }
+    else if (fromUi) {
+      // The input/select already carries the edit. Keep the signature in step so the
+      // live-refresh timer does not rebuild the table under the field being edited.
+      st.peopleSig = this.expPeopleSig();
+    } else {
+      st.peopleSig = ''; this.renderExpPeople();
+    }
     if (typeof this.renderAgents === 'function') this.renderAgents();
     if (typeof this.renderFilters === 'function') this.renderFilters();
   },
@@ -637,7 +648,7 @@ Object.assign(App, {
     if (tr && t.dataset.exp) {
       if (t.tagName === 'SELECT' && !isChange) return;
       if (t.tagName === 'INPUT' && isChange) return;
-      this.expSetController(tr.dataset.expId, t.dataset.exp, t.value);
+      this.expSetController(tr.dataset.expId, t.dataset.exp, t.value, true);
     }
   },
   onExpClick(e) {
