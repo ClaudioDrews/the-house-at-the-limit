@@ -32,3 +32,7 @@ Thumbs.db
 # Pages artifact and it must work straight from the file system. Uncomment the
 # next line only if you prefer to publish it from a release instead.
 # index.html
+
+# Casa dos Espelhos Mentais v4.4 pilot raw outputs (kept locally, not versioned)
+experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-*/I*/
+experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/_entrevista-audit-tmp/

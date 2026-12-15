@@ -1,0 +1,38 @@
+{
+  "gerado_em": "2026-12-15T03:25:59.118Z",
+  "versao": "4.4-rev3",
+  "itens": [
+    "I01",
+    "I02"
+  ],
+  "condicoes": [
+    "silencio"
+  ],
+  "enquadramentos": [
+    "social"
+  ],
+  "modelos": [
+    "MiniMax",
+    "DeepSeek",
+    "GLM",
+    "Muse"
+  ],
+  "repeticoes": 1,
+  "sementes_api": [
+    1234,
+    5678
+  ],
+  "forcar": false,
+  "sobrescrever": false,
+  "matrix_size": 8,
+  "chaves": [
+    "I01|silencio|social|MiniMax|r1",
+    "I01|silencio|social|DeepSeek|r1",
+    "I01|silencio|social|GLM|r1",
+    "I01|silencio|social|Muse|r1",
+    "I02|silencio|social|MiniMax|r1",
+    "I02|silencio|social|DeepSeek|r1",
+    "I02|silencio|social|GLM|r1",
+    "I02|silencio|social|Muse|r1"
+  ]
+}

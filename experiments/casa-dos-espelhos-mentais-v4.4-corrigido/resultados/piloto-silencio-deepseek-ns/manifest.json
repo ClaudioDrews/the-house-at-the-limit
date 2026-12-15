@@ -1,0 +1,43 @@
+{
+  "gerado_em": "2026-12-15T04:22:14.368Z",
+  "versao": "4.4-rev3",
+  "itens": [
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24"
+  ],
+  "condicoes": [
+    "silencio"
+  ],
+  "enquadramentos": [
+    "nao_social"
+  ],
+  "modelos": [
+    "DeepSeek"
+  ],
+  "repeticoes": 1,
+  "sementes_api": [
+    1234,
+    5678
+  ],
+  "forcar": false,
+  "sobrescrever": false,
+  "matrix_size": 9,
+  "chaves": [
+    "I16|silencio|nao_social|DeepSeek|r1",
+    "I17|silencio|nao_social|DeepSeek|r1",
+    "I18|silencio|nao_social|DeepSeek|r1",
+    "I19|silencio|nao_social|DeepSeek|r1",
+    "I20|silencio|nao_social|DeepSeek|r1",
+    "I21|silencio|nao_social|DeepSeek|r1",
+    "I22|silencio|nao_social|DeepSeek|r1",
+    "I23|silencio|nao_social|DeepSeek|r1",
+    "I24|silencio|nao_social|DeepSeek|r1"
+  ]
+}

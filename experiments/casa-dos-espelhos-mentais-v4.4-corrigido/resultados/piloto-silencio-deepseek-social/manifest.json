@@ -1,0 +1,31 @@
+{
+  "gerado_em": "2026-12-15T03:57:47.579Z",
+  "versao": "4.4-rev3",
+  "itens": [
+    "I22",
+    "I23",
+    "I24"
+  ],
+  "condicoes": [
+    "silencio"
+  ],
+  "enquadramentos": [
+    "social"
+  ],
+  "modelos": [
+    "DeepSeek"
+  ],
+  "repeticoes": 1,
+  "sementes_api": [
+    1234,
+    5678
+  ],
+  "forcar": false,
+  "sobrescrever": false,
+  "matrix_size": 3,
+  "chaves": [
+    "I22|silencio|social|DeepSeek|r1",
+    "I23|silencio|social|DeepSeek|r1",
+    "I24|silencio|social|DeepSeek|r1"
+  ]
+}

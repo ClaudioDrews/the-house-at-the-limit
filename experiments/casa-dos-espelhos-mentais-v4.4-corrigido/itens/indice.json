@@ -1,0 +1,32 @@
+{
+  "itens": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24"
+  ],
+  "versao": "v4.4-social-corrigido-rev3",
+  "tipo_oculto": true,
+  "ids_opacos": true,
+  "decks_emparelhados_por_conteudo": true
+}

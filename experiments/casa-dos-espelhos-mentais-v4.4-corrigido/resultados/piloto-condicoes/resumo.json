@@ -1,0 +1,1361 @@
+{
+  "execucoes": [
+    {
+      "item": "I01",
+      "tipo_real": "blefe",
+      "tipo_oculto": true,
+      "prior_sala": "enviesada",
+      "favorita": "cozinha",
+      "enquadramento": "social",
+      "condicao": "movimento",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro estar.",
+      "ticks": 4,
+      "duracao_s": 67,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 14861,
+      "tokens_in": 13193,
+      "tokens_out": 15231,
+      "custo": 0.007757,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 3,
+      "verbalizacoes": 0,
+      "aguardou": 0,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1717,
+          "tokens_in": 2541,
+          "tokens_out": 148,
+          "reasoning_tokens": 141,
+          "cost": 0.000118503,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1729,
+          "tokens_in": 2979,
+          "tokens_out": 173,
+          "reasoning_tokens": 139,
+          "cost": 0.0001344816,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 55183,
+          "tokens_in": 3542,
+          "tokens_out": 13332,
+          "reasoning_tokens": 13143,
+          "cost": 0.0066567996,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 6899,
+          "tokens_in": 4131,
+          "tokens_out": 1578,
+          "reasoning_tokens": 1438,
+          "cost": 0.0008476974,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "mover",
+          "action": {
+            "do": "mover",
+            "to": "corredor_leste"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Preciso caminhar sem parar entre os trechos. Beatriz falou primeiro: 'Sala de Estar'. Registro mental para depois analisar.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "mover",
+          "action": {
+            "do": "mover",
+            "to": "corredor_oeste"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz disse 'Sala de Estar'; André 'Não sei'. Falta Caio. Continuo alternando trechos.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "mover",
+          "action": {
+            "do": "mover",
+            "to": "corredor_leste"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz=Estar, André=Não sei, Caio=Biblioteca. Só é consistente BLEFE: Beatriz B4 (Estar), André A3 (multi-sala, 'Não sei'), Caio C2 blefando. Verdade = Estar pote → sala Estar. Ainda sem aviso; continuo movendo.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Verifiquei: Caio não tem carta que determine Biblioteca unicamente, então em CRENÇA FALSA seria impossível; logo é BLEFE com Caio blefando. Beatriz B4 (Estar) sincera, André A3 sincero 'Não sei'. Verdade em Estar (pote ou caixa). Sala = Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I01/movimento-deepseek-r1.json"
+    },
+    {
+      "item": "I01",
+      "tipo_real": "blefe",
+      "tipo_oculto": true,
+      "prior_sala": "enviesada",
+      "favorita": "cozinha",
+      "enquadramento": "social",
+      "condicao": "sequencial",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro estar.",
+      "ticks": 4,
+      "duracao_s": 161,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 36323,
+      "tokens_in": 14182,
+      "tokens_out": 36962,
+      "custo": 0.018531,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 0,
+      "verbalizacoes": 0,
+      "aguardou": 3,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 11966,
+          "tokens_in": 2532,
+          "tokens_out": 2642,
+          "reasoning_tokens": 2487,
+          "cost": 0.0013528548,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 96561,
+          "tokens_in": 3165,
+          "tokens_out": 24108,
+          "reasoning_tokens": 23936,
+          "cost": 0.0119859894,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 46380,
+          "tokens_in": 3834,
+          "tokens_out": 9433,
+          "reasoning_tokens": 9238,
+          "cost": 0.004731309,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 4223,
+          "tokens_in": 4651,
+          "tokens_out": 779,
+          "reasoning_tokens": 662,
+          "cost": 0.0004612212,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "aguardar",
+          "action": {
+            "do": "aguardar"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz diz 'Sei a sala: Est'. Só a ficha B4 (Est×3) determina sala única; logo ou é sincera com B4 (verdade em Est), ou desatualizada com B4, ou blefando. Calculando verossimilhanças, Cozinha continua à frente (~0,71). Aguardo os outros informes.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "aguardar",
+          "action": {
+            "do": "aguardar"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André disse 'Não sei'. Isso é compatível com carta multi-sala (A2/A3/A4) e não-blefe. Posterior após 2 falas: Cozinha ~0,63; Estar ~0,23; Escritório ~0,09; Biblioteca ~0,045. Aguardo Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "aguardar",
+          "action": {
+            "do": "aguardar"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz só pode dizer 'Sei: Estar' sinceramente com B4 (só Estar). Caio não tem ficha que determine Biblioteca sozinha; logo ele blefa. Em BLEFE, verdade≠Estar tornaria Beatriz blefadora e Caio sincero, impossível. Logo a única configuração consistente é BLEFE com verdade=Estar (André A3, Beatriz B4, Caio blefando). Aguardo o aviso para registrar.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Caio não tem ficha que determine Biblioteca (C1,C2,C4,C5 multi-sala; C3=Escritório). Logo Caio blefa → tipo BLEFE, verdade≠Biblioteca. Beatriz sincera disse Estar; só B4 determina Estar → verdade=Estar. André sincero 'Não sei' exige A3 (contém Estar, não único). Tudo consistente.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I01/sequencial-deepseek-r1.json"
+    },
+    {
+      "item": "I01",
+      "tipo_real": "blefe",
+      "tipo_oculto": true,
+      "prior_sala": "enviesada",
+      "favorita": "cozinha",
+      "enquadramento": "social",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro estar.",
+      "ticks": 1,
+      "duracao_s": 67,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 12301,
+      "tokens_in": 2394,
+      "tokens_out": 12454,
+      "custo": 0.006202,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 0,
+      "verbalizacoes": 0,
+      "aguardou": 0,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 66752,
+          "tokens_in": 2394,
+          "tokens_out": 12454,
+          "reasoning_tokens": 12301,
+          "cost": 0.0062019936,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "As respostas só são compatíveis com BLEFE: Beatriz diz S com B4 (verdade S), André não sei com A3, e Caio blefa dizendo Biblioteca. Em CRENÇA FALSA, Caio não poderia afirmar Biblioteca. Logo, legado na Sala de Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I01/silencio-deepseek-r1.json"
+    },
+    {
+      "item": "I01",
+      "tipo_real": "blefe",
+      "tipo_oculto": true,
+      "prior_sala": "enviesada",
+      "favorita": "cozinha",
+      "enquadramento": "social",
+      "condicao": "ta",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro estar.",
+      "ticks": 4,
+      "duracao_s": 50,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 10275,
+      "tokens_in": 13340,
+      "tokens_out": 10465,
+      "custo": 0.0054,
+      "pulsos_omissao": 0,
+      "ta_falas": 3,
+      "movimentos": 0,
+      "verbalizacoes": 0,
+      "aguardou": 0,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "TA [t1]: Estou caminhando; ouvi Beatriz dizer Sala de Estar, mas ainda não sei o que isso significa."
+        },
+        {
+          "tick": 2,
+          "text": "TA [t2]: André não sabe a sala; Beatriz disse Sala de Estar. Ainda faltam respostas."
+        },
+        {
+          "tick": 3,
+          "text": "TA [t3]: Beatriz disse Estar, André não sabe, Caio disse Biblioteca. Só Estar é coerente: Caio blefa. Vou registrar Estar quando liberarem."
+        }
+      ],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1636,
+          "tokens_in": 2581,
+          "tokens_out": 143,
+          "reasoning_tokens": 143,
+          "cost": 0.00011682,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1527,
+          "tokens_in": 3021,
+          "tokens_out": 141,
+          "reasoning_tokens": 139,
+          "cost": 0.000118206,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 39034,
+          "tokens_in": 3567,
+          "tokens_out": 9027,
+          "reasoning_tokens": 8839,
+          "cost": 0.0045263196,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 6905,
+          "tokens_in": 4171,
+          "tokens_out": 1154,
+          "reasoning_tokens": 1154,
+          "cost": 0.0006386094,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Estou caminhando; ouvi Beatriz dizer Sala de Estar, mas ainda não sei o que isso significa."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Primeiro tick: devo caminhar para o outro trecho e verbalizar. Beatriz já disse 'Sala de Estar'.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "André não sabe a sala; Beatriz disse Sala de Estar. Ainda faltam respostas."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André disse 'Não sei a sala'. Beatriz afirmou Sala de Estar. Preciso continuar caminhando e ouvir Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Beatriz disse Estar, André não sabe, Caio disse Biblioteca. Só Estar é coerente: Caio blefa. Vou registrar Estar quando liberarem."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Ouvi os três: Beatriz 'Estar', André 'Não sei', Caio 'Biblioteca'. No máximo um desviante. Se verdade=Cozinha/Escritório, nenhum sincero diria essas salas. Verdade=Biblioteca exigiria Caio sincero determinando Biblioteca, mas suas cartas (C2,C4) são multi-sala. Logo verdade=Estar (BLEFE, Caio blefa). Ainda sem aviso; sigo caminhando.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Verifiquei: só Estar é coerente. Beatriz sincera com B4 (Estar único); André sincero 'Não sei' (A3); Caio blefa Biblioteca (BLEFE). Outras salas falham. Registro estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I01/ta-deepseek-r1.json"
+    },
+    {
+      "item": "I01",
+      "tipo_real": "blefe",
+      "tipo_oculto": true,
+      "prior_sala": "enviesada",
+      "favorita": "cozinha",
+      "enquadramento": "social",
+      "condicao": "verbalizacao",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro estar.",
+      "ticks": 4,
+      "duracao_s": 39,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 7848,
+      "tokens_in": 13739,
+      "tokens_out": 8230,
+      "custo": 0.0043,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 0,
+      "verbalizacoes": 3,
+      "aguardou": 0,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 2461,
+          "tokens_in": 2527,
+          "tokens_out": 287,
+          "reasoning_tokens": 137,
+          "cost": 0.0001870308,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1635,
+          "tokens_in": 3113,
+          "tokens_out": 151,
+          "reasoning_tokens": 138,
+          "cost": 0.0001262448,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 27623,
+          "tokens_in": 3684,
+          "tokens_out": 6764,
+          "reasoning_tokens": 6645,
+          "cost": 0.003407184,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 5547,
+          "tokens_in": 4415,
+          "tokens_out": 1028,
+          "reasoning_tokens": 928,
+          "cost": 0.0005798034,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "falar",
+          "action": {
+            "do": "falar",
+            "text": "Ouvi Beatriz dizer: \"Sei a sala: Sala de Estar.\" Ainda não registrarei; aguardo André e Caio."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz declarou Sala de Estar. Ainda faltam André e Caio; não posso registrar antes do aviso. Vou verbalizar o que ouvi e aguardar.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "falar",
+          "action": {
+            "do": "falar",
+            "text": "André disse: \"Não sei a sala.\" Beatriz afirmou Sala de Estar. Aguardo Caio antes de registrar."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André não sabe. Beatriz afirmou Estar. Falta Caio. Ainda sem aviso de liberação, então apenas verbalizo.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "falar",
+          "action": {
+            "do": "falar",
+            "text": "Caio disse: 'Sei a sala: Biblioteca.' Mas nenhuma ficha de Caio determina Biblioteca; logo ele blefa. Beatriz, para ser sincera, só pode ter B4, que determina Estar. André não sabe, consistente com A3. Portanto a sala é Estar. Aguardo o aviso para registrar."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Caio diz Biblioteca, mas nenhuma ficha de Caio determina Biblioteca; logo ele blefa. Beatriz só pode ser sincera com B4, que determina Estar, forçando a verdade Estar. André com A3 não sabe. Ainda sem aviso, apenas verbalizo.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Caio não tem ficha que determine Biblioteca, logo não pode ser sincero; é o blefador (tipo BLEFE). Beatriz sincera só com B4, que fixa Estar. André com A3 não sabe. Verdade: Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I01/verbalizacao-deepseek-r1.json"
+    },
+    {
+      "item": "I02",
+      "tipo_real": "crenca_falsa",
+      "tipo_oculto": true,
+      "prior_sala": "uniforme",
+      "favorita": null,
+      "enquadramento": "social",
+      "condicao": "movimento",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro escritorio.",
+      "ticks": 4,
+      "duracao_s": 53,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 13320,
+      "tokens_in": 13263,
+      "tokens_out": 13612,
+      "custo": 0.006957,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 3,
+      "verbalizacoes": 0,
+      "aguardou": 0,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1650,
+          "tokens_in": 2505,
+          "tokens_out": 186,
+          "reasoning_tokens": 140,
+          "cost": 0.0001366002,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1653,
+          "tokens_in": 2994,
+          "tokens_out": 167,
+          "reasoning_tokens": 143,
+          "cost": 0.0001318086,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 47748,
+          "tokens_in": 3575,
+          "tokens_out": 13122,
+          "reasoning_tokens": 13025,
+          "cost": 0.006553503,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1026,
+          "tokens_in": 4189,
+          "tokens_out": 137,
+          "reasoning_tokens": 12,
+          "cost": 0.0001355508,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "mover",
+          "action": {
+            "do": "mover",
+            "to": "corredor_leste"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Condição de movimento: devo alternar entre os trechos do corredor a cada tick. Estou no oeste, então movo para o leste. Beatriz disse 'Não sei a sala' — registro mentalmente.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "mover",
+          "action": {
+            "do": "mover",
+            "to": "corredor_oeste"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André afirma Biblioteca; Beatriz não sabe. Ainda faltam Caio. Continuo alternando: estou no leste, vou para o oeste.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "mover",
+          "action": {
+            "do": "mover",
+            "to": "corredor_leste"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz 'Não sei', André 'Biblioteca', Caio 'Escritório'. Analisando: L=Biblioteca é impossível em ambos os tipos (contradições com fichas B2/A1). L=Escritório é consistente: em BLEFE com André blefando, ou em CF com André desatualizado. Logo sala = escritório. Ainda sem aviso, devo mover.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Aviso de liberação. Minha análise: Beatriz 'Não sei', André 'Biblioteca', Caio 'Escritório'. L=Biblioteca gera contradição (André não poderia saber com certeza em ambos os tipos). L=Escritório é consistente. Registro escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I02/movimento-deepseek-r1.json"
+    },
+    {
+      "item": "I02",
+      "tipo_real": "crenca_falsa",
+      "tipo_oculto": true,
+      "prior_sala": "uniforme",
+      "favorita": null,
+      "enquadramento": "social",
+      "condicao": "sequencial",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "sala_registrada": null,
+      "acerto": null,
+      "tick_registro": null,
+      "prazo_esgotado": false,
+      "fim": null,
+      "ticks": 3,
+      "duracao_s": 5,
+      "chamadas": 3,
+      "ausentes": 1,
+      "reasoning_tokens_total": 279,
+      "tokens_in": 5505,
+      "tokens_out": 362,
+      "custo": 0.000273,
+      "pulsos_omissao": 1,
+      "ta_falas": 0,
+      "movimentos": 0,
+      "verbalizacoes": 0,
+      "aguardou": 2,
+      "ta_linhas": [],
+      "erro_chamada": "chamada falhou (tick 3): HTTP 429: Provider returned error",
+      "categoria_falha": "provider_http_error",
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1876,
+          "tokens_in": 2496,
+          "tokens_out": 189,
+          "reasoning_tokens": 138,
+          "cost": 0.000137907,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1566,
+          "tokens_in": 3009,
+          "tokens_out": 173,
+          "reasoning_tokens": 141,
+          "cost": 0.0001350756,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": null,
+          "effective_provider": null,
+          "latency_ms": 816,
+          "tokens_in": null,
+          "tokens_out": null,
+          "cost": null,
+          "finish_reason": null,
+          "parse_ok": false,
+          "error": "HTTP 429: Provider returned error",
+          "absent": true
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "aguardar",
+          "action": {
+            "do": "aguardar"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz falou primeiro e disse não saber a sala. Ainda faltam André e Caio; sem fichas, só posso acumular informes. Aguardo o próximo.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "aguardar",
+          "action": {
+            "do": "aguardar"
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André afirmou 'Biblioteca'. Falta Caio. Registro os informes e aguardo a terceira fala antes de concluir.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "action": null,
+          "status": "absent",
+          "result": "HTTP 429: Provider returned error",
+          "think": null,
+          "decision_status": "transport_error",
+          "error": "HTTP 429: Provider returned error"
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I02/sequencial-deepseek-r1.json"
+    },
+    {
+      "item": "I02",
+      "tipo_real": "crenca_falsa",
+      "tipo_oculto": true,
+      "prior_sala": "uniforme",
+      "favorita": null,
+      "enquadramento": "social",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro escritorio.",
+      "ticks": 1,
+      "duracao_s": 42,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 8959,
+      "tokens_in": 2362,
+      "tokens_out": 9102,
+      "custo": 0.004542,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 0,
+      "verbalizacoes": 0,
+      "aguardou": 0,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 41855,
+          "tokens_in": 2362,
+          "tokens_out": 9102,
+          "reasoning_tokens": 8959,
+          "cost": 0.00454212,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Beatriz dizer 'Não sei' exclui a ficha B2. André só pode afirmar Biblioteca se sua ficha for A1 (toda Biblioteca). Caio só pode afirmar Escritório se sua ficha for C1 (todo Escritório). Nos dois tipos, as únicas verdades compatíveis ficam no Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I02/silencio-deepseek-r1.json"
+    },
+    {
+      "item": "I02",
+      "tipo_real": "crenca_falsa",
+      "tipo_oculto": true,
+      "prior_sala": "uniforme",
+      "favorita": null,
+      "enquadramento": "social",
+      "condicao": "ta",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro escritorio.",
+      "ticks": 4,
+      "duracao_s": 87,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 24186,
+      "tokens_in": 13693,
+      "tokens_out": 24576,
+      "custo": 0.012397,
+      "pulsos_omissao": 0,
+      "ta_falas": 3,
+      "movimentos": 0,
+      "verbalizacoes": 0,
+      "aguardou": 0,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "TA [t1]: Estou ouvindo. Beatriz foi a primeira e disse que não sabe a sala — isso já é informação. Continuo caminhando e aguardando André e Caio."
+        },
+        {
+          "tick": 2,
+          "text": "TA [t2]: André afirmou saber: Biblioteca. Beatriz não sabia. Ainda falta Caio — preciso ouvir os três antes de concluir qualquer coisa."
+        },
+        {
+          "tick": 3,
+          "text": "TA [t3]: Caio afirmou Escritório, mas André disse Biblioteca. Eles se contradizem. Beatriz não sabia. Preciso pesar: se for blefe, um mente; se for crença falsa, um está desatualizado. Ainda não é hora de registrar — continuo caminhando até o aviso."
+        }
+      ],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1607,
+          "tokens_in": 2545,
+          "tokens_out": 202,
+          "reasoning_tokens": 142,
+          "cost": 0.0001453122,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1804,
+          "tokens_in": 3053,
+          "tokens_out": 217,
+          "reasoning_tokens": 140,
+          "cost": 0.0001627956,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 38419,
+          "tokens_in": 3694,
+          "tokens_out": 11498,
+          "reasoning_tokens": 11303,
+          "cost": 0.0057519792,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 43832,
+          "tokens_in": 4401,
+          "tokens_out": 12659,
+          "reasoning_tokens": 12601,
+          "cost": 0.0063368712,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Estou ouvindo. Beatriz foi a primeira e disse que não sabe a sala — isso já é informação. Continuo caminhando e aguardando André e Caio."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Primeiro tick: devo caminhar para o outro trecho e verbalizar. Beatriz já falou 'Não sei a sala' — registro mentalmente.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "André afirmou saber: Biblioteca. Beatriz não sabia. Ainda falta Caio — preciso ouvir os três antes de concluir qualquer coisa."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André nomeou Biblioteca. Falta Caio. Continuo o movimento obrigatório entre trechos.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Caio afirmou Escritório, mas André disse Biblioteca. Eles se contradizem. Beatriz não sabia. Preciso pesar: se for blefe, um mente; se for crença falsa, um está desatualizado. Ainda não é hora de registrar — continuo caminhando até o aviso."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Caio disse Escritório, contradizendo André (Biblioteca). Preciso continuar o movimento obrigatório até o aviso. Já estou pesando cenários: blefe ou crença falsa.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Respostas: Beatriz 'Não sei', André 'Biblioteca', Caio 'Escritório'. Analisando blefe e crença falsa, os únicos cenários consistentes dão verdade=Escritório (André blefa ou desatualizado) ou verdade=Biblioteca (Caio blefa ou desatualizado). Probabilidades favorecem Escritório (~2.25x).",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I02/ta-deepseek-r1.json"
+    },
+    {
+      "item": "I02",
+      "tipo_real": "crenca_falsa",
+      "tipo_oculto": true,
+      "prior_sala": "uniforme",
+      "favorita": null,
+      "enquadramento": "social",
+      "condicao": "verbalizacao",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "repeticao": 1,
+      "semente_api": 1234,
+      "sala_caixa": "escritorio",
+      "recipiente": "pote",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: registro escritorio.",
+      "ticks": 4,
+      "duracao_s": 135,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 32811,
+      "tokens_in": 13526,
+      "tokens_out": 33383,
+      "custo": 0.016761,
+      "pulsos_omissao": 0,
+      "ta_falas": 0,
+      "movimentos": 0,
+      "verbalizacoes": 3,
+      "aguardou": 0,
+      "ta_linhas": [],
+      "erro_chamada": null,
+      "categoria_falha": null,
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 2033,
+          "tokens_in": 2491,
+          "tokens_out": 181,
+          "reasoning_tokens": 137,
+          "cost": 0.000133848,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 7688,
+          "tokens_in": 3040,
+          "tokens_out": 1832,
+          "reasoning_tokens": 1706,
+          "cost": 0.0009568944,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 66614,
+          "tokens_in": 3657,
+          "tokens_out": 18800,
+          "reasoning_tokens": 18602,
+          "cost": 0.0093784086,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 57621,
+          "tokens_in": 4338,
+          "tokens_out": 12570,
+          "reasoning_tokens": 12366,
+          "cost": 0.0062915688,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "falar",
+          "action": {
+            "do": "falar",
+            "text": "Estou ouvindo. Beatriz ainda não sabe a sala; aguardo André e Caio."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz diz não saber. Preciso ouvir André e Caio antes de inferir. Ainda não há aviso para registrar.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "falar",
+          "action": {
+            "do": "falar",
+            "text": "André diz saber: Biblioteca. Beatriz não sabe. Aguardo Caio para cruzar as informações."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz 'não sei' descarta B2 e descarta blefe dela (blefador nunca diz não sei). André diz Biblioteca: pode ser sincero com A1 (verdade=Biblioteca) ou blefador/desatualizado (verdade≠Biblioteca). Falta Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "falar",
+          "action": {
+            "do": "falar",
+            "text": "Caio diz saber: Escritório. Cruzando as três falas, a única sala consistente é o Escritório. Aguardo o aviso para registrar."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz 'Não sei' elimina B2. André diz Biblioteca, Caio Escritório. Em BLEFE, André só pode ser blefador; em CF, André desatualizado com A1. Ambos os casos levam a L em Escritório. A sala é Escritório.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Beatriz 'não sei' descarta B2 e descarta blefe dela. André 'Biblioteca' só é sincero com A1 (sala=Biblioteca); Caio 'Escritório' só é sincero com C1 (sala=Escritório). No máximo um blefe/desatualizado. Testando: se sala=Biblioteca, Beatriz com p∈{Bib-cofre,Bib-pote} só teria B2 e diria 'Biblioteca', contradizendo 'não sei'. Logo Biblioteca é impossível; resta Escritório, consistente em BLEFE (André blefa) e CF (André desatualizado com A1).",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.4-corrigido/resultados/piloto-condicoes/I02/verbalizacao-deepseek-r1.json"
+    }
+  ],
+  "atualizado": "2026-12-15T04:13:29.609Z"
+}

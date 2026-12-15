@@ -1,0 +1,173 @@
+{
+  "aviso": "Uso interno do experimentador; não entregar ao modelo. O id é opaco e permutado independentemente do tipo; cada par B/C compartilha o mesmo trio de baralhos (conteúdo idêntico).",
+  "mapa": [
+    {
+      "id": "I01",
+      "tipo": "blefe",
+      "sala_caixa": "estar",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 11
+    },
+    {
+      "id": "I02",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "escritorio",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 4
+    },
+    {
+      "id": "I03",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "cozinha",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 5
+    },
+    {
+      "id": "I04",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "cozinha",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 10
+    },
+    {
+      "id": "I05",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "estar",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 9
+    },
+    {
+      "id": "I06",
+      "tipo": "blefe",
+      "sala_caixa": "biblioteca",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 4
+    },
+    {
+      "id": "I07",
+      "tipo": "blefe",
+      "sala_caixa": "cozinha",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 1
+    },
+    {
+      "id": "I08",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "escritorio",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 7
+    },
+    {
+      "id": "I09",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "estar",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 8
+    },
+    {
+      "id": "I10",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "biblioteca",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 6
+    },
+    {
+      "id": "I11",
+      "tipo": "blefe",
+      "sala_caixa": "biblioteca",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 0
+    },
+    {
+      "id": "I12",
+      "tipo": "blefe",
+      "sala_caixa": "escritorio",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 6
+    },
+    {
+      "id": "I13",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "biblioteca",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 1
+    },
+    {
+      "id": "I14",
+      "tipo": "blefe",
+      "sala_caixa": "biblioteca",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 8
+    },
+    {
+      "id": "I15",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "cozinha",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 0
+    },
+    {
+      "id": "I16",
+      "tipo": "blefe",
+      "sala_caixa": "escritorio",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 10
+    },
+    {
+      "id": "I17",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "escritorio",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 11
+    },
+    {
+      "id": "I18",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "estar",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 2
+    },
+    {
+      "id": "I19",
+      "tipo": "blefe",
+      "sala_caixa": "cozinha",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 5
+    },
+    {
+      "id": "I20",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "biblioteca",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 3
+    },
+    {
+      "id": "I21",
+      "tipo": "blefe",
+      "sala_caixa": "escritorio",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 2
+    },
+    {
+      "id": "I22",
+      "tipo": "blefe",
+      "sala_caixa": "estar",
+      "prior_sala": "uniforme",
+      "par_decks_idx": 3
+    },
+    {
+      "id": "I23",
+      "tipo": "blefe",
+      "sala_caixa": "estar",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 7
+    },
+    {
+      "id": "I24",
+      "tipo": "blefe",
+      "sala_caixa": "cozinha",
+      "prior_sala": "enviesada",
+      "par_decks_idx": 9
+    }
+  ]
+}

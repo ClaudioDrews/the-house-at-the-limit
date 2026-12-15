@@ -1,0 +1,35 @@
+{
+  "gerado_em": "2026-12-15T04:08:05.563Z",
+  "versao": "4.4-rev3",
+  "itens": [
+    "I02"
+  ],
+  "condicoes": [
+    "silencio",
+    "sequencial",
+    "movimento",
+    "verbalizacao",
+    "ta"
+  ],
+  "enquadramentos": [
+    "social"
+  ],
+  "modelos": [
+    "DeepSeek"
+  ],
+  "repeticoes": 1,
+  "sementes_api": [
+    1234,
+    5678
+  ],
+  "forcar": false,
+  "sobrescrever": false,
+  "matrix_size": 5,
+  "chaves": [
+    "I02|silencio|social|DeepSeek|r1",
+    "I02|sequencial|social|DeepSeek|r1",
+    "I02|movimento|social|DeepSeek|r1",
+    "I02|verbalizacao|social|DeepSeek|r1",
+    "I02|ta|social|DeepSeek|r1"
+  ]
+}
