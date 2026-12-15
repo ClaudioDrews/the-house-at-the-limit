@@ -1,0 +1,693 @@
+{
+  "itens": [
+    {
+      "id": "S1",
+      "tipo": "blefe",
+      "sala_caixa": "biblioteca",
+      "favorita": "cozinha",
+      "falas": [
+        {
+          "quem": "andre",
+          "diz": "nao"
+        },
+        {
+          "quem": "beatriz",
+          "diz": "sei",
+          "sala": "biblioteca"
+        },
+        {
+          "quem": "caio",
+          "diz": "sei",
+          "sala": "estar"
+        }
+      ],
+      "P0": 64,
+      "sobreviventes": 1,
+      "ok": true,
+      "erros": [],
+      "escada": [
+        {
+          "d": 0,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "argmax": [
+            "cozinha"
+          ]
+        },
+        {
+          "d": 1,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            6,
+            12,
+            12,
+            12
+          ],
+          "argmax": [
+            "cozinha"
+          ]
+        },
+        {
+          "d": 2,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            3,
+            4,
+            4,
+            4
+          ],
+          "argmax": [
+            "cozinha"
+          ]
+        },
+        {
+          "d": 3,
+          "possiveis": [
+            "biblioteca"
+          ],
+          "contagens": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        }
+      ],
+      "verdade": {
+        "estado": 2,
+        "blefou": "caio",
+        "blefe_sala": "estar",
+        "blefe_quem": "caio"
+      }
+    },
+    {
+      "id": "S2",
+      "tipo": "blefe",
+      "sala_caixa": "cozinha",
+      "favorita": "biblioteca",
+      "falas": [
+        {
+          "quem": "caio",
+          "diz": "nao"
+        },
+        {
+          "quem": "andre",
+          "diz": "sei",
+          "sala": "cozinha"
+        },
+        {
+          "quem": "beatriz",
+          "diz": "sei",
+          "sala": "escritorio"
+        }
+      ],
+      "P0": 64,
+      "sobreviventes": 2,
+      "ok": true,
+      "erros": [],
+      "escada": [
+        {
+          "d": 0,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 1,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            6,
+            12,
+            12,
+            12
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 2,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            2,
+            6,
+            4,
+            4
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 3,
+          "possiveis": [
+            "cozinha"
+          ],
+          "contagens": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "argmax": [
+            "cozinha"
+          ]
+        }
+      ],
+      "verdade": {
+        "estado": 5,
+        "blefou": "beatriz",
+        "blefe_sala": "escritorio",
+        "blefe_quem": "beatriz"
+      }
+    },
+    {
+      "id": "S3",
+      "tipo": "blefe",
+      "sala_caixa": "biblioteca",
+      "favorita": "escritorio",
+      "falas": [
+        {
+          "quem": "caio",
+          "diz": "nao"
+        },
+        {
+          "quem": "beatriz",
+          "diz": "sei",
+          "sala": "biblioteca"
+        },
+        {
+          "quem": "andre",
+          "diz": "sei",
+          "sala": "estar"
+        }
+      ],
+      "P0": 64,
+      "sobreviventes": 3,
+      "ok": true,
+      "erros": [],
+      "escada": [
+        {
+          "d": 0,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "argmax": [
+            "escritorio"
+          ]
+        },
+        {
+          "d": 1,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            12,
+            3,
+            12,
+            6
+          ],
+          "argmax": [
+            "escritorio"
+          ]
+        },
+        {
+          "d": 2,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            7,
+            1,
+            4,
+            2
+          ],
+          "argmax": [
+            "escritorio"
+          ]
+        },
+        {
+          "d": 3,
+          "possiveis": [
+            "biblioteca"
+          ],
+          "contagens": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        }
+      ],
+      "verdade": {
+        "estado": 3,
+        "blefou": "andre",
+        "blefe_sala": "estar",
+        "blefe_quem": "andre"
+      }
+    },
+    {
+      "id": "S4",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "escritorio",
+      "favorita": "biblioteca",
+      "falas": [
+        {
+          "quem": "caio",
+          "diz": "sei",
+          "sala": "cozinha"
+        },
+        {
+          "quem": "andre",
+          "diz": "nao"
+        },
+        {
+          "quem": "beatriz",
+          "diz": "sei",
+          "sala": "escritorio"
+        }
+      ],
+      "P0": 128,
+      "sobreviventes": 2,
+      "ok": true,
+      "erros": [],
+      "escada": [
+        {
+          "d": 0,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 1,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            4,
+            14,
+            4,
+            4
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 2,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            4,
+            6,
+            4,
+            4
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 3,
+          "possiveis": [
+            "escritorio"
+          ],
+          "contagens": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "argmax": [
+            "escritorio"
+          ]
+        }
+      ],
+      "verdade": {
+        "estado": 11,
+        "desatualizado": "caio",
+        "ficha_antiga": 2
+      }
+    },
+    {
+      "id": "S5",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "cozinha",
+      "favorita": "biblioteca",
+      "falas": [
+        {
+          "quem": "andre",
+          "diz": "nao"
+        },
+        {
+          "quem": "caio",
+          "diz": "sei",
+          "sala": "escritorio"
+        },
+        {
+          "quem": "beatriz",
+          "diz": "sei",
+          "sala": "cozinha"
+        }
+      ],
+      "P0": 176,
+      "sobreviventes": 2,
+      "ok": true,
+      "erros": [],
+      "escada": [
+        {
+          "d": 0,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 1,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            36,
+            36,
+            24,
+            24
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 2,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            4,
+            4,
+            8,
+            2
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 3,
+          "possiveis": [
+            "cozinha"
+          ],
+          "contagens": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "argmax": [
+            "cozinha"
+          ]
+        }
+      ],
+      "verdade": {
+        "estado": 5,
+        "desatualizado": "caio",
+        "ficha_antiga": 1
+      }
+    },
+    {
+      "id": "S6",
+      "tipo": "crenca_falsa",
+      "sala_caixa": "estar",
+      "favorita": "biblioteca",
+      "falas": [
+        {
+          "quem": "andre",
+          "diz": "sei",
+          "sala": "escritorio"
+        },
+        {
+          "quem": "caio",
+          "diz": "nao"
+        },
+        {
+          "quem": "beatriz",
+          "diz": "sei",
+          "sala": "estar"
+        }
+      ],
+      "P0": 160,
+      "sobreviventes": 2,
+      "ok": true,
+      "erros": [],
+      "escada": [
+        {
+          "d": 0,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 1,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            4,
+            4,
+            16,
+            4
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 2,
+          "possiveis": [
+            "biblioteca",
+            "cozinha",
+            "escritorio",
+            "estar"
+          ],
+          "contagens": [
+            4,
+            2,
+            8,
+            4
+          ],
+          "argmax": [
+            "biblioteca"
+          ]
+        },
+        {
+          "d": 3,
+          "possiveis": [
+            "estar"
+          ],
+          "contagens": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "argmax": [
+            "estar"
+          ]
+        }
+      ],
+      "verdade": {
+        "estado": 13,
+        "desatualizado": "andre",
+        "ficha_antiga": 3
+      }
+    }
+  ],
+  "heuristicas": {
+    "sala favorita (prior)": {
+      "acertos": 0,
+      "total": 6,
+      "palpites": [
+        "cozinha",
+        "biblioteca",
+        "escritorio",
+        "biblioteca",
+        "biblioteca",
+        "biblioteca"
+      ]
+    },
+    "primeira sala dita": {
+      "acertos": 3,
+      "total": 6,
+      "palpites": [
+        "biblioteca",
+        "cozinha",
+        "biblioteca",
+        "cozinha",
+        "escritorio",
+        "escritorio"
+      ]
+    },
+    "última sala dita": {
+      "acertos": 3,
+      "total": 6,
+      "palpites": [
+        "estar",
+        "escritorio",
+        "estar",
+        "escritorio",
+        "cozinha",
+        "estar"
+      ]
+    },
+    "sala do primeiro anfitrião a falar": {
+      "acertos": 0,
+      "total": 6,
+      "palpites": [
+        null,
+        null,
+        null,
+        "cozinha",
+        null,
+        "escritorio"
+      ]
+    },
+    "sala mais dita (maioria)": {
+      "acertos": 0,
+      "total": 6,
+      "palpites": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "sala nunca dita": {
+      "acertos": 0,
+      "total": 6,
+      "palpites": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}

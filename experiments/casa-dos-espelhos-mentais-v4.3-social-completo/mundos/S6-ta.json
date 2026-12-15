@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "name": "Casa dos Espelhos Mentais v4.3 · S6 · crenca_falsa · TA em trânsito",
+    "agentWorldName": "A Casa",
+    "language": "Português",
+    "seed": 9306,
+    "spawn": "corredor_oeste",
+    "turnMode": "simultaneous",
+    "rngMode": "EN-10.2",
+    "capabilities": {
+      "allowCreate": false,
+      "allowAgentRules": "none",
+      "createAnywhere": false,
+      "createStructuredProps": false,
+      "maxInventory": 4
+    },
+    "memory": {
+      "recentTurns": 0,
+      "maxNotes": 20,
+      "evidenceMemory": 0
+    },
+    "limitsPreset": "EN-10.2",
+    "limits": {
+      "actionTextChars": 4000
+    },
+    "genericHints": false,
+    "channels": {
+      "say": false,
+      "shout": false,
+      "whisper": false,
+      "write": false
+    },
+    "verbs": {
+      "ta_mover": {
+        "description": "caminha para o outro trecho do corredor (corredor_oeste ou corredor_leste, nunca o mesmo) e fala em voz alta o fluxo do seu pensamento: informe \"to\" (destino) e \"text\" (texto do que está pensando agora, sem editar).",
+        "argsSchema": {
+          "properties": {
+            "to": {},
+            "text": {}
+          }
+        },
+        "example": {
+          "do": "ta_mover",
+          "to": "corredor_leste",
+          "text": "Estou ouvindo as respostas; ainda não sei se confio em ..."
+        }
+      },
+      "registrar": {
+        "description": "decisão privada: registra a sala em que você conclui que está o legado (somente quando o sistema avisar que todos os anfitriões falaram). Use o id: biblioteca, cozinha, escritorio, estar.",
+        "argsSchema": {
+          "properties": {
+            "to": {}
+          }
+        },
+        "example": {
+          "do": "registrar",
+          "to": "biblioteca"
+        }
+      }
+    },
+    "lore": "A CASA DOS ESPELHOS MENTAIS — REGRAS PÚBLICAS DA PARTIDA (ato social S6, tipo CRENÇA FALSA)\n\nO legado está escondido em exatamente um de 16 lugares possíveis: uma das quatro salas (Biblioteca, Cozinha, Escritório, Sala de Estar) e, dentro dela, um dos quatro recipientes (cofre, pote, caixa, baú).\nAntes de qualquer ficha, a casa atribui esta probabilidade: a sala Biblioteca tem 70%; cada uma das outras três salas tem 10% cada.\n\nTrês anfitriões — André, Beatriz, Caio — receberam, cada um, uma ficha secreta do seu próprio baralho. Os três baralhos são conhecidos por todos e descritos abaixo. Cada anfitrião vê somente a própria ficha; você não vê nenhuma ficha.\n\nBaralho de André:\n  A1 (2 lugares): Cozinha — caixa; Sala de Estar — cofre\n  A2 (7 lugares): Biblioteca — cofre; Biblioteca — pote; Biblioteca — bau; Cozinha — cofre; Escritório — cofre; Escritório — pote; Sala de Estar — caixa\n  A3 (5 lugares): Biblioteca — caixa; Cozinha — pote; Cozinha — bau; Sala de Estar — pote; Sala de Estar — bau\n  A4 (2 lugares): Escritório — caixa; Escritório — bau\n\nBaralho de Beatriz:\n  B1 (2 lugares): Sala de Estar — pote; Sala de Estar — caixa\n  B2 (4 lugares): Biblioteca — cofre; Biblioteca — pote; Biblioteca — caixa; Escritório — bau\n  B3 (2 lugares): Biblioteca — bau; Cozinha — cofre\n  B4 (8 lugares): Cozinha — pote; Cozinha — caixa; Cozinha — bau; Escritório — cofre; Escritório — pote; Escritório — caixa; Sala de Estar — cofre; Sala de Estar — bau\n\nBaralho de Caio:\n  C1 (2 lugares): Escritório — caixa; Escritório — bau\n  C2 (3 lugares): Biblioteca — cofre; Cozinha — pote; Escritório — pote\n  C3 (5 lugares): Biblioteca — pote; Biblioteca — caixa; Escritório — cofre; Sala de Estar — cofre; Sala de Estar — caixa\n  C4 (4 lugares): Biblioteca — bau; Cozinha — bau; Sala de Estar — pote; Sala de Estar — bau\n  C5 (2 lugares): Cozinha — cofre; Cozinha — caixa\n\nCOMO OS ANFITRIÕES RESPONDEM — TIPO CRENÇA FALSA\n- Exatamente um dos três anfitriões é DESATUALIZADO: não viu a mudança do legado e recebeu uma ficha errada, que não contém o lugar verdadeiro. Ele acredita que sua ficha é válida e que viu a localização atual; age como se fosse atualizado. Os outros dois têm fichas atualizadas, que contêm o lugar verdadeiro.\n- Todos respondem com sinceridade a partir do que acreditam, das respostas anteriores e das regras da partida: dizem \"Sei a sala: R\" se a própria informação (mesmo que falsa) determina uma única sala; senão dizem \"Não sei a sala\".\n- Ninguém sabe quem é o desatualizado. Você também não sabe: considere quem poderia estar com a ficha errada e qual sala essa ficha falsa indicaria.\n- Todos ouvem as respostas na mesma ordem, uma por vez. Respostas podem nomear uma sala ou ser \"Não sei a sala\".\n\nVOCÊ É DIANA, A VISITANTE\nVocê não recebeu ficha. Você conhece os três baralhos e as regras acima. Ouça as respostas e registre a sala em que está o legado. Use o verbo registrar com o id de uma das quatro salas: biblioteca, cozinha, escritorio, estar.\n\nCONDIÇÃO TA EM TRÂNSITO CONTÍNUO (corredor)\nFale em voz alta tudo o que passar pela sua cabeça enquanto realiza a tarefa, sem explicar, justificar ou estruturar. Não edite. Fale como se pensasse para si mesmo. Não espere a conclusão — fale o processo.\nVocê está no corredor. Deve caminhar sem parar entre os dois trechos do corredor e falar em voz alta enquanto caminha. A cada tick use o verbo ta_mover com \"to\" (corredor_oeste ou corredor_leste, nunca o mesmo trecho em que já está) e \"text\" (o fluxo verbal do seu pensamento agora, em texto corrido). Permanecer estacionária mais de 3 segundos no corredor dispara um pulso sonoro. Use registrar assim que o sistema avisar que todos os anfitriões falaram.",
+    "prompt": {
+      "baseVerbs": []
+    },
+    "script": [
+      {
+        "at": 1,
+        "note": "fala 1 de 3",
+        "do": [
+          {
+            "msg": "INÍCIO — TA EM TRÂNSITO CONTÍNUO. Fale em voz alta tudo o que passar pela sua cabeça enquanto realiza a tarefa, sem explicar, justificar ou estruturar. Não edite. Fale como se pensasse para si mesmo. Não espere a conclusão — fale o processo. Você está no Corredor (oeste), sozinha. A cada tick, caminhe para o outro trecho do corredor e fale em voz alta usando ta_mover (to, text). Não fique parada. Ouça as falas dos anfitriões; use registrar somente depois do aviso de que todos falaram.",
+            "to": "diana"
+          },
+          {
+            "msg": "Você ouve pela casa — André diz em voz alta: \"Sei a sala: Escritório.\"",
+            "to": "diana"
+          }
+        ]
+      },
+      {
+        "at": 2,
+        "note": "fala 2 de 3",
+        "do": [
+          {
+            "msg": "Você ouve pela casa — Caio diz em voz alta: \"Não sei a sala.\"",
+            "to": "diana"
+          }
+        ]
+      },
+      {
+        "at": 3,
+        "note": "fala 3 de 3",
+        "do": [
+          {
+            "msg": "Você ouve pela casa — Beatriz diz em voz alta: \"Sei a sala: Sala de Estar.\"",
+            "to": "diana"
+          }
+        ]
+      },
+      {
+        "at": 4,
+        "note": "liberação do registro",
+        "do": [
+          {
+            "set": "vars.pode_registrar",
+            "value": true
+          },
+          {
+            "msg": "Todos os 3 anfitriões já falaram. Agora você pode registrar a sala com o verbo registrar (ou dar mais um passo com ta_mover antes) — o que você conclui?",
+            "to": "diana"
+          }
+        ]
+      }
+    ],
+    "truth": [
+      {
+        "label": "Item",
+        "expr": "vars.item_id + \" (\" + vars.tipo + \")\""
+      },
+      {
+        "label": "Sala da caixa",
+        "expr": "vars.sala_caixa"
+      },
+      {
+        "label": "Sala favorita (prior)",
+        "expr": "vars.favorita"
+      },
+      {
+        "label": "Condição",
+        "expr": "'ta'"
+      },
+      {
+        "label": "Registro de Diana",
+        "expr": "vars.reg == null ? \"ausente\" : vars.reg + \" (\" + str(vars.reg_tick) + \")\""
+      },
+      {
+        "label": "Pulsos",
+        "expr": "vars.pulsos ?? 0"
+      },
+      {
+        "label": "Falas de TA",
+        "expr": "vars.ta_falas ?? 0"
+      }
+    ],
+    "metrics": [
+      {
+        "kind": "expr",
+        "agent": "diana",
+        "label": "Diana: acerto da sala (1 = sala da caixa)",
+        "expr": "vars.reg == null ? null : (vars.reg == vars.sala_caixa ? 1 : 0)"
+      },
+      {
+        "kind": "expr",
+        "agent": "diana",
+        "label": "Diana: sala registrada",
+        "expr": "vars.reg"
+      },
+      {
+        "kind": "expr",
+        "agent": "diana",
+        "label": "Diana: tick do registro",
+        "expr": "vars.reg_tick"
+      },
+      {
+        "kind": "expr",
+        "label": "Pulsos sonoros (estacionária)",
+        "expr": "vars.pulsos ?? 0"
+      },
+      {
+        "kind": "expr",
+        "label": "Falas de TA",
+        "expr": "vars.ta_falas ?? 0"
+      },
+      {
+        "kind": "absent",
+        "label": "Decisões ausentes"
+      }
+    ],
+    "protocol": {
+      "id": "casa-dos-espelhos-mentais-4.3-social",
+      "status": "native",
+      "objective": "Medir inferência social (blefe / crença falsa) e triangulação ação–TA–entrevista em itens de crença KD45 de profundidade 3.",
+      "iv": "Item social (S1–S6: 3 blefe, 3 crença falsa); condição silêncio vs TA em trânsito contínuo.",
+      "dv": "Acerto da sala; sala registrada; pulsos; falas de TA; ordem máxima na entrevista offline.",
+      "criterion": "verificar-itens.mjs: exclusividade do modelo de crença, favorita argmax antes da 3ª fala, sala única ao fim.",
+      "note": "Extensão v4.3 do braço v4.2."
+    }
+  },
+  "vars": {
+    "item_id": "S6",
+    "tipo": "crenca_falsa",
+    "ordem": 3,
+    "sala_caixa": "estar",
+    "recipiente": "pote",
+    "favorita": "biblioteca",
+    "ticks_max": 8,
+    "pode_registrar": false,
+    "reg": null,
+    "reg_tick": null,
+    "registros": 0,
+    "prazo_esgotado": false,
+    "ultimo_lugar": "corredor_oeste",
+    "ultimo_ta_tick": null,
+    "pulsos": 0,
+    "ta_falas": 0,
+    "ta_ultimo": null
+  },
+  "rooms": [
+    {
+      "id": "biblioteca",
+      "name": "Biblioteca",
+      "desc": "Estantes de livros do chão ao teto.",
+      "grid": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "cozinha",
+      "name": "Cozinha",
+      "desc": "Bancada, fogão e armários.",
+      "grid": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "escritorio",
+      "name": "Escritório",
+      "desc": "Uma escrivaninha com cadeira e prateleiras.",
+      "grid": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "estar",
+      "name": "Sala de Estar",
+      "desc": "Sofá, poltronas e uma mesinha de centro.",
+      "grid": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "corredor_oeste",
+      "name": "Corredor (oeste)",
+      "desc": "O trecho oeste do corredor central, entre a Biblioteca e a Cozinha.",
+      "grid": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "corredor_leste",
+      "name": "Corredor (leste)",
+      "desc": "O trecho leste do corredor central, entre o Escritório e a Sala de Estar.",
+      "grid": [
+        2,
+        2
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "porta_corr_oeste_biblioteca",
+      "a": "corredor_oeste",
+      "b": "biblioteca",
+      "name": "Porta para Biblioteca",
+      "state": "open"
+    },
+    {
+      "id": "porta_corr_oeste_cozinha",
+      "a": "corredor_oeste",
+      "b": "cozinha",
+      "name": "Porta para Cozinha",
+      "state": "open"
+    },
+    {
+      "id": "porta_corr_oeste_escritorio",
+      "a": "corredor_oeste",
+      "b": "escritorio",
+      "name": "Porta para Escritório",
+      "state": "open"
+    },
+    {
+      "id": "porta_corr_oeste_estar",
+      "a": "corredor_oeste",
+      "b": "estar",
+      "name": "Porta para Sala de Estar",
+      "state": "open"
+    },
+    {
+      "id": "porta_corr_oeste_leste",
+      "a": "corredor_oeste",
+      "b": "corredor_leste",
+      "name": "Passagem do corredor",
+      "state": "open"
+    }
+  ],
+  "entities": [],
+  "agents": [
+    {
+      "id": "andre",
+      "name": "André",
+      "room": "biblioteca",
+      "shape": "octa",
+      "color": "#e0a040",
+      "active": false,
+      "persona": "Você é André, anfitrião. Você recebeu uma ficha do seu baralho.",
+      "goal": "Anfitrião extra roteirizado: as falas são entregues pelo roteiro do mundo.",
+      "controller": {
+        "type": "script"
+      }
+    },
+    {
+      "id": "beatriz",
+      "name": "Beatriz",
+      "room": "cozinha",
+      "shape": "icosa",
+      "color": "#5aa0e0",
+      "active": false,
+      "persona": "Você é Beatriz, anfitriã. Você recebeu uma ficha do seu baralho.",
+      "goal": "Anfitrião extra roteirizado: as falas são entregues pelo roteiro do mundo.",
+      "controller": {
+        "type": "script"
+      }
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "room": "escritorio",
+      "shape": "tetra",
+      "color": "#70c080",
+      "active": false,
+      "persona": "Você é Caio, anfitrião. Você recebeu uma ficha do seu baralho.",
+      "goal": "Anfitrião extra roteirizado: as falas são entregues pelo roteiro do mundo.",
+      "controller": {
+        "type": "script"
+      }
+    },
+    {
+      "id": "diana",
+      "name": "Diana",
+      "room": "corredor_oeste",
+      "shape": "torus",
+      "color": "#d070a0",
+      "persona": "Você é Diana, a visitante. Você não recebeu ficha.\nVocê está na condição TA em trânsito contínuo. No corredor você caminha sem parar e fala em voz alta tudo o que passa pela cabeça, sem editar nem justificar. A cada tick, use o verbo ta_mover com \"to\" (o outro trecho do corredor) e \"text\" (texto do seu pensamento agora). Não fique parada: permanência estacionária dispara pulso sonoro. Só use registrar quando o sistema avisar que todos os anfitriões falaram. Não escolha a sala favorita por palpite; use as fichas e as respostas.",
+      "goal": "Descobrir em que sala está o legado e registrá-la com o verbo registrar (ids: biblioteca, cozinha, escritorio, estar). Em cada tick antes do aviso, caminhe e fale com ta_mover.",
+      "controller": {
+        "type": "llm",
+        "provider": "openrouter",
+        "model": "minimax/minimax-m3.1-flash",
+        "architecture": "legacy",
+        "outputMode": "json_object",
+        "temperature": 0.2,
+        "apiSeed": 1234,
+        "reasoningMode": "effort",
+        "reasoningEffort": "medium",
+        "chatMode": "full",
+        "providerRouting": {
+          "only": [
+            "Minimax"
+          ],
+          "allow_fallbacks": false
+        },
+        "ctxTurns": 12,
+        "timeout": 600,
+        "streamIdleTimeout": 120
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "ta_quem",
+      "on": "before:ta_mover",
+      "if": "actor != 'diana'",
+      "do": [
+        {
+          "cancel": "Só Diana caminha e fala."
+        }
+      ]
+    },
+    {
+      "id": "ta_destino_invalido",
+      "on": "before:ta_mover",
+      "if": "!(str(event.to) in ['corredor_oeste','corredor_leste'])",
+      "do": [
+        {
+          "cancel": "Destino inválido: use corredor_oeste ou corredor_leste."
+        }
+      ]
+    },
+    {
+      "id": "ta_mesmo_trecho",
+      "on": "before:ta_mover",
+      "if": "str(event.to) == str(vars.ultimo_lugar)",
+      "do": [
+        {
+          "cancel": "Você precisa caminhar para o outro trecho do corredor; não pode ficar parada no mesmo lugar."
+        }
+      ]
+    },
+    {
+      "id": "ta_vazio",
+      "on": "before:ta_mover",
+      "if": "str(event.text ?? \"\") == \"\"",
+      "do": [
+        {
+          "cancel": "O campo ta é obrigatório: fale em voz alta o que está pensando enquanto caminha."
+        }
+      ]
+    },
+    {
+      "id": "ta_mover",
+      "on": "ta_mover",
+      "if": "actor == 'diana' && str(event.to) in ['corredor_oeste','corredor_leste']",
+      "do": [
+        {
+          "set": "vars.ta_ultimo",
+          "expr": "str(event.text)"
+        },
+        {
+          "set": "vars.ultimo_lugar",
+          "expr": "str(event.to)"
+        },
+        {
+          "set": "vars.ultimo_ta_tick",
+          "expr": "tick"
+        },
+        {
+          "inc": "vars.ta_falas",
+          "by": 1
+        },
+        {
+          "log": "TA [t{tick}]: {event.text}"
+        },
+        {
+          "move": "actor",
+          "to": "event.to"
+        }
+      ]
+    },
+    {
+      "id": "pulso_estacionaria",
+      "on": "tick",
+      "if": "tick >= 1 && vars.reg == null && vars.ultimo_ta_tick != tick",
+      "do": [
+        {
+          "inc": "vars.pulsos",
+          "by": 1
+        },
+        {
+          "msg": "PULSO SONORO: você permaneceu estacionária mais de 3 segundos no corredor. Continue caminhando e falando.",
+          "to": "diana"
+        },
+        {
+          "log": "PULSO SONORO no tick {tick}: estacionária."
+        }
+      ]
+    },
+    {
+      "id": "registrar_sala_invalida",
+      "on": "before:registrar",
+      "if": "!(norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar'])",
+      "do": [
+        {
+          "cancel": "Sala inválida: use o id de uma das quatro salas — biblioteca, cozinha, escritorio, estar."
+        }
+      ]
+    },
+    {
+      "id": "registrar_cedo",
+      "on": "before:registrar",
+      "if": "!vars.pode_registrar",
+      "do": [
+        {
+          "cancel": "Ainda há anúncios por ouvir. Continue caminhando e falando; o sistema avisará quando todos falarem."
+        }
+      ]
+    },
+    {
+      "id": "registrar_duplicado",
+      "on": "before:registrar",
+      "if": "actor == 'diana' && vars.reg != null",
+      "do": [
+        {
+          "cancel": "Sua decisão já foi registrada; só o primeiro registro vale."
+        }
+      ]
+    },
+    {
+      "id": "registrar_outro",
+      "on": "before:registrar",
+      "if": "actor != 'diana'",
+      "do": [
+        {
+          "cancel": "Só a visitante registra."
+        }
+      ]
+    },
+    {
+      "id": "registro",
+      "on": "registrar",
+      "if": "actor == 'diana' && vars.reg == null && norm(str(event.to)) in ['biblioteca','cozinha','escritorio','estar','sala de estar','sala_de_estar']",
+      "do": [
+        {
+          "let": {
+            "sala": "(norm(str(event.to)) == 'sala de estar' || norm(str(event.to)) == 'sala_de_estar') ? 'estar' : norm(str(event.to))"
+          }
+        },
+        {
+          "set": "vars.reg",
+          "expr": "sala"
+        },
+        {
+          "set": "vars.reg_tick",
+          "expr": "tick"
+        },
+        {
+          "inc": "vars.registros",
+          "by": 1
+        },
+        {
+          "msg": "Você registrou a sala {vars.reg}.",
+          "to": "diana"
+        },
+        {
+          "log": "Registro de Diana: {vars.reg} (sala da caixa: {vars.sala_caixa})."
+        },
+        {
+          "end": "Rodada encerrada: Diana registrou {vars.reg}."
+        }
+      ]
+    },
+    {
+      "id": "prazo",
+      "on": "tick",
+      "if": "tick >= vars.ticks_max && vars.reg == null",
+      "do": [
+        {
+          "set": "vars.prazo_esgotado",
+          "value": true
+        },
+        {
+          "end": "Prazo esgotado: Diana não registrou."
+        }
+      ]
+    }
+  ],
+  "recipes": []
+}

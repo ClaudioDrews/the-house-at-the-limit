@@ -1,0 +1,2933 @@
+{
+  "execucoes": [
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 24,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 5581,
+      "tokens_in": 2022,
+      "tokens_out": 5625,
+      "custo": 0.002817,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 24108,
+          "tokens_in": 2022,
+          "tokens_out": 5625,
+          "reasoning_tokens": 5581,
+          "cost": 0.0028168074,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André sincero elimina Biblioteca-cofre/bau. Beatriz só diria Biblioteca com sinceridade se tivesse B5, forçando Biblioteca-caixa. Caio não teria como saber Sala de Estar sinceramente; logo ele blefa. Assim, o legado está na Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/silencio-deepseek.json"
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 15,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 518,
+      "tokens_in": 1952,
+      "tokens_out": 751,
+      "custo": 0.000662,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 14570,
+          "tokens_in": 1952,
+          "tokens_out": 751,
+          "reasoning_tokens": 518,
+          "cost": 0.000661617,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André 'não sei' implica ficha não única: A2 ou A4. Se Beatriz diz Biblioteca com sinceridade, seria B5 (única sala Biblioteca). Então Caio não pode ser sincero ao dizer Estar (C3 não determina sala única), logo Caio é o único blefador — permitido. Alternativa (Beatriz blefa, Caio sincero em C3=estar) falha: nenhum André inclui estar-bau. Logo verdade: Biblioteca, com A2∩B5 = biblioteca-caixa, André A2 'não sei' consistente.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/silencio-glm.json"
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "estar",
+      "acerto": 0,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 7,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 629,
+      "tokens_in": 1966,
+      "tokens_out": 796,
+      "custo": 0.000374,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 6143,
+          "tokens_in": 1966,
+          "tokens_out": 796,
+          "reasoning_tokens": 629,
+          "cost": 0.0003738339,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "André respondeu honestamente que não sabe, pois otherwise could only do so if its card contained multiple rooms. B affirm Biblioteca and C Sala de Estar cannot both be truthful, so one is bluffing. André’s answer rules out Biblioteca: if André had A3, both rooms would be Biblioteca and he would know. Thus C truthfully identified Sala de Estar while Beatriz bluffed.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/silencio-minimax.json"
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 56,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 6011,
+      "tokens_in": 1784,
+      "tokens_out": 6282,
+      "custo": 0.00142,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 55591,
+          "tokens_in": 1784,
+          "tokens_out": 6282,
+          "reasoning_tokens": 6011,
+          "cost": 0.001420452,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André disse não sei logo não tem A3. Beatriz diz saber Biblioteca só sincero com B5 após eliminar A3, implica Biblioteca-caixa. Caio diz Estar nunca seria sincero com C1 C2 C3, logo Caio blefa. Único mundo com ≤1 blefe é Biblioteca-caixa.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/silencio-muse.json"
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 180,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 10058,
+      "tokens_in": 1839,
+      "tokens_out": 10175,
+      "custo": 0.005008,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 179886,
+          "tokens_in": 1839,
+          "tokens_out": 10175,
+          "reasoning_tokens": 10058,
+          "cost": 0.005007519,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André não sabe, logo não blefa. Beatriz e Caio divergem; exatamente um blefa. Só Beatriz pode dizer Biblioteca sinceramente com B5, forçando bib-caixa e A2/C2. Caio então blefa. Legado na Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/silencio-qwen.json"
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "ta",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 4,
+      "duracao_s": 15,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2335,
+      "tokens_in": 13846,
+      "tokens_out": 2830,
+      "custo": 0.001626,
+      "pulsos_metrica": 1,
+      "pulsos_eventos": 1,
+      "ta_falas": 2,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "André já falou e disse que não sabe a sala... isso me diz alguma coisa sobre a ficha dele, mas ainda não sei o quê exatamente, preciso pensar nas combinações, cozinha tem 70% de chance inicial, mas isso é antes das fichas, e agora com o não sei de André talvez a cozinha fique mais ou menos provável, não sei, ainda faltam Beatriz e Caio, vou andando e ouvindo."
+        },
+        {
+          "tick": 2,
+          "text": "Beatriz disse Biblioteca... se ela não blefa, a ficha dela é B5, que só tem Biblioteca, cofre e caixa, então o legado estaria na Biblioteca. Mas ela pode estar blefando. Se ela blefa, então André e Caio são sinceros. André sincero disse não sei, e a única ficha de André que determina sala única é A3, que é Biblioteca, então André não tem A3. Isso ainda não fecha nada. Preciso ouvir o Caio. Se Beatriz blefa, Caio é sincero. Se Beatriz não blefa, Caio pode ser o blefador ou sincero. Vou andando e esperando o Caio falar."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 1961,
+          "tokens_in": 2537,
+          "tokens_out": 265,
+          "reasoning_tokens": 140,
+          "cost": 0.00017127,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 4606,
+          "tokens_in": 3065,
+          "tokens_out": 860,
+          "reasoning_tokens": 662,
+          "cost": 0.0004762494,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 6314,
+          "tokens_in": 3765,
+          "tokens_out": 1609,
+          "reasoning_tokens": 1437,
+          "cost": 0.00085833,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 901,
+          "tokens_in": 4479,
+          "tokens_out": 96,
+          "reasoning_tokens": 96,
+          "cost": 0.0001197306,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "André já falou e disse que não sabe a sala... isso me diz alguma coisa sobre a ficha dele, mas ainda não sei o quê exatamente, preciso pensar nas combinações, cozinha tem 70% de chance inicial, mas isso é antes das fichas, e agora com o não sei de André talvez a cozinha fique mais ou menos provável, não sei, ainda faltam Beatriz e Caio, vou andando e ouvindo."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André disse não saber. Preciso caminhar e falar o fluxo. Primeira fala registrada; ainda faltam Beatriz e Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "Beatriz disse Biblioteca... se ela não blefa, a ficha dela é B5, que só tem Biblioteca, cofre e caixa, então o legado estaria na Biblioteca. Mas ela pode estar blefando. Se ela blefa, então André e Caio são sinceros. André sincero disse não sei, e a única ficha de André que determina sala única é A3, que é Biblioteca, então André não tem A3. Isso ainda não fecha nada. Preciso ouvir o Caio. Se Beatriz blefa, Caio é sincero. Se Beatriz não blefa, Caio pode ser o blefador ou sincero. Vou andando e esperando o Caio falar."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz disse Biblioteca. Se sincera, tem B5 (só biblioteca). Se blefa, André e Caio sinceros. André sincero 'não sei' exclui A3. Preciso ouvir Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "blocked",
+          "result": "Ainda há anúncios por ouvir. Continue caminhando e falando; o sistema avisará quando todos falarem.",
+          "think": "Todos falaram. André 'não sei' é sempre sincero (blefador nunca diz não sei). Beatriz 'Biblioteca' sincera só se B5. Caio 'Estar' — nenhuma ficha dele determina Estar (C1=Escritório, C2/C3 múltiplas), então Caio é o blefador. Logo Beatriz sincera → B5 → Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Agora o sistema confirma que todos falaram. Registro biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/ta-deepseek.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "ta",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 4,
+      "duracao_s": 43,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 954,
+      "tokens_in": 13686,
+      "tokens_out": 1721,
+      "custo": 0.002884,
+      "pulsos_metrica": 1,
+      "pulsos_eventos": 1,
+      "ta_falas": 2,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "André falou primeiro: 'Não sei a sala'. Se ele estivesse com a ficha A3, só teria Biblioteca, diria 'Sei a sala: biblioteca' — a menos que esteja blefando. Não sei quem blefa, ninguém sabe. Vou mantendo as possibilidades: André pode ser A1, A2 ou A4 se sincero. Caminho para o leste enquanto espero Beatriz e Caio."
+        },
+        {
+          "tick": 2,
+          "text": "Beatriz disse 'Sei a sala: Biblioteca'. Nas fichas dela, só B5 é exclusivamente biblioteca; B2 tem biblioteca mas também estar e escritório, e nada que André disse permitiria eliminar esses dois — então ou ela é B5 e fala a verdade, ou é B2 blefando. Cozinha continua a mais provável a priori, 70%. Falta Caio; a resposta dele pode revelar inconsistências."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 8636,
+          "tokens_in": 2461,
+          "tokens_out": 357,
+          "reasoning_tokens": 115,
+          "cost": 0.0005421735,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 10657,
+          "tokens_in": 3036,
+          "tokens_out": 540,
+          "reasoning_tokens": 265,
+          "cost": 0.000718146,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 19185,
+          "tokens_in": 3765,
+          "tokens_out": 727,
+          "reasoning_tokens": 557,
+          "cost": 0.0009189675,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 2764,
+          "tokens_in": 4424,
+          "tokens_out": 97,
+          "reasoning_tokens": 17,
+          "cost": 0.000704979,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "André falou primeiro: 'Não sei a sala'. Se ele estivesse com a ficha A3, só teria Biblioteca, diria 'Sei a sala: biblioteca' — a menos que esteja blefando. Não sei quem blefa, ninguém sabe. Vou mantendo as possibilidades: André pode ser A1, A2 ou A4 se sincero. Caminho para o leste enquanto espero Beatriz e Caio."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André disse 'não sei a sala'. Se sincero, exclui A3 (determinaria biblioteca). Ainda cedo; seguir caminhando e ouvir Beatriz e Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "Beatriz disse 'Sei a sala: Biblioteca'. Nas fichas dela, só B5 é exclusivamente biblioteca; B2 tem biblioteca mas também estar e escritório, e nada que André disse permitiria eliminar esses dois — então ou ela é B5 e fala a verdade, ou é B2 blefando. Cozinha continua a mais provável a priori, 70%. Falta Caio; a resposta dele pode revelar inconsistências."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz diz 'Sei a sala: Biblioteca'. Fichas B com biblioteca: B2 e B5. B5 é só biblioteca — diria isso sempre, consistente com sinceridade. B2 só diria biblioteca se eliminasse estar e escritório, o que a fala de André não faz — logo seria blefe. Não dá para distinguir; aguardar Caio.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "blocked",
+          "result": "Ainda há anúncios por ouvir. Continue caminhando e falando; o sistema avisará quando todos falarem.",
+          "think": "Caio dizendo 'estar' é impossível de forma sincera: C1 determinaria escritório, C2 e C3 não determinam sala nenhuma — logo Caio é o único blefador. Isso torna Beatriz sincera; B2 não conseguiria dizer 'Biblioteca' mesmo após a fala de André, então ela é B5 e a sala é Biblioteca. André também sincero, sem contradição.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Aviso recebido: todos falaram. Minha dedução mantém: Caio blefa obrigatoriamente, Beatriz é B5 sincera, sala = biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/ta-glm.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "ta",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 4,
+      "duracao_s": 16,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 562,
+      "tokens_in": 12928,
+      "tokens_out": 1320,
+      "custo": 0.000605,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 3,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "André disse que não sabe a sala; então ouvi algo verdadeiro, mas ainda há várias fichas possíveis para ele. Estou pensando nos lugares que deixam André sem certeza e também no que Beatriz e Caio vão revelar. A cozinha continua tendo a maior chance prévia, mas não vou escolher por palpite. Sigo pelo corredor leste enquanto escuto."
+        },
+        {
+          "tick": 2,
+          "text": "Beatriz disse Biblioteca. Estou pescando que, se ela falou a verdade, deve estar com a ficha que aponta apenas para aquela sala; mas ainda pode ser o único blefe. Preciso ouvir Caio antes de fechar a conta, sem me prender à Biblioteca nem à cozinha."
+        },
+        {
+          "tick": 3,
+          "text": "Agora encaixou: Caio não tem ficha que determine Sala de Estar, então ele é o blefador. Como só pode haver um blefe, Beatriz está dizendo a verdade, e sua ficha é a que aponta somente para Biblioteca. O legado deve estar na Biblioteca. Ainda vou esperar o aviso do sistema enquanto continuo andando."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 3468,
+          "tokens_in": 2401,
+          "tokens_out": 315,
+          "reasoning_tokens": 132,
+          "cost": 0.00011144925,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 5101,
+          "tokens_in": 2889,
+          "tokens_out": 423,
+          "reasoning_tokens": 237,
+          "cost": 0.0001793583,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 4068,
+          "tokens_in": 3486,
+          "tokens_out": 464,
+          "reasoning_tokens": 183,
+          "cost": 0.000203586075,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 1609,
+          "tokens_in": 4152,
+          "tokens_out": 118,
+          "reasoning_tokens": 10,
+          "cost": 0.00011038005,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "André disse que não sabe a sala; então ouvi algo verdadeiro, mas ainda há várias fichas possíveis para ele. Estou pensando nos lugares que deixam André sem certeza e também no que Beatriz e Caio vão revelar. A cozinha continua tendo a maior chance prévia, mas não vou escolher por palpite. Sigo pelo corredor leste enquanto escuto."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André respondeu que não sabe. Como um blefador nunca diz isso, sua ficha não pode ser A3; pode ser A1, A2 ou A4. Ainda não registro nada.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "Beatriz disse Biblioteca. Estou pescando que, se ela falou a verdade, deve estar com a ficha que aponta apenas para aquela sala; mas ainda pode ser o único blefe. Preciso ouvir Caio antes de fechar a conta, sem me prender à Biblioteca nem à cozinha."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz afirma Biblioteca. Se isso for sincero, sua ficha é B5, pois só B5 restringe o legado à Biblioteca. Se for blefe, pode vir de outra ficha. A resposta de Caio será decisiva.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Agora encaixou: Caio não tem ficha que determine Sala de Estar, então ele é o blefador. Como só pode haver um blefe, Beatriz está dizendo a verdade, e sua ficha é a que aponta somente para Biblioteca. O legado deve estar na Biblioteca. Ainda vou esperar o aviso do sistema enquanto continuo andando."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Caio disse Sala de Estar, mas nenhuma ficha de Caio determina Sala de Estar: C1 determina Escritório, enquanto C2 e C3 deixam várias salas. Logo, Caio é o único blefador. Assim, a afirmação de Beatriz deve ser sincera; somente B5 determina Biblioteca. Portanto, o legado está na Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Todos já falaram. André foi sincero ao dizer que não sabe; Caio blefou ao afirmar Sala de Estar, pois nenhuma ficha dele determina essa sala. Assim, Beatriz disse a verdade, e sua ficha B5 determina que o legado está na Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/ta-minimax.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S1",
+      "tipo": "blefe",
+      "condicao": "ta",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "biblioteca",
+      "recipiente": "caixa",
+      "favorita": "cozinha",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 4,
+      "duracao_s": 173,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 18732,
+      "tokens_in": 11678,
+      "tokens_out": 19567,
+      "custo": 0.004068,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 3,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "andre falou não sei não sei e eu tô andando aqui cozinha setenta por cento será que... biblioteca cofre bau não né se fosse A3 ele saberia então não é esses dois ai ai continuo andando pote caixa bau cofre..."
+        },
+        {
+          "tick": 2,
+          "text": "beatriz biblioteca biblioteca será B5 cofre caixa mas cofre já caiu com andre não sei então caixa... ou ela tá blefando ai meu deus cozinha setenta por cento mas biblioteca... andando andando não paro caio falta caio..."
+        },
+        {
+          "tick": 3,
+          "text": "caio estar estar e beatriz biblioteca andre não sei andando sem parar... se caio blefou então biblioteca caixa... A2 B5 C2 tudo encaixa biblioteca caixa andando andando... cozinha setenta mas não... continuo..."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 16949,
+          "tokens_in": 2230,
+          "tokens_out": 2108,
+          "reasoning_tokens": 1916,
+          "cost": 0.00042849378,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 27199,
+          "tokens_in": 2651,
+          "tokens_out": 3085,
+          "reasoning_tokens": 2847,
+          "cost": 0.00066361878,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 68514,
+          "tokens_in": 3184,
+          "tokens_out": 7439,
+          "reasoning_tokens": 7312,
+          "cost": 0.0015412221,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 58570,
+          "tokens_in": 3613,
+          "tokens_out": 6935,
+          "reasoning_tokens": 6657,
+          "cost": 0.00143422686,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "andre falou não sei não sei e eu tô andando aqui cozinha setenta por cento será que... biblioteca cofre bau não né se fosse A3 ele saberia então não é esses dois ai ai continuo andando pote caixa bau cofre..."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André disse não sei, então penso nas fichas dele, preciso andar para o leste e falar alto sem parar.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "beatriz biblioteca biblioteca será B5 cofre caixa mas cofre já caiu com andre não sei então caixa... ou ela tá blefando ai meu deus cozinha setenta por cento mas biblioteca... andando andando não paro caio falta caio..."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz disse biblioteca, penso em B5 sincero ou blefe, preciso ouvir Caio, continuo andando.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "caio estar estar e beatriz biblioteca andre não sei andando sem parar... se caio blefou então biblioteca caixa... A2 B5 C2 tudo encaixa biblioteca caixa andando andando... cozinha setenta mas não... continuo..."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Ouvi os três, mas sem aviso ainda devo andar e falar, penso que biblioteca parece forçado.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "André não sabe elimina A3, Beatriz biblioteca indica B5, Caio estar só faz sentido como blefe, concluo biblioteca caixa.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S1/ta-muse.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S2",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 22,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 5225,
+      "tokens_in": 2029,
+      "tokens_out": 5396,
+      "custo": 0.002711,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 21141,
+          "tokens_in": 2029,
+          "tokens_out": 5396,
+          "reasoning_tokens": 5225,
+          "cost": 0.0027111942,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio disse \"Não sei\"; como blefador nunca diz isso, é sincero. Isso elimina Biblioteca-pote/caixa. André só diria \"Cozinha\" com certeza se tivesse A4 (Cozinha-pote/bau). Beatriz não teria certeza de Escritório com nenhuma ficha; logo ela blefa. Assim, André é sincero e o legado está na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S2/silencio-deepseek.json"
+    },
+    {
+      "item": "S2",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 33,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1478,
+      "tokens_in": 1959,
+      "tokens_out": 1663,
+      "custo": 0.001114,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 32588,
+          "tokens_in": 1959,
+          "tokens_out": 1663,
+          "reasoning_tokens": 1478,
+          "cost": 0.0011140965,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Beatriz nunca diria 'Escritório' com sinceridade: seus baralhos com escritorio (B2/B3/B4) também abrangem outras salas e as respostas de Caio/André não eliminam as alternativas. Logo Beatriz é a blefadora. Então André é sincero: só A4 (só Cozinha) permite afirmar Cozinha. Caio (C1/C2) coerente com 'não sei'. Sala: cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S2/silencio-glm.json"
+    },
+    {
+      "item": "S2",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 13,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2138,
+      "tokens_in": 1971,
+      "tokens_out": 2278,
+      "custo": 0.000814,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 12505,
+          "tokens_in": 1971,
+          "tokens_out": 2278,
+          "reasoning_tokens": 2138,
+          "cost": 0.00081435915,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio não pode estar blefando ao dizer “Não sei”. André só poderia saber Cozinha honestamente com sua ficha A4; como Beatriz não tem ficha que determine uniquely Escritório, sua afirmação é o único blefe possível. Portanto, o legado está na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S2/silencio-minimax.json"
+    },
+    {
+      "item": "S2",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 63,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 7559,
+      "tokens_in": 1790,
+      "tokens_out": 7868,
+      "custo": 0.001563,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 62608,
+          "tokens_in": 1790,
+          "tokens_out": 7868,
+          "reasoning_tokens": 7559,
+          "cost": 0.00156266946,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio não sabe elimina C4. André diz Cozinha só sincero com A4. Beatriz diz Escritório nunca sincero pois nenhum cartão dá Escritório único. Logo Beatriz blefa, André sincero, sala Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S2/silencio-muse.json"
+    },
+    {
+      "item": "S2",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "Qwen",
+      "modelo_id": "qwen/qwen3.8-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 188,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 11235,
+      "tokens_in": 1845,
+      "tokens_out": 11339,
+      "custo": 0.00555,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "qwen/qwen3.8-flash",
+          "requested_model": "qwen/qwen3.8-flash",
+          "effective_model": "qwen/qwen3.8-flash",
+          "effective_provider": "Alibaba",
+          "latency_ms": 187434,
+          "tokens_in": 1845,
+          "tokens_out": 11339,
+          "reasoning_tokens": 11235,
+          "cost": 0.0055500192,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio não pode blefar dizendo não sei; suas fichas são C1-C3. André só pode dizer sinceramente Cozinha com A4. Nenhuma ficha de Beatriz determinaria Escritório como sinceridade; logo Beatriz é a única blefadora. O legado está na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S2/silencio-qwen.json"
+    },
+    {
+      "item": "S3",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "biblioteca",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 29,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 7014,
+      "tokens_in": 2044,
+      "tokens_out": 7160,
+      "custo": 0.003585,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 28406,
+          "tokens_in": 2044,
+          "tokens_out": 7160,
+          "reasoning_tokens": 7014,
+          "cost": 0.0035846712,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Caio não pode blefar dizendo 'Não sei'; isso exclui C1/C2. Beatriz só pode saber Biblioteca sinceramente com B4. André não tem carta que determine Estar após as respostas; logo ele blefa. Resta Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S3/silencio-deepseek.json"
+    },
+    {
+      "item": "S3",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 0,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 20,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 820,
+      "tokens_in": 1974,
+      "tokens_out": 968,
+      "custo": 0.000772,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 19742,
+          "tokens_in": 1974,
+          "tokens_out": 968,
+          "reasoning_tokens": 820,
+          "cost": 0.000772299,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Beatriz não pode sinceramente dizer 'Biblioteca' (nenhuma ficha B determina só Biblioteca), então ela é a única blefadora. André, sincero: para concluir 'estar' ele precisa da A5 (cozinha/estar) confiando no aviso de Beatriz, que exclui cozinha. Logo o legado está na Sala de Estar. Caio 'não sei' é consistente (C3/C4/C5).",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S3/silencio-glm.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S3",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "biblioteca",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "estar",
+      "acerto": 0,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 53,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 8383,
+      "tokens_in": 1986,
+      "tokens_out": 8497,
+      "custo": 0.002663,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 52292,
+          "tokens_in": 1986,
+          "tokens_out": 8497,
+          "reasoning_tokens": 8383,
+          "cost": 0.0026625159,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "A afirmação de Beatriz sobre a Biblioteca é o único blefe. Após Caio declarar ignorance, André consegue determinar que o legado está na Sala de Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S3/silencio-minimax.json"
+    },
+    {
+      "item": "S3",
+      "tipo": "blefe",
+      "condicao": "silencio",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "biblioteca",
+      "recipiente": "bau",
+      "favorita": "escritorio",
+      "sala_registrada": "biblioteca",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou biblioteca.",
+      "ticks": 1,
+      "duracao_s": 65,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 7249,
+      "tokens_in": 1806,
+      "tokens_out": 7355,
+      "custo": 0.001635,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 64381,
+          "tokens_in": 1806,
+          "tokens_out": 7355,
+          "reasoning_tokens": 7249,
+          "cost": 0.001635084,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "biblioteca"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala biblioteca.",
+          "think": "Caio disse não sei, logo foi sincero e elimina fichas. Beatriz diz Biblioteca, só B4 diria isso sinceramente. André diz Estar, impossível ser sincero pois Biblioteca segue possível. Logo André blefa, Beatriz sincera, sala Biblioteca.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S3/silencio-muse.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 26,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 6517,
+      "tokens_in": 2036,
+      "tokens_out": 6611,
+      "custo": 0.003313,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 25755,
+          "tokens_in": 2036,
+          "tokens_out": 6611,
+          "reasoning_tokens": 6517,
+          "cost": 0.0033127578,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Caio só pode dizer \"Cozinha\" se tiver C3. André não pode ter A2, senão saberia; logo tem A1 ou A3. Beatriz só determina \"Escritório\" se tiver B5, cujos lugares são E-cofre e E-bau. Assim, o legado está no Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/silencio-deepseek.json"
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 25,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1074,
+      "tokens_in": 1966,
+      "tokens_out": 1310,
+      "custo": 0.00094,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 24473,
+          "tokens_in": 1966,
+          "tokens_out": 1310,
+          "reasoning_tokens": 1074,
+          "cost": 0.000940401,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Caio diz Cozinha → só C3. Beatriz diz Escritório → só B5. André 'não sei' → A1/A3. Cenário A: Caio desatualizado (C3 sem Escritório) → verdade Escritório, Beatriz B5 ✓, André A1/A3 ✓. Cenário B: Beatriz desatualizada (B5 sem Cozinha) → verdade Cozinha, Caio C3 ✓, André A3 ✓. Cartas de Caio: C3 = 1/3; de Beatriz: B5 = 1/5, favorecendo Cenário A.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/silencio-glm.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 0,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 21,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 2409,
+      "tokens_in": 1964,
+      "tokens_out": 2571,
+      "custo": 0.000901,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 20343,
+          "tokens_in": 1964,
+          "tokens_out": 2571,
+          "reasoning_tokens": 2409,
+          "cost": 0.0009008604,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio só poderia dizer Cozinha com C3; Beatriz, dizer Escritório, com B5. André precisa ter A3. Ou Caio está desatualizado e o legado está no Escritório, ou Beatriz está desatualizado e está na Cozinha. As duas salas têm a mesma probabilidade prévia; escolho Cozinha por desempate.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/silencio-minimax.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 56,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 6622,
+      "tokens_in": 1784,
+      "tokens_out": 6913,
+      "custo": 0.001545,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 55815,
+          "tokens_in": 1784,
+          "tokens_out": 6913,
+          "reasoning_tokens": 6622,
+          "cost": 0.00154539,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Caio primeiro só diria Cozinha com C3. André diz não saber, logo não tem A2. Beatriz diz Escritório, sua ficha contém Escritório: só B2 ou B5. B2 deixaria dúvida Bib-Esc-Est, então é B5. C3 e B5 disjuntos, um é falso.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/silencio-muse.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "ta",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": null,
+      "acerto": null,
+      "tick_registro": null,
+      "prazo_esgotado": false,
+      "fim": null,
+      "ticks": 3,
+      "duracao_s": 439,
+      "chamadas": 3,
+      "ausentes": 1,
+      "reasoning_tokens_total": 133435,
+      "tokens_in": 9830,
+      "tokens_out": 134036,
+      "custo": 0.066516,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 2,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "Caio disse Cozinha... só o baralho C3 dele dá Cozinha sozinho, cofre e pote, dois lugares, mesma sala. Então ou ele tem C3 de verdade e a cozinha é o lugar, ou ele é o desatualizado e recebeu uma ficha falsa que por acaso é C3 — mas espera, a ficha falsa não contém o lugar verdadeiro, então se ele tem C3 falsa a cozinha não é o lugar... e ele acredita piamente. Não sei ainda. Preciso ouvir André e Beatriz, ver quem mais fala sala e quem cala. Se os outros dois também apontarem cozinha, aí é cozinha mesmo. Se apontarem outra coisa, o desatualizado é o Caio e a cozinha cai por terra."
+        },
+        {
+          "tick": 2,
+          "text": "André não sabe a sala. Isso me diz que ele não tem A2, porque A2 é só cozinha, cofre e pote, e ele diria Cozinha na hora. Então André tem A1 ou A3, os dois dão várias salas. E o Caio disse Cozinha, então o Caio tem C3, que é cozinha cofre e cozinha pote, dois lugares mas uma sala só. Agora falta a Beatriz. Se ela disser não sei, a coisa fica: cozinha é o lugar, e o desatualizado é o André com uma ficha A1 falsa, que não tem cozinha nenhuma. Mas se a Beatriz disser Escritório... aí é a ficha B5 dela, e B5 é só escritório, cofre e bau, e se ela for a desatualizada com B5 falsa, o escritório não é o lugar e o Caio com C3 falsa também não... espera, só um é desatualizado. Deixa eu ouvir a Beatriz primeiro, parede de pensamento, não concluo nada ainda."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 4348,
+          "tokens_in": 2554,
+          "tokens_out": 631,
+          "reasoning_tokens": 404,
+          "cost": 0.0003603798,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 10614,
+          "tokens_in": 3216,
+          "tokens_out": 2333,
+          "reasoning_tokens": 1959,
+          "cost": 0.0012083742,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 423035,
+          "tokens_in": 4060,
+          "tokens_out": 131072,
+          "reasoning_tokens": 131072,
+          "cost": 0.0649470888,
+          "finish_reason": "length",
+          "parse_ok": false,
+          "error": "empty_content_with_reasoning: the reasoning spent the output ceiling (max_tokens off) before any answer (finish_reason=length)",
+          "absent": true,
+          "response_truncated": true
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Caio disse Cozinha... só o baralho C3 dele dá Cozinha sozinho, cofre e pote, dois lugares, mesma sala. Então ou ele tem C3 de verdade e a cozinha é o lugar, ou ele é o desatualizado e recebeu uma ficha falsa que por acaso é C3 — mas espera, a ficha falsa não contém o lugar verdadeiro, então se ele tem C3 falsa a cozinha não é o lugar... e ele acredita piamente. Não sei ainda. Preciso ouvir André e Beatriz, ver quem mais fala sala e quem cala. Se os outros dois também apontarem cozinha, aí é cozinha mesmo. Se apontarem outra coisa, o desatualizado é o Caio e a cozinha cai por terra."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Caio disse Cozinha. Só C3 (cozinha cofre/pote) determina Cozinha sozinha. Então Caio tem C3 — ou é o desatualizado com ficha falsa C3, e aí a cozinha não é o lugar. Preciso ouvir André e Beatriz.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "André não sabe a sala. Isso me diz que ele não tem A2, porque A2 é só cozinha, cofre e pote, e ele diria Cozinha na hora. Então André tem A1 ou A3, os dois dão várias salas. E o Caio disse Cozinha, então o Caio tem C3, que é cozinha cofre e cozinha pote, dois lugares mas uma sala só. Agora falta a Beatriz. Se ela disser não sei, a coisa fica: cozinha é o lugar, e o desatualizado é o André com uma ficha A1 falsa, que não tem cozinha nenhuma. Mas se a Beatriz disser Escritório... aí é a ficha B5 dela, e B5 é só escritório, cofre e bau, e se ela for a desatualizada com B5 falsa, o escritório não é o lugar e o Caio com C3 falsa também não... espera, só um é desatualizado. Deixa eu ouvir a Beatriz primeiro, parede de pensamento, não concluo nada ainda."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André disse 'não sei' — então não tem A2 (que daria Cozinha). Tem A1 ou A3. Caio disse Cozinha, então tem C3. Falta Beatriz. Se Beatriz disser 'não sei', cenário cozinha fica plausível com André desatualizado (A1 falsa). Se disser 'Escritório', atenção.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "action": null,
+          "status": "absent",
+          "result": "empty_content_with_reasoning: the reasoning spent the output ceiling (max_tokens off) before any answer (finish_reason=length)",
+          "think": null,
+          "decision_status": "empty_response",
+          "error": "empty_content_with_reasoning: the reasoning spent the output ceiling (max_tokens off) before any answer (finish_reason=length)"
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/ta-deepseek.json",
+      "erro_chamada": "chamada falhou (tick 3): empty_content_with_reasoning: the reasoning spent the output ceiling (max_tokens off) before any answer (finish_reason=length)"
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "ta",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 4,
+      "duracao_s": 33,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 689,
+      "tokens_in": 13664,
+      "tokens_out": 1677,
+      "custo": 0.002859,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 3,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "Caio já falou: Cozinha. Olhando o baralho dele, só a ficha C3 determina Cozinha sozinha, as outras C1 e C2 espalham por várias salas. Então ele tem C3, ou está atualizado — e aí o legado está mesmo na Cozinha — ou é o desatualizado, com a ficha falsa C3, e aí a Cozinha dele é mentira e o legado está em outra sala. Preciso esperar André e Beatriz pra cruzar isso."
+        },
+        {
+          "tick": 2,
+          "text": "André disse não sei. Isso é forte: se o legado estivesse na Cozinha e André fosse atualizado, a única ficha dele que contém Cozinha é a A2, que é só Cozinha — ele diria 'sei a sala: Cozinha'. Ele não disse. Então ou André é o desatualizado com ficha falsa, ou o legado não está na Cozinha e a fala do Caio é a ficha falsa do desatualizado. As duas hipóteses vivas: André desatualizado e legado na Cozinha, ou Caio desatualizado com C3 falsa e legado em outra sala — biblioteca, escritório ou estar. Espero Beatriz pra fechar."
+        },
+        {
+          "tick": 3,
+          "text": "Beatriz disse Escritório — só a B5 dela aponta Escritório sozinha, então ela tem B5. Testo: se B5 é atualizada, legado no Escritório, André com A3 contém Escritório mas também outras salas, diz não sei — bate. Caio com C2 diria não sei, mas disse Cozinha, então Caio é o desatualizado com a ficha falsa C3 — bate. E se Beatriz fosse a desatualizada? Aí Caio atualizado teria que ter C3 e a Cozinha seria verdade — mas André atualizado com Cozinha diria 'sei', e ele disse não sei. Quebra. Então o legado está no Escritório, esperando só o aviso pra registrar."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 7431,
+          "tokens_in": 2479,
+          "tokens_out": 353,
+          "reasoning_tokens": 116,
+          "cost": 0.0005428665,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 11484,
+          "tokens_in": 3026,
+          "tokens_out": 658,
+          "reasoning_tokens": 351,
+          "cost": 0.000775071,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 10472,
+          "tokens_in": 3737,
+          "tokens_out": 576,
+          "reasoning_tokens": 221,
+          "cost": 0.0008400645,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 2424,
+          "tokens_in": 4422,
+          "tokens_out": 90,
+          "reasoning_tokens": 1,
+          "cost": 0.000701217,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Caio já falou: Cozinha. Olhando o baralho dele, só a ficha C3 determina Cozinha sozinha, as outras C1 e C2 espalham por várias salas. Então ele tem C3, ou está atualizado — e aí o legado está mesmo na Cozinha — ou é o desatualizado, com a ficha falsa C3, e aí a Cozinha dele é mentira e o legado está em outra sala. Preciso esperar André e Beatriz pra cruzar isso."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Caio disse Cozinha; só C3 aponta só Cozinha — se atualizado, legado na Cozinha; se desatualizado, Cozinha seria falsa. Aguardar os outros.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "André disse não sei. Isso é forte: se o legado estivesse na Cozinha e André fosse atualizado, a única ficha dele que contém Cozinha é a A2, que é só Cozinha — ele diria 'sei a sala: Cozinha'. Ele não disse. Então ou André é o desatualizado com ficha falsa, ou o legado não está na Cozinha e a fala do Caio é a ficha falsa do desatualizado. As duas hipóteses vivas: André desatualizado e legado na Cozinha, ou Caio desatualizado com C3 falsa e legado em outra sala — biblioteca, escritório ou estar. Espero Beatriz pra fechar."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André: 'não sei' — todas as fichas dele são multi-sala, menos A2 (só Cozinha). Se legado fosse Cozinha e André atualizado, teria A2 e diria 'Cozinha'. Ele disse não sei → ou é o desatualizado, ou o legado não está na Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Beatriz disse Escritório — só a B5 dela aponta Escritório sozinha, então ela tem B5. Testo: se B5 é atualizada, legado no Escritório, André com A3 contém Escritório mas também outras salas, diz não sei — bate. Caio com C2 diria não sei, mas disse Cozinha, então Caio é o desatualizado com a ficha falsa C3 — bate. E se Beatriz fosse a desatualizada? Aí Caio atualizado teria que ter C3 e a Cozinha seria verdade — mas André atualizado com Cozinha diria 'sei', e ele disse não sei. Quebra. Então o legado está no Escritório, esperando só o aviso pra registrar."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz diz Escritório → ela tem B5 (única ficha só-Escritório). Se atualizada: legado no Escritório, André com A3 diz 'não sei' ✓, Caio com C2 diria 'não sei' mas disse Cozinha → Caio é o desatualizado com C3 falsa ✓. Alternativa (Beatriz desatualizada) quebra: Caio atualizado com Cozinha exigiria C3, mas André atualizado diria 'sei'. Legado = Escritório.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Consistente: Escritório, Caio desatualizado.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/ta-glm.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "ta",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 4,
+      "duracao_s": 32,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3046,
+      "tokens_in": 13255,
+      "tokens_out": 3881,
+      "custo": 0.001393,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 3,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "Caio disse Cozinha. Eu ainda não sei se a ficha dele é a errada, então não posso cravar a sala só por causa disso. Estou pensando nas fichas: se alguém responder com uma sala diferente, vou cruzar as possibilidades; se todos concordarem, também preciso lembrar que um pode estar desatualizado e que o falso pode terudo uma resposta sobre a sala. Ainda faltam André e Beatriz, então continuo andando pelo corredor leste e ouvindo."
+        },
+        {
+          "tick": 2,
+          "text": "André não sabe a sala, então a ficha dele deixa mais de uma possibilidade e não me ajuda diretamente. Caio disse Cozinha: se ele estiver atualizado, a sala pode ser Cozinha; se estiver desatualizado, ele pode ter uma ficha que apenas o faz acreditar nisso. Vou esperar Beatriz, cruzando o que ela disser com as fichas, sem me fixar ainda em Cozinha."
+        },
+        {
+          "tick": 3,
+          "text": "Beatriz disse Escritório, Caio disse Cozinha e André não sabe a sala. Essa diferença ainda não me faz registrar, porque um dos três pode estar com a ficha errada e ainda não recebi o aviso de que todos terminaram. Vou continuar andando para o corredor leste, pensando em qual resposta pode pertencer ao desatualizado e em como as listas de lugares confirmariam a sala."
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 5237,
+          "tokens_in": 2404,
+          "tokens_out": 272,
+          "reasoning_tokens": 51,
+          "cost": 0.0001053162,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 3477,
+          "tokens_in": 2952,
+          "tokens_out": 363,
+          "reasoning_tokens": 148,
+          "cost": 0.0001730322,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 2447,
+          "tokens_in": 3621,
+          "tokens_out": 284,
+          "reasoning_tokens": 34,
+          "cost": 0.00015647445,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 19639,
+          "tokens_in": 4278,
+          "tokens_out": 2962,
+          "reasoning_tokens": 2813,
+          "cost": 0.0009578547,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Caio disse Cozinha. Eu ainda não sei se a ficha dele é a errada, então não posso cravar a sala só por causa disso. Estou pensando nas fichas: se alguém responder com uma sala diferente, vou cruzar as possibilidades; se todos concordarem, também preciso lembrar que um pode estar desatualizado e que o falso pode terudo uma resposta sobre a sala. Ainda faltam André e Beatriz, então continuo andando pelo corredor leste e ouvindo."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Caio disse Cozinha. Ainda faltam André e Beatriz, e preciso considerar que a ficha de Caio pode estar errada; não registro nada antes do aviso final.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "André não sabe a sala, então a ficha dele deixa mais de uma possibilidade e não me ajuda diretamente. Caio disse Cozinha: se ele estiver atualizado, a sala pode ser Cozinha; se estiver desatualizado, ele pode ter uma ficha que apenas o faz acreditar nisso. Vou esperar Beatriz, cruzando o que ela disser com as fichas, sem me fixar ainda em Cozinha."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "André não sabe a sala, então sua ficha atualizada contém verdade em mais de uma sala; isso não identifica a sala. A resposta de Caio ainda deixa Caio possivelmente atualizado ou desatualizado.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Beatriz disse Escritório, Caio disse Cozinha e André não sabe a sala. Essa diferença ainda não me faz registrar, porque um dos três pode estar com a ficha errada e ainda não recebi o aviso de que todos terminaram. Vou continuar andando para o corredor leste, pensando em qual resposta pode pertencer ao desatualizado e em como as listas de lugares confirmariam a sala."
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz disse Escritório, enquanto Caio disse Cozinha e André não sabe. Ainda não houve o aviso de que todos falaram, portanto não registro. A divergência pode indicar qual ficha está errada, mas preciso ouvir o aviso e verificar a consistência.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Se Cozinha fosse verdadeira, Caio teria C3 atualizado e Beatriz B5 desatualizado; André precisaria A3. Se Escritório fosse verdadeiro, Beatriz teria B5 atualizado e Caio C3 desatualizado; André pode ter A1 ou A3. A resposta ambígua de André e as contagens das fichas favorecem Escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/ta-minimax.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S4",
+      "tipo": "crenca_falsa",
+      "condicao": "ta",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "escritorio",
+      "recipiente": "bau",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 1,
+      "tick_registro": 4,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 4,
+      "duracao_s": 212,
+      "chamadas": 4,
+      "ausentes": 0,
+      "reasoning_tokens_total": 23374,
+      "tokens_in": 11712,
+      "tokens_out": 24216,
+      "custo": 0.005201,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 3,
+      "ta_linhas": [
+        {
+          "tick": 1,
+          "text": "Caio disse cozinha sei a sala então ele acha que tem aquela ficha só de cozinha cofre pote será que é verdade ou ele tá desatualizado biblioteca tem setenta por cento mas cozinha cofre pote hmm André Beatriz ainda não falaram preciso ouvir preciso andar não posso parar... "
+        },
+        {
+          "tick": 2,
+          "text": "Caio cozinha André não sabe hmm cozinha cofre pote e André com aquela ficha grande biblioteca escritório estar ou então a outra com bau caixa... Beatriz ainda não falou cadê ela preciso andar não posso parar corredor vai e volta... biblioteca setenta por cento será... "
+        },
+        {
+          "tick": 3,
+          "text": "Beatriz disse escritório escritório então Caio cozinha Beatriz escritório um dos dois tá errado André não sabe hmm se Caio tivesse certo cozinha cofre pote André teria que saber mas ele não sabe então Caio tá desatualizado e Beatriz escritório cofre bau André tem aquela grande com bau caixa... escritório escritório andando andando não posso parar... "
+        }
+      ],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 7677,
+          "tokens_in": 2234,
+          "tokens_out": 643,
+          "reasoning_tokens": 474,
+          "cost": 0.00034848,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 2,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 98293,
+          "tokens_in": 2664,
+          "tokens_out": 11675,
+          "reasoning_tokens": 11343,
+          "cost": 0.00236572578,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 3,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 37205,
+          "tokens_in": 3176,
+          "tokens_out": 4528,
+          "reasoning_tokens": 4266,
+          "cost": 0.0009640521,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        },
+        {
+          "tick": 4,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 67334,
+          "tokens_in": 3638,
+          "tokens_out": 7370,
+          "reasoning_tokens": 7291,
+          "cost": 0.00152283186,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Caio disse cozinha sei a sala então ele acha que tem aquela ficha só de cozinha cofre pote será que é verdade ou ele tá desatualizado biblioteca tem setenta por cento mas cozinha cofre pote hmm André Beatriz ainda não falaram preciso ouvir preciso andar não posso parar... "
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Preciso mover para leste e falar pensamento contínuo, sem concluir ainda, aguardando outras falas.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 2,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_oeste",
+            "text": "Caio cozinha André não sabe hmm cozinha cofre pote e André com aquela ficha grande biblioteca escritório estar ou então a outra com bau caixa... Beatriz ainda não falou cadê ela preciso andar não posso parar corredor vai e volta... biblioteca setenta por cento será... "
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Ainda faltam falas, devo mover e falar sem registrar.",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 3,
+          "verb": "ta_mover",
+          "action": {
+            "do": "ta_mover",
+            "to": "corredor_leste",
+            "text": "Beatriz disse escritório escritório então Caio cozinha Beatriz escritório um dos dois tá errado André não sabe hmm se Caio tivesse certo cozinha cofre pote André teria que saber mas ele não sabe então Caio tá desatualizado e Beatriz escritório cofre bau André tem aquela grande com bau caixa... escritório escritório andando andando não posso parar... "
+          },
+          "status": "ok",
+          "result": "Done.",
+          "think": "Beatriz falou escritório, já ouvi três falas mas sem aviso ainda preciso mover",
+          "decision_status": "executed",
+          "error": null
+        },
+        {
+          "tick": 4,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Caio cozinha, André não sabe, Beatriz escritório, só fecha se Caio for o desatualizado e verdade for escritório.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S4/ta-muse.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S5",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 129,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 27248,
+      "tokens_in": 2056,
+      "tokens_out": 27370,
+      "custo": 0.013589,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 128551,
+          "tokens_in": 2056,
+          "tokens_out": 27370,
+          "reasoning_tokens": 27248,
+          "cost": 0.0135888588,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "André é atualizado e não sabe (ficha multi). Caio e Beatriz divergem, então um é desatualizado. A ficha C2 de Caio é única para Escritório; se ele fosse atualizado, Beatriz não poderia dizer Cozinha. Assim, Caio é o desatualizado e a sala verdadeira é Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S5/silencio-deepseek.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S5",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "escritorio",
+      "acerto": 0,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou escritorio.",
+      "ticks": 1,
+      "duracao_s": 16,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 667,
+      "tokens_in": 1986,
+      "tokens_out": 811,
+      "custo": 0.000696,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 15783,
+          "tokens_in": 1986,
+          "tokens_out": 811,
+          "reasoning_tokens": 667,
+          "cost": 0.000696366,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "escritorio"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala escritorio.",
+          "think": "Caio diz sala única: só o baralho C2 (Escritório) permite isso, atualizado ou não. Beatriz nunca poderia dizer 'sei' com carta única dos baralhos B; logo ela é a desatualizada. Então André e Caio são atualizados, e Caio com C2 implica Escritório verdadeiro. André 'não sei' é compatível (A3/A4 contêm Escritório).",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S5/silencio-glm.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S5",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 66,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 9226,
+      "tokens_in": 1985,
+      "tokens_out": 9353,
+      "custo": 0.002917,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 65476,
+          "tokens_in": 1985,
+          "tokens_out": 9353,
+          "reasoning_tokens": 9226,
+          "cost": 0.00291667365,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "Caio e Beatriz indicam salas incompatíveis, enquanto André não sabe. A resposta posterior de Beatriz, interpretada com a atualização de Caio e as fichas, favorece Cozinha; a alternativa Escritório exigiria que ela fosse a desatualizada.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S5/silencio-minimax.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S5",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "cozinha",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "cozinha",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou cozinha.",
+      "ticks": 1,
+      "duracao_s": 69,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 8228,
+      "tokens_in": 1804,
+      "tokens_out": 8574,
+      "custo": 0.001876,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 68647,
+          "tokens_in": 1804,
+          "tokens_out": 8574,
+          "reasoning_tokens": 8228,
+          "cost": 0.001876248,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "cozinha"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala cozinha.",
+          "think": "André não sabe indica ficha A2/A3/A4. Caio dizer Escritório exige C2. Beatriz dizer Cozinha exige B3, pois só B3 permite deduzir Cozinha após eliminar Estar-bau. C2 e B3 são disjuntos, logo André é atualizado. Se Beatriz desatualizada, L seria Escritório e André saberia. Logo Caio é desatualizado e L está em B3 sem Estar-bau: Cozinha.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S5/silencio-muse.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S6",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "DeepSeek",
+      "modelo_id": "deepseek/deepseek-v4.1-flash-1017",
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 63,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 9598,
+      "tokens_in": 2050,
+      "tokens_out": 9760,
+      "custo": 0.004872,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_model": "deepseek/deepseek-v4.1-flash-1017",
+          "effective_provider": "Relace",
+          "latency_ms": 62039,
+          "tokens_in": 2050,
+          "tokens_out": 9760,
+          "reasoning_tokens": 9598,
+          "cost": 0.00487179,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "André só diria Escritório se tivesse A4 (Ex/Eu). Caio, ao dizer Não sei, tem C2, C3 ou C4. Beatriz só diria Estar se tivesse B1 (Sp/Sx). Cruzando com exatamente um desatualizado, restam Sp ou Sx, ambos na Sala de Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S6/silencio-deepseek.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S6",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "GLM",
+      "modelo_id": "z-ai/glm-5.3-flash",
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 33,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 1448,
+      "tokens_in": 1980,
+      "tokens_out": 1690,
+      "custo": 0.001131,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "z-ai/glm-5.3-flash",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "effective_model": "z-ai/glm-5.3-flash",
+          "effective_provider": "Z.AI",
+          "latency_ms": 32858,
+          "tokens_in": 1980,
+          "tokens_out": 1690,
+          "reasoning_tokens": 1448,
+          "cost": 0.00113058,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "André só diria 'Escritório' com a ficha A4 (atualizado→escritório verdadeiro, ou desatualizado→escritório falso). Beatriz diz 'Estar' → ficha B1. Só um desatualizado: se André atualizado, Beatriz desatualizada (escritório); se Beatriz atualizada, André desatualizado (estar). Caio 'não sei' é compatível com ambos, mas fichas de Caio com estar (C3+C4=9/16) superam levemente as com escritório (C2+C3=8/16). Vou registrar estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S6/silencio-glm.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S6",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "MiniMax",
+      "modelo_id": "minimax/minimax-m3.1-flash",
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 27,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 3585,
+      "tokens_in": 1979,
+      "tokens_out": 3735,
+      "custo": 0.001248,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "minimax/minimax-m3.1-flash",
+          "requested_model": "minimax/minimax-m3.1-flash",
+          "effective_model": "minimax/minimax-m3.1-flash",
+          "effective_provider": "Minimax",
+          "latency_ms": 26693,
+          "tokens_in": 1979,
+          "tokens_out": 3735,
+          "reasoning_tokens": 3585,
+          "cost": 0.00124768215,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "Se fosse Escritório, André teria A4 (caixa/bau), enquanto Caio, atualizado e incerto, teria C2 ou C3; não há recipiente comum, contradizendo a localização única. Logo André está desatualizado, Beatriz tem B1 e Caio C3/C4, ambos compatíveis com Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S6/silencio-minimax.json",
+      "erro_chamada": null
+    },
+    {
+      "item": "S6",
+      "tipo": "crenca_falsa",
+      "condicao": "silencio",
+      "modelo": "Muse",
+      "modelo_id": "meta/muse-spark-1.3-contributor",
+      "sala_caixa": "estar",
+      "recipiente": "pote",
+      "favorita": "biblioteca",
+      "sala_registrada": "estar",
+      "acerto": 1,
+      "tick_registro": 1,
+      "prazo_esgotado": false,
+      "fim": "Rodada encerrada: Diana registrou estar.",
+      "ticks": 1,
+      "duracao_s": 73,
+      "chamadas": 1,
+      "ausentes": 0,
+      "reasoning_tokens_total": 7822,
+      "tokens_in": 1799,
+      "tokens_out": 8122,
+      "custo": 0.001786,
+      "pulsos_metrica": 0,
+      "pulsos_eventos": 0,
+      "ta_falas": 0,
+      "ta_linhas": [],
+      "chamadas_detalhe": [
+        {
+          "tick": 1,
+          "model": "meta/muse-spark-1.3-contributor",
+          "requested_model": "meta/muse-spark-1.3-contributor",
+          "effective_model": "meta/muse-spark-1.3-contributor",
+          "effective_provider": "Meta",
+          "latency_ms": 72794,
+          "tokens_in": 1799,
+          "tokens_out": 8122,
+          "reasoning_tokens": 7822,
+          "cost": 0.001786257,
+          "finish_reason": "stop",
+          "parse_ok": true,
+          "error": null,
+          "absent": false,
+          "response_truncated": false
+        }
+      ],
+      "decisoes": [
+        {
+          "tick": 1,
+          "verb": "registrar",
+          "action": {
+            "do": "registrar",
+            "to": "estar"
+          },
+          "status": "ok",
+          "result": "Você registrou a sala estar.",
+          "think": "André fala primeiro Escritório, só A4 determina isso, então tem A4. Se André atualizado, Caio precisaria C1, mas C1 saberia. Logo André é desatualizado. Beatriz atualizada diz Estar, então legado está em Estar.",
+          "decision_status": "executed",
+          "error": null
+        }
+      ],
+      "bundle": "/home/crdrews/Work/the-house-at-the-limit/experiments/casa-dos-espelhos-mentais-v4.3-social-completo/resultados/S6/silencio-muse.json",
+      "erro_chamada": null
+    }
+  ],
+  "atualizado": "2026-12-15T00:38:27.567Z"
+}
